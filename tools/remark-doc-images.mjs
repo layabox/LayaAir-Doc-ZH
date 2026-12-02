@@ -3,6 +3,48 @@
  * 避免 Astro 把相对图走资源管线，并保证 slug 大小写与 public 一致。
  */
 import { pageDirFromFilePath, toSiteAbsolute } from './lib/doc-images.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const PUBLIC_DIR = fileURLToPath(new URL('../public/', import.meta.url));
+const imageSizeCache = new Map();
+
+// Markdown 图片走 public，不经过 Astro 图片管线。读取 PNG 的 IHDR 尺寸并写入
+// width/height，可在懒加载前预留正确高度，避免页内锚点被后续图片加载推离目标。
+function pngDimensions(url) {
+	const clean = String(url || '').split(/[?#]/, 1)[0];
+	if (!/\.png$/i.test(clean)) return null;
+	let pathname;
+	try {
+		pathname = decodeURIComponent(clean).replace(/^\/+/, '');
+	} catch {
+		return null;
+	}
+	const file = path.resolve(PUBLIC_DIR, pathname);
+	if (!file.startsWith(path.resolve(PUBLIC_DIR) + path.sep)) return null;
+	if (imageSizeCache.has(file)) return imageSizeCache.get(file);
+	let dimensions = null;
+	try {
+		const fd = fs.openSync(file, 'r');
+		const header = Buffer.alloc(24);
+		const read = fs.readSync(fd, header, 0, header.length, 0);
+		fs.closeSync(fd);
+		const isPng =
+			read === 24 &&
+			header.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10])) &&
+			header.toString('ascii', 12, 16) === 'IHDR';
+		if (isPng) {
+			const width = header.readUInt32BE(16);
+			const height = header.readUInt32BE(20);
+			if (width > 0 && height > 0) dimensions = { width, height };
+		}
+	} catch {
+		// 图片缺失由构建审计统一报告；此处只跳过尺寸注入。
+	}
+	imageSizeCache.set(file, dimensions);
+	return dimensions;
+}
 
 function withBase(url, base) {
 	if (!url || !url.startsWith('/') || url.startsWith('//')) return url;
@@ -32,7 +74,17 @@ export function remarkDocImages({ base = '' } = {}) {
 		const walk = (node) => {
 			if (!node || typeof node !== 'object') return;
 			if (node.type === 'image' && typeof node.url === 'string') {
-				node.url = withBase(toSiteAbsolute(node.url, pageDir), base);
+				const publicUrl = toSiteAbsolute(node.url, pageDir);
+				node.url = withBase(publicUrl, base);
+				const dimensions = pngDimensions(publicUrl);
+				if (dimensions) {
+					node.data ||= {};
+					node.data.hProperties = {
+						...(node.data.hProperties || {}),
+						width: dimensions.width,
+						height: dimensions.height,
+					};
+				}
 			} else if (
 				(node.type === 'link' || node.type === 'definition') &&
 				typeof node.url === 'string'

@@ -36,7 +36,7 @@ slug: "basics/developmentenvironment"
 
 - [LayaAir-MCP](/basics/developmentenvironment/ide-mcp/)  
 - [LayaAir CLI](/basics/developmentenvironment/cli/)  
-- [LayaIdea](/basics/developmentenvironment/layaidea/)  
+- [AIGC 工作台](/basics/developmentenvironment/aigc-workbench/)
 - [CodingMCP](/basics/developmentenvironment/codingmcp/)
 
 

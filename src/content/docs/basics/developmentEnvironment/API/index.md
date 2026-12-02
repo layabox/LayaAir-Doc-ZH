@@ -275,7 +275,7 @@ API 页面上的「定义于 …Sprite.ts:行号」通常可直接跳到 GitHub 
 - **贴上真实片段**：把 API 说明或源码函数体贴进对话，减少模型「编造不存在的方法」；
 - **声明版本**：写明 `LayaAir 3.3 / 3.4` 等；
 - **让 AI 先定位再解释**：要求它先给出类名与文件路径，再解释；
-- **用官方 MCP / 引擎资料约束 AI**（推荐）：接入 [LayaAir-CodingMCP](/basics/developmentenvironment/codingmcp/)，可显著降低引擎 API 幻觉；也可配合 [LayaIdea](/basics/developmentenvironment/layaidea/)、[AI 协同开发环境](/basics/developmentenvironment/aigc/) 等能力。
+- **用官方 MCP / 引擎资料约束 AI**（推荐）：接入 [LayaAir-CodingMCP](/basics/developmentenvironment/codingmcp/)，可显著降低引擎 API 幻觉；也可配合 [AIGC 工作台](/basics/developmentenvironment/aigc-workbench/)、[AI 协同开发环境](/basics/developmentenvironment/aigc/) 等能力。
 
 ### 5.3 可用的 AI 工具（免费与付费）
 
@@ -284,7 +284,7 @@ API 页面上的「定义于 …Sprite.ts:行号」通常可直接跳到 GitHub 
 | 类型 | 工具 | 说明 |
 | --- | --- | --- |
 | 引擎向增强 | [LayaAir-CodingMCP](/basics/developmentenvironment/codingmcp/) | 面向 LayaAir 的知识/API 约束，适合在 Cursor 等环境里降低幻觉 |
-| 引擎向增强 | [LayaIdea](/basics/developmentenvironment/layaidea/) | IDE 内 AI 辅助，偏引擎工作流 |
+| 资源创作 | [AIGC 工作台](/basics/developmentenvironment/aigc-workbench/) | 在浏览器或 IDE 中生成和处理 2D、3D 与音频资源 |
 | 免费/有免费额度 | [DeepSeek](https://www.deepseek.com/)、[Google Gemini](https://gemini.google.com/)、[通义千问](https://tongyi.aliyun.com/) 等 | 适合粘贴源码做解释、出示例；注意上下文长度与隐私 |
 | 免费/有免费额度 | [ChatGPT](https://chatgpt.com/)、[Claude](https://claude.ai/) 等网页版 | 适合问答与归纳；长源码建议分段粘贴 |
 | 付费编程助手 | [Cursor](https://cursor.com/)、[GitHub Copilot](https://github.com/features/copilot)、ChatGPT Plus / Claude Pro 等 | 适合在编辑器里结合整个项目文件阅读、重构与生成测试 |

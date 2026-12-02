@@ -39,7 +39,7 @@ LayaAir CLI 将 IDE 中的基础能力进行了命令行化封装，使开发者
 
 建议组合：
 
-- **搭场景、调表现**：MCP / LayaIdea + IDE  
+- **搭场景、调表现**：MCP + IDE
 - **高频自动化（构建、校验、脚本）**：优先 CLI  
 - **团队 AI 工作流**：CodingMCP（写对 API）+ CLI（执行任务）+ Skills（教 AI 用对命令）
 
@@ -343,5 +343,5 @@ layaair install <version>
 - AI Skills：[layabox/layaair-skills](https://github.com/layabox/layaair-skills)  
 - [LayaAir MCP 开发指南](/basics/developmentenvironment/ide-mcp/)  
 - [AI编码环境：CodingMCP](/basics/developmentenvironment/codingmcp/)  
-- [LayaIdea 使用说明](/basics/developmentenvironment/layaidea/)  
+- [AIGC 工作台](/basics/developmentenvironment/aigc-workbench/)
 - [AI开发路线](/guides/roadmap/ai/)  

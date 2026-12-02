@@ -142,10 +142,50 @@ import { ClientRouter } from 'astro:transitions';
 </script>
 
 <script>
-  // 修复：点击右侧「本页内容」目录时，蓝色高亮立即切到被点项。
-  // 根因：Starlight 的 scroll-spy(IntersectionObserver) 在「点击锚点 + 平滑滚动 + ClientRouter」
-  // 组合下，点击跳转不触发监听器更新高亮（只有手动滚动才更新），表现为「点了没反应」。
-  // 这里用 document 级事件委托接管点击瞬间的高亮，一次绑定，对 ClientRouter 换页后的新 DOM 仍有效。
+  // 图片没有固有尺寸占位且使用懒加载时，浏览器会先滚到锚点，随后被上方图片
+  // 加载产生的布局偏移推离目标。目录点击和带 hash 的直达链接都要持续校准到图片稳定。
+  let anchorRun = 0;
+  function headingFromHash(hash: string): HTMLElement | null {
+    if (!hash || hash === '#') return null;
+    try {
+      return document.getElementById(decodeURIComponent(hash.slice(1)));
+    } catch {
+      return document.getElementById(hash.slice(1));
+    }
+  }
+  function stabilizeHeading(hash = location.hash) {
+    const heading = headingFromHash(hash);
+    if (!heading) return;
+    const run = ++anchorRun;
+    const align = () => {
+      if (run !== anchorRun || !heading.isConnected) return;
+      heading.scrollIntoView({ block: 'start' });
+    };
+    const alignAfterLayout = () =>
+      requestAnimationFrame(() => requestAnimationFrame(align));
+    align();
+    [0, 80, 250, 700, 1500, 3000].forEach((delay) => setTimeout(align, delay));
+    document.querySelectorAll<HTMLImageElement>('main img').forEach((img) => {
+      const headingFollowsImage =
+        Boolean(img.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING);
+      if (headingFollowsImage && !img.complete) {
+        img.addEventListener('load', alignAfterLayout, { once: true });
+        img.addEventListener('error', alignAfterLayout, { once: true });
+      }
+    });
+    const main = heading.closest('main');
+    if (main && 'ResizeObserver' in window) {
+      const observer = new ResizeObserver(alignAfterLayout);
+      observer.observe(main);
+      setTimeout(() => observer.disconnect(), 8000);
+    }
+  }
+  ['wheel', 'touchstart'].forEach((type) =>
+    document.addEventListener(type, () => { anchorRun++; }, { passive: true })
+  );
+
+  // 修复：点击右侧「本页内容」目录时立即切换高亮，并在图片加载期间保持目标章节对齐。
+  // document 级事件委托只绑定一次，对 ClientRouter 换页后的新 DOM 仍有效。
   document.addEventListener('click', (e) => {
     const target = e.target as Element | null;
     const link = target?.closest?.('starlight-toc a') as HTMLAnchorElement | null;
@@ -156,7 +196,34 @@ import { ClientRouter } from 'astro:transitions';
       .querySelectorAll('a[aria-current="true"]')
       .forEach((a) => a.removeAttribute('aria-current'));
     link.setAttribute('aria-current', 'true');
-  });
+    const rawHref = link.getAttribute('href') || '';
+    let targetUrl: URL;
+    try {
+      targetUrl = new URL(rawHref, location.href);
+    } catch {
+      return;
+    }
+    const sameDocument =
+      targetUrl.origin === location.origin &&
+      targetUrl.pathname === location.pathname &&
+      targetUrl.search === location.search;
+    const hash = targetUrl.hash;
+    if (!sameDocument || !headingFromHash(hash)) return;
+    e.preventDefault();
+    if (location.hash !== hash) {
+      // 页面设置了指向站点根的 <base>；单独传 "#..." 会被解析到文档首页。
+      // 显式保留当前 pathname/search，确保目录锚点始终属于当前页面。
+      history.pushState(null, '', location.pathname + location.search + hash);
+    }
+    stabilizeHeading(hash);
+  }, true);
+  const stabilizeCurrentHash = () => requestAnimationFrame(() => stabilizeHeading());
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', stabilizeCurrentHash, { once: true });
+  } else {
+    stabilizeCurrentHash();
+  }
+  document.addEventListener('astro:page-load', stabilizeCurrentHash);
 
   // 侧栏「当前文档」定位由 VersionSidebar 的 scrollSidebarToCurrent 负责
   // （整页进入、刷新、ClientRouter 换页后均滚到 a[aria-current=page] / .group-label-current）。

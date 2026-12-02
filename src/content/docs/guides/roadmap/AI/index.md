@@ -1,6 +1,6 @@
 ---
 title: "AI开发路线"
-description: "面向希望用 AI 提升 LayaAir3 开发效率的开发者：从 AI 协同认知、CodingMCP 编码辅助、IDE-MCP 操控 IDE，到 LayaIdea 与 AIGC 内容生产的完整学习路径。"
+description: "面向希望用 AI 提升 LayaAir3 开发效率的开发者：从 AI 协同认知、CodingMCP 编码辅助、IDE-MCP 操控 IDE，到 AIGC 内容生产的完整学习路径。"
 slug: "guides/roadmap/ai"
 ---
 
@@ -28,7 +28,7 @@ slug: "guides/roadmap/ai"
 | **编码知识层** | [CodingMCP](/basics/developmentenvironment/codingmcp/) | AI 按指定引擎版本查 API/文档，减少代码幻觉 |
 | **IDE 操作层** | [IDE-MCP](/basics/developmentenvironment/ide-mcp/) | AI 直接操控 IDE：建节点、挂组件、建预制体、运行调试 |
 | **命令行自动化层** | [LayaAir CLI](/basics/developmentenvironment/cli/) | 脱离 GUI：创建/预览/构建/校验/跑脚本，适配 Agent 与 CI |
-| **一体化协同层** | [LayaIdea](/basics/developmentenvironment/layaidea/) | IDE 内置 AI 助手，覆盖从问答到项目搭建的完整流程 |
+| **AIGC 资源层** | [AIGC 工作台](/basics/developmentenvironment/aigc-workbench/) | 在浏览器或 IDE 中生成、处理并导出 2D、3D 与音频资源 |
 
 更广泛的 AI 形态（问答、AIGC 创作、代码助手、Agent）可先阅读 [AI协同开发环境](/basics/developmentenvironment/aigc/)。
 
@@ -48,7 +48,7 @@ slug: "guides/roadmap/ai"
   - [如何阅读 LayaAir 的 API](/basics/developmentenvironment/api/)
 
 - **产出**
-  - 明确团队要用的 AI 形态：仅编码辅助 / IDE 操控 / 一体化 LayaIdea
+  - 明确团队要用的 AI 形态：编码辅助 / IDE 操控 / AIGC 资源生产
   - 一份“AI 使用边界”约定：哪些任务可交给 AI，哪些必须人工验收
 
 
@@ -110,22 +110,23 @@ slug: "guides/roadmap/ai"
 
 
 
-## 阶段 4：LayaIdea 一体化协同（3～5 天，选修）
+## 阶段 4：AIGC 工作台（1～2 天，选修）
 
-**目标**：在 IDE 内使用 LayaIdea，把问答、编码、场景搭建收敛到同一工作区。
+**目标**：在浏览器或 IDE 内使用 AIGC 工作台，完成游戏资源的生成、预览与导出。
 
 - **建议阅读**
-  - [LayaIdea 使用说明](/basics/developmentenvironment/layaidea/)
+  - [AIGC 工作台](/basics/developmentenvironment/aigc-workbench/)
+  - [LayaAir AI 专用教学网页](https://ai.layaair.com/index.html#/docs)
 
 - **关键动作**
-  1. 安装 LayaIdea 插件并配置 API_KEY
-  2. 在项目设置中检查 MCP Tools 连接状态（Ide-tools、Laya-ide-mcp-server、laya_mcp_server）
-  3. 按项目勾选引擎模块（2D/3D 物理、粒子等）
-  4. 用 LayaIdea 完成一个小功能闭环（例如：UI 页面 + 脚本逻辑 + 预览）
+  1. 选择在线版，或在 IDE 中安装 LayaAir AI创作工作台
+  2. 选择一种 2D 或 3D 资源类型并准备提示词、参考图或模型
+  3. 检查参数与预计费用，生成并预览结果
+  4. 导出资源并在 LayaAir 项目中验证效果
 
 - **产出**
-  - 一个由 LayaIdea 辅助完成的小模块（含场景、脚本、运行截图）
-  - 记录哪些提示词/任务描述效果最好，形成团队 Prompt 库
+  - 至少一项由 AIGC 工作台生成并导入项目的资源
+  - 记录有效的提示词、参数与人工修整步骤
 
 
 
@@ -169,7 +170,7 @@ slug: "guides/roadmap/ai"
 | 你的场景 | 建议组合 |
 |---|---|
 | 只会写代码、不熟 IDE | CodingMCP + IDE-MCP |
-| 希望 IDE 内一站式 | LayaIdea + 项目 MCP Tools 全连通 |
+| 希望生成游戏资源 | AIGC 工作台 + 项目资源规范 |
 | Agent / CI 高频构建发布 | LayaAir CLI + layaair-skills |
 | 独立开发者快速原型 | CodingMCP + CLI + Cursor Agent + 美术路线 AIGC 阶段 |
 | 团队降本增效 | IDE-MCP（搭场景）+ CodingMCP（写逻辑）+ CLI（自动化） |
@@ -181,7 +182,7 @@ slug: "guides/roadmap/ai"
 - 如果你主要卡在 **AI 写错 API**：先做 **阶段 0 + 阶段 1（CodingMCP）**  
 - 如果你主要卡在 **不会用 IDE 搭场景**：优先 **阶段 2（IDE-MCP）**  
 - 如果你要做 **自动化构建 / Agent 无 GUI 开发**：优先 **阶段 3（CLI）**  
-- 如果你希望 **IDE 内全流程 AI**：进入 **阶段 4（LayaIdea）**  
+- 如果你希望 **生成 2D、3D 或音频资源**：进入 **阶段 4（AIGC 工作台）**
 - 如果你还要加速 **美术音频**：叠加 **阶段 5**，并对照 [美术路线](/guides/roadmap/artist/)  
 
 把 AI 当作“带 LayaAir 知识的协作者”，而不是“自动写完整游戏的黑盒”，收益会最稳定。

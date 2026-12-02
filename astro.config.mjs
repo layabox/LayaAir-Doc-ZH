@@ -101,6 +101,10 @@ export default defineConfig({
   base: SITE_BASE,
   // 构建输出目录与旧版 GitBook 保持一致
   outDir: './_book',
+  // 兼容旧的 /docs/ 收藏地址；站点根路径本身直接渲染首页，不经过跳转。
+  redirects: {
+    '/docs/': `${SITE_BASE}/`,
+  },
   vite: {
     server: {
       // _book 是构建产物，dev 监视它会锁住目录，Windows 下次 build 重命名/删除就会 EPERM

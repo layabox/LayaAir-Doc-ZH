@@ -10,7 +10,7 @@ slug: "basics/developmentenvironment/aigc"
 本文面向 **LayaAir 开发者**，按能力形态介绍当前主流的 AI 协同方式，并分别给出**国际**与**国内**常用产品。产品迭代很快，下文以「形态 + 代表工具」为主，具体套餐与模型名以各官网为准。
 
 :::tip[和 LayaAir 专用能力的关系]
-本文讲的是通用 AI 生态。接到 LayaAir 引擎后，请继续配置 [CodingMCP](/basics/developmentenvironment/codingmcp/)、[IDE-MCP](/basics/developmentenvironment/ide-mcp/)、[LayaAir CLI](/basics/developmentenvironment/cli/)、[LayaIdea](/basics/developmentenvironment/layaidea/)，减少「通用模型编造不存在的引擎 API」。完整路径见 [AI 开发路线](/guides/roadmap/ai/)。
+本文讲的是通用 AI 生态。接到 LayaAir 引擎后，请继续配置 [CodingMCP](/basics/developmentenvironment/codingmcp/)、[IDE-MCP](/basics/developmentenvironment/ide-mcp/)、[LayaAir CLI](/basics/developmentenvironment/cli/)，并按需使用 [AIGC 工作台](/basics/developmentenvironment/aigc-workbench/)。完整路径见 [AI 开发路线](/guides/roadmap/ai/)。
 :::
 
 
@@ -116,7 +116,7 @@ ChatGPT、Gemini、Claude、豆包、通义、混元、文心等，普遍已支�
 
 通用模型一次性生成「可商业化完整游戏」仍不现实；更常见的是：生成玩法草案、Demo 级逻辑、或试玩广告级小样，再由人与引擎工具收束。
 
-LayaAir 侧若希望更贴近引擎与原型生产，可关注 [LayaIdea](/basics/developmentenvironment/layaidea/)（IDE 内协同，而不是只靠网页聊天出一整款游戏）。
+LayaAir 侧若希望更贴近游戏资源与原型生产，可使用 [AIGC 工作台](/basics/developmentenvironment/aigc-workbench/)，在浏览器或 IDE 中生成和处理 2D、3D 与音频资源。
 
 
 
@@ -180,7 +180,7 @@ Cursor / Trae 等通常还能配置 **MCP**，从而接上 LayaAir 的 CodingMCP
 | 按引擎版本查 API、减幻觉 | [CodingMCP](/basics/developmentenvironment/codingmcp/) |
 | 让 AI 操作 IDE（节点、组件、预制体等） | [IDE-MCP / LayaAir MCP 开发指南](/basics/developmentenvironment/ide-mcp/) |
 | 无 GUI 创建 / 构建 / 校验 | [LayaAir CLI](/basics/developmentenvironment/cli/) |
-| IDE 内一体化助手 | [LayaIdea](/basics/developmentenvironment/layaidea/) |
+| 生成和处理游戏资源 | [AIGC 工作台](/basics/developmentenvironment/aigc-workbench/) |
 
 资源商店中的 MCP 相关插件入口示例：https://store.layaair.com/info.php?id=10394  
 
@@ -198,7 +198,8 @@ Cursor / Trae 等通常还能配置 **MCP**，从而接上 LayaAir 的 CodingMCP
 | 不想换编辑器 | GitHub Copilot，或通义灵码 / CodeBuddy / 文心快码插件 |
 | 想要强 Agent、多文件改工程 | 国际 Cursor（或 Claude Code）；国内 Trae |
 | 必须尽量减少引擎 API 幻觉 | **CodingMCP +（Cursor / Trae 等）**，并对照官方 API |
-| 不会搭场景、想让 AI 点 IDE | IDE-MCP 或 LayaIdea |
+| 不会搭场景、想让 AI 点 IDE | IDE-MCP |
+| 要生成 2D、3D 或音频资源 | AIGC 工作台 |
 | 要出图 / 音 / 3D 草稿 | 第三节垂直工具；入库规范跟美术流程走 |
 | 系统学习整条 AI 链路 | 直接跟 [AI 开发路线](/guides/roadmap/ai/) |
 
