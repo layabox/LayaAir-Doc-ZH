@@ -5,7 +5,7 @@ slug: "basics/developmentenvironment/cli"
 ---
 
 
-如果说 [LayaAir-MCP](/basics/developmentenvironment/ide-mcp/) 解决的是「AI 能否正确使用 LayaAir 引擎与 IDE 能力」的问题，那么 **LayaAir CLI** 的推出，则进一步解决了「AI 能脱离 IDE 更高效开发」的问题。
+如果说 [LayaAir MCP](/basics/developmentenvironment/layaair-mcp/) 解决的是「AI 能否正确使用 LayaAir 引擎与 IDE 能力」的问题，那么 **LayaAir CLI** 的推出，则进一步解决了「AI 能脱离 IDE 更高效开发」的问题。
 
 在 MCP 工作流中，AI 已经能够调用引擎 API，并通过 IDE 提供的能力参与场景创建、资源管理以及项目发布等开发流程。但这种模式本质上仍然需要通过 MCP 与 IDE 进行通信，由 IDE 执行具体操作。
 
@@ -33,7 +33,7 @@ LayaAir CLI 将 IDE 中的基础能力进行了命令行化封装，使开发者
 
 | 方式 | 典型场景 | 是否必须启动 IDE GUI |
 |---|---|---|
-| [LayaAir-MCP](/basics/developmentenvironment/ide-mcp/) | AI 操控 IDE：建节点、挂组件、编辑场景 | 是（通过 MCP 与 IDE 通信） |
+| [LayaAir MCP](/basics/developmentenvironment/layaair-mcp/) | AI 查询引擎 API，并操作项目、场景与资源 | 是（通过 MCP 与 IDE 通信） |
 | **LayaAir CLI**（本文） | 创建/预览/构建/校验/跑脚本，适合 Agent 与 CI | 否 |
 | [命令行发布](/released/commandline/) | 通过 `LayaAirIDE` 可执行文件在后台执行脚本 | 依赖本机已安装的 IDE |
 
@@ -41,7 +41,7 @@ LayaAir CLI 将 IDE 中的基础能力进行了命令行化封装，使开发者
 
 - **搭场景、调表现**：MCP + IDE
 - **高频自动化（构建、校验、脚本）**：优先 CLI  
-- **团队 AI 工作流**：CodingMCP（写对 API）+ CLI（执行任务）+ Skills（教 AI 用对命令）
+- **团队 AI 工作流**：LayaAir MCP（查询 API 与操作项目）+ CLI（执行任务）+ Skills（教 AI 用对命令）
 
 
 
@@ -341,7 +341,6 @@ layaair install <version>
 
 - CLI 开源仓库：[layabox/layaair-cli](https://github.com/layabox/layaair-cli)  
 - AI Skills：[layabox/layaair-skills](https://github.com/layabox/layaair-skills)  
-- [LayaAir MCP 开发指南](/basics/developmentenvironment/ide-mcp/)  
-- [AI编码环境：CodingMCP](/basics/developmentenvironment/codingmcp/)  
+- [LayaAir MCP 开发指南](/basics/developmentenvironment/layaair-mcp/)
 - [AIGC 工作台](/basics/developmentenvironment/aigc-workbench/)
 - [AI开发路线](/guides/roadmap/ai/)  

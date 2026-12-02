@@ -1,208 +1,456 @@
 ---
 title: "AI协同开发环境"
-description: "面向 LayaAir 开发者梳理 2026 年 AI 协同形态：国际与国内主流问答、AIGC、智能体 IDE 与 MCP，并给出可落地的选型建议。"
-lastUpdated: 2026-07-16
+description: "面向 LayaAir 开发者介绍当前 AI 原生开发模式、国内外主流工具、规范驱动与多智能体工作流、游戏资产管线，以及可落地的工具组合。"
+lastUpdated: 2026-12-02
 slug: "basics/developmentenvironment/aigc"
 ---
 
-在当下的软件与游戏开发中，若仍完全依赖手工查文档、手写样板代码与纯人工产内容，效率与竞争力都会明显落后。善用大模型的理解、生成与工具调用能力，正在成为开发者的基础技能。
+AI 开发已经从“在聊天窗口里问代码”演进为完整的工程协作体系：模型可以读取仓库、制定计划、修改多个文件、运行命令和测试，也可以在隔离环境中并行执行任务，再以差异、日志和构建结果接受人工验收。
 
-本文面向 **LayaAir 开发者**，按能力形态介绍当前主流的 AI 协同方式，并分别给出**国际**与**国内**常用产品。产品迭代很快，下文以「形态 + 代表工具」为主，具体套餐与模型名以各官网为准。
+真正影响开发质量的，不再只是“选哪个模型”，而是以下要素能否配合起来：
 
-:::tip[和 LayaAir 专用能力的关系]
-本文讲的是通用 AI 生态。接到 LayaAir 引擎后，请继续配置 [CodingMCP](/basics/developmentenvironment/codingmcp/)、[IDE-MCP](/basics/developmentenvironment/ide-mcp/)、[LayaAir CLI](/basics/developmentenvironment/cli/)，并按需使用 [AIGC 工作台](/basics/developmentenvironment/aigc-workbench/)。完整路径见 [AI 开发路线](/guides/roadmap/ai/)。
+- 给 AI 足够而准确的项目上下文；
+- 用规格、约束和验收标准定义目标；
+- 让 Agent 通过工具获得真实信息并执行操作；
+- 用测试、构建、预览和代码审查闭环验证；
+- 对权限、密钥、费用和产物来源保持人工控制。
+
+本文不做短期模型排行榜，而是按**开发模式、工作流和工具生态**说明怎样建立可持续的 AI 协同环境。产品更新很快，具体模型、套餐与可用地区应以各产品官网为准。
+
+:::tip[LayaAir 的完整 AI 工具链]
+LayaAir 项目可以使用 [LayaAir 智能体](/basics/developmentenvironment/layaair-agent/)承载对话与 Agent，通过 [LayaAir MCP](/basics/developmentenvironment/layaair-mcp/)查询 API 并操作项目，使用 [LayaAir CLI](/basics/developmentenvironment/cli/)完成无 GUI 自动化，再通过 [AIGC 工作台](/basics/developmentenvironment/aigc-workbench/)生产游戏资源。
 :::
 
+## 1、当前 AI 开发的主要模式
 
+### 1.1 代码补全与下一步预测
 
-## 一、先分清四种协同形态
+补全仍是使用频率最高、干扰最小的模式。AI 根据当前文件、光标附近代码和最近编辑记录，预测下一行、下一个代码块，甚至下一处需要修改的位置。
 
-| 形态 | 你在做什么 | 典型工具 |
-| --- | --- | --- |
-| **AI 问答** | 查概念、排错思路、学语法、对比方案 | ChatGPT、Claude、Gemini、DeepSeek、Kimi、豆包等 |
-| **AIGC 创作** | 生成图、3D、音效/配乐等素材草稿 | Midjourney、即梦、Meshy、ElevenLabs 等 |
-| **代码助手** | 补全、改文件、多步实现功能、重构 | Copilot、Cursor、Claude Code、Trae、通义灵码等 |
-| **工具协议 / Agent** | 让模型调用外部工具与真实数据 | MCP、Skills、引擎侧 MCP / CLI |
+它适合：
 
-新手不必一次配齐。常见路径是：**问答解惑 → 代码助手写工程 →（可选）AIGC 出素材 → 再接入 LayaAir MCP 降幻觉**。
+- 补齐类型、条件分支和重复代码；
+- 根据已有风格生成相似组件；
+- 快速编写注释、测试骨架和数据结构；
+- 在开发者持续掌控代码的前提下减少输入量。
 
+补全的局限也很明确：它看到的上下文通常比 Agent 少，不适合独立处理跨模块设计、复杂故障和大范围迁移。
 
+### 1.2 问答与只读探索
 
-## 二、AI 问答
+现代开发工具中的 Ask、Read-only 或 Explore 模式会搜索仓库、读取诊断和解释代码，但不直接修改文件。它适合陌生项目理解、问题定位、方案比较和修改前调研。
 
-问答仍是最轻量的入口：打开网页就能用，适合语言基础、报错解读、方案对比。写引擎业务代码时，务必把结论对照 [官方 API](/basics/developmentenvironment/api/) 或 CodingMCP，不要直接信任模型「凭记忆」给出的类名与参数。
+推荐先让 AI 回答：
 
-### 2.1 交互形态
+1. 问题出现在哪个模块；
+2. 现有调用链和数据流是什么；
+3. 哪些结论来自真实代码、日志或文档；
+4. 修改可能影响哪些文件和平台；
+5. 还缺少什么证据。
 
-| 形态 | 特点 | 适用 |
-| --- | --- | --- |
-| **网页 / App 对话** | 零配置，支持长对话、上传截图/文件、多数已联网 | 学习、调研、出提示词与草稿 |
-| **开发环境内置** | 能看见当前文件与工程上下文 | 边写边问、就地改代码（见第三节） |
-| **API / 开放平台** | 可接入自有产品或自动化流水线 | 团队平台、批量任务；个人入门可后置 |
+这一步比直接要求“修好它”更稳定，也能避免 Agent 在错误假设上连续修改。
 
-### 2.2 国际主流（网页问答）
+### 1.3 IDE 内交互式 Agent
 
-| 产品 | 公司 | 简要特点 |
-| --- | --- | --- |
-| [ChatGPT](https://chatgpt.com/) | OpenAI | 生态最广；适合通用问答、写作、多模态；付费档常见更强推理与工具 |
-| [Claude](https://claude.ai/) | Anthropic | 长文与代码理解口碑突出；适合读长文档、拆复杂逻辑 |
-| [Gemini](https://gemini.google.com/) | Google | 与 Google 生态结合好；长上下文与多模态能力强 |
-| [Perplexity](https://www.perplexity.ai/) | — | 偏「带引用的检索问答」，适合查较新的公开资料 |
-| [Grok](https://x.ai/) | xAI | 偏实时信息与开放对话风格（视地区与账号可用性） |
+Agent 模式可以读取仓库、编辑文件、执行终端命令、查看诊断和预览结果。开发者在编辑器中审阅计划、差异和权限申请，适合需要频繁沟通与视觉反馈的任务。
 
-### 2.3 国内主流（网页问答）
+典型任务包括：
 
-| 产品 | 公司 | 简要特点 |
-| --- | --- | --- |
-| [DeepSeek](https://chat.deepseek.com/) | 深度求索 | 推理与性价比突出，国内开发者使用率高 |
-| [Kimi](https://www.kimi.com/) | 月之暗面 | 长文本/多文件理解能力强，适合贴长日志与长文档 |
-| [豆包](https://www.doubao.com/chat/) | 字节跳动 | 综合助手，创作与日常问答覆盖面广 |
-| [通义千问](https://www.tongyi.com/) | 阿里 | 通用问答与创作；与阿里云 / 灵码生态衔接 |
-| [腾讯元宝](https://yuanbao.tencent.com/) | 腾讯 | 联网检索体验较好，适合查较新公开信息 |
-| [文心一言](https://yiyan.baidu.com/) | 百度 | 通用问答与创作，企业场景常见 |
-| [智谱清言](https://chatglm.cn/) | 智谱 | GLM 系列；亦有编程向产品线（如 CodeGeeX） |
-| [混元](https://hunyuan.tencent.com/) | 腾讯 | 通用大模型与图像等创作能力 |
+- 实现一个边界明确的功能；
+- 修复可以本地复现的 Bug；
+- 跨文件重构并运行测试；
+- 根据截图调整 UI；
+- 结合浏览器或引擎预览反复验证。
 
-### 2.4 怎么选、怎么问更靠谱
+IDE Agent 的重点不是“一次生成大量代码”，而是能够在**观察 → 修改 → 运行 → 再观察**的循环中推进任务。
 
-- **要联网查新资料**：优先选明确支持搜索/引用的产品（如 Perplexity、元宝，以及各家「联网」开关）。  
-- **要啃长文档 / 长报错**：Claude、Kimi、Gemini 等长上下文产品更合适。  
-- **要强推理拆问题**：可选用各家的「深度思考 / Reasoning」模式（名称因产品而异）。  
-- **问 LayaAir 时**：写明引擎大版本（如 3.3 / 3.4），并要求「不确定就说不知道」；关键接口再去 API 或 CodingMCP 核对。
+### 1.4 终端 Agent 与非交互自动化
 
+Claude Code、Codex、Kimi Code、Qoder CN CLI、CodeBuddy Code、Antigravity CLI 等终端 Agent，可以直接在项目目录中读写文件、调用 Git、运行构建和测试。
 
+终端形态适合：
 
-## 三、AIGC 创作 
+- 远程服务器、容器和 WSL 环境；
+- 大规模搜索、迁移和批处理；
+- 与现有 Shell 工具组合；
+- 通过非交互模式接入脚本或 CI；
+- 不需要持续查看图形界面的长任务。
 
-AIGC（AI Generated Content）指用模型生成文本、图像、音频、视频、代码等内容。对互动产品开发者而言，价值主要在：**加速原型与素材草稿**，而不是一次生成可上线的完整商业资源。
+终端 Agent 拥有的系统权限通常更直接。启用自动批准或完全访问前，应先使用 Git 分支或工作树隔离任务，并确认命令执行范围。
 
-### 3.1 通用大模型里的创作能力
+### 1.5 后台与云端 Agent
 
-ChatGPT、Gemini、Claude、豆包、通义、混元、文心等，普遍已支持：
+云端 Agent 会在隔离的远程环境中克隆仓库、安装依赖并执行任务。开发者可以关闭电脑，稍后在网页、桌面端或移动端查看结果，也可以让多个任务同时运行。
 
-- 文案、策划案、提示词、关卡说明等**文本**；  
-- 不同程度的**文生图**（质量与可控性因产品而异）；  
-- 部分支持读图、改图、简单视频草稿。
+适合委派到后台的任务包括：
 
-做概念图、UI 草图、宣传物料时，先用通用模型往往就够；要稳定风格与批量出图，再上垂直工具。
+- 有明确验收条件的独立功能；
+- 补测试、修静态检查或处理 CI 失败；
+- 依赖升级和机械式迁移；
+- 多方案原型比较；
+- 跨仓库但边界清晰的修改。
 
-### 3.2 文生图 / 图生图
+不适合直接委派的是需求尚未确定、依赖本机未同步资源、需要高频视觉判断或具有高风险生产权限的任务。云端环境还必须显式配置依赖、环境变量、网络和密钥，不能默认它与开发者电脑完全一致。
 
-可用于背景、贴图灵感、2D 角色草稿、UI 参考等。多数仍需美术或你自己二次处理后再进引擎。
+### 1.6 多 Agent 与子智能体协作
 
-| 方向 | 代表产品 |
-| --- | --- |
-| 国际 | [Midjourney](https://www.midjourney.com/)、[Flux / 黑森林等](https://fal.ai/) 生态、各家 Chat 内置生图（ChatGPT、Gemini 等） |
-| 国内 | [即梦 AI](https://jimeng.jianying.com/)、[腾讯混元图像](https://hunyuan.tencent.com/)、通义万相、以及豆包/文心等内置生图 |
+复杂任务可以拆给不同 Agent 或子智能体并行处理，例如：
 
-使用建议：固定风格关键词与尺寸规范；导出后统一命名与目录，再导入 LayaAir（规范可参考 [美术路线](/guides/roadmap/artist/)）。
+- 探索 Agent 调查代码结构；
+- 实现 Agent 负责一个独立模块；
+- 测试 Agent补充用例并验证边界；
+- 审查 Agent 只读检查缺陷、安全和规格符合度；
+- 文档 Agent 同步说明与变更记录。
 
-### 3.3 文生 3D
+多 Agent 的收益来自**隔离上下文和并行执行**，不是单纯增加 Agent 数量。如果多个任务会修改同一文件、共享未确定的接口或依赖同一视觉决策，并行反而会增加冲突和返工。
 
-成熟度整体仍低于文生图，适合**原型、白模、占位资源**，正式项目多需 DCC 修模与重拓扑。
+## 2、AI 原生开发环境的组成
 
-常见可体验产品：[Tripo 3D](https://www.tripo3d.ai/)、[Meshy](https://www.meshy.ai/)、[Luma Genie](https://lumalabs.ai/genie)、[Rodin](https://hyperhuman.deemos.com/) 等。导出格式优先选引擎友好的 glTF / FBX，并控制面数与材质复杂度。
+### 2.1 模型与 Agent Harness
 
-### 3.4 文生音频
+模型负责理解和推理，Agent Harness 则负责把模型接到文件、终端、搜索、浏览器、Git 和审批界面。相同模型放在不同 Harness 中，实际效果可能因为上下文检索、工具质量、权限策略和反馈循环而明显不同。
 
-| 类型 | 代表 | 说明 |
-| --- | --- | --- |
-| 音效 / 语音 | [ElevenLabs](https://elevenlabs.io/) | 音效、配音类能力强，适合试玩与原型 |
-| 配乐草稿 | Suno、Udio，以及开源方向如 Meta [AudioCraft / MusicGen](https://github.com/facebookresearch/audiocraft) | 快速出 BGM 灵感；商用需核对授权 |
+选型时应分别考察：
 
-进引擎前注意采样率、时长裁剪与循环点，避免直接把带版权不明的素材用于发行。
+- 模型是否适合当前语言、仓库规模和推理难度；
+- Agent 是否能准确读取项目、运行命令和恢复任务；
+- 是否支持计划、只读、执行等不同模式；
+- 差异审查、回滚、会话恢复和并行任务是否方便；
+- 数据发送位置、保留策略和企业治理是否符合要求。
 
-### 3.5 「文生游戏」要保持理性
+### 2.2 项目指令、Rules 与持久记忆
 
-通用模型一次性生成「可商业化完整游戏」仍不现实；更常见的是：生成玩法草案、Demo 级逻辑、或试玩广告级小样，再由人与引擎工具收束。
+项目指令用于告诉 Agent 长期有效的事实，例如技术栈、目录约定、禁止修改区域、测试命令和完成标准。不同工具可能称其为 Rules、Instructions、Memory、Steering 或项目知识。
 
-LayaAir 侧若希望更贴近游戏资源与原型生产，可使用 [AIGC 工作台](/basics/developmentenvironment/aigc-workbench/)，在浏览器或 IDE 中生成和处理 2D、3D 与音频资源。
+高质量项目指令应该：
 
+- 短而明确，避免把整本开发手册塞入每次上下文；
+- 写可执行约束，例如“修改后运行哪条命令”；
+- 与仓库版本一起维护；
+- 区分全局规则、项目规则和特定目录规则；
+- 删除已经失效的历史说明。
 
+临时需求应写在本次任务或规格中，不应全部沉淀成永久规则。
 
-## 四、代码辅助与智能体开发环境
+### 2.3 MCP：连接真实工具和数据
 
-代码方向是提升工程效率最直接的一块。可以粗分为三层：**补全插件 → AI 原生编辑器 → 终端 / CLI Agent**。
+MCP（Model Context Protocol）让 Agent 通过标准协议连接外部工具和数据源，例如引擎、数据库、设计平台、工单、浏览器和内部服务。
 
-### 4.1 IDE 插件（补全与轻量对话）
+MCP 的价值在于让 AI 获得实时、可验证的能力，而不是只依赖模型记忆。对于 LayaAir，[LayaAir MCP](/basics/developmentenvironment/layaair-mcp/)能够按版本查询 API，并读取或操作项目、场景、节点、资源和预制体。
 
-装在现有 VS Code / JetBrains 中，学习成本低。
+使用 MCP 时要区分：
 
-| 地区 | 代表产品 | 说明 |
-| --- | --- | --- |
-| 国际 | [GitHub Copilot](https://github.com/features/copilot) | 覆盖面广；已具备更强的 Agent / 多文件编辑能力 |
-| 国际 | Gemini Code Assist、Amazon Q、Tabnine 等 | 各有云厂商或隐私向定位 |
-| 国内 | [通义灵码](https://lingma.aliyun.com/) | 阿里云生态与企业知识库场景常见 |
-| 国内 | [CodeBuddy](https://www.codebuddy.cn/) | 腾讯云；插件 / IDE / CLI 多种形态 |
-| 国内 | [文心快码 Comate](https://comate.baidu.com/) | 百度；工程化与中文场景 |
-| 国内 | [CodeGeeX](https://codegeex.cn/) 等 | 智谱等厂商的编程助手 |
+- **已安装**：配置或插件已经存在；
+- **已连接**：客户端能够访问 MCP 服务；
+- **已加载**：当前会话已经获得相应工具；
+- **已授权**：某次受保护操作被允许执行。
 
-适合：不想换编辑器、先要「写代码时有补全」。
+MCP Server 可能读写本地文件、执行程序或向外部服务发送数据。只应使用可信来源，凭据不要提交到仓库，也不要因为“本地运行”就假设数据绝不会离开电脑。
 
-### 4.2 AI 原生编辑器（Agentic IDE）
+### 2.4 Skills、插件、命令与 Hooks
 
-以 AI 为中心重构交互：理解仓库、多文件修改、按自然语言推进任务。
+MCP 提供“能调用什么”，Skills 则说明“应该怎样完成某类任务”。一个 Skill 可以封装知识、操作步骤、工具选择和验收清单，使团队经验成为 Agent 可重复执行的资产。
 
-| 地区 | 代表产品 | 说明 |
-| --- | --- | --- |
-| 国际 | [Cursor](https://cursor.com/) | 当前最主流的 AI IDE 之一；Agent、多文件编辑、MCP 支持完善 |
-| 国际 | [Windsurf](https://windsurf.com/) 等 | Cursor 类替代，侧重大量 Agent 工作流 |
-| 国内 | [Trae](https://www.trae.cn/) | 字节系 AI IDE；国内网络与中文模型体验友好 |
-| 国内 | [CodeBuddy IDE](https://www.codebuddy.cn/ide/)、通义系 AI IDE 等 | 大厂在「插件之外」补齐的独立工作台 |
+其他常见扩展方式包括：
 
-Cursor / Trae 等通常还能配置 **MCP**，从而接上 LayaAir 的 CodingMCP、IDE-MCP（见第五节）。
+- **Commands**：将高频提示和操作封装成命令；
+- **Plugins**：组合 Skills、工具、配置与界面能力；
+- **Hooks**：在编辑、工具调用、提交或任务完成时自动执行检查；
+- **Subagents**：为探索、测试、审查等角色提供独立上下文；
+- **SDK**：把 Agent 能力嵌入自有产品、后台服务或流水线。
 
-### 4.3 终端与 CLI Agent
+对于稳定流程，应优先沉淀为版本化的 Skill、脚本或 CI 任务，而不是依赖某个人保存的一段长提示词。
 
-不依赖图形界面，适合大范围重构、仓库级任务、与 CI/脚本结合。
+### 2.5 上下文工程
 
-- 国际常见：[Claude Code](https://claude.ai/)（Anthropic 的终端向 Agent）、各家 Coding CLI。  
-- 国内：CodeBuddy Code 等 CLI 形态；亦可在开源 Agent（如 Cline 等）中自备 API Key。  
-- LayaAir 工程自动化：[LayaAir CLI](/basics/developmentenvironment/cli/) + [layaair-skills](https://github.com/layabox/layaair-skills)。
+上下文工程是主动决定“此刻让 Agent 看见什么”。有效上下文通常包括：
 
-### 4.4 使用原则（写引擎代码时尤其重要）
+- 当前目标、非目标和完成标准；
+- 相关文件、日志、截图与复现步骤；
+- 引擎和依赖版本；
+- 已确认的技术约束；
+- 可调用工具及权限；
+- 前一轮验证结果。
 
-1. **版本写清楚**：提示词里带上 LayaAir 与 TypeScript 版本。  
-2. **小步提交**：一次只让 AI 改一个可验证目标，便于回滚。  
-3. **人验收**：编译通过、预览跑通、关键逻辑人工过目。  
-4. **降幻觉**：配置 CodingMCP，或粘贴官方 API / 源码片段再让模型改。
+上下文不是越多越好。无关文件、过长聊天历史和互相冲突的文档会稀释关键事实。长任务应定期总结已确认结论，并为不同子任务建立独立会话。
 
+## 3、从 Vibe Coding 到规范驱动开发
 
+### 3.1 Vibe Coding 的适用边界
 
-## 五、MCP：让模型连上真实工具与引擎
+用自然语言快速尝试、边看结果边调整，适合个人原型、一次性脚本、玩法验证和界面草稿。它的优势是启动快，问题是需求、设计和验收依据容易只存在于聊天记录中。
 
-**MCP（Model Context Protocol）** 是开放的「模型 ↔ 外部工具/数据」协议，常被比作 AI 的统一接口。编辑器或 Agent 通过 MCP 读取文档、操作 IDE、跑命令，而不是只靠参数里的静态记忆。
+当任务进入团队协作、长期维护或商业发布阶段，应从“凭感觉继续改”转向可审查的规格和工程证据。
 
-对 LayaAir 开发者，优先关心这几条链路：
+### 3.2 规格驱动开发
 
-| 能力 | 文档 |
-| --- | --- |
-| 按引擎版本查 API、减幻觉 | [CodingMCP](/basics/developmentenvironment/codingmcp/) |
-| 让 AI 操作 IDE（节点、组件、预制体等） | [IDE-MCP / LayaAir MCP 开发指南](/basics/developmentenvironment/ide-mcp/) |
-| 无 GUI 创建 / 构建 / 校验 | [LayaAir CLI](/basics/developmentenvironment/cli/) |
-| 生成和处理游戏资源 | [AIGC 工作台](/basics/developmentenvironment/aigc-workbench/) |
+规格驱动开发（Spec-Driven Development）先定义“要实现什么”，再让 Agent 设计和编码。规格至少应包含：
 
-资源商店中的 MCP 相关插件入口示例：https://store.layaair.com/info.php?id=10394  
+- 用户目标与使用场景；
+- 明确的功能范围和非目标；
+- 输入、输出、状态与异常行为；
+- 性能、平台和兼容性约束；
+- 可验证的验收标准；
+- 需要人工判断的视觉或业务边界。
 
-:::note
-部分产品还支持 **Skills**（技能包）等扩展形态，用于固化「怎么正确调用某套 CLI/工作流」。LayaAir CLI 的 Skills 见 [layabox/layaair-skills](https://github.com/layabox/layaair-skills)。
-:::
+规格不是一次写死的瀑布文档。发现新事实后应同步更新规格，再调整设计和任务，而不是让代码与需求逐渐分离。
 
+### 3.3 推荐的 Agent 工作流
 
+一个稳定的 AI 协同任务可以按以下顺序进行：
 
-## 六、给 LayaAir 开发者的选型建议
+1. **收集证据**：复现问题，提供日志、截图、相关文件和版本；
+2. **明确规格**：写清目标、非目标、约束和验收条件；
+3. **只读探索**：让 Agent 先定位代码、依赖和风险；
+4. **形成计划**：拆分可独立验证的步骤，标明会修改的区域；
+5. **选择执行位置**：需要高频沟通的任务留在本地，边界明确的任务交给后台或子智能体；
+6. **小步实现**：每一批修改都运行对应的类型检查、测试或预览；
+7. **对照规格验收**：不仅检查“测试通过”，还要确认行为符合目标；
+8. **独立审查**：使用另一个只读 Agent 或人工审查差异、边界和安全；
+9. **合并与沉淀**：保留规格、测试和必要文档，把重复流程整理成 Skill 或脚本。
 
-| 你的情况 | 建议 |
-| --- | --- |
-| 只想先问问语法 / 报错 | 网页问答：国际 ChatGPT / Claude / Gemini；国内 DeepSeek / Kimi / 豆包 |
-| 不想换编辑器 | GitHub Copilot，或通义灵码 / CodeBuddy / 文心快码插件 |
-| 想要强 Agent、多文件改工程 | 国际 Cursor（或 Claude Code）；国内 Trae |
-| 必须尽量减少引擎 API 幻觉 | **CodingMCP +（Cursor / Trae 等）**，并对照官方 API |
-| 不会搭场景、想让 AI 点 IDE | IDE-MCP |
-| 要生成 2D、3D 或音频资源 | AIGC 工作台 |
-| 要出图 / 音 / 3D 草稿 | 第三节垂直工具；入库规范跟美术流程走 |
-| 系统学习整条 AI 链路 | 直接跟 [AI 开发路线](/guides/roadmap/ai/) |
+这个流程的核心是让 Agent 每一步都获得真实反馈，而不是连续生成到最后才第一次运行。
 
-:::caution[边界]
-AI 是协作者，不是自动上线按钮。架构取舍、性能、平台兼容、账号与支付、正式美术规范，仍应由人负责验收。
-:::
+### 3.4 并行任务如何拆分
+
+适合并行：
+
+- 互不重叠的模块；
+- 调研、实现、测试和文档等不同角色；
+- 多个独立失败用例；
+- 相同规格下的不同方案实验；
+- 不同平台的验证任务。
+
+不适合并行：
+
+- 同时修改同一个核心文件；
+- 接口尚未确定的上下游模块；
+- 依赖同一未提交本地状态；
+- 需要统一美术判断的连续资产；
+- 涉及生产数据和高权限操作。
+
+并行 Agent 应使用独立分支、工作树或沙箱，最终由主任务统一集成和验证。
+
+## 4、国际 AI 开发工具生态
+
+当前国际工具已经从单一编辑器插件扩展为 IDE、CLI、桌面端、云端 Agent 和移动端协同。下面列出的是代表性产品，不表示质量排名。
+
+### 4.1 Cursor
+
+[Cursor](https://cursor.com/)提供 AI 原生编辑器、CLI 和云端 Agent。适合希望在图形编辑、计划、代码修改、终端和浏览器验证之间保持连续上下文的开发者；云端 Agent 可在隔离环境中并行执行明确任务。
+
+### 4.2 GitHub Copilot 与 VS Code Agents
+
+[GitHub Copilot](https://github.com/features/copilot)覆盖 VS Code、Visual Studio、JetBrains、GitHub 和命令行等环境。新版 [VS Code Agents](https://code.visualstudio.com/docs/agents/overview)还可以选择不同模型和 Agent Harness，并在本地、远程开发机与云端会话之间继续任务。
+
+它适合已经围绕 GitHub、Pull Request、Actions 和 VS Code 建立流程的团队。
+
+### 4.3 Claude Code
+
+[Claude Code](https://code.claude.com/docs/en/overview)可运行在终端、VS Code、JetBrains、桌面端和网页。终端适合完整工具链与脚本化使用，IDE 适合可视化差异审查，网页端适合后台长任务和并行会话。
+
+Claude Code 的项目指令、Skills、Hooks、MCP 和子智能体能力，适合把团队规范与开发流程沉淀为可复用配置。
+
+### 4.4 OpenAI Codex
+
+[Codex](https://openai.com/codex/)覆盖 CLI、IDE 扩展、桌面应用、网页与云端环境。它可以在本地交互，也可以把任务交给独立云端工作区继续执行；多 Agent 和工作树适合并行修复、审查和方案实验。
+
+### 4.5 Google Antigravity
+
+[Antigravity](https://antigravity.google/)提供桌面工作区和终端 CLI，共享身份、上下文、Skills 与配置。它面向多步骤推理、多文件编辑、工具调用和多 Agent 编排，也适合 Google Cloud 环境中的开发与自动化。
+
+### 4.6 Kiro、Windsurf 等专项工具
+
+[Kiro](https://kiro.dev/)强调规格、设计、任务与实现之间的连续关系，适合希望将规范驱动开发直接放进 IDE 的团队。[Windsurf](https://windsurf.com/)等 AI IDE 也提供工程上下文、多文件 Agent 和工具扩展。
+
+选择时不应只比较模型名称，还要实际验证目标仓库中的索引准确度、命令权限、测试闭环、费用和数据政策。
+
+## 5、中国 AI 开发工具生态
+
+中国工具在国内网络、中文需求理解、本地模型、企业部署和数据合规方面通常更方便，并且也已经覆盖 IDE、插件、CLI、云端 Agent 和多智能体。
+
+### 5.1 TRAE
+
+[TRAE](https://www.trae.cn/)是 AI 原生开发平台，提供 IDE 与 Agent 工作区。它支持多项目、多 Agent 并行，自定义智能体、Rules 和 MCP，适合希望在一个图形界面中统筹多个开发任务的用户。
+
+### 5.2 Qoder CN
+
+[Qoder CN](https://docs.qoder.cn/product-overview/introduction-of-qodercn)是原通义灵码升级后的产品系列，覆盖一体化工作空间、IDE、JetBrains 插件、CLI、Agent SDK 和云端 Agent。它支持国内多种模型，并面向金融、政务等场景提供国内部署和企业治理能力。
+
+旧资料中的“通义灵码”与当前 Qoder CN 属于同一产品演进关系，选型和配置时应优先查看新文档。
+
+### 5.3 Kimi Code
+
+[Kimi Code](https://www.kimi.com/code/docs/)覆盖桌面端、CLI 和 VS Code 扩展。Kimi Code CLI 面向终端工作流，可读取和修改仓库、执行命令、使用 MCP、Skills、Hooks 和子智能体，也支持视频等多模态上下文。
+
+它适合国内网络环境下的终端 Agent、长上下文项目理解和自动化任务。
+
+### 5.4 腾讯云 CodeBuddy
+
+[CodeBuddy](https://www.codebuddy.cn/)覆盖 IDE、插件和 CLI，可连接多种模型，并通过 MCP 和 ACP 接入外部工具或编辑器。CLI 支持交互与非交互调用，适合本地开发、脚本和 CI 场景。
+
+### 5.5 文心快码 Comate
+
+[文心快码 Comate](https://comate.baidu.com/docs/)提供独立 AI IDE 与 VS Code、JetBrains 等插件，覆盖代码补全、知识增强、智能体和多智能体协作，并支持 Rules、MCP、企业知识与私有化部署。
+
+### 5.6 CodeGeeX 等插件型工具
+
+[CodeGeeX](https://codegeex.cn/)等工具更适合保留现有 IDE，以补全、问答、代码解释、翻译和轻量 Agent 能力逐步接入 AI。对于暂时不希望迁移编辑器的团队，插件形态仍然是成本最低的起点。
+
+## 6、游戏内容生产：从生成到可用资产
+
+游戏开发中的 AIGC 不应停留在“生成一张好看的图”。可用资产还需要满足尺寸、透明通道、拓扑、骨骼、材质、动画、性能、命名和授权要求。
+
+### 6.1 2D 资产工作流
+
+推荐流程：
+
+1. 先确定风格参考、镜头、尺寸和用途；
+2. 生成概念图、角色、道具、UI 或特效草稿；
+3. 完成分层、抠图、边缘修复、序列帧和图集处理；
+4. 按引擎组件规则整理切图和命名；
+5. 导入项目，检查缩放、压缩、锚点和实际画面；
+6. 保存提示词、模型、生成时间和人工修改记录。
+
+国际工具常见 Midjourney、Recraft、Scenario、Adobe Firefly 等；中国工具常见即梦、通义万相、混元、豆包等。需要和 LayaAir 项目直接衔接时，优先使用 [AIGC 工作台](/basics/developmentenvironment/aigc-workbench/)中的 UI 生成、角色分层、序列帧、图集和图片后处理能力。
+
+### 6.2 3D 资产工作流
+
+文本或图片生成模型只是起点。正式进入项目通常还要经过：
+
+1. 选择稳定的正面或多视图参考；
+2. 生成网格、UV、贴图和 PBR 材质；
+3. 在 Blender 等 DCC 工具中清理拓扑、比例和材质；
+4. 绑定骨骼并检查动画变形；
+5. 生成或人工制作 LOD；
+6. 以 glTF、GLB 或 FBX 导入引擎；
+7. 在真实相机、光照和目标设备上检查效果与性能。
+
+常见服务包括 Meshy、Tripo、Rodin、混元 3D 等。LayaAir AIGC 工作台已经提供文生模型、图生模型、多视图、LOD、骨骼绑定和动画重定向，可以减少工具切换。
+
+### 6.3 音频、视频与多模态
+
+AI 可以生成音效、配音、音乐草稿、动作参考和宣传视频，但仍需检查：
+
+- 音频采样率、峰值、循环点和实际播放时长；
+- 人声授权、克隆授权与地区限制；
+- 音乐和模型服务的商业使用条款；
+- 视频帧率、镜头连续性和素材来源；
+- 上架平台对 AI 生成内容的披露要求。
+
+生成内容应进入资产台账，记录来源、许可证和人工处理过程。无法确认授权的素材只应用于内部原型。
+
+## 7、LayaAir 推荐组合
+
+### 7.1 IDE 内完整协作
+
+适合希望在引擎里完成主要工作的开发者：
+
+- 使用 [LayaAir 智能体](/basics/developmentenvironment/layaair-agent/)连接兼容 Agent；
+- 通过 `@` 引用场景、节点、脚本、资源和截图；
+- 加载 LayaAir MCP 查询 API、操作场景并运行调试；
+- 按任务添加官方或自定义 Skills；
+- 在项目文件和变更面板中检查实际修改。
+
+### 7.2 外部 AI IDE 或终端 Agent
+
+如果主要在 Cursor、Claude Code、Codex、TRAE、Kimi Code 或 CodeBuddy 中开发，可以：
+
+1. 打开 LayaAir 项目源码；
+2. 接入 [LayaAir MCP](/basics/developmentenvironment/layaair-mcp/)；
+3. 让 Agent 按项目版本查询 API；
+4. 通过 MCP 读取和操作场景；
+5. 使用 [LayaAir CLI](/basics/developmentenvironment/cli/)执行校验、预览和构建；
+6. 回到 IDE 检查场景和画面。
+
+### 7.3 资源生产与代码开发联动
+
+使用 [AIGC 工作台](/basics/developmentenvironment/aigc-workbench/)生成或处理 2D、3D 和音频资源，再让 LayaAir 智能体通过 MCP 获取任务结果、导入项目并验证。
+
+资源任务应先确认参数和预计费用。异步任务需要保留任务 ID，持续查询原任务，不要因为暂时没有结果就重复提交。
+
+### 7.4 团队自动化
+
+团队可以把稳定流程组合为：
+
+- 规格和任务清单进入版本库；
+- 项目规则与 Skills 固化编码和资源规范；
+- Agent 在独立分支或工作树实现；
+- LayaAir CLI 在本机或 CI 执行校验与构建；
+- 只读 Agent 对照规格审查差异；
+- 人工负责人确认视觉效果、风险和最终合并。
+
+## 8、选型、安全与成本
+
+### 8.1 按任务选工具
+
+- **只想减少输入量**：使用现有 IDE 的代码补全；
+- **学习或理解项目**：使用只读问答和仓库探索；
+- **持续修改并查看画面**：使用 IDE Agent；
+- **终端、服务器和批处理**：使用 CLI Agent；
+- **明确且耗时的独立任务**：使用后台或云端 Agent；
+- **复杂任务拆分**：使用子智能体或多个隔离工作区；
+- **LayaAir API 与场景操作**：接入 LayaAir MCP；
+- **项目自动化**：使用 LayaAir CLI；
+- **游戏资源生产**：使用 AIGC 工作台。
+
+不要因为某个工具“功能最多”就默认让它承担所有任务。切换工具的成本通常低于让不合适的 Agent 在错误环境中反复尝试。
+
+### 8.2 安全底线
+
+建立 AI 开发环境时至少应遵守：
+
+1. 默认使用最小权限，只读任务不开放写入；
+2. 自动批准只用于可信工具和隔离环境；
+3. 密钥进入系统凭据、环境变量或密钥管理服务，不进入提示词和仓库；
+4. 第三方 MCP、Skill、插件和脚本先审查来源；
+5. 云端 Agent 使用独立、限权、可轮换的凭据；
+6. AI 生成依赖仍要做许可证、漏洞和供应链检查；
+7. 生产部署、数据删除、付费操作和高风险迁移保留人工确认；
+8. 所有代码与资产都要经过真实运行和人工验收。
+
+### 8.3 控制成本
+
+Agent 成本不仅是模型 Token，还包括云端执行时间、并行任务、搜索与工具调用、AIGC 积分和人工返工。
+
+降低成本的有效方法包括：
+
+- 先用只读探索和计划缩小问题；
+- 给出准确文件、日志和验收条件；
+- 简单任务选择更快模型，复杂任务再提高推理强度；
+- 不让多个 Agent 重复调查同一问题；
+- 对 AIGC 任务设置预算上限并查询原任务；
+- 定期清理过时规则、无关上下文和失效工具；
+- 用测试和脚本尽早发现错误，减少长链路返工。
+
+## 9、建议的起步方式
+
+个人开发者可以从一条最小闭环开始：
+
+1. 选择一个熟悉的 IDE Agent 或 LayaAir 智能体；
+2. 使用只读模式解释当前场景和脚本；
+3. 接入 LayaAir MCP，验证 API 查询和场景读取；
+4. 让 Agent 完成一个小修改；
+5. 检查差异并运行预览；
+6. 再逐步加入 Skills、CLI 和 AIGC 工作台。
+
+团队则应先统一：
+
+- 哪些仓库和数据允许发送到哪些服务；
+- 项目规则、规格模板和验收清单；
+- Agent 可用的工具、网络和权限；
+- 分支、工作树、测试和代码审查要求；
+- AI 代码与资产的来源记录；
+- 出现误改、泄密或重复收费时的处理流程。
+
+AI 的稳定收益来自清晰目标、真实工具和严格验收。把它当作可被指导、可被限制、也必须被审查的工程协作者，比把它当作“一键生成完整项目”的黑盒更可靠。
+
+## 10、延伸阅读
+
+- [AI开发路线](/guides/roadmap/ai/)
+- [LayaAir 智能体](/basics/developmentenvironment/layaair-agent/)
+- [LayaAir MCP 开发指南](/basics/developmentenvironment/layaair-mcp/)
+- [AI命令行工具：LayaAir CLI](/basics/developmentenvironment/cli/)
+- [AIGC 工作台](/basics/developmentenvironment/aigc-workbench/)
+- [GitHub Spec Kit](https://github.github.com/spec-kit/)
+- [Microsoft：规范驱动开发](https://developer.microsoft.com/blog/spec-driven-development-ai-native-engineering/)

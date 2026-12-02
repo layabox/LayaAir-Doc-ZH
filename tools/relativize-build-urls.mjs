@@ -94,7 +94,13 @@ function rewriteHtml(text, pagePath) {
       return baseTag;
     });
   }
-  return html.replace(/<head[^>]*>/i, (open) => open + baseTag);
+  if (/<head[^>]*>/i.test(html)) {
+    return html.replace(/<head[^>]*>/i, (open) => open + baseTag);
+  }
+
+  // Astro 的重定向页是省略 <html>/<head> 的最小 HTML。浏览器仍会为它创建
+  // head，因此把 base 放到 doctype 后即可让相对跳转始终以站点根为基准。
+  return html.replace(/^(?:<!doctype html>)?/i, (open) => open + baseTag);
 }
 
 function rewriteAstroJs(text) {
@@ -157,6 +163,13 @@ function selfCheck() {
     if (got !== expected) {
       throw new Error(`relativize base self-check failed: ${pagePath} => ${got} (expected ${expected})`);
     }
+  }
+  const redirect = rewriteHtml(
+    '<!doctype html><title>Redirect</title><meta http-equiv="refresh" content="0;url=/3.x/doc/">',
+    'docs/',
+  );
+  if (!redirect.startsWith('<!doctype html><base data-laya-portable-base href="../">')) {
+    throw new Error('relativize redirect self-check failed: headless redirect page has no portable base');
   }
 }
 

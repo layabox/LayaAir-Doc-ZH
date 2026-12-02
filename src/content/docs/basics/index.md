@@ -152,7 +152,7 @@ Native 侧可对接现代图形 API，并提供本地存储、文件系统、网
 
 LayaAir3 从引擎到 IDE 逐步打通 AI 工作流，便于用自然语言或 Agent 驱动开发：
 
-- **IDE-MCP / Coding-MCP**：让 AI 理解并调度 IDE 与引擎相关工作流
+- **[LayaAir MCP](/basics/developmentenvironment/layaair-mcp/)**：让 AI 查询引擎 API，并操作项目、场景与资源
 - **[LayaAir CLI](/basics/developmentenvironment/cli/)**：脚本化创建、构建、发布与资源校验，便于 Agent 与 CI 自动化
 - **[AIGC 工作台](/basics/developmentenvironment/aigc-workbench/)**：在浏览器或 IDE 中生成和处理 2D、3D 与音频资源
 - **[layaair-skills](https://github.com/layabox/layaair-skills)**：提升 AI 对 CLI 命令与最佳实践的理解

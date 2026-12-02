@@ -1,6 +1,6 @@
 ---
 title: "AI开发路线"
-description: "面向希望用 AI 提升 LayaAir3 开发效率的开发者：从 AI 协同认知、CodingMCP 编码辅助、IDE-MCP 操控 IDE，到 AIGC 内容生产的完整学习路径。"
+description: "面向希望用 AI 提升 LayaAir3 开发效率的开发者：从 AI 协同认知、LayaAir MCP、命令行自动化，到 AIGC 内容生产的完整学习路径。"
 slug: "guides/roadmap/ai"
 ---
 
@@ -25,8 +25,7 @@ slug: "guides/roadmap/ai"
 
 | 层次 | 代表工具 | 主要解决什么 |
 |---|---|---|
-| **编码知识层** | [CodingMCP](/basics/developmentenvironment/codingmcp/) | AI 按指定引擎版本查 API/文档，减少代码幻觉 |
-| **IDE 操作层** | [IDE-MCP](/basics/developmentenvironment/ide-mcp/) | AI 直接操控 IDE：建节点、挂组件、建预制体、运行调试 |
+| **引擎协作层** | [LayaAir MCP](/basics/developmentenvironment/layaair-mcp/) | AI 查询指定引擎版本的 API，并操作项目、场景、节点、资源和预制体 |
 | **命令行自动化层** | [LayaAir CLI](/basics/developmentenvironment/cli/) | 脱离 GUI：创建/预览/构建/校验/跑脚本，适配 Agent 与 CI |
 | **AIGC 资源层** | [AIGC 工作台](/basics/developmentenvironment/aigc-workbench/) | 在浏览器或 IDE 中生成、处理并导出 2D、3D 与音频资源 |
 
@@ -53,45 +52,28 @@ slug: "guides/roadmap/ai"
 
 
 
-## 阶段 1：CodingMCP 编码辅助（1～2 天）
+## 阶段 1：LayaAir MCP 引擎协作（2～3 天）
 
-**目标**：让 AI 在写 TypeScript 时基于**真实 LayaAir 版本 API** 作答，而不是通用模型的猜测。
-
-- **建议阅读**
-  - [AI编码环境：CodingMCP](/basics/developmentenvironment/codingmcp/)
-
-- **关键动作**
-  1. 在 AI 控制台获取 API Key（IDE 菜单 `AI 服务 → CodingMCP 服务` 或 https://ai-console.layaair.com/）
-  2. 在 Cursor 等编辑器中配置 MCP Server（`LAYA_VERSION` 与项目引擎版本一致）
-  3. 配置 Cursor Rules，约束 AI 优先查 LayaAir 知识库
-
-- **产出**
-  - 能在对话中让 AI 生成可编译的 `Laya.Script` 示例
-  - 能指定引擎版本查询 API 差异（如 `LAYA_PRE_VERSION` vs `LAYA_VERSION`）
-
-
-
-## 阶段 2：IDE-MCP 操控 IDE（2～3 天）
-
-**目标**：用自然语言驱动 IDE 完成“搭场景、挂组件、建预制体”等可视化操作，降低 IDE 学习曲线。
+**目标**：让 AI 基于真实的 LayaAir 版本查询 API，并用自然语言参与项目、场景和资源操作。
 
 - **建议阅读**
-  - [LayaAir MCP 开发指南](/basics/developmentenvironment/ide-mcp/)
+  - [LayaAir MCP 开发指南](/basics/developmentenvironment/layaair-mcp/)
   - [包管理器与资源包导入](/ide/layapackage/pluginimport/)
 
 - **关键动作**
-  1. 从资源商店订阅并导入 LayaAir-MCP 插件（新建项目需重复导入）
-  2. 配置本地 MCP 端口与云端知识库 API_KEY
-  3. 完成环境自动集成（Cursor / 其它 Agent 编辑器）
-  4. 用简单任务验证：创建节点、添加物理组件、保存预制体
+  1. 根据引擎版本选择安装方式：LayaAir 3.4 安装「LayaAir 智能体」时会自动安装 MCP；LayaAir 3.3 或主要使用外部 AI 工具时可单独安装 LayaAir MCP
+  2. 在 Codex、Claude Code、CodeBuddy、OpenCode 等外部工具中配置标准 HTTP MCP 地址
+  3. 先验证指定版本的 API 查询，再完成创建节点、添加组件、保存预制体、运行场景和读取控制台等实际操作
+  4. 对照编译、预览与场景变化验收 AI 的执行结果
 
 - **产出**
-  - 一条可复现的“AI 驱动 IDE 操作”流程（从提问到场景变化可验证）
-  - 团队共用的 MCP 配置模板（端口、版本号、Key 管理方式）
+  - 能让 AI 查询当前项目版本的接口，并生成可编译的 `Laya.Script` 示例
+  - 一条可复现的“AI 驱动项目操作”流程
+  - 团队共用的 MCP 接入与验收约定
 
 
 
-## 阶段 3：LayaAir CLI 命令行自动化（1～2 天）
+## 阶段 2：LayaAir CLI 命令行自动化（1～2 天）
 
 **目标**：让 AI / CI 在不启动 IDE 图形界面的情况下完成创建、预览、构建、校验与脚本执行。
 
@@ -110,7 +92,7 @@ slug: "guides/roadmap/ai"
 
 
 
-## 阶段 4：AIGC 工作台（1～2 天，选修）
+## 阶段 3：AIGC 工作台（1～2 天，选修）
 
 **目标**：在浏览器或 IDE 内使用 AIGC 工作台，完成游戏资源的生成、预览与导出。
 
@@ -130,12 +112,12 @@ slug: "guides/roadmap/ai"
 
 
 
-## 阶段 5：AIGC 内容生产（按项目需要）
+## 阶段 4：AIGC 内容生产（按项目需要）
 
 **目标**：用生成式 AI 加速美术与音频素材生产，并建立“生成 → 入库 → 引擎使用”的规范。
 
 - **建议阅读**
-  - [AI协同开发环境 · AIGC 创作](/basics/developmentenvironment/aigc/#三aigc-创作)
+  - [AI协同开发环境](/basics/developmentenvironment/aigc/)
   - 美术入库规范可参考 [美术路线](/guides/roadmap/artist/) 阶段 1
 
 - **常见场景**
@@ -149,12 +131,12 @@ slug: "guides/roadmap/ai"
 
 
 
-## 阶段 6：团队工作流与验收（持续）
+## 阶段 5：团队工作流与验收（持续）
 
 **目标**：把 AI 协同变成稳定流程，而不是个人技巧。
 
 - **建议实践**
-  - **版本锁定**：MCP 的 `LAYA_VERSION` 与项目引擎版本、文档分支一致
+  - **版本锁定**：项目引擎版本、MCP 能力与文档分支保持一致
   - **分层验收**：AI 生成代码 → 编译通过 → 运行预览 → 性能/兼容性检查
   - **分工清晰**：AI 搭场景与写样板代码；人负责架构、关键逻辑与上线验收
   - **知识沉淀**：把高频 Prompt、常见纠错写进团队 Wiki
@@ -169,20 +151,19 @@ slug: "guides/roadmap/ai"
 
 | 你的场景 | 建议组合 |
 |---|---|
-| 只会写代码、不熟 IDE | CodingMCP + IDE-MCP |
+| 只会写代码、不熟 IDE | LayaAir MCP |
 | 希望生成游戏资源 | AIGC 工作台 + 项目资源规范 |
 | Agent / CI 高频构建发布 | LayaAir CLI + layaair-skills |
-| 独立开发者快速原型 | CodingMCP + CLI + Cursor Agent + 美术路线 AIGC 阶段 |
-| 团队降本增效 | IDE-MCP（搭场景）+ CodingMCP（写逻辑）+ CLI（自动化） |
+| 独立开发者快速原型 | LayaAir MCP + CLI + Cursor Agent + AIGC 工作台 |
+| 团队降本增效 | LayaAir MCP（查询与操作）+ CLI（自动化）+ AIGC 工作台（资源生产） |
 
 
 
 ## 你现在应该从哪开始？
 
-- 如果你主要卡在 **AI 写错 API**：先做 **阶段 0 + 阶段 1（CodingMCP）**  
-- 如果你主要卡在 **不会用 IDE 搭场景**：优先 **阶段 2（IDE-MCP）**  
-- 如果你要做 **自动化构建 / Agent 无 GUI 开发**：优先 **阶段 3（CLI）**  
-- 如果你希望 **生成 2D、3D 或音频资源**：进入 **阶段 4（AIGC 工作台）**
-- 如果你还要加速 **美术音频**：叠加 **阶段 5**，并对照 [美术路线](/guides/roadmap/artist/)  
+- 如果你主要卡在 **AI 写错 API 或不会操作项目**：先做 **阶段 0 + 阶段 1（LayaAir MCP）**
+- 如果你要做 **自动化构建 / Agent 无 GUI 开发**：优先 **阶段 2（CLI）**
+- 如果你希望 **生成 2D、3D 或音频资源**：进入 **阶段 3（AIGC 工作台）**
+- 如果你还要建立稳定的 **资源生产流程**：叠加 **阶段 4**，并对照 [美术路线](/guides/roadmap/artist/)
 
 把 AI 当作“带 LayaAir 知识的协作者”，而不是“自动写完整游戏的黑盒”，收益会最稳定。

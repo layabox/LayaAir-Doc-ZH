@@ -101,9 +101,13 @@ export default defineConfig({
   base: SITE_BASE,
   // 构建输出目录与旧版 GitBook 保持一致
   outDir: './_book',
-  // 兼容旧的 /docs/ 收藏地址；站点根路径本身直接渲染首页，不经过跳转。
+  // 兼容旧的 /docs/ 与已下架 MCP 插件文档收藏地址；站点根路径本身直接渲染首页。
   redirects: {
     '/docs/': `${SITE_BASE}/`,
+    '/basics/developmentenvironment/codingmcp/':
+      `${SITE_BASE}/basics/developmentenvironment/layaair-mcp/`,
+    '/basics/developmentenvironment/ide-mcp/':
+      `${SITE_BASE}/basics/developmentenvironment/layaair-mcp/`,
   },
   vite: {
     server: {

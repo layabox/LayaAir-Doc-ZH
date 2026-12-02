@@ -34,10 +34,10 @@ slug: "basics/developmentenvironment"
 
 组外还有更细的工具说明（不挡主线，需要时再点开）：
 
-- [LayaAir-MCP](/basics/developmentenvironment/ide-mcp/)  
+- [LayaAir MCP](/basics/developmentenvironment/layaair-mcp/)
 - [LayaAir CLI](/basics/developmentenvironment/cli/)  
 - [AIGC 工作台](/basics/developmentenvironment/aigc-workbench/)
-- [CodingMCP](/basics/developmentenvironment/codingmcp/)
+- [LayaAir 智能体](/basics/developmentenvironment/layaair-agent/)
 
 
 
