@@ -1,6 +1,6 @@
 # 多选框组件（CheckBox）
 
-CheckBox是多选框组件，继承自Button。它由两部分组成，选择状态框及内容说明标签。其中选择状态框是图片资源，内容说明标签为文本。CheckBox组件的属性接口介绍请参考[CheckBox API](https://layaair.com/3.x/api/Chinese/index.html?version=3.0.0&type=2D&category=UI&class=laya.ui.CheckBox)。
+CheckBox是多选框组件，继承自Button。它由两部分组成，选择状态框及内容说明标签。其中选择状态框是图片资源，内容说明标签为文本。CheckBox组件的属性接口介绍请参考[CheckBox API](https://layaair.com/3.x/api/3.3/classes/laya_ui_CheckBox.CheckBox.html)。
 
 ## 一、通过LayaAir IDE创建CheckBox组件
 

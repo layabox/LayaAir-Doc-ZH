@@ -232,7 +232,7 @@ IDE提供了一个全部收缩按钮，如动图2-11所示，点击后可以收�
 
   特效相关的节点有：Particle3D、PixelLine、Trail；
 
-  Particle3D是3D粒子系统，可以用于模拟烟、雾、水、火、雨、雪、流光等非固定形态的自然现象。详细的做法请参考文档[《3D粒子编辑模块》](../../../IDE/particleEditor/readme.md)。
+  Particle3D是3D粒子系统，可以用于模拟烟、雾、水、火、雨、雪、流光等非固定形态的自然现象。详细的做法请参考文档[《3D粒子编辑模块》](../../../IDE/particleEditor3D/readme.md)。
 
   PixelLine是像素线，是通过渲染一组带有颜色的线，来绘制3D精灵。详细的介绍请参考文档[《像素线》](../../../IDE/Component/PixelLine/readme.md)。
 
@@ -328,7 +328,7 @@ IDE提供了一个全部收缩按钮，如动图2-11所示，点击后可以收�
 
 [ColorPicker](../../../IDE/uiEditor/uiComponent/ColorPicker/readme.md)显示包含多个颜色样本的列表。
 
-[Dialog](../../../IDE/uiEditor/View/Dialog/readme.md)主要用于弹窗面板。
+[Dialog](../../../IDE/uiEditor/Dialog/readme.md)主要用于弹窗面板。
 
 [OpenDataContextView](../../../IDE/uiEditor/uiComponent/OpenDataContextView/readme.md)是开放数据域要用到的组件。
 

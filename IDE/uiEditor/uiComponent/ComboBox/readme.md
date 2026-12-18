@@ -2,7 +2,7 @@
 
 ## 一、通过LayaAir IDE创建ComboBox组件
 
-ComboBox是一个下拉选项框组件。ComboBox的脚本请接口参考[ComboBox API](https://layaair.com/3.x/api/Chinese/index.html?version=3.0.0&type=2D&category=UI&class=laya.ui.ComboBox)。
+ComboBox是一个下拉选项框组件。ComboBox的脚本请接口参考[ComboBox API](https://layaair.com/3.x/api/3.3/classes/laya_ui_ComboBox.ComboBox.html)。
 
 ### 1.1 创建ComboBox
 

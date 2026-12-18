@@ -30,6 +30,6 @@
 
 关于这两种方式的具体使用介绍，可以查看以下两篇文档
 
-### [HTTP通信](./HTTP/readme.md)
+### [HTTP通信](HTTP/readme.md)
 
-### [WebSocket通信](./WebSocket/readme.md)
+### [WebSocket通信](WebSocket/readme.md)

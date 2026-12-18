@@ -57,6 +57,7 @@
   * [UI小部件](IDE/uiEditor/widgets/readme.md)
   - [2D基础显示对象](2D/displayObject/readme.md)
     * [精灵](2D/displayObject/Sprite/readme.md)
+    * [使用二进制图片](2D/useBinaryImage/readme.md)
     * [动画节点](2D/displayObject/Animation/readme.md)
     * [基础文本](2D/displayObject/Text/readme.md)
     * [音频节点](2D/displayObject/SoundNode/readme.md)
@@ -256,7 +257,10 @@
   - [VIP增值功能插件](IDE/layapackage/enterprise/readme.md)
     * [性能分析插件](IDE/layapackage/enterprise/performanceAnalysis/readme.md)
     * [智能资源管理插件](IDE/layapackage/enterprise/addressable/readme.md)
+      * [使用说明](IDE/layapackage/enterprise/addressable/instruction/readme.md)
+      * [实战操作](IDE/layapackage/enterprise/addressable/apply/readme.md)
     * [CPU粒子系统](IDE/layapackage/enterprise/cpuParticle/readme.md)
+      * [Unity粒子导出](IDE/layapackage/enterprise/cpuParticle/unityCPUPartical/readme.md)
     * [Spine动画烘焙插件](IDE/layapackage/enterprise/spineBake/readme.md)
 
 - 外部脚本使用
@@ -307,5 +311,6 @@
     * [鸿蒙NEXT真机调试JavaScript](released/Harmony/debug/readme.md)
   - [Android构建](released/Android/readme.md)
     * [Android真机调试JavaScript](released/Android/debug/readme.md)
+    * [Android/iOS构建（合并说明）](released/native/build_Tool/readme.md)
   * [iOS构建](released/iOS/readme.md)
   * [Linux构建](released/Linux/readme.md)

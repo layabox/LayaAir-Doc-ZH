@@ -16,13 +16,13 @@ UI编辑主要包括层级面板、场景面板、UI编辑排版工具、2D预�
 
 
 
-### [UI编辑器基础交互](./basic/readme.md)
+### [UI编辑器基础交互](basic/readme.md)
 
 ### [2D基础显示对象](../../2D/displayObject/readme.md)
 
-### [UI组件](./uiComponent/readme.md)
+### [UI组件](uiComponent/readme.md)
 
-### [UI继承类](./runtime/readme.md)
+### [UI继承类](runtime/readme.md)
 
-###  [混合使用3D](./use3D/readme.md)
+###  [混合使用3D](use3D/readme.md)
 

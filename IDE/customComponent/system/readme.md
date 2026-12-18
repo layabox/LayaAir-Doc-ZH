@@ -6,7 +6,7 @@
 
 当开发者继承了 LayaAir 组件脚本类（ `Laya.Script` ）后，即可使用引擎提供的一系列生命周期方法（如 `onAwake`、`onEnable`、`onUpdate` 等）和事件响应方法（如 `onMouseDown`、`onMouseClick` 等）。**这些内置方法作为组件脚本的逻辑执行入口，对应于 ECS 架构中系统的逻辑处理部分。**
 
-> 如果想了解 ECS-组件 相关内容，请跳转到《[组件装饰器说明](../../../IDE/customComponent/decorators/readme.md)》
+> 如果想了解 ECS-组件 相关内容，请跳转到《[组件装饰器说明](../decorators/readme.md)》
 >
 > 要了解**更全面的ECS相关知识**，请跳转到[《实体组件系统》](../../../basics/common/Component/readme.md)。
 

@@ -6,13 +6,13 @@
 
 点击以下链接查看相关文档：
 
-###  [2D网格渲染器](./Mesh2DRender/readme.md)
+###  [2D网格渲染器](Mesh2DRender/readme.md)
 
-###  [Spine渲染器](./Spine2DRenderNode/readme.md)
+###  [Spine渲染器](Spine2DRenderNode/readme.md)
 
-###  [2D拖尾渲染器](./Trail2DRender/readme.md)
+###  [2D拖尾渲染器](Trail2DRender/readme.md)
 
-###  [2D线渲染器](./Line2DRender/readme.md)
+###  [2D线渲染器](Line2DRender/readme.md)
 
 ###  [2D粒子渲染器](../../../particleEditor2D/readme.md)
 

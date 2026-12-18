@@ -7,7 +7,7 @@
 
 
 
-### [3D场景编辑基础交互](./basic/readme.md)
+### [3D场景编辑基础交互](basic/readme.md)
 
 ### [使用3D精灵](../../3D/Sprite3D/readme.md)
 
@@ -17,7 +17,7 @@
 
 ### [3D灯光与阴影](../../3D/Light/readme.md)
 
-### [3D场景环境设置](./environment/readme.md)
+### [3D场景环境设置](environment/readme.md)
 
 ### [3D模型与动画的导入使用](../../3D/useModel/readme.md)
 

@@ -169,7 +169,7 @@ LayaAir-IDE支持用户自定义插件，开发更多的扩展功能。插件系
 
 LayaAir发布项目支持众多平台，使得项目可以一次开发，在各个平台上发布运行。同时，由于使用同一套代码，保证了游戏在各个平台上体验的一致性。
 
-在构建发布时，先进行[通用](../../released/generalSetting/readme.md)的设置，然后再配置各个平台的选项。目前支持的平台有：[Web端](../../released/web/readme.md)、小游戏平台（[微信小游戏](../../released/miniGame/wechat/readme.md)、[抖音小游戏](../../released/miniGame/byteDance/readme.md)、[OPPO小游戏](../../released/miniGame/OPPO/readme.md)、[vivo小游戏](../../released/miniGame/vivo/readme.md)、[小米快游戏](../../released/miniGame/xiaomi/readme.md)、[支付宝小游戏](../../released/miniGame/alipaygame/readme.md)、[淘宝小游戏](../../released/miniGame/tbgame/readme.md)）、移动端（[Android](../../released/native/build_Tool/readme.md)、[iOS](../../released/native/build_Tool/readme.md)、[鸿蒙NEXT](../../released/native/build_Harmony/readme.md)）、PC端（[Windows](../../released/native/build_Windows/readme.md)）
+在构建发布时，先进行[通用](../../released/generalSetting/readme.md)的设置，然后再配置各个平台的选项。目前支持的平台有：[Web端](../../released/web/readme.md)、小游戏平台（[微信小游戏](../../released/miniGame/wechat/readme.md)、[抖音小游戏](../../released/miniGame/byteDance/readme.md)、[OPPO小游戏](../../released/miniGame/OPPO/readme.md)、[vivo小游戏](../../released/miniGame/vivo/readme.md)、[小米快游戏](../../released/miniGame/xiaomi/readme.md)、[支付宝小游戏](../../released/miniGame/alipaygame/readme.md)、[淘宝小游戏](../../released/miniGame/tbgame/readme.md)）、移动端（[Android](../../released/native/build_Tool/readme.md)、[iOS](../../released/native/build_Tool/readme.md)、[鸿蒙NEXT](../../released/Harmony/readme.md)）、PC端（[Windows](../../released/Windows/readme.md)）
 
 
 

@@ -4,7 +4,7 @@
 
 ## 一、通过LayaAir IDE创建Label组件
 
-Label 组件用来显示一段文字。Label 组件的脚本接口请参考 [Label API](https://layaair.com/3.x/api/Chinese/index.html?version=3.0.0&type=2D&category=UI&class=laya.ui.Label)。
+Label 组件用来显示一段文字。Label 组件的脚本接口请参考 [Label API](https://layaair.com/3.x/api/3.3/classes/laya_ui_Label.Label.html)。
 
 ###     1.1 创建Label
 
@@ -29,7 +29,7 @@ Label组件拖放到编辑区后，设置 text 属性的值为 LayaAir IDE 后�
 | **属性**                        | 功能说明                                                     |
 | ------------------------------- | ------------------------------------------------------------ |
 | 文本内容 **text**               | 文本的实际内容                                               |
-| 字体 **font**                   | 文本的字体名称，例如：`Microsoft YaHei`，这里可以手动输入常用的字体，还可以是[位图字体](../../advanced/useText/readme.md) |
+| 字体 **font**                   | 文本的字体名称，例如：`Microsoft YaHei`，这里可以手动输入常用的字体，还可以是[位图字体](../../../../2D/advanced/useText/readme.md) |
 | 字体大小 **fontSize**           | 文本字体大小，例如： `50`，直接填写正整数                    |
 | 单字符渲染 **singleCharRender** | 以字符为单位将文本缓存到共享的贴图中，相同样式字体字号的字符全局共享一份缓存，默认为false，如果字体需要频繁修改，可以勾选此项以提升性能 |
 | 文本颜色 **color**              | 文本的颜色，可以直接输入颜色值，例如：`#ffffff`，也可以点击输入条右侧的拾色器选取颜色 |

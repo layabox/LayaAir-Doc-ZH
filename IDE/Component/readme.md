@@ -8,12 +8,12 @@
 
 
 
-### [网格](./Mesh/readme.md)
+### [网格](Mesh/readme.md)
 
-### [3D渲染组件](./3DRender/readme.md)
+### [3D渲染组件](3DRender/readme.md)
 
 ### [3D灯光](../../3D/Light/readme.md)
 
 ### [3D物理](../physicsEditor/physics3D/readme.md)
 
-### [3D寻路](./navMesh/readme.md)
+### [3D寻路](navMesh/readme.md)

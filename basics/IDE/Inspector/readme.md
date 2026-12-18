@@ -11,9 +11,9 @@
 （图1-1）
 
 - 3D节点可以增加的组件有：动画（[时间轴动画](../../../IDE/animationEditor/timelineGUI/readme.md)、[动画状态机](../../../IDE/animationEditor/aniController/readme.md)）、[3D物理](../../../IDE/physicsEditor/physics3D/readme.md)、[网格](../../../IDE/Component/Mesh/readme.md)、[灯光](../../../3D/Light/readme.md)、
-渲染（[粒子](../../../IDE/particleEditor3D/readme.md)、[拖尾](../../../IDE/Component/Trail/readme.md)、[像素线](../../../IDE/Component/PixelLine/readme.md)、[UI3D](../../../IDE/uiEditor/3DUI/readme.md) 、[反射探针](../../../IDE/Component/ReflectionProbe/readme.md)、[体积全局照明](../../../IDE/Component/VolumetricGI/readme.md)、[静态合批](../../../IDE/Component/StaticBatchVolume/readme.md)、[LOD组](../../../IDE/Component/LOD/readme.md)）、[自定义组件脚本](../../../basics/IDE/entry/readme.md)、[新建组件脚本](../../../basics/common/Component/readme.md)。
+渲染（[粒子](../../../IDE/particleEditor3D/readme.md)、[拖尾](../../../IDE/Component/Trail/readme.md)、[像素线](../../../IDE/Component/PixelLine/readme.md)、[UI3D](../../../IDE/uiEditor/3DUI/readme.md) 、[反射探针](../../../IDE/Component/ReflectionProbe/readme.md)、[体积全局照明](../../../IDE/Component/VolumetricGI/readme.md)、[静态合批](../../../IDE/Component/StaticBatchVolume/readme.md)、[LOD组](../../../IDE/Component/LOD/readme.md)）、[自定义组件脚本](../entry/readme.md)、[新建组件脚本](../../common/Component/readme.md)。
 - 2D节点可以增加的组件有：网格([网格渲染器](../../../IDE/Component/2D/2DRender/Mesh2DRender/readme.md))
-动画（[时间轴动画](../../../IDE/animationEditor/timelineGUI/readme.md)、[动画状态机](../../../IDE/animationEditor/aniController/readme.md)）、[2D物理](../../../IDE/physicsEditor/physics2D/readme.md)、[自定义组件脚本](../../../basics/IDE/entry/readme.md)、[新建组件脚本](../../../basics/common/Component/readme.md)。
+动画（[时间轴动画](../../../IDE/animationEditor/timelineGUI/readme.md)、[动画状态机](../../../IDE/animationEditor/aniController/readme.md)）、[2D物理](../../../IDE/physicsEditor/physics2D/readme.md)、[自定义组件脚本](../entry/readme.md)、[新建组件脚本](../../common/Component/readme.md)。
 
 > “自定义组件脚本”是添加已经存在的脚本文件；“新建组件脚本”是新建一个脚本文件。
 
@@ -113,7 +113,7 @@
 
 - 覆盖属性：可以将修改覆盖到预制体中。
 
-> 预制体的详细内容请参考[《预制体模块》](../../../IDE/prefab/readme.md)。
+> 预制体的详细内容请参考[《预制体模块》](../../../IDE/assets/prefab/readme.md)。
 
 
 
@@ -121,13 +121,13 @@
 
 在`资源面板`中，点击以下资源类型的文件，可以在`属性设置`面板中，设置对应的属性。
 
-- 图片：可以设置导入的图片属性，详细内容参考[《项目资源面板说明》](../../../basics/IDE/assets/readme.md)的1.4节。
+- 图片：可以设置导入的图片属性，详细内容参考[《项目资源面板说明》](../assets/readme.md)的1.4节。
 - 位图字体：可以自定义位图字体，详细内容参考[《文本进阶使用》](../../../2D/advanced/useText/readme.md)的2.2节。
 - 自动图集：发布后可以自动生成图集，详细内容参考[《通用发布设置》](../../../released/generalSetting/readme.md)中关于图集打包的详细讲解
 - 材质：可以创建自定义材质，详细内容参考[《材质编辑模块》](../../../IDE/materialEditor/readme.md)。
 - 动画：有2D动画文件和3D动画文件，详细内容参考[《时间轴动画编辑详解》](../../../IDE/animationEditor/timelineGUI/readme.md)。
 - 光照贴图烘焙：可以设置光照属性，详细内容参考[《3D场景环境设置》](../../../IDE/sceneEditor/environment/readme.md)的第六节。
-- 第三方JS文件：提供了单独导入的功能，详细内容参考[《引用第三方JS模块》](../../../basics/IDE/importJsLibrary/readme.md)的第二节。
+- 第三方JS文件：提供了单独导入的功能，详细内容参考[《引用第三方JS模块》](../importJsLibrary/readme.md)的第二节。
 - 模型：支持的模型后缀为fbx与gltf的模型文件，详细内容参考[《模型与动画的导入使用》](../../../3D/useModel/readme.md)。
 - RenderTexture：可以修改渲染纹理的属性，详细内容参考[《混合使用3D》](../../../IDE/uiEditor/use3D/readme.md)的第二节。
 - AvatarMask：开发者可以用来设置动作遮罩，详细内容参考[《动画状态机详解》](../../../IDE/animationEditor/aniController/readme.md)3.5.1节。
@@ -136,7 +136,7 @@
 
 ### 2.3 代码预览
 
-如图2-5所示，在src文件夹中选中脚本文件，就可以进行代码预览了。开发者可以使用代码编辑器（推荐使用VS Code）进行修改。如果是[引用第三方JS文件](../../../basics/IDE/importJsLibrary/readme.md)，则可以进行单独导入的设置。
+如图2-5所示，在src文件夹中选中脚本文件，就可以进行代码预览了。开发者可以使用代码编辑器（推荐使用VS Code）进行修改。如果是[引用第三方JS文件](../importJsLibrary/readme.md)，则可以进行单独导入的设置。
 
 ![2-5](img/2-5.png)
 

@@ -4,6 +4,6 @@
 
 “使用说明”文档是对插件各功能的介绍，“实战操作”文档介绍了插件的使用流程。开发者需要先大致浏览一下使用说明文档，然后根据实战操作文档使用插件。
 
-### [使用说明](./instruction/readme.md)
+### [使用说明](instruction/readme.md)
 
-### [实战操作](/apply/readme.md)
+### [实战操作](apply/readme.md)

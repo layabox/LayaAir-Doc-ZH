@@ -4,7 +4,7 @@
 
 
 
-### [文本进阶使用](./useText/readme.md)
+### [文本进阶使用](useText/readme.md)
 
 ### [TiledMap地图](../TiledMap/readme.md)
 

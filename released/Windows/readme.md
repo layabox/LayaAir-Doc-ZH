@@ -8,7 +8,7 @@
 
 发布后的项目，可以直接点击.exe可执行文件运行。
 
-> 在Windows发布前，需要先进行[通用](../../generalSetting/readme.md)设置，注意不要勾选开启分包。
+> 在Windows发布前，需要先进行[通用](../generalSetting/readme.md)设置，注意不要勾选开启分包。
 
 
 
@@ -30,7 +30,7 @@
 
 `资源服务器URL`：填写服务器地址即可，注意要在地址后加上index.js（如图2-2所示）。
 
-`热更新DCC`：参考[DCC文档](../LayaDcc_Tool/readme.md)。
+`热更新DCC`：参考[DCC文档](../native/LayaDcc_Tool/readme.md)。
 
 `渲染模式`：有OpenGL和WebGL两种渲染模式，一般默认选择OpenGL即可。
 

@@ -72,7 +72,7 @@ export class Script extends Laya.Script {
 
 ![3-1](img/3-1.gif)
 
-下面我们来介绍一下videoTexture中常用的属性和方法，开发者也可以在[API文档](https://layaair.layabox.com/3.x/api/Chinese/index.html?version=3.0.0&type=Core&category=Media&class=laya.media.VideoTexture)中查看videoTexture的所有属性和方法。
+下面我们来介绍一下videoTexture中常用的属性和方法，开发者也可以在[API文档](https://layaair.com/3.x/api/3.3/classes/laya_media_VideoTexture.VideoTexture.html)中查看videoTexture的所有属性和方法。
 
 **属性**：
 

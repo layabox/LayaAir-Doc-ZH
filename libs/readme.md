@@ -4,5 +4,5 @@
 
 示例文档如下：
 
-《[ProtocolBuffer通信](./Protobuf/readme.md)》
+《[ProtocolBuffer通信](Protobuf/readme.md)》
 

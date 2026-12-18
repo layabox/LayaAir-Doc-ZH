@@ -4,8 +4,8 @@
 
 
 
-### [程序蓝图](./blueprint/readme.md)
+### [程序蓝图](blueprint/readme.md)
 
 
 
-### [着色器蓝图](./ShaderBlueprint/readme.md)
+### [着色器蓝图](ShaderBlueprint/readme.md)
