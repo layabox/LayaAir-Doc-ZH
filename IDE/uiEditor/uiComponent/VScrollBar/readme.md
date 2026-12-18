@@ -2,7 +2,7 @@
 
 ## 一、通过LayaAir IDE创建VScrollBar组件
 
-VScrollBar 组件是一个垂直方向滚动条组件。当数据太多以至于显示区域无法容纳时，最终用户可以使用 VScrollBar 组件控制所显示的数据部分。VScrollBar 组件的脚本接口请参考 [VScrollBar API](https://layaair.com/3.x/api/Chinese/index.html?version=3.0.0&type=2D&category=UI&class=laya.ui.VScrollBar)。
+VScrollBar 组件是一个垂直方向滚动条组件。当数据太多以至于显示区域无法容纳时，最终用户可以使用 VScrollBar 组件控制所显示的数据部分。VScrollBar 组件的脚本接口请参考 [VScrollBar API](https://layaair.com/3.x/api/3.1/classes/laya_ui_VScrollBar.VScrollBar.html)。
 
 ### 1.1 创建VScrollBar
 

@@ -48,6 +48,7 @@
     - [UI小部件](IDE/uiEditor/widgets/readme.md)
       - [2D基础显示对象](2D/displayObject/readme.md)
         * [精灵](2D/displayObject/Sprite/readme.md)
+        * [使用二进制图片](2D/useBinaryImage/readme.md)
         * [动画节点](2D/displayObject/Animation/readme.md)
         * [基础文本](2D/displayObject/Text/readme.md)
         * [音频节点](2D/displayObject/SoundNode/readme.md)

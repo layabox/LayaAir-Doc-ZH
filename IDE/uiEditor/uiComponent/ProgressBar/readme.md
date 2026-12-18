@@ -2,7 +2,7 @@
 
 ##  一、通过LayaAir IDE创建ProgressBar组件
 
-ProgressBar经常被用于显示游戏中某个操作的进度，例如加载资源的进度、角色经验或血量的进度。ProgressBar的脚本接口参考 [API](https://layaair.com/3.x/api/Chinese/index.html?version=3.0.0&type=2D&category=UI&class=laya.ui.ProgressBar)。
+ProgressBar经常被用于显示游戏中某个操作的进度，例如加载资源的进度、角色经验或血量的进度。ProgressBar的脚本接口参考 [API](https://layaair.com/3.x/api/3.1/classes/laya_ui_ProgressBar.ProgressBar.html)。
 
 ### 	1.1 创建ProgressBar
 

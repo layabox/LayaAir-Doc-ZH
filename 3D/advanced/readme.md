@@ -4,14 +4,14 @@
 
 
 
-###  [自定义Shader](./customShader/readme.md)
+###  [自定义Shader](customShader/readme.md)
 
-###  [后处理](./PostProcessing/readme.md)
+###  [后处理](PostProcessing/readme.md)
 
-###  [CommandBuffer](./CommandBuffer/readme.md)
+###  [CommandBuffer](CommandBuffer/readme.md)
 
-###  [3D性能优化](./performanceOptimization/readme.md)
+###  [3D性能优化](performanceOptimization/readme.md)
 
 ### [WebXR](../WebXR/readme.md)
 
-### [Unity资源导出插件](./Unity/readme.md)
+### [Unity资源导出插件](Unity/readme.md)
