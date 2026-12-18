@@ -1,6 +1,6 @@
 # 取色器组件（ColorPicker）
 
-ColorPicker继承自UIComponent，ColorPicker组件将显示包含多个颜色样本的列表，用户可以从中选择颜色。ColorPicker的详细用法可以参考[ColorPicker API](https://layaair.com/3.x/api/Chinese/index.html?version=3.0.0&type=2D&category=UI&class=laya.ui.ColorPicker)。
+ColorPicker继承自UIComponent，ColorPicker组件将显示包含多个颜色样本的列表，用户可以从中选择颜色。ColorPicker的详细用法可以参考[ColorPicker API](https://layaair.com/3.x/api/3.0/classes/laya_ui_ColorPicker.ColorPicker.html)。
 
 
 

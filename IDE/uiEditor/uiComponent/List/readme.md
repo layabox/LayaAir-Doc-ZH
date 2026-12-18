@@ -1,6 +1,6 @@
 # 列表组件（List）
 
-List组件可显示项目列表，默认为垂直方向列表。List的每一个列表通常是一样的，也可以使用编辑器自定义不同样式的列表内容项。List组件的脚本接口请参考[List API](https://layaair.com/3.x/api/Chinese/index.html?version=3.0.0&type=2D&category=UI&class=laya.ui.List)。
+List组件可显示项目列表，默认为垂直方向列表。List的每一个列表通常是一样的，也可以使用编辑器自定义不同样式的列表内容项。List组件的脚本接口请参考[List API](https://layaair.com/3.x/api/3.0/classes/laya_ui_List.List.html)。
 
 ##  一、通过LayaAir IDE创建List组件
 

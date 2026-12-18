@@ -10,7 +10,7 @@
 
 （图1-1）
 
-> 预览相关的快捷键可以参考一下[《IDE快捷键与鼠标交互操作大全》](../../../basics/IDE/shortcutKeyCombinations/readme.md)的1.5节。
+> 预览相关的快捷键可以参考一下[《IDE快捷键与鼠标交互操作大全》](../shortcutKeyCombinations/readme.md)的1.5节。
 
 在开启IDE内预览后会出现两个按钮，分别是`重新启动`和`打开开发者工具`：
 
@@ -50,7 +50,7 @@
 
 ### 2.1 不运行时
 
-先[自定义界面布局](../../../basics/IDE/layouts/readme.md)，将预览运行窗口按如动图2-1所示的方式拖动，方便观察效果。
+先[自定义界面布局](../layouts/readme.md)，将预览运行窗口按如动图2-1所示的方式拖动，方便观察效果。
 
 <img src="img/2-1.gif" alt="2-1" style="zoom:50%;" />
 

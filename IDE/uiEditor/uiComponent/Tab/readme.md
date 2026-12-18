@@ -1,6 +1,6 @@
 # 导航标签组组件（Tab）
 
-Tab是导航标签组组件，用于定义选项卡按钮组，例如多页面切换显示，效果如动图1所示。Tab的详细属性可以参考[Tab API](https://layaair.com/3.x/api/Chinese/index.html?version=3.0.0&type=2D&category=UI&class=laya.ui.Tab)。
+Tab是导航标签组组件，用于定义选项卡按钮组，例如多页面切换显示，效果如动图1所示。Tab的详细属性可以参考[Tab API](https://layaair.com/3.x/api/3.0/classes/laya_ui_Tab.Tab.html)。
 
 ![1](img/1.gif)
 

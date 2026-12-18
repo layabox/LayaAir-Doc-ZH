@@ -60,15 +60,15 @@ HTML5的资源包与代码，是需要通过网络进行加载后使用的。
 
 LayaAir 3.0当前适配了以下平台：
 
-- #### [微信小游戏](./wechat/readme.md)
+- #### [微信小游戏](wechat/readme.md)
 
-- #### [抖音小游戏](./byteDance/readme.md)
+- #### [抖音小游戏](byteDance/readme.md)
 
-- ####  [OPPO小游戏](./OPPO/readme.md)
+- ####  [OPPO小游戏](OPPO/readme.md)
 
-- #### [vivo小游戏](./vivo/readme.md)
+- #### [vivo小游戏](vivo/readme.md)
 
-- #### [小米快游戏](./xiaomi/readme.md)
+- #### [小米快游戏](xiaomi/readme.md)
 
-- #### [支付宝小游戏](./alipaygame/readme.md)
+- #### [支付宝小游戏](alipaygame/readme.md)
 
