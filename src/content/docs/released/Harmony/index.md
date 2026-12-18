@@ -18,7 +18,7 @@ slug: "released/harmony"
 
 ## 2. 在LayaAir-IDE中添加鸿蒙NEXT构建模块
 
-在[官网](https://layaair.com/#/engineDownload)下载LayaAir-IDE（需要LayaAirIDE3.2.0beta3版本及以上），打开LayaAirIDE->文件->添加模块->勾选鸿蒙NEXT构建支持，点击安装等待模块的下载解压，如图1所示：
+在[官网](https://layaair.com/download/index.html)下载LayaAir-IDE（需要LayaAirIDE3.2.0beta3版本及以上），打开LayaAirIDE->文件->添加模块->勾选鸿蒙NEXT构建支持，点击安装等待模块的下载解压，如图1所示：
 
 ![](./img/1.png) 
 

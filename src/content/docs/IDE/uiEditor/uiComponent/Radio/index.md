@@ -4,7 +4,7 @@ description: "Radio继承自Button，它的很多属性也继承自Button，所�
 slug: "ide/uieditor/uicomponent/radio"
 ---
 
-Radio继承自Button，它的很多属性也继承自Button，所以前面Button中介绍过的这里就不再过多讲述。Radio的详细用法可以参考[Radio API](https://layaair.com/3.x/api/Chinese/index.html?version=3.0.0&type=2D&category=UI&class=laya.ui.Radio)。
+Radio继承自Button，它的很多属性也继承自Button，所以前面Button中介绍过的这里就不再过多讲述。Radio的详细用法可以参考[Radio API](https://layaair.com/3.x/api/3.4/classes/laya_ui_Radio.Radio.html)。
 
 
 

@@ -4,7 +4,7 @@ description: "由于TextArea继承于TextInput，两者相同点太多这篇文�
 slug: "ide/uieditor/uicomponent/textarea"
 ---
 
-由于TextArea继承于TextInput，两者相同点太多这篇文章只介绍两者不同的地方，TextInput介绍到的点这里不再过多讲解。详细内容可以查阅[TextArea API](https://layaair.com/3.x/api/Chinese/index.html?version=3.0.0&type=2D&category=UI&class=laya.ui.TextArea)。
+由于TextArea继承于TextInput，两者相同点太多这篇文章只介绍两者不同的地方，TextInput介绍到的点这里不再过多讲解。详细内容可以查阅[TextArea API](https://layaair.com/3.x/api/3.4/classes/laya_ui_TextArea.TextArea.html)。
 
  
 

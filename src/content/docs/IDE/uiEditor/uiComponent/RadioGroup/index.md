@@ -10,7 +10,7 @@ RadioGroup是单选框按钮组，按钮组之内的组件选项互相排斥，�
 
 （动图1）
 
-Radio与RadioGroup不同的是，Radio是一个单选框，而RadioGroup可以通过修改labels属性来增加单选框。RadioGroup组件的详细用法可以参考[RadioGroup API](https://layaair.com/3.x/api/Chinese/index.html?version=3.0.0&type=2D&category=UI&class=laya.ui.RadioGroup)。
+Radio与RadioGroup不同的是，Radio是一个单选框，而RadioGroup可以通过修改labels属性来增加单选框。RadioGroup组件的详细用法可以参考[RadioGroup API](https://layaair.com/3.x/api/3.4/classes/laya_ui_RadioGroup.RadioGroup.html)。
 
 
 

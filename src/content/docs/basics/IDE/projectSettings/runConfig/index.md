@@ -354,7 +354,7 @@ maxMorphTargetCount 的值在系统中发挥着多个关键作用：在网格渲
 
 （图5-2）
 
-如想了解更详细的统计信息面板上的参数，以及自定义统计信息，请查阅文档[《性能统计与优化》](/basics/ide/projectsettings/statistics/)。
+如想了解更详细的统计信息面板上的参数，以及自定义统计信息，请查阅文档[《引擎统计信息》](/basics/ide/projectsettings/statistics/)。
 
 ### 5.2 显示 VConsole（移动端调试工具）
 

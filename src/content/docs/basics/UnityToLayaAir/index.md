@@ -16,7 +16,7 @@ Unity是移动端的3D引擎龙头。LayaAir是小游戏与HTML5市场的主流3
 
 
 
-下载LayaAir编辑器点击[这里](https://layaair.com/#/engineDownload)，克隆引擎源码点击[这里](https://github.com/layabox/LayaAir)。
+下载LayaAir编辑器点击[这里](https://layaair.com/download/index.html)，克隆引擎源码点击[这里](https://github.com/layabox/LayaAir)。
 
 ## 一、概述
 
@@ -173,7 +173,7 @@ LayaAir-IDE支持用户自定义插件，开发更多的扩展功能。插件系
 
 LayaAir发布项目支持众多平台，使得项目可以一次开发，在各个平台上发布运行。同时，由于使用同一套代码，保证了游戏在各个平台上体验的一致性。
 
-在构建发布时，先进行[通用](/released/generalsetting/)的设置，然后再配置各个平台的选项。目前支持的平台有：[Web端](/released/web/)、小游戏平台（[微信小游戏](/released/minigame/wechat/)、[抖音小游戏](/released/minigame/bytedance/)、[OPPO小游戏](/released/minigame/oppo/)、[vivo小游戏](/released/minigame/vivo/)、[小米快游戏](/released/minigame/xiaomi/)、[支付宝小游戏](/released/minigame/alipaygame/)、[淘宝小游戏](/released/minigame/tbgame/)）、移动端（[Android](/released/native/build-tool/)、[iOS](/released/native/build-tool/)、[鸿蒙NEXT](/released/native/build-harmony/)）、PC端（[Windows](/released/native/build-windows/)）
+在构建发布时，先进行[通用](/released/generalsetting/)的设置，然后再配置各个平台的选项。目前支持的平台有：[Web端](/released/web/)、小游戏平台（[微信小游戏](/released/minigame/wechat/)、[抖音小游戏](/released/minigame/bytedance/)、[OPPO小游戏](/released/minigame/oppo/)、[vivo小游戏](/released/minigame/vivo/)、[小米快游戏](/released/minigame/xiaomi/)、[支付宝小游戏](/released/minigame/alipaygame/)、[淘宝小游戏](/released/minigame/tbgame/)）、移动端（[Android](/released/native/build-tool/)、[iOS](/released/native/build-tool/)、[鸿蒙NEXT](/released/harmony/)）、PC端（[Windows](/released/windows/)）
 
 
 

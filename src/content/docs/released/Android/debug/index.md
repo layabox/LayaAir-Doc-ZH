@@ -29,7 +29,7 @@ LayaAir-IDE发布后的代码，最终都会被编译为JS。而JavaScript代码
 
 使用LayaAir-IDE对项目进行构建，生成Android的工程。
 
-> 参考[安卓/iOS构建](/released/android/build-tool/)。
+> 参考[安卓/iOS构建](/released/native/build-tool/)。
 
 ### 步骤2：修改调试模式
 

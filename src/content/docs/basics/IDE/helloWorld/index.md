@@ -234,7 +234,7 @@ LayaAir3-IDE支持丰富的可视化开发模块，这里列出一些主要的�
 
 [程序蓝图编辑模块](/ide/shaderblueprint/blueprint/)
 
-[Shader蓝图编辑模块](/ide/shaderblueprint/shaderblueprint/)
+[Shader蓝图编辑模块](/shader-blueprint/)
 
 [IDE插件系统](/ide/layapackage/plug-in/)
 

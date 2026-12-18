@@ -95,7 +95,7 @@ LayaAir引擎支持多种类型的纹理资源：
 
 在`3D`项目中，通常建议保持默认值的导入设置。如果需要同时使用`2D UI`资源，有两种方案：
 
-- 第一，按 [《UI组件资源命名规则》](https://layaair.com/3.x/doc/IDE/uiEditor/uiComponent/namingRule/readme.html)对资源进行提前命名，这样在导入`IDE`的时候，会根据命名自动识别为精灵纹理。
+- 第一，按 [《UI组件资源命名规则》](/ide/uieditor/uicomponent/namingrule/)对资源进行提前命名，这样在导入`IDE`的时候，会根据命名自动识别为精灵纹理。
 - 第二，将`2D UI`资源集中放置在同一目录下，然后对这个目录的纹理资源批量全选，统一设置为精灵纹理类型。
 
 ### 2.2 环绕模式 `wrapMode`

@@ -7,7 +7,7 @@ slug: "basics"
 
 LayaAir3 是面向全平台发布的 2D/3D 引擎，覆盖游戏、教育、广告营销、数字孪生、元宇宙、AR/VR、工业可视化等场景。从产品结构上看，主要包括：**引擎运行时**、**IDE 集成开发环境**、**项目发布**，以及面向 AI 协同的 **MCP / CLI 工具链**。
 
-本篇只做大块功能速览，细节请按侧栏进入对应专题文档，或查阅 [引擎 API](https://layaair.com/3.x/api/)。
+本篇只做大块功能速览，细节请按侧栏进入对应专题文档，或查阅 [引擎 API](https://layaair.com/3.x/api/3.4/)。
 
 
 
@@ -173,4 +173,4 @@ LayaAir3 从引擎到 IDE 逐步打通 AI 工作流，便于用自然语言或 A
 | 核心编程概念 | [引擎核心功能](/basics/common/loader/)（加载/场景/节点/事件/ECS 等） |
 | 2D / 3D 专题 | 侧栏「2D 开发基础」「3D 开发基础」 |
 | 发布到各平台 | 侧栏「项目发布」相关章节 |
-| API 细节 | [LayaAir3 引擎 API](https://layaair.com/3.x/api/) |
+| API 细节 | [LayaAir3 引擎 API](https://layaair.com/3.x/api/3.4/) |

@@ -111,4 +111,4 @@ Mesh 类提供了丰富的方法来访问和修改网格数据：
 - [MeshRenderer（网格渲染器）](/ide/component/mesh/meshrenderer/)：负责渲染网格，设置材质、阴影、光照贴图等
 - [MeshFilter（网格过滤器）](/ide/component/mesh/meshfilter/)：负责持有网格数据的引用
 
-> 创建基础模型请参考[3D基础显示对象](/ide/3d/displayobject/)
+> 创建基础模型请参考[3D基础显示对象](/3d/displayobject/)

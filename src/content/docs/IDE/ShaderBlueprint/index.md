@@ -12,4 +12,4 @@ slug: "ide/shaderblueprint"
 
 
 
-### [着色器蓝图](/ide/shaderblueprint/shaderblueprint/)
+### [着色器蓝图](/shader-blueprint/)

@@ -14,7 +14,7 @@ slug: "basics/developmentenvironment/download"
 
 IDE 内已集成引擎，直接下载 IDE 即可，无需单独下载引擎库。
 
-下载地址：https://layaair.com/#/engineDownload
+下载地址：https://layaair.com/download/index.html
 
 打开下载页后（请先将官网切换为中文界面），在左侧版本列表中选择需要的版本（一般选择最新正式版即可），然后点击页面中的 **立即下载** 按钮下载安装包，如图 1-1 所示（红色框标出的位置）。
 

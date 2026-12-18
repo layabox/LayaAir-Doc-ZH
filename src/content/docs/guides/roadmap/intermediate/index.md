@@ -123,7 +123,7 @@ slug: "guides/roadmap/intermediate"
   - 侧栏「导航寻路」相关章节（NavMesh、Agent、障碍、链接等）
 
 - **联机**
-  - [多人联机游戏实战](/basics/common/network/multiplayergame/)
+  - [多人联机游戏学习入口](/basics/common/network/multiplayergame/)
 
 - **产出**
   - 把系统抽成“可配置组件 + 可复用脚本”，并能在 2～3 个关卡/场景复用

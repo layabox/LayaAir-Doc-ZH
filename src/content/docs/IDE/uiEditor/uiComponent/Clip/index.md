@@ -4,7 +4,7 @@ description: "Clip 组件可以用来播放切片动画，和显示切片动画�
 slug: "ide/uieditor/uicomponent/clip"
 ---
 
-Clip 组件可以用来播放切片动画，和显示切片动画的某一帧图片。Clip 可以将一张图片，按横向分隔数量 ClipX、竖向分隔数量 ClipY，或横向分割每个切片的宽度 ClipWidth、竖向分割每个切片的高度 ClipHeight，从左向右，从上到下，分割组合为一个切片动画。Clip 的脚本接口参考[Clip API](https://layaair.com/3.x/api/Chinese/index.html?version=3.0.0&type=2D&category=UI&class=laya.ui.Clip)。
+Clip 组件可以用来播放切片动画，和显示切片动画的某一帧图片。Clip 可以将一张图片，按横向分隔数量 ClipX、竖向分隔数量 ClipY，或横向分割每个切片的宽度 ClipWidth、竖向分割每个切片的高度 ClipHeight，从左向右，从上到下，分割组合为一个切片动画。Clip 的脚本接口参考[Clip API](https://layaair.com/3.x/api/3.4/classes/laya_ui_Clip.Clip.html)。
 
 ##  一、通过LayaAir IDE创建Clip组件
 

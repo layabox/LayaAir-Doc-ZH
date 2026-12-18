@@ -4,7 +4,7 @@ description: "从分层结构理解 LayaAir3：启动入口、场景节点、ECS
 slug: "basics/architecture"
 ---
 
-《[LayaAir3引擎功能概述](/basics/)》回答「引擎能做什么」，本文回答「这些能力如何组织在一起」。目标是建立一张**模块地图**：知道代码/概念落在哪一层、彼此如何协作，再按需深入专题文档与 [API](https://layaair.com/3.x/api/)。
+《[LayaAir3引擎功能概述](/basics/)》回答「引擎能做什么」，本文回答「这些能力如何组织在一起」。目标是建立一张**模块地图**：知道代码/概念落在哪一层、彼此如何协作，再按需深入专题文档与 [API](https://layaair.com/3.x/api/3.4/)。
 
 
 
@@ -250,4 +250,4 @@ Laya.init
 | 加载与资源 | [资源加载](/basics/common/loader/) |
 | IDE 中的层级与场景 | [层级面板](/basics/ide/hierarchy/) · [IDE 主要模块概述](/basics/ide/gui/) |
 | 图形后端与计算着色器 | [WebGPU 项目设置](/basics/ide/projectsettings/webgpu/) · [Compute Shader](/basics/webgpu/computeshader/) |
-| 类与接口细节 | [LayaAir3 引擎 API](https://layaair.com/3.x/api/) |
+| 类与接口细节 | [LayaAir3 引擎 API](https://layaair.com/3.x/api/3.4/) |

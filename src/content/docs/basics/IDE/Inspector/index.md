@@ -117,7 +117,7 @@ slug: "basics/ide/inspector"
 
 - 覆盖属性：可以将修改覆盖到预制体中。
 
-> 预制体的详细内容请参考[《预制体模块》](/ide/prefab/)。
+> 预制体的详细内容请参考[《预制体模块》](/ide/assets/prefab/)。
 
 
 

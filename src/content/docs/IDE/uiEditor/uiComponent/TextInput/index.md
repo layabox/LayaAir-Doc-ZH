@@ -6,7 +6,7 @@ slug: "ide/uieditor/uicomponent/textinput"
 
 ## 1. LayaAir IDE中使用TextInput
 
-文本输入框是游戏中经常会用到的一个UI组件，任何需要输入的时候可以使用TextInput。TextInput类的API可以参考[这里](https://layaair.com/3.x/api/Chinese/index.html?version=3.0.0&type=2D&category=UI&class=laya.ui.TextInput)。
+文本输入框是游戏中经常会用到的一个UI组件，任何需要输入的时候可以使用TextInput。TextInput类的API可以参考[这里](https://layaair.com/3.x/api/3.4/classes/laya_ui_TextInput.TextInput.html)。
 
 ### 1.1 创建TextInput
  
@@ -25,7 +25,7 @@ slug: "ide/uieditor/uicomponent/textinput"
 | **属性**                        | 功能说明                                                     |
 | ------------------------------- | ------------------------------------------------------------ |
 | 文本内容 **text**               | 初始显示的文本内容                                           |
-| 字体 **font**                   | 文本的字体名称，例如：`Microsoft YaHei`，这里可以手动输入常用的字体，还可以是[位图字体](/ide/uieditor/advanced/usetext/) |
+| 字体 **font**                   | 文本的字体名称，例如：`Microsoft YaHei`，这里可以手动输入常用的字体，还可以是[位图字体](/2d/advanced/usetext/#二位图显示文本组件) |
 | 字体大小 **fontSize**           | 文本字体大小，例如： `50`，直接填写正整数                    |
 | 单字符渲染 **singleCharRender** | 以字符为单位将文本缓存到共享的贴图中，相同样式字体字号的字符全局共享一份缓存，默认为false，如果字体需要频繁修改，可以勾选此项以提升性能 |
 | 文本颜色 **color**              | 文本的颜色，可以直接输入颜色值，例如：`#ffffff`，也可以点击输入条右侧的拾色器选取颜色 |

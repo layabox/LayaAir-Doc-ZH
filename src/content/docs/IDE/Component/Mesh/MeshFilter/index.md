@@ -76,4 +76,4 @@ meshFilter.sharedMesh = Laya.PrimitiveMesh.createBox(1, 1, 1);
 meshRenderer.material = new Laya.BlinnPhongMaterial();
 ```
 
-> 创建基础模型请参考 [3D基础显示对象](/ide/3d/displayobject/)
+> 创建基础模型请参考 [3D基础显示对象](/3d/displayobject/)

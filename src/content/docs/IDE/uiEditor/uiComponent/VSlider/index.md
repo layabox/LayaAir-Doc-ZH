@@ -6,7 +6,7 @@ slug: "ide/uieditor/uicomponent/vslider"
 
 ## 一、通过LayaAir IDE创建VSlider组件
 
-HSlider与VSlider组件都是Slider组件的子类，它们分别表示横向滑动条与纵向滑动条。用户可以通过在滑块轨道之间移动滑块来选择值。常用于如播放器进度控制、音量大小控制，一些UI上的数值调整等。VSlider的详细属性可查看[API](https://layaair.com/3.x/api/Chinese/index.html?version=3.0.0&type=2D&category=UI&class=laya.ui.VSlider)。
+HSlider与VSlider组件都是Slider组件的子类，它们分别表示横向滑动条与纵向滑动条。用户可以通过在滑块轨道之间移动滑块来选择值。常用于如播放器进度控制、音量大小控制，一些UI上的数值调整等。VSlider的详细属性可查看[API](https://layaair.com/3.x/api/3.4/classes/laya_ui_VSlider.VSlider.html)。
 
 ### 1.1 创建VSlider
 

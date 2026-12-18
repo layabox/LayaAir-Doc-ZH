@@ -19,7 +19,7 @@ slug: "basics/developmentenvironment/api"
 
 LayaAir3 引擎 API 总入口：
 
-[https://layaair.com/3.x/api/](https://layaair.com/3.x/api/)
+[https://layaair.com/3.x/api/](https://layaair.com/3.x/api/3.4/)
 
 打开后会进入当前主推版本的 TypeDoc 页面（例如 `3.4`）。不同小版本可在站点内切换；查阅时尽量与项目所用引擎版本一致，避免把旧版接口当成当前版来用。
 
@@ -33,11 +33,11 @@ LayaAir3 引擎 API 总入口：
 | 内容 | 去哪里看 |
 | --- | --- |
 | 概念、流程、IDE 操作、最佳实践 | 本站文档（你正在阅读的站点） |
-| 类有哪些属性/方法、参数类型、继承关系 | [引擎 API](https://layaair.com/3.x/api/) |
+| 类有哪些属性/方法、参数类型、继承关系 | [引擎 API](https://layaair.com/3.x/api/3.4/) |
 | 某方法内部具体怎么实现 | [引擎源码](https://github.com/layabox/LayaAir) |
 
 :::note
-部分早期教程仍可能使用旧版 API 链接格式。若打不开，回到 [https://layaair.com/3.x/api/](https://layaair.com/3.x/api/) 用搜索框按类名重新定位即可。
+部分早期教程仍可能使用旧版 API 链接格式。若打不开，回到 [https://layaair.com/3.x/api/](https://layaair.com/3.x/api/3.4/) 用搜索框按类名重新定位即可。
 :::
 
 

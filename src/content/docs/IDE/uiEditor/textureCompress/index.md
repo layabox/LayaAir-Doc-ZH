@@ -334,7 +334,7 @@ export class Main extends Laya.Script {
 
 （图4-1）
 
-> 性能显示面板介绍参考文档[《性能统计与优化》](/basics/common/stat/)。
+> 性能显示面板介绍参考文档[《引擎统计信息》](/basics/ide/projectsettings/statistics/)。
 
 有一些开发者，还不太理解显存的占用与文件的关系。我这里告诉大家一个简单的计算依据。如果是非纹理压缩的图片，比如PNG和JPG，直接用图片像素的`宽*高*4`就是显存的占用。
 

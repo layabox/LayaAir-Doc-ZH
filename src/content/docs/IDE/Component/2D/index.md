@@ -12,20 +12,20 @@ slug: "ide/component/2d"
 
 
 
-### [2D网格](/ide/component/2d/2d/mesh2drender/)
+### [2D网格](/ide/component/2d/2drender/mesh2drender/)
 
-### [Spine骨骼](/ide/component/2d/2d/spine2drendernode/)
+### [Spine骨骼](/ide/component/2d/2drender/spine2drendernode/)
 
-### [2D拖尾](/ide/component/2d/2d/trail2drender/)
+### [2D拖尾](/ide/component/2d/2drender/trail2drender/)
 
-### [像素线](/ide/component/2d/2d/line2drender/)
+### [像素线](/ide/component/2d/2drender/line2drender/)
 
 ### [2D方向光](/ide/component/2d/directionlight2d/)
 
 ### [精灵光](/ide/component/2d/spritelight2d/)
 
-### [2D自由形态光](/ide/component/2d/2d/freeformlight2d/)
+### [2D自由形态光](/ide/component/2d/freeformlight2d/)
 
-### [2D点光](/ide/component/2d/2d/spotlight2d/)
+### [2D点光](/ide/component/2d/spotlight2d/)
 
-### [2D光照遮挡物](/ide/component/2d/2d/lightoccluder2d/)
+### [2D光照遮挡物](/ide/component/2d/lightoccluder2d/)
