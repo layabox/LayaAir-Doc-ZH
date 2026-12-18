@@ -8,7 +8,7 @@ LayaAir引擎面向有计算机语言基础的开发者，需要熟悉JavaScript
 
 ### [《TS语言基础》](../language/readme.md)
 
-### [《DevTools调试工具》](../DevTools/readme.html)
+### [《DevTools调试工具》](../DevTools/readme.md)
 
-### [《LayaTree调试工具》](../LayaTree/readme.html)
+### [《LayaTree调试工具》](../LayaTree/readme.md)
 

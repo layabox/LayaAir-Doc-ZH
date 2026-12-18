@@ -1,6 +1,6 @@
 # 字体切片组件（FontClip）
 
-FontClip组件本质上是对位图从方向上进行等比切割，FontClip继承于Clip。FontClip的组件脚本接口请参考[FontClip API](https://layaair.com/3.x/api/Chinese/index.html?version=3.0.0&type=2D&category=UI&class=laya.ui.FontClip)。
+FontClip组件本质上是对位图从方向上进行等比切割，FontClip继承于Clip。FontClip的组件脚本接口请参考[FontClip API](https://layaair.com/3.x/api/3.2/classes/laya_ui_FontClip.FontClip.html)。
 
 
 

@@ -1,6 +1,6 @@
 # 垂直布局容器组件（VBox）
 
-VBox是容器类组件，继承自Box。VBox是用于垂直布局的容器组件，对比Box它增加了更为细致的功能。VBox的详细属性可以查看[API](https://layaair.com/3.x/api/Chinese/index.html?version=3.0.0&type=2D&category=UI&class=laya.ui.VBox)。
+VBox是容器类组件，继承自Box。VBox是用于垂直布局的容器组件，对比Box它增加了更为细致的功能。VBox的详细属性可以查看[API](https://layaair.com/3.x/api/3.2/classes/laya_ui_VBox.VBox.html)。
 
 ## 一、通过LayaAir IDE创建VBox组件
 

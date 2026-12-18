@@ -2,7 +2,7 @@
 
 ##  一、通过LayaAir IDE创建HScrollBar组件
 
-HScrollBar组件是一个水平方向滚动条组件。当数据太多以至于显示区域无法容纳时，最终用户可以使用 HScrollBar 组件控制所显示的数据部分。HScrollBar 组件的脚本接口请参考 [HScrollBar API](https://layaair.com/3.x/api/Chinese/index.html?version=3.0.0&type=2D&category=UI&class=laya.ui.HScrollBar)。
+HScrollBar组件是一个水平方向滚动条组件。当数据太多以至于显示区域无法容纳时，最终用户可以使用 HScrollBar 组件控制所显示的数据部分。HScrollBar 组件的脚本接口请参考 [HScrollBar API](https://layaair.com/3.x/api/3.2/classes/laya_ui_HScrollBar.HScrollBar.html)。
 
 ###         1.1 创建HScrollBar
 

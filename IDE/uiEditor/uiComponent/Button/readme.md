@@ -2,7 +2,7 @@
 
 ## 1、LayaAir IDE中使用Button组件
 
-按钮（Button）组件是最常用的组件之一，可以显示文本标签、图标或者两者同时显示。在LayaAir IDE里的按钮图片（皮肤）[资源命名](../readme.md)通常是以btn为前缀。Button 组件的属性接口介绍请参考 [Button API](https://layaair.com/3.x/api/Chinese/index.html?version=3.0.0&type=2D&category=UI&class=laya.ui.Button)。
+按钮（Button）组件是最常用的组件之一，可以显示文本标签、图标或者两者同时显示。在LayaAir IDE里的按钮图片（皮肤）[资源命名](../readme.md)通常是以btn为前缀。Button 组件的属性接口介绍请参考 [Button API](https://layaair.com/3.x/api/3.2/classes/laya_ui_Button.Button.html)。
 
 
 

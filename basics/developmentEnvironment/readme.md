@@ -4,7 +4,7 @@
 
 
 
-### [《搭建基础开发环境》](./download/readme.md)
+### [《搭建基础开发环境》](download/readme.md)
 
 ### [《IDE开发流程界面概述》](../IDE/GUI/readme.md)
 

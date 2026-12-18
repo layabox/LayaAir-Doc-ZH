@@ -4,13 +4,13 @@
 
 目前的企业插件有：
 
-### [性能分析插件](./performanceAnalysis/readme.md)
+### [性能分析插件](performanceAnalysis/readme.md)
 
-### [智能资源管理插件](./addressable/readme.md)
+### [智能资源管理插件](addressable/readme.md)
 
-### [CPU粒子系统](./cpuParticle/readme.md)
+### [CPU粒子系统](cpuParticle/readme.md)
 
-### [Spine动画烘焙插件](./spineBake/readme.md)
+### [Spine动画烘焙插件](spineBake/readme.md)
 
 
 

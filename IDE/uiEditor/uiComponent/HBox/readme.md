@@ -1,6 +1,6 @@
 # 水平布局容器组件（HBox）
 
-HBox其本质是容器类组件，所有的容器类组件都继承自Box，HBox也不例外。HBox是常用于水平布局的容器组件，相较于Box它增加了更加细致的功能。 HBox的详细属性可以查看[API](https://layaair.com/3.x/api/Chinese/index.html?version=3.0.0&type=2D&category=UI&class=laya.ui.HBox)。
+HBox其本质是容器类组件，所有的容器类组件都继承自Box，HBox也不例外。HBox是常用于水平布局的容器组件，相较于Box它增加了更加细致的功能。 HBox的详细属性可以查看[API](https://layaair.com/3.x/api/3.2/classes/laya_ui_HBox.HBox.html)。
 
 
 

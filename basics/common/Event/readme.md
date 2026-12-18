@@ -24,7 +24,7 @@ LayaAir3.0引擎中的事件主要包含三部分
 
 ### 2.1 事件类型 `Laya.Event`
 
-`Laya.Event` 是事件类型的集合，当事件发生时`Laya.Event`对象将作为参数传递给事件侦听器。如图2-1，事件类型请参考[API](https://layaair.com/3.x/api/Chinese/index.html?version=3.0.0&type=Core&category=Event&class=laya.events.Event)文档。
+`Laya.Event` 是事件类型的集合，当事件发生时`Laya.Event`对象将作为参数传递给事件侦听器。如图2-1，事件类型请参考[API](https://layaair.com/3.x/api/3.2/classes/laya_events_Event.Event.html)文档。
 
 <img src="images/2-1.png" alt="2-1" style="zoom:50%;" /> 
 

@@ -6,7 +6,7 @@
 
 例如：
 
-### 《[模型资源设置](./model/readme.md)》
+### 《[模型资源设置](model/readme.md)》
 
 
 
