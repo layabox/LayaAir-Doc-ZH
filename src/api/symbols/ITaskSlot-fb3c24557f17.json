@@ -1,0 +1,83 @@
+{
+  "slug": "ITaskSlot",
+  "name": "Laya.ITaskSlot",
+  "shortName": "ITaskSlot",
+  "kind": "接口",
+  "signature": "interface ITaskSlot",
+  "signatures": [
+    "interface ITaskSlot"
+  ],
+  "summary": "Manager 在 tickOne 内通过这个接口提交本帧 layer 状态。\n工厂在 bindAnimator 时分配实现实例并返回给 Animator 持有。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-submitLayerIdle",
+          "name": "submitLayerIdle",
+          "signature": "submitLayerIdle(layerIndex: number): void;",
+          "summary": "该 layer 本帧不做事。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-submitLayerNormal",
+          "name": "submitLayerNormal",
+          "signature": "submitLayerNormal(layerIndex: number, state: AnimatorState, playState: AnimatorPlayState, weight: number): void;",
+          "summary": "提交常规任务。weight 由 caller 显式给出（fixedCross 完成那帧强制 1.0）。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-submitLayerCross",
+          "name": "submitLayerCross",
+          "signature": "submitLayerCross(layerIndex: number, srcState: AnimatorState, srcPlayState: AnimatorPlayState, destState: AnimatorState, destPlayState: AnimatorPlayState, crossWeight: number): void;",
+          "summary": "提交动态交叉融合任务。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-submitLayerFixedCross",
+          "name": "submitLayerFixedCross",
+          "signature": "submitLayerFixedCross(layerIndex: number, destState: AnimatorState, destPlayState: AnimatorPlayState, crossWeight: number): void;",
+          "summary": "提交固定交叉融合任务（src 来自 crossFixedValue，不需要 srcState/srcPlayState）。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-submitAllIdle",
+          "name": "submitAllIdle",
+          "signature": "submitAllIdle(): void;",
+          "summary": "Animator 级 skip 时调用：所有 layer 一次性置 Idle，slot 出 activeList。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-resizeLayers",
+          "name": "resizeLayers",
+          "signature": "resizeLayers(count: number): void;",
+          "summary": "addControllerLayer / removeControllerLayer 时由 Animator 通知更新 layers 数组长度。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Manager 在 tickOne 内通过这个接口提交本帧 layer 状态。 工厂在 bindAnimator 时分配实现实例并返回给 Animator 持有。",
+    "letter": "I",
+    "keywords": "submitLayerIdle submitLayerNormal submitLayerCross submitLayerFixedCross submitAllIdle resizeLayers"
+  }
+}

@@ -1,0 +1,789 @@
+{
+  "slug": "Scene",
+  "name": "Laya.Scene",
+  "shortName": "Scene",
+  "kind": "类",
+  "signature": "class Scene extends Sprite implements ISubmit, ICreateResource",
+  "signatures": [
+    "class Scene extends Sprite implements ISubmit, ICreateResource"
+  ],
+  "summary": "BaseScene 类用于实现场景。",
+  "summary-en": "BaseScene class is used to realize the scene.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Sprite",
+      "slug": "Sprite"
+    }
+  ],
+  "implements": [
+    {
+      "name": "Laya.ISubmit",
+      "slug": "ISubmit"
+    },
+    {
+      "name": "Laya.ICreateResource",
+      "slug": "ICreateResource"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-FOGCOLOR",
+          "name": "FOGCOLOR",
+          "signature": "static FOGCOLOR: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-FOGSTART",
+          "name": "FOGSTART",
+          "signature": "static FOGSTART: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-FOGRANGE",
+          "name": "FOGRANGE",
+          "signature": "static FOGRANGE: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-LIGHTDIRECTION",
+          "name": "LIGHTDIRECTION",
+          "signature": "static LIGHTDIRECTION: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-LIGHTDIRCOLOR",
+          "name": "LIGHTDIRCOLOR",
+          "signature": "static LIGHTDIRCOLOR: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-POINTLIGHTPOS",
+          "name": "POINTLIGHTPOS",
+          "signature": "static POINTLIGHTPOS: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-POINTLIGHTRANGE",
+          "name": "POINTLIGHTRANGE",
+          "signature": "static POINTLIGHTRANGE: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-POINTLIGHTATTENUATION",
+          "name": "POINTLIGHTATTENUATION",
+          "signature": "static POINTLIGHTATTENUATION: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-POINTLIGHTCOLOR",
+          "name": "POINTLIGHTCOLOR",
+          "signature": "static POINTLIGHTCOLOR: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SPOTLIGHTPOS",
+          "name": "SPOTLIGHTPOS",
+          "signature": "static SPOTLIGHTPOS: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SPOTLIGHTDIRECTION",
+          "name": "SPOTLIGHTDIRECTION",
+          "signature": "static SPOTLIGHTDIRECTION: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SPOTLIGHTSPOT",
+          "name": "SPOTLIGHTSPOT",
+          "signature": "static SPOTLIGHTSPOT: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SPOTLIGHTRANGE",
+          "name": "SPOTLIGHTRANGE",
+          "signature": "static SPOTLIGHTRANGE: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SPOTLIGHTATTENUATION",
+          "name": "SPOTLIGHTATTENUATION",
+          "signature": "static SPOTLIGHTATTENUATION: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SPOTLIGHTCOLOR",
+          "name": "SPOTLIGHTCOLOR",
+          "signature": "static SPOTLIGHTCOLOR: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADOWDISTANCE",
+          "name": "SHADOWDISTANCE",
+          "signature": "static SHADOWDISTANCE: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADOWLIGHTVIEWPROJECT",
+          "name": "SHADOWLIGHTVIEWPROJECT",
+          "signature": "static SHADOWLIGHTVIEWPROJECT: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADOWMAPPCFOFFSET",
+          "name": "SHADOWMAPPCFOFFSET",
+          "signature": "static SHADOWMAPPCFOFFSET: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADOWMAPTEXTURE1",
+          "name": "SHADOWMAPTEXTURE1",
+          "signature": "static SHADOWMAPTEXTURE1: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADOWMAPTEXTURE2",
+          "name": "SHADOWMAPTEXTURE2",
+          "signature": "static SHADOWMAPTEXTURE2: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADOWMAPTEXTURE3",
+          "name": "SHADOWMAPTEXTURE3",
+          "signature": "static SHADOWMAPTEXTURE3: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-AMBIENTCOLOR",
+          "name": "AMBIENTCOLOR",
+          "signature": "static AMBIENTCOLOR: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-enableLight",
+          "name": "enableLight",
+          "signature": "enableLight: boolean;",
+          "summary": "是否启用灯光。",
+          "summary-en": "Whether to enable lighting.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-treeRoot",
+          "name": "treeRoot",
+          "signature": "treeRoot: ITreeNode;",
+          "summary": "四/八叉树的根节点。",
+          "summary-en": "Four/eight fork tree root nodes.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-treeSize",
+          "name": "treeSize",
+          "signature": "treeSize: Vector3;",
+          "summary": "四/八叉树的尺寸。",
+          "summary-en": "Four/eight fork tree size.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-treeLevel",
+          "name": "treeLevel",
+          "signature": "treeLevel: number;",
+          "summary": "四/八叉树的层数。",
+          "summary-en": "Four/eight fork tree layers.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-parallelSplitShadowMaps",
+          "name": "parallelSplitShadowMaps",
+          "signature": "parallelSplitShadowMaps: Array<any>;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-url",
+          "name": "url",
+          "signature": "readonly url: string;",
+          "summary": "获取资源的URL地址。",
+          "summary-en": "The URL of the resource.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "URL地址。",
+              "value-en": "URL address."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-loaded",
+          "name": "loaded",
+          "signature": "readonly loaded: boolean;",
+          "summary": "获取是否已加载完成。",
+          "summary-en": "Whether the acquisition has been loaded or completed.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-enableFog",
+          "name": "enableFog",
+          "signature": "enableFog: boolean;",
+          "summary": "设置是否允许雾化。",
+          "summary-en": "Sets whether fogging is allowed.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "是否允许雾化。",
+              "value-en": "Whether fog is allowed."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-enableDepthFog",
+          "name": "enableDepthFog",
+          "signature": "enableDepthFog: boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-fogColor",
+          "name": "fogColor",
+          "signature": "fogColor: Vector3;",
+          "summary": "设置雾化颜色。",
+          "summary-en": "Sets the mist color.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "雾化颜色。",
+              "value-en": "The fog color."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-fogStart",
+          "name": "fogStart",
+          "signature": "fogStart: number;",
+          "summary": "设置雾化起始位置。",
+          "summary-en": "Sets the starting position for fogging.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "雾化起始位置。",
+              "value-en": "The fog start position."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-fogRange",
+          "name": "fogRange",
+          "signature": "fogRange: number;",
+          "summary": "设置雾化范围。",
+          "summary-en": "Sets the mist range.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "雾化范围。",
+              "value-en": "Fog range."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ambientColor",
+          "name": "ambientColor",
+          "signature": "ambientColor: Vector3;",
+          "summary": "设置环境光颜色。",
+          "summary-en": "Sets the environment light color.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "环境光颜色。",
+              "value-en": "Environment light color."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-scene",
+          "name": "scene",
+          "signature": "readonly scene: Scene;",
+          "summary": "获取当前场景。",
+          "summary-en": "Get the current scene.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "当前场景。",
+              "value-en": "Current scene."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-renderableSprite3Ds",
+          "name": "renderableSprite3Ds",
+          "signature": "readonly renderableSprite3Ds: Array<any>;",
+          "summary": "获取场景的可渲染精灵。",
+          "summary-en": "Get the scene's resounding elves.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-load",
+          "name": "load",
+          "signature": "static load(url: string): Scene;",
+          "summary": "加载场景,注意:不缓存。",
+          "summary-en": "Loads the scene, note: not cached.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "模板地址。",
+              "value-en": "Template address."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-initOctree",
+          "name": "initOctree",
+          "signature": "initOctree(width: number, height: number, depth: number, center: Vector3, level?: number): void;",
+          "summary": "初始化八叉树。",
+          "summary-en": "Initialize the fork tree.",
+          "meta": [
+            {
+              "label": "width",
+              "value": "八叉树宽度。",
+              "value-en": "Eight fork tree width."
+            },
+            {
+              "label": "height",
+              "value": "八叉树高度。",
+              "value-en": "Eight fork tree height."
+            },
+            {
+              "label": "depth",
+              "value": "八叉树深度。",
+              "value-en": "Eight fork tree depth."
+            },
+            {
+              "label": "center",
+              "value": "八叉树中心点",
+              "value-en": "Fork Tree Central."
+            },
+            {
+              "label": "level",
+              "value": "八叉树层级。",
+              "value-en": "The fork tree level."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setlightmaps",
+          "name": "setlightmaps",
+          "signature": "setlightmaps(value: Array<any>): void;",
+          "summary": "设置光照贴图。",
+          "summary-en": "Sets the light image.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "光照贴图。",
+              "value-en": "Lightmap."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getlightmaps",
+          "name": "getlightmaps",
+          "signature": "getlightmaps(): Array<any>;",
+          "summary": "获取光照贴图。",
+          "summary-en": "Get a photogram.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "获取光照贴图。",
+              "value-en": "Get a photogram."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addChildAt",
+          "name": "addChildAt",
+          "signature": "addChildAt(node: Node, index: number): Node;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addChild",
+          "name": "addChild",
+          "signature": "addChild(node: Node): Node;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeChildAt",
+          "name": "removeChildAt",
+          "signature": "removeChildAt(index: number): Node;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeChildren",
+          "name": "removeChildren",
+          "signature": "removeChildren(beginIndex?: number, endIndex?: number): Node;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addFrustumCullingObject",
+          "name": "addFrustumCullingObject",
+          "signature": "addFrustumCullingObject(renderObject: BaseRender): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getRenderQueue",
+          "name": "getRenderQueue",
+          "signature": "getRenderQueue(index: number): RenderQueue;",
+          "summary": "获得某个渲染队列。",
+          "summary-en": "Get some Rendering Queue.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "渲染队列索引。",
+              "value-en": "Render queue index."
+            },
+            {
+              "label": "返回值",
+              "value": "渲染队列。",
+              "value-en": "Render queue."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addRenderQuene",
+          "name": "addRenderQuene",
+          "signature": "addRenderQuene(): void;",
+          "summary": "添加渲染队列。",
+          "summary-en": "Adds the Rendering Queue.",
+          "meta": [
+            {
+              "label": "renderConfig",
+              "value": "渲染队列配置文件。",
+              "value-en": "Render queue configuration file."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addShaderDefine",
+          "name": "addShaderDefine",
+          "signature": "addShaderDefine(define: number): void;",
+          "summary": "增加shader宏定义。",
+          "summary-en": "Adds the Shacher macro definition.",
+          "meta": [
+            {
+              "label": "define",
+              "value": "shader宏定义。",
+              "value-en": "Shacher macro definition."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeShaderDefine",
+          "name": "removeShaderDefine",
+          "signature": "removeShaderDefine(define: number): void;",
+          "summary": "移除shader宏定义。",
+          "summary-en": "Removes the Shacher macro definition.",
+          "meta": [
+            {
+              "label": "define",
+              "value": "shader宏定义。",
+              "value-en": "Shacher macro definition."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addScript",
+          "name": "addScript",
+          "signature": "addScript(type: any): Script;",
+          "summary": "添加指定类型脚本。",
+          "summary-en": "Adds a script of the specified type.",
+          "meta": [
+            {
+              "label": "type",
+              "value": "脚本类型。",
+              "value-en": "Script type."
+            },
+            {
+              "label": "返回值",
+              "value": "组件。",
+              "value-en": "Component."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getScriptByType",
+          "name": "getScriptByType",
+          "signature": "getScriptByType(type: any, typeIndex?: number): Script;",
+          "summary": "通过指定类型和类型索引获得脚本。",
+          "summary-en": "Gets scripts by specifying type and type indexes.",
+          "meta": [
+            {
+              "label": "type",
+              "value": "脚本类型。",
+              "value-en": "Script type."
+            },
+            {
+              "label": "typeIndex",
+              "value": "脚本索引。",
+              "value-en": "Script index."
+            },
+            {
+              "label": "返回值",
+              "value": "脚本。",
+              "value-en": "Script."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getScriptsByType",
+          "name": "getScriptsByType",
+          "signature": "getScriptsByType(type: any, scripts: Array<any>): void;",
+          "summary": "通过指定类型获得所有脚本。",
+          "summary-en": "Gets all scripts by specifying the type.",
+          "meta": [
+            {
+              "label": "type",
+              "value": "脚本类型。",
+              "value-en": "Script type."
+            },
+            {
+              "label": "scripts",
+              "value": "脚本输出队列。",
+              "value-en": "Script output queue."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getScriptByIndex",
+          "name": "getScriptByIndex",
+          "signature": "getScriptByIndex(index: number): Script;",
+          "summary": "通过指定索引获得脚本。",
+          "summary-en": "Get scripts by specifying an index.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "索引。",
+              "value-en": "Index."
+            },
+            {
+              "label": "返回值",
+              "value": "脚本。",
+              "value-en": "Script."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeScriptByType",
+          "name": "removeScriptByType",
+          "signature": "removeScriptByType(type: any, typeIndex?: number): void;",
+          "summary": "通过指定类型和类型索引移除脚本。",
+          "summary-en": "Removes scripts by specifying a type and type index.",
+          "meta": [
+            {
+              "label": "type",
+              "value": "脚本类型。",
+              "value-en": "Script type."
+            },
+            {
+              "label": "typeIndex",
+              "value": "类型索引。",
+              "value-en": "type index."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeScriptsByType",
+          "name": "removeScriptsByType",
+          "signature": "removeScriptsByType(type: any): void;",
+          "summary": "通过指定类型移除所有脚本。",
+          "summary-en": "Removes all scripts by specifying the type.",
+          "meta": [
+            {
+              "label": "type",
+              "value": "组件类型。",
+              "value-en": "The type of the component."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeAllScript",
+          "name": "removeAllScript",
+          "signature": "removeAllScript(): void;",
+          "summary": "移除全部脚本。",
+          "summary-en": "Removes all scripts.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "创建一个 Scene 实例。",
+          "summary-en": "Creates a Scene instance.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "BaseScene 类用于实现场景。",
+    "summary-en": "BaseScene class is used to realize the scene.",
+    "letter": "S",
+    "keywords": "FOGCOLOR FOGSTART FOGRANGE LIGHTDIRECTION LIGHTDIRCOLOR POINTLIGHTPOS POINTLIGHTRANGE POINTLIGHTATTENUATION POINTLIGHTCOLOR SPOTLIGHTPOS SPOTLIGHTDIRECTION SPOTLIGHTSPOT SPOTLIGHTRANGE SPOTLIGHTATTENUATION SPOTLIGHTCOLOR SHADOWDISTANCE SHADOWLIGHTVIEWPROJECT SHADOWMAPPCFOFFSET SHADOWMAPTEXTURE1 SHADOWMAPTEXTURE2 SHADOWMAPTEXTURE3 AMBIENTCOLOR load enableLight treeRoot treeSize treeLevel parallelSplitShadowMaps url loaded enableFog enableDepthFog fogColor fogStart fogRange ambientColor scene renderableSprite3Ds constructor initOctree setlightmaps getlightmaps addChildAt addChild removeChildAt removeChildren addFrustumCullingObject getRenderQueue addRenderQuene addShaderDefine removeShaderDefine addScript getScriptByType getScriptsByType getScriptByIndex removeScriptByType removeScriptsByType removeAllScript"
+  }
+}

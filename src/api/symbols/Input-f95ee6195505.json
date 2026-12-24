@@ -1,0 +1,464 @@
+{
+  "slug": "Input",
+  "name": "Laya.Input",
+  "shortName": "Input",
+  "kind": "类",
+  "signature": "class Input extends Text",
+  "signatures": [
+    "class Input extends Text"
+  ],
+  "summary": "Input 类用于创建显示对象以显示和输入文本。\nInput 类封装了原生的文本输入框，由于不同浏览器的差异，会导致此对象的默认文本的位置与用户点击输入时的文本的位置有少许的偏差。\n- Event.INPUT: 当用户输入一个或多个文本字符时后调度。\n- Event.CHANGE: 文本发生变化后调度。\n- Event.ENTER: 用户在输入框内敲回车键后，将会调度 enter 事件。\n- Event.FOCUS: 显示对象获得焦点后调度。\n- Event.BLUR: 显示对象失去焦点后调度。",
+  "summary-en": "The Input class is used to create display objects to display and input text.\nThe Input class encapsulates the native text input box. Due to differences between browsers, there may be slight deviations between the position of the default text of this object and the position of the text when the user clicks to input.\n- Event.INPUT: Dispatched when one or more text characters are input by the user.\n- Event.CHANGE: Dispatched after the text has changed.\n- Event.ENTER: Dispatched when the user presses the Enter key in the input field.\n- Event.FOCUS: Dispatched when the display object receives focus.\n- Event.BLUR: Dispatched when the display object loses focus.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Text",
+      "slug": "Text"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-TYPE_TEXT",
+          "name": "TYPE_TEXT",
+          "signature": "static TYPE_TEXT: string;",
+          "summary": "常规文本域。",
+          "summary-en": "Regular text field.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TYPE_PASSWORD",
+          "name": "TYPE_PASSWORD",
+          "signature": "static TYPE_PASSWORD: string;",
+          "summary": "password 类型用于密码域输入。",
+          "summary-en": "Password type for password input fields.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TYPE_EMAIL",
+          "name": "TYPE_EMAIL",
+          "signature": "static TYPE_EMAIL: string;",
+          "summary": "email 类型用于应该包含 e-mail 地址的输入域。",
+          "summary-en": "Email type for input fields that should contain an e-mail address.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TYPE_URL",
+          "name": "TYPE_URL",
+          "signature": "static TYPE_URL: string;",
+          "summary": "url 类型用于应该包含 URL 地址的输入域。",
+          "summary-en": "URL type for input fields that should contain a URL address.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TYPE_NUMBER",
+          "name": "TYPE_NUMBER",
+          "signature": "static TYPE_NUMBER: string;",
+          "summary": "number 类型用于应该包含数值的输入域。",
+          "summary-en": "Number type for input fields that should contain a numeric value.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TYPE_RANGE",
+          "name": "TYPE_RANGE",
+          "signature": "static TYPE_RANGE: string;",
+          "summary": "range 类型用于应该包含一定范围内数字值的输入域。\nrange 类型显示为滑动条。\n您还能够设定对所接受的数字的限定。",
+          "summary-en": "Range type for input fields that should contain a numeric value within a certain range.\nThe range type is displayed as a slider.\nYou can also set limitations on the accepted numbers.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TYPE_DATE",
+          "name": "TYPE_DATE",
+          "signature": "static TYPE_DATE: string;",
+          "summary": "选取日、月、年。",
+          "summary-en": "Select day, month, and year.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TYPE_MONTH",
+          "name": "TYPE_MONTH",
+          "signature": "static TYPE_MONTH: string;",
+          "summary": "month - 选取月、年。",
+          "summary-en": "Select month and year.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TYPE_WEEK",
+          "name": "TYPE_WEEK",
+          "signature": "static TYPE_WEEK: string;",
+          "summary": "week - 选取周和年。",
+          "summary-en": "Select week and year.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TYPE_TIME",
+          "name": "TYPE_TIME",
+          "signature": "static TYPE_TIME: string;",
+          "summary": "time - 选取时间（小时和分钟）。",
+          "summary-en": "Select time (hours and minutes).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TYPE_DATE_TIME",
+          "name": "TYPE_DATE_TIME",
+          "signature": "static TYPE_DATE_TIME: string;",
+          "summary": "datetime - 选取时间、日、月、年（UTC 时间）。",
+          "summary-en": "Select time, day, month, year (UTC time).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TYPE_DATE_TIME_LOCAL",
+          "name": "TYPE_DATE_TIME_LOCAL",
+          "signature": "static TYPE_DATE_TIME_LOCAL: string;",
+          "summary": "datetime-local - 选取时间、日、月、年（本地时间）。",
+          "summary-en": "Select time, day, month, year (local time).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TYPE_SEARCH",
+          "name": "TYPE_SEARCH",
+          "signature": "static TYPE_SEARCH: string;",
+          "summary": "search 类型用于搜索域，比如站点搜索或 Google 搜索。\nsearch 域显示为常规的文本域。",
+          "summary-en": "Search type for search fields, such as site search or Google search.\nThe search field is displayed as a regular text field.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-IOS_IFRAME",
+          "name": "IOS_IFRAME",
+          "signature": "static IOS_IFRAME: boolean;",
+          "summary": "指示应用程序是否在iOS的iframe中运行。",
+          "summary-en": "Indicates whether the application is running in an iframe on iOS.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isAppUseNewInput",
+          "name": "isAppUseNewInput",
+          "signature": "static isAppUseNewInput: boolean;",
+          "summary": "指示应用程序是否使用新的输入方法。",
+          "summary-en": "Indicates whether the application uses the new input method.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-multiline",
+          "name": "get multiline",
+          "signature": "get multiline(): boolean;",
+          "summary": "是否是多行输入框。",
+          "summary-en": "Whether it's a multi-line input box.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-multiline",
+          "name": "set multiline",
+          "signature": "set multiline(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-nativeInput",
+          "name": "get nativeInput",
+          "signature": "get nativeInput(): HTMLInputElement | HTMLTextAreaElement;",
+          "summary": "对输入框的引用实例。",
+          "summary-en": "Reference instance to input box",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-focus",
+          "name": "get focus",
+          "signature": "get focus(): boolean;",
+          "summary": "焦点是否在此实例上。\n注意：在移动平台上，调用 focus 接口可能无法立即弹出键盘。\n移动平台上通常是点击画布才会触发焦点。",
+          "summary-en": "Whether the focus is on this instance.\nNote: On mobile platforms, the keyboard may not immediately pop up when calling the focus interface.\nOn mobile platforms, focus is usually triggered by clicking on the canvas.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-focus",
+          "name": "set focus",
+          "signature": "set focus(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-text",
+          "name": "get text",
+          "signature": "get text(): string;",
+          "summary": "输入框的文本内容。",
+          "summary-en": "The text content of the input field.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-text",
+          "name": "set text",
+          "signature": "set text(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-bgColor",
+          "name": "get bgColor",
+          "signature": "get bgColor(): string;",
+          "summary": "输入文本的背景颜色。",
+          "summary-en": "The background color of the input text.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-bgColor",
+          "name": "set bgColor",
+          "signature": "set bgColor(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-restrict",
+          "name": "get restrict",
+          "signature": "get restrict(): string;",
+          "summary": "对输入字符的限制。",
+          "summary-en": "The restriction on input characters.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-restrict",
+          "name": "set restrict",
+          "signature": "set restrict(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-editable",
+          "name": "get editable",
+          "signature": "get editable(): boolean;",
+          "summary": "输入框文本是否可编辑。",
+          "summary-en": "Whether the input text is editable.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-editable",
+          "name": "set editable",
+          "signature": "set editable(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-maxChars",
+          "name": "get maxChars",
+          "signature": "get maxChars(): number;",
+          "summary": "输入框允许的最大字符数量，默认为10000。\n设置字符数量限制时，小于等于0的值将会限制字符数量为10000。",
+          "summary-en": "The maximum number of characters allowed in the input field. Default is 10000.\nWhen setting the character limit, values less than or equal to 0 will set the limit to 10000.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-maxChars",
+          "name": "set maxChars",
+          "signature": "set maxChars(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-prompt",
+          "name": "get prompt",
+          "signature": "get prompt(): string;",
+          "summary": "输入框的提示文本。",
+          "summary-en": "The prompt text for the input field.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-prompt",
+          "name": "set prompt",
+          "signature": "set prompt(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-promptColor",
+          "name": "get promptColor",
+          "signature": "get promptColor(): string;",
+          "summary": "输入提示文本的颜色。",
+          "summary-en": "Enter the prompt color.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-promptColor",
+          "name": "set promptColor",
+          "signature": "set promptColor(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-type",
+          "name": "get type",
+          "signature": "get type(): string;",
+          "summary": "输入框类型，应为 Input 静态常量之一。\n常用类型包括：\n- TYPE_TEXT\n- TYPE_PASSWORD\n- TYPE_EMAIL\n- TYPE_URL\n- TYPE_NUMBER\n- TYPE_RANGE\n- TYPE_DATE\n- TYPE_MONTH\n- TYPE_WEEK\n- TYPE_TIME\n- TYPE_DATE_TIME\n- TYPE_DATE_TIME_LOCAL",
+          "summary-en": "The input field type, which should be one of the Input static constants.\nAvailable types include:\n- TYPE_TEXT\n- TYPE_PASSWORD\n- TYPE_EMAIL\n- TYPE_URL\n- TYPE_NUMBER\n- TYPE_RANGE\n- TYPE_DATE\n- TYPE_MONTH\n- TYPE_WEEK\n- TYPE_TIME\n- TYPE_DATE_TIME\n- TYPE_DATE_TIME_LOCAL\nFor platform compatibility, please refer to: http://www.w3school.com.cn/html5/html_5_form_input_types.asp",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-type",
+          "name": "set type",
+          "signature": "set type(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-setSelection",
+          "name": "setSelection",
+          "signature": "setSelection(startIndex: number, endIndex: number): void;",
+          "summary": "设置光标位置和选取字符。",
+          "summary-en": "Set the cursor position and select characters.",
+          "meta": [
+            {
+              "label": "startIndex",
+              "value": "光标起始位置。",
+              "value-en": "The starting position of the cursor."
+            },
+            {
+              "label": "endIndex",
+              "value": "光标结束位置。",
+              "value-en": "The ending position of the cursor."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-select",
+          "name": "select",
+          "signature": "select(): void;",
+          "summary": "选中当前实例的所有文本。",
+          "summary-en": "Selects all the text in the current instance.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-miniGameTxt",
+          "name": "miniGameTxt",
+          "signature": "miniGameTxt(value: string): void;",
+          "summary": "小游戏专用（解决键盘输入框内容和游戏输入框内容不同步的问题）。",
+          "summary-en": "Specifically for mini-games (resolves the issue of content inconsistency between keyboard input box and game input box).",
+          "meta": [
+            {
+              "label": "value",
+              "value": "需要同步的文本值。",
+              "value-en": "The text value to be synchronized."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_color",
+          "name": "set_color",
+          "signature": "set_color(value: string): void;",
+          "summary": "设置输入文本的颜色。",
+          "summary-en": "Set the color of the input text.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Input 类用于创建显示对象以显示和输入文本。 Input 类封装了原生的文本输入框，由于不同浏览器的差异，会导致此对象的默认文本的位置与用户点击输入时的文本的位置有少许的偏差。 - Event.INPUT: 当用户输入一个或多个文本字符时后调度。 - Event.CHANGE: 文本发生变化后调度。 - Event",
+    "summary-en": "The Input class is used to create display objects to display and input text. The Input class encapsulates the native text input box. Due to differences between ",
+    "letter": "I",
+    "keywords": "TYPE_TEXT TYPE_PASSWORD TYPE_EMAIL TYPE_URL TYPE_NUMBER TYPE_RANGE TYPE_DATE TYPE_MONTH TYPE_WEEK TYPE_TIME TYPE_DATE_TIME TYPE_DATE_TIME_LOCAL TYPE_SEARCH IOS_IFRAME isAppUseNewInput constructor setSelection multiline nativeInput select focus miniGameTxt text set_color bgColor restrict editable maxChars prompt promptColor type"
+  }
+}

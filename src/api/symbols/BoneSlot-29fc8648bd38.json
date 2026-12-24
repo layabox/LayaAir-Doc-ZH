@@ -1,0 +1,373 @@
+{
+  "slug": "BoneSlot",
+  "name": "Laya.BoneSlot",
+  "shortName": "BoneSlot",
+  "kind": "类",
+  "signature": "class BoneSlot",
+  "signatures": [
+    "class BoneSlot"
+  ],
+  "summary": "`BoneSlot` 类代表骨骼动画中的一个插槽，可以显示不同的皮肤或附件。",
+  "summary-en": "The `BoneSlot` class represents a slot in a skeletal animation that can display different skins or attachments.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-name",
+          "name": "name",
+          "signature": "name: string;",
+          "summary": "插槽的名称。",
+          "summary-en": "The name of the slot.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-parent",
+          "name": "parent",
+          "signature": "parent: string;",
+          "summary": "插槽绑定的骨骼名称。",
+          "summary-en": "The name of the bone to which the slot is attached.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-attachmentName",
+          "name": "attachmentName",
+          "signature": "attachmentName: string;",
+          "summary": "插槽显示数据数据的名称。",
+          "summary-en": "The name of the current display data or attachment.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-srcDisplayIndex",
+          "name": "srcDisplayIndex",
+          "signature": "srcDisplayIndex: number;",
+          "summary": "原始数据的索引。",
+          "summary-en": "The original index of the data.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-type",
+          "name": "type",
+          "signature": "type: string;",
+          "summary": "判断对象是否是原对象。",
+          "summary-en": "Used to determine if it is the original object.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-templet",
+          "name": "templet",
+          "signature": "templet: Templet;",
+          "summary": "模板的指针。",
+          "summary-en": "The pointer to the template.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-currSlotData",
+          "name": "currSlotData",
+          "signature": "currSlotData: SlotData;",
+          "summary": "当前插槽对应的数据。",
+          "summary-en": "The current slot data that the slot corresponds to.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-currTexture",
+          "name": "currTexture",
+          "signature": "currTexture: Texture | null;",
+          "summary": "当前插槽显示的纹理。",
+          "summary-en": "The current texture that the slot is displaying.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-currDisplayData",
+          "name": "currDisplayData",
+          "signature": "currDisplayData: SkinSlotDisplayData | null;",
+          "summary": "显示对象对应的数据。",
+          "summary-en": "The data corresponding to the display object.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-displayIndex",
+          "name": "displayIndex",
+          "signature": "displayIndex: number;",
+          "summary": "显示皮肤的索引。",
+          "summary-en": "The index of the displayed skin.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-showSlotData",
+          "name": "showSlotData",
+          "signature": "showSlotData(slotData: SlotData, freshIndex?: boolean): void;",
+          "summary": "设置要显示的插槽数据。",
+          "summary-en": "Sets the slot data to be displayed.",
+          "meta": [
+            {
+              "label": "slotData",
+              "value": "要显示的插槽数据。",
+              "value-en": "The slot data to display."
+            },
+            {
+              "label": "freshIndex",
+              "value": "是否重置纹理，默认为 true。",
+              "value-en": "Whether to reset the texture, default is true."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-showDisplayByName",
+          "name": "showDisplayByName",
+          "signature": "showDisplayByName(name: string): void;",
+          "summary": "通过名字显示指定对象。",
+          "summary-en": "Displays the specified object by name.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "要显示的对象的名称。",
+              "value-en": "The name of the object to display."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-replaceDisplayByName",
+          "name": "replaceDisplayByName",
+          "signature": "replaceDisplayByName(tarName: string, newName: string): void;",
+          "summary": "替换贴图名。",
+          "summary-en": "Replaces the texture by name.",
+          "meta": [
+            {
+              "label": "tarName",
+              "value": "要替换的贴图名",
+              "value-en": "The name of the texture to be replaced."
+            },
+            {
+              "label": "newName",
+              "value": "替换后的贴图名",
+              "value-en": "The name of the new texture to replace with."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-replaceDisplayByIndex",
+          "name": "replaceDisplayByIndex",
+          "signature": "replaceDisplayByIndex(tarIndex: number, newIndex: number): void;",
+          "summary": "替换贴图索引。",
+          "summary-en": "Replaces the display by index.",
+          "meta": [
+            {
+              "label": "tarIndex",
+              "value": "要替换的索引",
+              "value-en": "The index of the display to be replaced."
+            },
+            {
+              "label": "newIndex",
+              "value": "替换后的索引",
+              "value-en": "The new index to replace with."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-showDisplayByIndex",
+          "name": "showDisplayByIndex",
+          "signature": "showDisplayByIndex(index: number): void;",
+          "summary": "指定显示对象。",
+          "summary-en": "Displays the object by index.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "要显示的对象索引。",
+              "value-en": "The index of the display object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-replaceSkin",
+          "name": "replaceSkin",
+          "signature": "replaceSkin(_texture: Texture): void;",
+          "summary": "替换皮肤。",
+          "summary-en": "Replaces the skin with a custom texture.",
+          "meta": [
+            {
+              "label": "_texture",
+              "value": "要替换的自定义皮肤。",
+              "value-en": "The custom texture to replace the skin."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setParentMatrix",
+          "name": "setParentMatrix",
+          "signature": "setParentMatrix(parentMatrix: Matrix): void;",
+          "summary": "保存父矩阵的索引。",
+          "summary-en": "Saves the index of the parent matrix.",
+          "meta": [
+            {
+              "label": "parentMatrix",
+              "value": "要保存的父矩阵。",
+              "value-en": "The parent matrix to save."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createSkinMesh",
+          "name": "createSkinMesh",
+          "signature": "static createSkinMesh(): any;",
+          "summary": "创建SkinGraphic网格数据",
+          "summary-en": "Create SkinGraphic Mesh data.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isSameMatrix",
+          "name": "isSameMatrix",
+          "signature": "static isSameMatrix(mtA: Matrix, mtB: Matrix): boolean;",
+          "summary": "比较两个矩阵是否相同",
+          "summary-en": "Compares two matrices to check if they are identical.",
+          "meta": [
+            {
+              "label": "mtA",
+              "value": "第一个矩阵。",
+              "value-en": "The first matrix."
+            },
+            {
+              "label": "mtB",
+              "value": "第二个矩阵。",
+              "value-en": "The second matrix."
+            },
+            {
+              "label": "返回值",
+              "value": "是否相同",
+              "value-en": "Whether the matrices are identical."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-draw",
+          "name": "draw",
+          "signature": "draw(graphics: GraphicsAni, boneMatrixArray: any[], noUseSave?: boolean, alpha?: number): void;",
+          "summary": "将纹理绘制到 Graphics 对象上。",
+          "summary-en": "Draws the texture onto the Graphics object.",
+          "meta": [
+            {
+              "label": "graphics",
+              "value": "要在其上绘制纹理的Graphics对象。",
+              "value-en": "The Graphics object to draw the texture onto."
+            },
+            {
+              "label": "boneMatrixArray",
+              "value": "对应骨骼变换的矩阵数组。",
+              "value-en": "An array of matrices corresponding to bone transformations."
+            },
+            {
+              "label": "noUseSave",
+              "value": "如果为 true，则不使用共享的矩阵对象 _tempResultMatrix；仅在实时计算时设置为 true。",
+              "value-en": "If true, do not use the shared matrix object _tempResultMatrix; only set to true when calculating in real-time."
+            },
+            {
+              "label": "alpha",
+              "value": "绘制纹理的透明度值，默认为 1（完全不透明）。",
+              "value-en": "The alpha value for the texture being drawn, default is 1 (fully opaque)."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-drawBonePoint",
+          "name": "drawBonePoint",
+          "signature": "drawBonePoint(graphics: Graphics): void;",
+          "summary": "绘制骨骼的起始点，方便调试。",
+          "summary-en": "Draws the bone's origin point for debugging purposes.",
+          "meta": [
+            {
+              "label": "graphics",
+              "value": "要绘制骨骼起始点的 Graphics 对象。",
+              "value-en": "The Graphics object to draw the bone origin point."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getMatrix",
+          "name": "getMatrix",
+          "signature": "getMatrix(): Matrix;",
+          "summary": "获取插槽的矩阵。",
+          "summary-en": "Gets the matrix of the slot.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-copy",
+          "name": "copy",
+          "signature": "copy(): BoneSlot;",
+          "summary": "使用原始数据拷贝出一个新实例。",
+          "summary-en": "Copies the original data to create a new instance.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "返回从原始数据拷贝出的新 BoneSlot 实例。",
+              "value-en": "A new BoneSlot instance copied from the original data."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "`BoneSlot` 类代表骨骼动画中的一个插槽，可以显示不同的皮肤或附件。",
+    "summary-en": "The `BoneSlot` class represents a slot in a skeletal animation that can display different skins or attachments.",
+    "letter": "B",
+    "keywords": "name parent attachmentName srcDisplayIndex type templet currSlotData currTexture currDisplayData displayIndex showSlotData showDisplayByName replaceDisplayByName replaceDisplayByIndex showDisplayByIndex replaceSkin setParentMatrix createSkinMesh isSameMatrix draw drawBonePoint getMatrix copy"
+  }
+}

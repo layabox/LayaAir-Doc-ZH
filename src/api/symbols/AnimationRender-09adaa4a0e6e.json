@@ -1,0 +1,253 @@
+{
+  "slug": "AnimationRender",
+  "name": "Laya.AnimationRender",
+  "shortName": "AnimationRender",
+  "kind": "类",
+  "signature": "class AnimationRender",
+  "signatures": [
+    "class AnimationRender"
+  ],
+  "summary": "表示骨骼动画的动画渲染器。",
+  "summary-en": "Represents an animation renderer for spine animations.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-name",
+          "name": "name",
+          "signature": "name: string;",
+          "summary": "动画的名称。",
+          "summary-en": "Name of the animation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-changeMap",
+          "name": "changeMap",
+          "signature": "changeMap: Map<number, FrameChanges>;",
+          "summary": "动画对应帧变化队列。",
+          "summary-en": "Animation Corresponding Frame Change Queue.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isDynamic",
+          "name": "isDynamic",
+          "signature": "isDynamic: boolean;",
+          "summary": "是否为动态网格",
+          "summary-en": "Whether it is a dynamic mesh.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-frames",
+          "name": "frames",
+          "signature": "frames: number[];",
+          "summary": "帧号数组。",
+          "summary-en": "Array of frame numbers.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-frameNumber",
+          "name": "frameNumber",
+          "signature": "frameNumber: number;",
+          "summary": "动画中的总帧数。",
+          "summary-en": "Total number of frames in the animation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-skinDataArray",
+          "name": "skinDataArray",
+          "signature": "skinDataArray: SkinAniRenderData[];",
+          "summary": "皮肤动画渲染数据数组。",
+          "summary-en": "Array of skin animation render data.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-boneFrames",
+          "name": "boneFrames",
+          "signature": "boneFrames: Float32Array[][];",
+          "summary": "每帧的骨骼变换数组。",
+          "summary-en": "Array of bone transforms for each frame.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-eventsFrames",
+          "name": "eventsFrames",
+          "signature": "eventsFrames: spine.Event[][];",
+          "summary": "每帧的事件数组。",
+          "summary-en": "Array of events for each frame.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-hasEvent",
+          "name": "hasEvent",
+          "signature": "hasEvent: boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isCache",
+          "name": "isCache",
+          "signature": "isCache: boolean;",
+          "summary": "指示动画是否已缓存。",
+          "summary-en": "Indicates if the animation is cached.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-hasClip",
+          "name": "hasClip",
+          "signature": "hasClip: boolean;",
+          "summary": "指示动画是否包含剪辑附件。",
+          "summary-en": "Indicates if the animation contains clipped attachments.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-hasRenderCache",
+          "name": "hasRenderCache",
+          "signature": "hasRenderCache: boolean;",
+          "summary": "指示动画是否有渲染缓存（顶点、索引、submesh）。",
+          "summary-en": "Indicates if the animation has render cache (vertices, indices, submeshes).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getFrameIndex",
+          "name": "getFrameIndex",
+          "signature": "getFrameIndex(time: number, frameIndex: number): number;",
+          "summary": "获取给定时间的帧索引。",
+          "summary-en": "Gets the frame index for a given time.",
+          "meta": [
+            {
+              "label": "time",
+              "value": "要获取帧索引的时间。",
+              "value-en": "The time to get the frame index for."
+            },
+            {
+              "label": "frameIndex",
+              "value": "当前帧索引。",
+              "value-en": "The current frame index."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-check",
+          "name": "check",
+          "signature": "check(animation: spine.Animation, optimise: SkeletonOptimise): void;",
+          "summary": "检查并准备动画数据。",
+          "summary-en": "Checks and prepares the animation data.",
+          "meta": [
+            {
+              "label": "animation",
+              "value": "要检查的spine动画。",
+              "value-en": "The spine animation to check."
+            },
+            {
+              "label": "optimise",
+              "value": "要使用的优化器。",
+              "value-en": "The optimizer to use."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createSkinData",
+          "name": "createSkinData",
+          "signature": "createSkinData(mainVB: VBCreator, mainIB: IBCreator, tempIbCreate: IBCreator, slotAttachMap: Map<number, Map<string, AttachmentParse>>, attachMap: AttachmentParse[], type: ESpineRenderType): SkinAniRenderData;",
+          "summary": "创建皮肤动画渲染数据。",
+          "summary-en": "Creates skin animation render data.",
+          "meta": [
+            {
+              "label": "mainVB",
+              "value": "主顶点缓冲区创建器。",
+              "value-en": "The main vertex buffer creator."
+            },
+            {
+              "label": "mainIB",
+              "value": "主索引缓冲区创建器。",
+              "value-en": "The main index buffer creator."
+            },
+            {
+              "label": "tempIbCreate",
+              "value": "临时索引缓冲区创建器。",
+              "value-en": "Temp index buffer creator."
+            },
+            {
+              "label": "slotAttachMap",
+              "value": "插槽附件映射。",
+              "value-en": "Map of slot attachments."
+            },
+            {
+              "label": "attachMap",
+              "value": "附件解析数组。",
+              "value-en": "Array of attachment parses."
+            },
+            {
+              "label": "type",
+              "value": "动画渲染类型。",
+              "value-en": "Animtion Render Type."
+            },
+            {
+              "label": "返回值",
+              "value": "创建的皮肤动画渲染数据。",
+              "value-en": "The created skin animation render data."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "表示骨骼动画的动画渲染器。",
+    "summary-en": "Represents an animation renderer for spine animations.",
+    "letter": "A",
+    "keywords": "name changeMap isDynamic frames frameNumber skinDataArray boneFrames eventsFrames hasEvent isCache hasClip hasRenderCache getFrameIndex check createSkinData destroy"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "slug": "Tab",
+  "name": "Laya.Tab",
+  "shortName": "Tab",
+  "kind": "类",
+  "signature": "class Tab extends UIGroup",
+  "signatures": [
+    "class Tab extends UIGroup"
+  ],
+  "summary": "Tab 组件用来定义选项卡按钮组。\t *\r\n\n属性：selectedIndex 的默认值为-1。",
+  "summary-en": "Tab Component to define the tab button group. * Properties:selectedIndex default value is -1。",
+  "meta": [
+    {
+      "label": "事件 laya.events.Event",
+      "value": "当 Group 实例的 selectedIndex 属性发生变化时调度。",
+      "value-en": "When Group Examples selectedIndex Schedule when properties change."
+    },
+    {
+      "label": "示例",
+      "value": "import Tab = laya.ui.Tab;\rimport Handler = laya.utils.Handler;\rclass Tab_Example {\rconstructor() {\rLaya.init(640, 800);//设置游戏画布宽高。\rLaya.stage.bgColor = \"#efefef\";//设置画布的背景颜色。\rLaya.loader.load([\"resource/ui/tab.png\"], Handler.create(this, this.onLoadComplete));//加载资源。\r}\rprivate onLoadComplete(): void {\rvar tab: Tab = new Tab();//创建一个 Tab 类的实例对象 tab 。\rtab.skin = \"resource/ui/tab.png\";//设置 tab 的皮肤。\rtab.labels = \"item0,item1,item2\";//设置 tab 的标签集。\rtab.x = 100;//设置 tab 对象的属性 x 的值，用于控制 tab 对象的显示位置。\rtab.y = 100;//设置 tab 对象的属性 y 的值，用于控制 tab 对象的显示位置。\rtab.selectHandler = new Handler(this, this.onSelect);//设置 tab 的选择项发生改变时执行的处理器。\rLaya.stage.addChild(tab);//将 tab 添到显示列表。\r}\rprivate onSelect(index: number): void {\rconsole.log(\"当前选择的表情页索引: index= \", index);\r}\r}",
+      "value-en": "import Tab = laya.ui.Tab;\nimport Handler = laya.utils.Handler;\nclass Tab_Example {\nconstructor() {\nLaya.init(640, 800);// Sets the layout width of the game.\nLaya.stage.bgColor = \"#efefef\";// Sets the background colour for the canvas.\nLaya.loader.load([\"resource/ui/tab.png\"], Handler.create(this, this.onLoadComplete));// Load resources.\n}\nprivate onLoadComplete(): void {\nvar tab: Tab = new Tab();// Create Tab Type of example object tab 。\ntab.skin = \"resource/ui/tab.png\";// Settings tab Skin.\ntab.labels = \"item0,item1,item2\";// Settings tab tab set.\ntab.x = 100;// Settings tab Properties of the object x value, for control tab displays the position of the object.\ntab.y = 100;// Settings tab Properties of the object y value, for control tab displays the position of the object.\ntab.selectHandler = new Handler(this, this.onSelect);// Settings tab processor to perform when the selection is changed.\nLaya.stage.addChild(tab);// Will tab Add to the display list.\n}\nprivate onSelect(index: number): void {\nconsole.log(\" Current selected emoticon index: index= \", index);\n}\n}"
+    }
+  ],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.UIGroup",
+      "slug": "UIGroup"
+    }
+  ],
+  "implements": [],
+  "sections": [],
+  "search": {
+    "summary": "Tab 组件用来定义选项卡按钮组。 * 属性：selectedIndex 的默认值为-1。",
+    "summary-en": "Tab Component to define the tab button group. * Properties:selectedIndex default value is -1。",
+    "letter": "T",
+    "keywords": ""
+  }
+}

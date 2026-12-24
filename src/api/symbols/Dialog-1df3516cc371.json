@@ -1,0 +1,418 @@
+{
+  "slug": "Dialog",
+  "name": "Laya.Dialog",
+  "shortName": "Dialog",
+  "kind": "类",
+  "signature": "class Dialog extends View",
+  "signatures": [
+    "class Dialog extends View"
+  ],
+  "summary": "Dialog 组件是一个弹出对话框，实现对话框弹出，拖动，模式窗口功能。\r\n可以通过UIConfig设置弹出框背景透明度，模式窗口点击边缘是否关闭等\r\n通过设置zOrder属性，可以更改弹出的层次\r\n通过设置popupEffect和closeEffect可以设置弹出效果和关闭效果，如果不想有任何弹出关闭效果，可以设置前述属性为空",
+  "summary-en": "Dialog is a pop-up dialog component that supports opening, dragging, and modal windows.\n\nUse UIConfig to configure properties such as the opacity of the modal background and whether clicking outside the modal closes it. Set zOrder to change stacking order. Set popupEffect and closeEffect to customize the opening and closing effects; set these properties to null to disable the effects.",
+  "meta": [
+    {
+      "label": "示例",
+      "value": "import Dialog = laya.ui.Dialog;\rimport Handler = laya.utils.Handler;\rclass Dialog_Example {\rprivate dialog: Dialog_Instance;\rconstructor() {\rLaya.init(640, 800);//设置游戏画布宽高。\rLaya.stage.bgColor = \"#efefef\";//设置画布的背景颜色。\rLaya.loader.load(\"resource/ui/btn_close.png\", Handler.create(this, this.onLoadComplete));//加载资源。\r}\rprivate onLoadComplete(): void {\rthis.dialog = new Dialog_Instance();//创建一个 Dialog_Instance 类的实例对象 dialog。\rthis.dialog.dragArea = \"0,0,150,50\";//设置 dialog 的拖拽区域。\rthis.dialog.show();//显示 dialog。\rthis.dialog.closeHandler = new Handler(this, this.onClose);//设置 dialog 的关闭函数处理器。\r}\rprivate onClose(name: string): void {\rif (name == Dialog.CLOSE) {\rconsole.log(\"通过点击 name 为\" + name + \"的组件，关闭了dialog。\");\r}\r}\r}\rimport Button = laya.ui.Button;\rclass Dialog_Instance extends Dialog {\rDialog_Instance(): void {\rvar bg: laya.ui.Image = new laya.ui.Image(\"resource/ui/bg.png\");\rbg.sizeGrid = \"40,10,5,10\";\rbg.width = 150;\rbg.height = 250;\rthis.addChild(bg);\rvar image: laya.ui.Image = new laya.ui.Image(\"resource/ui/image.png\");\rthis.addChild(image);\rvar button: Button = new Button(\"resource/ui/btn_close.png\");\rbutton.name = Dialog.CLOSE;//设置button的name属性值。\rbutton.x = 0;\rbutton.y = 0;\rthis.addChild(button);\r}\r}",
+      "value-en": "import Dialog = laya.ui.Dialog;\nimport Handler = laya.utils.Handler;\nclass Dialog_Example {\nprivate dialog: Dialog_Instance;\nconstructor() {\nLaya.init(640, 800);// Sets the layout width of the game.\nLaya.stage.bgColor = \"#efefef\";// Sets the background colour for the canvas.\nLaya.loader.load(\"resource/ui/btn_close.png\", Handler.create(this, this.onLoadComplete));// Load resources.\n}\nprivate onLoadComplete(): void {\nthis.dialog = new Dialog_Instance();// Create Dialog_Instance Type of example object dialog。\nthis.dialog.dragArea = \"0,0,150,50\";// Settings dialog The drag zone.\nthis.dialog.show();// Display dialog。\nthis.dialog.closeHandler = new Handler(this, this.onClose);// Settings dialog.\n}\nprivate onClose(name: string): void {\nif (name == Dialog.CLOSE) {\nconsole.log(\" By clicking name Yes. \" + name + \" The components are off. dialog。\");\n}\n}\n}\nimport Button = laya.ui.Button;\nclass Dialog_Instance extends Dialog {\nDialog_Instance(): void {\nvar bg: laya.ui.Image = new laya.ui.Image(\"resource/ui/bg.png\");\nbg.sizeGrid = \"40,10,5,10\";\nbg.width = 150;\nbg.height = 250;\nthis.addChild(bg);\nvar image: laya.ui.Image = new laya.ui.Image(\"resource/ui/image.png\");\nthis.addChild(image);\nvar button: Button = new Button(\"resource/ui/btn_close.png\");\nbutton.name = Dialog.CLOSE;// Settings button It's... name attribute value.\nbutton.x = 0;\nbutton.y = 0;\nthis.addChild(button);\n}\n}"
+    }
+  ],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.View",
+      "slug": "View"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-CLOSE",
+          "name": "CLOSE",
+          "signature": "static CLOSE: string;",
+          "summary": "对话框内的某个按钮命名为close，点击此按钮则会关闭",
+          "summary-en": "dialogue box, a button is named close, and click on this button will close",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-CANCEL",
+          "name": "CANCEL",
+          "signature": "static CANCEL: string;",
+          "summary": "对话框内的某个按钮命名为cancel，点击此按钮则会关闭",
+          "summary-en": "dialogue box, click this button to close",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SURE",
+          "name": "SURE",
+          "signature": "static SURE: string;",
+          "summary": "对话框内的某个按钮命名为sure，点击此按钮则会关闭",
+          "summary-en": "dialogue box, a button is named sure, and clicking on this button closes",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-NO",
+          "name": "NO",
+          "signature": "static NO: string;",
+          "summary": "对话框内的某个按钮命名为no，点击此按钮则会关闭",
+          "summary-en": "dialogue box, a button is named no, and clicking on this button closes",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-YES",
+          "name": "YES",
+          "signature": "static YES: string;",
+          "summary": "对话框内的某个按钮命名为yes，点击此按钮则会关闭",
+          "summary-en": "dialogue box. Click this button to close",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-OK",
+          "name": "OK",
+          "signature": "static OK: string;",
+          "summary": "对话框内的某个按钮命名为ok，点击此按钮则会关闭",
+          "summary-en": "dialogue box is named as OK, and clicking on this button closes",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-manager",
+          "name": "get manager",
+          "signature": "static get manager(): DialogManager;",
+          "summary": "对话框管理容器，所有的对话框都在该容器内，并且受管理器管理，可以自定义自己的管理器，来更改窗口管理的流程。\r\n任意对话框打开和关闭，都会触发管理类的open和close事件",
+          "summary-en": "dialogue box to manage the container. All dialogue boxes are inside the container and are managed by the manager, which can customize its own manager to change the process of window management.\nOpens and closes any dialogue box, triggers management-class open and close events",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-manager",
+          "name": "set manager",
+          "signature": "static set manager(value: DialogManager);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-closeHandler",
+          "name": "closeHandler",
+          "signature": "closeHandler: Handler;",
+          "summary": "对话框被关闭时会触发的回调函数处理器。\r\n\n回调函数参数为用户点击的按钮名字name:String。",
+          "summary-en": "dialogue box is closed.\n\nThe callback function parameter is a button name that the user clicks on.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-popupEffect",
+          "name": "popupEffect",
+          "signature": "popupEffect: Handler;",
+          "summary": "弹出对话框效果，可以设置一个效果代替默认的弹出效果，如果不想有任何效果，可以赋值为null\r\n全局默认弹出效果可以通过manager.popupEffect修改",
+          "summary-en": "Popup dialogue box effect, setting an effect instead of the default popup effect, and if you do not want to have any effect, assigning it to null\nGlobal default effects can be modified through manager.popupEffect",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-closeEffect",
+          "name": "closeEffect",
+          "signature": "closeEffect: Handler;",
+          "summary": "关闭对话框效果，可以设置一个效果代替默认的关闭效果，如果不想有任何效果，可以赋值为null\r\n全局默认关闭效果可以通过manager.closeEffect修改",
+          "summary-en": "Closes the effect of the dialogue box to set an effect instead of the default closing effect and assigns the value to null if you do not want any effect\nThe global default shutdown effect can be modified through manager.closeEffect",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-group",
+          "name": "group",
+          "signature": "group: string;",
+          "summary": "组名称",
+          "summary-en": "The group name.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isModal",
+          "name": "isModal",
+          "signature": "isModal: boolean;",
+          "summary": "是否是模式窗口",
+          "summary-en": "Whether or not to be a mode window",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isShowEffect",
+          "name": "isShowEffect",
+          "signature": "isShowEffect: boolean;",
+          "summary": "是否显示弹出效果",
+          "summary-en": "Whether to show pop-up effect.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isPopupCenter",
+          "name": "isPopupCenter",
+          "signature": "isPopupCenter: boolean;",
+          "summary": "指定对话框是否居中弹。\n如果值为true，则居中弹出，否则，则根据对象坐标显示，默认为true。",
+          "summary-en": "Specifies whether the dialogue box is hit.\nIf the value is True, then it is centered. Otherwise, it is displayed by object coordinates and defaults to True.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-closeType",
+          "name": "closeType",
+          "signature": "closeType: string;",
+          "summary": "关闭类型，点击name为\"close\"，\"cancel\"，\"sure\"，\"no\"，\"yes\"，\"no\"的按钮时，会自动记录点击按钮的名称",
+          "summary-en": "Close type, click on buttons with the name \"close\", \"cancel\", \"sure\", \"no\", \"yes\", \"no\" automatically record the name of the button click",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-dragArea",
+          "name": "get dragArea",
+          "signature": "get dragArea(): string;",
+          "summary": "用来指定对话框的拖拽区域。默认值为\"0,0,0,0\"。\r\n\n格式：构成一个矩形所需的 x,y,width,heith 值，用逗号连接为字符串。\r\n例如：\"0,0,100,200\"。",
+          "summary-en": "Specifies the drag range of the dialogue box. The default value is \"0,0,0,0\".\n\nFormat: The x, y, width, heith value that is required to make a rectangle, is linked to a string with a comma.\nFor example: \"0, 0, 100, 200\".",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-dragArea",
+          "name": "set dragArea",
+          "signature": "set dragArea(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-isPopup",
+          "name": "get isPopup",
+          "signature": "get isPopup(): boolean;",
+          "summary": "弹出框的显示状态；如果弹框处于显示中，则为true，否则为false;",
+          "summary-en": "displays the popup box; if the popup box is in the display, it is true, otherwise it is false;",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-zOrder",
+          "name": "set zOrder",
+          "signature": "set zOrder(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-zOrder",
+          "name": "get zOrder",
+          "signature": "get zOrder(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-open",
+          "name": "open",
+          "signature": "open(closeOther?: boolean, param?: any): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-close",
+          "name": "close",
+          "signature": "close(type?: string): void;",
+          "summary": "关闭对话框。",
+          "summary-en": "Close the dialog.",
+          "meta": [
+            {
+              "label": "type",
+              "value": "关闭的原因，会传递给onClosed函数",
+              "value-en": "The reason for closing. It will be passed to the `onClosed` function."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(destroyChild?: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-show",
+          "name": "show",
+          "signature": "show(closeOther?: boolean, showEffect?: boolean): void;",
+          "summary": "显示对话框（以非模式窗口方式显示）。",
+          "summary-en": "Display the dialog (non-modal).",
+          "meta": [
+            {
+              "label": "closeOther",
+              "value": "是否关闭其它的对话框。若值为true则关闭其它对话框。",
+              "value-en": "Whether to close other dialogs. If the value is `true`, other dialogs will be closed."
+            },
+            {
+              "label": "showEffect",
+              "value": "是否显示弹出效果",
+              "value-en": "Whether to show pop-up effect."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-popup",
+          "name": "popup",
+          "signature": "popup(closeOther?: boolean, showEffect?: boolean): void;",
+          "summary": "显示对话框（以模式窗口方式显示）。",
+          "summary-en": "Display the dialog (modal).",
+          "meta": [
+            {
+              "label": "closeOther",
+              "value": "是否关闭其它的对话框。若值为true则关闭其它对话框。",
+              "value-en": "Whether to close other dialogs. If the value is `true`, other dialogs will be closed."
+            },
+            {
+              "label": "showEffect",
+              "value": "是否显示弹出效果",
+              "value-en": "Whether to show pop-up effect."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setLockView",
+          "name": "setLockView",
+          "signature": "static setLockView(view: UIComponent): void;",
+          "summary": "设置锁定界面，在界面未准备好前显示锁定界面，准备完毕后则移除锁定层，如果为空则什么都不显示",
+          "summary-en": "Set the lock view. Display the lock view before the interface is ready, and remove the lock layer after it is ready.\nIf it is empty, nothing will be displayed.",
+          "meta": [
+            {
+              "label": "view",
+              "value": "锁定界面内容",
+              "value-en": "The content of the lock view."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-lock",
+          "name": "lock",
+          "signature": "static lock(value: boolean): void;",
+          "summary": "锁定所有层，显示加载条信息，防止下面内容被点击",
+          "summary-en": "Lock all layers and show load information to prevent the next click.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-closeAll",
+          "name": "closeAll",
+          "signature": "static closeAll(): void;",
+          "summary": "关闭所有对话框。",
+          "summary-en": "Close all dialogs.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getDialogsByGroup",
+          "name": "getDialogsByGroup",
+          "signature": "static getDialogsByGroup(group: string): any[];",
+          "summary": "根据组获取对话框集合",
+          "summary-en": "Gather by Group Retrieval Dialogue",
+          "meta": [
+            {
+              "label": "group",
+              "value": "组名称",
+              "value-en": "The group name."
+            },
+            {
+              "label": "返回值",
+              "value": "对话框数组",
+              "value-en": "The dialog array."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-closeByGroup",
+          "name": "closeByGroup",
+          "signature": "static closeByGroup(group: string): any[];",
+          "summary": "根据组关闭所有弹出框",
+          "summary-en": "Close all popup boxes according to group",
+          "meta": [
+            {
+              "label": "group",
+              "value": "需要关闭的组名称",
+              "value-en": "The group name that needs to be closed."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Dialog 组件是一个弹出对话框，实现对话框弹出，拖动，模式窗口功能。 可以通过UIConfig设置弹出框背景透明度，模式窗口点击边缘是否关闭等 通过设置zOrder属性，可以更改弹出的层次 通过设置popupEffect和closeEffect可以设置弹出效果和关闭效果，如果不想有任何弹出关闭效果，可以设置前述属性",
+    "summary-en": "Dialog is a pop-up dialog component that supports opening, dragging, and modal windows. Use UIConfig to configure properties such as the opacity of the modal ba",
+    "letter": "D",
+    "keywords": "CLOSE CANCEL SURE NO YES OK manager closeHandler popupEffect closeEffect group isModal isShowEffect isPopupCenter closeType constructor dragArea open close destroy show popup isPopup zOrder setLockView lock closeAll getDialogsByGroup closeByGroup"
+  }
+}

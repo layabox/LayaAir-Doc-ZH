@@ -1,0 +1,306 @@
+{
+  "slug": "Utils",
+  "name": "Laya.Utils",
+  "shortName": "Utils",
+  "kind": "类",
+  "signature": "class Utils",
+  "signatures": [
+    "class Utils"
+  ],
+  "summary": "Utils 是工具类。",
+  "summary-en": "Utils is a utility class.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-toRadian",
+          "name": "toRadian",
+          "signature": "static toRadian(angle: number): number;",
+          "summary": "角度转弧度。",
+          "summary-en": "Angle to radians.",
+          "meta": [
+            {
+              "label": "angle",
+              "value": "角度值。",
+              "value-en": "The angle value."
+            },
+            {
+              "label": "返回值",
+              "value": "返回弧度值。",
+              "value-en": "The radian value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-toAngle",
+          "name": "toAngle",
+          "signature": "static toAngle(radian: number): number;",
+          "summary": "弧度转换为角度。",
+          "summary-en": "radians to angle.",
+          "meta": [
+            {
+              "label": "radian",
+              "value": "弧度值。",
+              "value-en": "The radian value."
+            },
+            {
+              "label": "返回值",
+              "value": "返回角度值。",
+              "value-en": "The angle value in degrees."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-toHexColor",
+          "name": "toHexColor",
+          "signature": "static toHexColor(color: number): string;",
+          "summary": "将传入的 uint 类型颜色值转换为字符串型颜色值。",
+          "summary-en": "Converts the uint type color value into the string type color value.",
+          "meta": [
+            {
+              "label": "color",
+              "value": "颜色值。",
+              "value-en": "The color value."
+            },
+            {
+              "label": "返回值",
+              "value": "字符串型颜色值。",
+              "value-en": "A string representation of the color value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getGID",
+          "name": "getGID",
+          "signature": "static getGID(): number;",
+          "summary": "获取一个全局唯一ID。",
+          "summary-en": "Gets a globally unique ID.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getGlobalPosAndScale",
+          "name": "getGlobalPosAndScale",
+          "signature": "static getGlobalPosAndScale(sprite: Sprite): Rectangle;",
+          "summary": "计算传入的显示对象 Sprite 的全局坐标系的坐标和缩放值，返回 Rectangle 对象存放计算出的坐标X值、Y值、ScaleX值、ScaleY值。",
+          "summary-en": "Calculates the display object to enter Sprite the coordinates and zoom values of the global coordinate system, returns Rectangle Object stores the calculated coordinates X, Y, ScaleX, ScaleY.",
+          "meta": [
+            {
+              "label": "sprite",
+              "value": "Sprite 对象。",
+              "value-en": "The Sprite object to calculate."
+            },
+            {
+              "label": "返回值",
+              "value": "矩形对象 Rectangle",
+              "value-en": "Rectangle Object"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-bind",
+          "name": "bind",
+          "signature": "static bind(fun: Function, scope: any): Function;",
+          "summary": "给传入的函数绑定作用域，返回绑定后的函数。",
+          "summary-en": "Attachs the field to the function that is transferred, returns the function that is tied back.",
+          "meta": [
+            {
+              "label": "fun",
+              "value": "函数对象。",
+              "value-en": "function object."
+            },
+            {
+              "label": "scope",
+              "value": "函数作用域。",
+              "value-en": "function field."
+            },
+            {
+              "label": "返回值",
+              "value": "绑定后的函数。",
+              "value-en": "Bind function."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-measureText",
+          "name": "measureText",
+          "signature": "static measureText(txt: string, font: string): any;",
+          "summary": "测量文本在指定样式下的宽度、高度信息。",
+          "summary-en": "Measurs the width and height of the text under the specified style.",
+          "meta": [
+            {
+              "label": "txt",
+              "value": "文本内容。",
+              "value-en": "Text content."
+            },
+            {
+              "label": "font",
+              "value": "文本字体样式。",
+              "value-en": "text font style."
+            },
+            {
+              "label": "返回值",
+              "value": "文本的宽高信息对象。如：",
+              "value-en": "text. For example:"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-parseInt",
+          "name": "parseInt",
+          "signature": "static parseInt(str: string, radix?: number): number;",
+          "summary": "解析一个字符串，并返回一个整数。和JS原生的parseInt不同：如果str为空或者非数字，原生返回NaN，这里返回0。",
+          "summary-en": "parsing a string and returning an integer number. Unlike JS-born parseInt: if str is empty or non-number, the original returns nn, here returns 0.",
+          "meta": [
+            {
+              "label": "str",
+              "value": "要被解析的字符串。",
+              "value-en": "The string to be parsed."
+            },
+            {
+              "label": "radix",
+              "value": "表示要解析的数字的基数。默认值为0，表示10进制，其他值介于 2 ~ 36 之间。如果它以 “0x” 或 “0X” 开头，将以 16 为基数。如果该参数不在上述范围内，则此方法返回 0。",
+              "value-en": "The radix for parsing the number (between 2 and 36). Defaults to 0, which means decimal. The other values range from 2 to 36. If it starts with \"0xX\" or \"0X\", it will be based on 16. If the parameter is not within the above range, this method returns 0."
+            },
+            {
+              "label": "返回值",
+              "value": "返回解析后的数字。",
+              "value-en": "The parsed number."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getFileExtension",
+          "name": "getFileExtension",
+          "signature": "static getFileExtension(path: string): string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getTransformRelativeToWindow",
+          "name": "getTransformRelativeToWindow",
+          "signature": "static getTransformRelativeToWindow(coordinateSpace: Sprite, x: number, y: number): any;",
+          "summary": "获取指定区域内相对于窗口左上角的transform。",
+          "summary-en": "Retrieves the transform of a specified area relative to the top-left corner of the window.",
+          "meta": [
+            {
+              "label": "coordinateSpace",
+              "value": "坐标空间，不能是Stage引用",
+              "value-en": "Coordinate space, not stage."
+            },
+            {
+              "label": "x",
+              "value": "相对于coordinateSpace的x坐标",
+              "value-en": "x coordinates relative to coordinatespace"
+            },
+            {
+              "label": "y",
+              "value": "相对于coordinateSpace的y坐标",
+              "value-en": "Coordinates relative to coordinatespace"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-fitDOMElementInArea",
+          "name": "fitDOMElementInArea",
+          "signature": "static fitDOMElementInArea(dom: any, coordinateSpace: Sprite, x: number, y: number, width: number, height: number): void;",
+          "summary": "使DOM元素使用舞台内的某块区域内。",
+          "summary-en": "To use DOM elements in a certain area of the stage.",
+          "meta": [
+            {
+              "label": "dom",
+              "value": "DOM元素引用",
+              "value-en": "The reference to the DOM element."
+            },
+            {
+              "label": "coordinateSpace",
+              "value": "坐标空间，不能是Stage引用",
+              "value-en": "Coordinate space, not stage."
+            },
+            {
+              "label": "x",
+              "value": "相对于coordinateSpace的x坐标",
+              "value-en": "x coordinates relative to coordinatespace"
+            },
+            {
+              "label": "y",
+              "value": "相对于coordinateSpace的y坐标",
+              "value-en": "Coordinates relative to coordinatespace"
+            },
+            {
+              "label": "width",
+              "value": "宽度",
+              "value-en": "Width"
+            },
+            {
+              "label": "height",
+              "value": "高度",
+              "value-en": "Height"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-parseXMLFromString",
+          "name": "parseXMLFromString",
+          "signature": "static parseXMLFromString: Function;",
+          "summary": "将字符串解析成 XML 对象。",
+          "summary-en": "Parsing string into an XML object.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "需要解析的字符串。",
+              "value-en": "Strings to be parsed."
+            },
+            {
+              "label": "返回值",
+              "value": "js原生的XML对象。",
+              "value-en": "js original XML object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Utils 是工具类。",
+    "summary-en": "Utils is a utility class.",
+    "letter": "U",
+    "keywords": "toRadian toAngle toHexColor getGID parseXMLFromString getGlobalPosAndScale bind measureText parseInt getFileExtension getTransformRelativeToWindow fitDOMElementInArea"
+  }
+}

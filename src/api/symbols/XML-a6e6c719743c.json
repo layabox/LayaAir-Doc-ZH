@@ -1,0 +1,260 @@
+{
+  "slug": "XML",
+  "name": "Laya.XML",
+  "shortName": "XML",
+  "kind": "类",
+  "signature": "class XML",
+  "signatures": [
+    "class XML"
+  ],
+  "summary": "`XML` 类表示一个 XML 节点，具有操作和解析 XML 数据的方法。",
+  "summary-en": "The `XML` class represents an XML node with methods to manipulate and parse XML data.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-name",
+          "name": "name",
+          "signature": "name: string;",
+          "summary": "XML 节点的名称。",
+          "summary-en": "The name of the XML node.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-text",
+          "name": "text",
+          "signature": "text: string;",
+          "summary": "XML 节点的文本内容。",
+          "summary-en": "The text content of the XML node.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-attributes",
+          "name": "get attributes",
+          "signature": "get attributes(): Record<string, string>;",
+          "summary": "XML 节点的属性。",
+          "summary-en": "The attributes of the XML node.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getAttrString",
+          "name": "getAttrString",
+          "signature": "getAttrString(attrName: string, defValue?: string): string;",
+          "summary": "根据属性名称获取对应的字符串。如果未找到属性，则返回默认值。",
+          "summary-en": "Retrieves the value of an attribute as a string. If the attribute is not found, the default value is returned.",
+          "meta": [
+            {
+              "label": "attrName",
+              "value": "要检索的属性名称。",
+              "value-en": "The name of the attribute to retrieve."
+            },
+            {
+              "label": "defValue",
+              "value": "如果未找到属性，则返回的默认值。",
+              "value-en": "The default value to return if the attribute is not found."
+            },
+            {
+              "label": "返回值",
+              "value": "属性的字符串，如果属性不存在，则为默认值。",
+              "value-en": "The attribute value as a string, or the default value if the attribute is not present."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getAttrInt",
+          "name": "getAttrInt",
+          "signature": "getAttrInt(attrName: string, defValue?: number): number;",
+          "summary": "根据属性名称从 XML 节点的属性中检索属性值，将其转换为整数，如果未找到属性，则返回默认值。",
+          "summary-en": "Retrieve the attribute value from the XML node's attributes based on the attribute name, convert it to an integer, and return the default value if the attribute is not found.",
+          "meta": [
+            {
+              "label": "attrName",
+              "value": "要检索的属性名称。",
+              "value-en": "The name of the attribute to retrieve."
+            },
+            {
+              "label": "defValue",
+              "value": "如果属性未找到或无法转换为整数，则返回的默认整数值。",
+              "value-en": "The default value to return if the attribute is not found or not a number."
+            },
+            {
+              "label": "返回值",
+              "value": "XML 节点属性的整数值，如果属性值不存在，则为默认值。",
+              "value-en": "The integer value of an XML node attribute, or the default value if the attribute value does not exist."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getAttrFloat",
+          "name": "getAttrFloat",
+          "signature": "getAttrFloat(attrName: string, defValue?: number): number;",
+          "summary": "根据属性名称从 XML 节点的属性中检索属性值，将其转换为浮点数，如果未找到属性，则返回默认值。",
+          "summary-en": "Retrieve the attribute value from the XML node's attributes based on the attribute name, convert it to a floating-point number, and return the default value if the attribute is not found.",
+          "meta": [
+            {
+              "label": "attrName",
+              "value": "要检索的属性名称。",
+              "value-en": "The name of the attribute to retrieve."
+            },
+            {
+              "label": "defValue",
+              "value": "如果属性未找到，则返回的默认浮点数。",
+              "value-en": "The default value to return if the attribute is not found."
+            },
+            {
+              "label": "返回值",
+              "value": "XML 节点属性的浮点数值，如果属性值不存在，则为默认值。",
+              "value-en": "The floating-point value of an XML node attribute, which is the default value if the attribute value does not exist."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getAttrBool",
+          "name": "getAttrBool",
+          "signature": "getAttrBool(attrName: string, defValue?: boolean): boolean;",
+          "summary": "根据属性名称从 XML 节点的属性中检索属性值，将其转换为布尔值，如果未找到属性，则返回默认值。",
+          "summary-en": "Retrieve the attribute value from the XML node's attributes based on the attribute name, convert it to a floating-point number, and return the default value if the attribute is not found.",
+          "meta": [
+            {
+              "label": "attrName",
+              "value": "要检索的属性名称。",
+              "value-en": "The name of the attribute to retrieve."
+            },
+            {
+              "label": "defValue",
+              "value": "如果属性未找到，则返回的默认布尔值。",
+              "value-en": "The default value to return if the attribute is not found or not a number."
+            },
+            {
+              "label": "返回值",
+              "value": "XML 节点属性的布尔值，如果属性值不存在，则为默认值。",
+              "value-en": "The floating-point value of an XML node attribute, which is the default value if the attribute value does not exist."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setAttribute",
+          "name": "setAttribute",
+          "signature": "setAttribute(attrName: string, attrValue: string): void;",
+          "summary": "设置 XML 节点的属性为指定的值。",
+          "summary-en": "Sets an attribute on the XML node to the specified value.",
+          "meta": [
+            {
+              "label": "attrName",
+              "value": "要设置的属性名称。",
+              "value-en": "The name of the attribute to set."
+            },
+            {
+              "label": "attrValue",
+              "value": "要设置的属性值。",
+              "value-en": "The value of the attribute to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getNode",
+          "name": "getNode",
+          "signature": "getNode(selector: string): XML;",
+          "summary": "检索具有指定名称的第一个子节点。",
+          "summary-en": "Retrieves the first child node with the specified name.",
+          "meta": [
+            {
+              "label": "selector",
+              "value": "要查找的子节点名称。",
+              "value-en": "The name of the child node to find."
+            },
+            {
+              "label": "返回值",
+              "value": "如果找到具有指定名称的第一个子节点，则返回该节点；如果没有找到，则返回 null。",
+              "value-en": "The first child node with the specified name, or null if not found."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-elements",
+          "name": "elements",
+          "signature": "elements(selector?: string): Array<XML>;",
+          "summary": "获取XML节点的子元素。",
+          "summary-en": "Get child elements of the XML node.",
+          "meta": [
+            {
+              "label": "selector",
+              "value": "可选。用于按名称筛选子元素的字符串。",
+              "value-en": "Optional. A string to filter child elements by name."
+            },
+            {
+              "label": "返回值",
+              "value": "表示子元素的XML对象数组。",
+              "value-en": "An array of XML objects representing the child elements."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-parse",
+          "name": "parse",
+          "signature": "parse(aSource: string): void;",
+          "summary": "解析给定的 XML 源字符串，并根据 XML 结构填充节点及其子节点。",
+          "summary-en": "Parses the given XML source string and populates the node and its children according to the XML structure.",
+          "meta": [
+            {
+              "label": "aSource",
+              "value": "要解析的 XML 源字符串。",
+              "value-en": "The XML source string to parse."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-reset",
+          "name": "reset",
+          "signature": "reset(): void;",
+          "summary": "重置 XML 节点的属性和子节点。",
+          "summary-en": "Resets the attributes and child nodes of the XML node.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "`XML` 类表示一个 XML 节点，具有操作和解析 XML 数据的方法。",
+    "summary-en": "The `XML` class represents an XML node with methods to manipulate and parse XML data.",
+    "letter": "X",
+    "keywords": "name text attributes getAttrString getAttrInt getAttrFloat getAttrBool setAttribute getNode elements parse reset"
+  }
+}

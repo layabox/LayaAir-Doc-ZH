@@ -1,0 +1,134 @@
+{
+  "slug": "Picker",
+  "name": "Laya.Picker",
+  "shortName": "Picker",
+  "kind": "类",
+  "signature": "class Picker",
+  "signatures": [
+    "class Picker"
+  ],
+  "summary": "Picker 类用于创建拾取。",
+  "summary-en": "Picker class used to create picking.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-calculateCursorRay",
+          "name": "calculateCursorRay",
+          "signature": "static calculateCursorRay(point: Vector2, viewPort: Viewport, projectionMatrix: Matrix4x4, viewMatrix: Matrix4x4, world: Matrix4x4, out: Ray): void;",
+          "summary": "根据鼠标位置计算射线。",
+          "summary-en": "Calculates a ray originating from the mouse position.",
+          "meta": [
+            {
+              "label": "point",
+              "value": "屏幕空间中的鼠标位置。",
+              "value-en": "The mouse position in screen space."
+            },
+            {
+              "label": "viewPort",
+              "value": "视口尺寸。",
+              "value-en": "The viewport dimensions."
+            },
+            {
+              "label": "projectionMatrix",
+              "value": "投影（透视）矩阵。",
+              "value-en": "The projection (perspective) matrix."
+            },
+            {
+              "label": "viewMatrix",
+              "value": "视图矩阵。",
+              "value-en": "The view matrix."
+            },
+            {
+              "label": "world",
+              "value": "世界偏移矩阵。",
+              "value-en": "The world offset matrix."
+            },
+            {
+              "label": "out",
+              "value": "输出射线。",
+              "value-en": "The output ray."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-rayIntersectsTriangle",
+          "name": "rayIntersectsTriangle",
+          "signature": "static rayIntersectsTriangle(ray: Ray, vertex1: Vector3, vertex2: Vector3, vertex3: Vector3): number;",
+          "summary": "计算射线与三角形的交点并返回交点距离。",
+          "summary-en": "Calculates the intersection of a ray with a triangle and returns the intersection distance.",
+          "meta": [
+            {
+              "label": "ray",
+              "value": "射线。",
+              "value-en": "The ray."
+            },
+            {
+              "label": "vertex1",
+              "value": "三角形的第一个顶点。",
+              "value-en": "The first vertex of the triangle."
+            },
+            {
+              "label": "vertex2",
+              "value": "三角形的第二个顶点。",
+              "value-en": "The second vertex of the triangle."
+            },
+            {
+              "label": "vertex3",
+              "value": "三角形的第三个顶点。",
+              "value-en": "The third vertex of the triangle."
+            },
+            {
+              "label": "返回值",
+              "value": "射线到三角形的距离，如果没有交点则返回 `Number.NaN`。",
+              "value-en": "The distance from the ray to the triangle, or `Number.NaN` if there is no intersection."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-rayPlaneIntersection",
+          "name": "rayPlaneIntersection",
+          "signature": "static rayPlaneIntersection(ray: Ray, plane: Plane): Vector3;",
+          "summary": "检测射线和平面的交点。",
+          "summary-en": "Detects the intersection point between a ray and a plane.",
+          "meta": [
+            {
+              "label": "ray",
+              "value": "射线。",
+              "value-en": "The ray."
+            },
+            {
+              "label": "plane",
+              "value": "平面。",
+              "value-en": "The plane."
+            },
+            {
+              "label": "返回值",
+              "value": "交点，如果没有交点则返回 `null`。",
+              "value-en": "The intersection point, or `null` if there is no intersection."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Picker 类用于创建拾取。",
+    "summary-en": "Picker class used to create picking.",
+    "letter": "P",
+    "keywords": "calculateCursorRay rayIntersectsTriangle rayPlaneIntersection"
+  }
+}

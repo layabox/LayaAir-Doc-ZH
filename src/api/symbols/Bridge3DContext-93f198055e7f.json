@@ -1,0 +1,432 @@
+{
+  "slug": "Bridge3DContext",
+  "name": "Laya.Bridge3DContext",
+  "shortName": "Bridge3DContext",
+  "kind": "类",
+  "signature": "class Bridge3DContext",
+  "signatures": [
+    "class Bridge3DContext"
+  ],
+  "summary": "Bridge3DContext封装了Bridge3D渲染所需的3D上下文配置",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-setSceneModuleData",
+          "name": "setSceneModuleData",
+          "signature": "setSceneModuleData(data: ISceneNodeData): void;",
+          "summary": "设置场景模块数据",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setCameraModuleData",
+          "name": "setCameraModuleData",
+          "signature": "setCameraModuleData(data: ICameraNodeData): void;",
+          "summary": "设置相机模块数据",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setSceneData",
+          "name": "setSceneData",
+          "signature": "setSceneData(data: ShaderData): void;",
+          "summary": "设置场景shader数据",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setCameraData",
+          "name": "setCameraData",
+          "signature": "setCameraData(data: ShaderData): void;",
+          "summary": "设置相机shader数据",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setGlobalShaderData",
+          "name": "setGlobalShaderData",
+          "signature": "setGlobalShaderData(data: ShaderData): void;",
+          "summary": "设置全局shader数据",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setBridgeProjectionData",
+          "name": "setBridgeProjectionData",
+          "signature": "setBridgeProjectionData(sceneOffsetMatrix: Matrix4x4, bridgePlaneWidth: number, bridgePlaneHeight: number): void;",
+          "summary": "Set projection-space data required by Bridge3D render passes.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setRenderTarget2D",
+          "name": "setRenderTarget2D",
+          "signature": "setRenderTarget2D(rt: InternalRenderTarget): void;",
+          "summary": "设置2D渲染目标",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getRenderTarget2D",
+          "name": "getRenderTarget2D",
+          "signature": "getRenderTarget2D(): InternalRenderTarget;",
+          "summary": "获取2D渲染目标",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setInvertMatrix",
+          "name": "setInvertMatrix",
+          "signature": "setInvertMatrix(a: number, b: number, c: number, d: number, tx: number, ty: number): void;",
+          "summary": "设置2D逆矩阵分量\n逆矩阵格式: [a c tx; b d ty]",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-computeCorrectionMatrix",
+          "name": "computeCorrectionMatrix",
+          "signature": "computeCorrectionMatrix(vpW: number, vpH: number, rtW: number, rtH: number, out: Matrix4x4): void;",
+          "summary": "计算校正矩阵 M_corr\n将 Stage NDC 变换到 RT NDC，考虑2D逆矩阵\n\n变换链:\n  Stage NDC → Stage 像素 → (逆矩阵 M⁻¹) → RT 像素 → RT NDC",
+          "meta": [
+            {
+              "label": "vpW",
+              "value": "Stage viewport宽度"
+            },
+            {
+              "label": "vpH",
+              "value": "Stage viewport高度"
+            },
+            {
+              "label": "rtW",
+              "value": "RT宽度"
+            },
+            {
+              "label": "rtH",
+              "value": "RT高度"
+            },
+            {
+              "label": "out",
+              "value": "输出校正矩阵"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateFromCamera",
+          "name": "updateFromCamera",
+          "signature": "updateFromCamera(camera: Camera): void;",
+          "summary": "从相机模块数据更新viewport和scissor",
+          "meta": [
+            {
+              "label": "camera",
+              "value": "相机模块数据"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-applyToContext",
+          "name": "applyToContext",
+          "signature": "applyToContext(context3d: IRenderContext3D): void;",
+          "summary": "应用上下文参数到3D渲染上下文",
+          "meta": [
+            {
+              "label": "context3d",
+              "value": "3D渲染上下文"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setBridge3DLightData",
+          "name": "setBridge3DLightData",
+          "signature": "setBridge3DLightData(lightTexture: any, lightPixels: Float32Array): void;",
+          "summary": "设置Bridge3D独立的灯光数据",
+          "meta": [
+            {
+              "label": "lightTexture",
+              "value": "灯光贴图"
+            },
+            {
+              "label": "lightPixels",
+              "value": "灯光像素数据"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-set-invertY2D",
+          "name": "set invertY2D",
+          "signature": "set invertY2D(value: boolean);",
+          "summary": "设置2D invertY状态",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-invertY2D",
+          "name": "get invertY2D",
+          "signature": "get invertY2D(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-needsProjectionCorrection",
+          "name": "get needsProjectionCorrection",
+          "signature": "get needsProjectionCorrection(): boolean;",
+          "summary": "判断是否需要投影校正（逆矩阵不是单位矩阵）",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-clearDepthBeforeRender",
+          "name": "get clearDepthBeforeRender",
+          "signature": "get clearDepthBeforeRender(): boolean;",
+          "summary": "是否在渲染前清空深度缓冲",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-clearDepthBeforeRender",
+          "name": "set clearDepthBeforeRender",
+          "signature": "set clearDepthBeforeRender(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-pipelineMode",
+          "name": "get pipelineMode",
+          "signature": "get pipelineMode(): PipelineMode;",
+          "summary": "渲染管线模式",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-pipelineMode",
+          "name": "set pipelineMode",
+          "signature": "set pipelineMode(value: PipelineMode);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-invertY",
+          "name": "get invertY",
+          "signature": "get invertY(): boolean;",
+          "summary": "是否翻转Y轴",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-invertY",
+          "name": "set invertY",
+          "signature": "set invertY(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-clearDepth",
+          "name": "get clearDepth",
+          "signature": "get clearDepth(): number;",
+          "summary": "清除深度值",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-clearDepth",
+          "name": "set clearDepth",
+          "signature": "set clearDepth(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-clearStencil",
+          "name": "get clearStencil",
+          "signature": "get clearStencil(): number;",
+          "summary": "清除模板值",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-clearStencil",
+          "name": "set clearStencil",
+          "signature": "set clearStencil(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-viewport",
+          "name": "get viewport",
+          "signature": "get viewport(): Viewport;",
+          "summary": "获取viewport（只读）",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-scissor",
+          "name": "get scissor",
+          "signature": "get scissor(): Vector4;",
+          "summary": "获取scissor（只读）",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sceneModuleData",
+          "name": "get sceneModuleData",
+          "signature": "get sceneModuleData(): ISceneNodeData;",
+          "summary": "获取场景模块数据（只读）",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-cameraModuleData",
+          "name": "get cameraModuleData",
+          "signature": "get cameraModuleData(): ICameraNodeData;",
+          "summary": "获取相机模块数据（只读）",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sceneData",
+          "name": "get sceneData",
+          "signature": "get sceneData(): ShaderData;",
+          "summary": "获取场景shader数据（只读）",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-cameraData",
+          "name": "get cameraData",
+          "signature": "get cameraData(): ShaderData;",
+          "summary": "获取相机shader数据（只读）",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-globalShaderData",
+          "name": "get globalShaderData",
+          "signature": "get globalShaderData(): ShaderData;",
+          "summary": "获取全局shader数据（只读）",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sceneOffsetMatrix",
+          "name": "get sceneOffsetMatrix",
+          "signature": "get sceneOffsetMatrix(): Matrix4x4;",
+          "summary": "Scene-to-stage matrix used by WebBridge3DRenderProcess.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-bridgePlaneWidth",
+          "name": "get bridgePlaneWidth",
+          "signature": "get bridgePlaneWidth(): number;",
+          "summary": "Logical Bridge3D render plane width.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-bridgePlaneHeight",
+          "name": "get bridgePlaneHeight",
+          "signature": "get bridgePlaneHeight(): number;",
+          "summary": "Logical Bridge3D render plane height.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-bridge3DLightTexture",
+          "name": "get bridge3DLightTexture",
+          "signature": "get bridge3DLightTexture(): any;",
+          "summary": "获取Bridge3D的灯光贴图",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-bridge3DLightPixels",
+          "name": "get bridge3DLightPixels",
+          "signature": "get bridge3DLightPixels(): Float32Array;",
+          "summary": "获取Bridge3D的灯光像素数据",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Bridge3DContext封装了Bridge3D渲染所需的3D上下文配置",
+    "letter": "B",
+    "keywords": "constructor setSceneModuleData setCameraModuleData setSceneData setCameraData setGlobalShaderData setBridgeProjectionData setRenderTarget2D getRenderTarget2D setInvertMatrix invertY2D needsProjectionCorrection computeCorrectionMatrix updateFromCamera applyToContext clearDepthBeforeRender pipelineMode invertY clearDepth clearStencil viewport scissor sceneModuleData cameraModuleData sceneData cameraData globalShaderData sceneOffsetMatrix bridgePlaneWidth bridgePlaneHeight setBridge3DLightData bridge3DLightTexture bridge3DLightPixels"
+  }
+}

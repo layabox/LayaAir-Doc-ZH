@@ -1,0 +1,345 @@
+{
+  "slug": "ID6Joint",
+  "name": "Laya.ID6Joint",
+  "shortName": "ID6Joint",
+  "kind": "接口",
+  "signature": "interface ID6Joint extends IJoint",
+  "signatures": [
+    "interface ID6Joint extends IJoint"
+  ],
+  "summary": "物理系统中6自由度关节的接口。",
+  "summary-en": "Interface for a 6-degree-of-freedom joint in the physics system.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.IJoint",
+      "slug": "IJoint"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-setAxis",
+          "name": "setAxis",
+          "signature": "setAxis(axis: Vector3, secendary: Vector3): void;",
+          "summary": "设置关节的主轴和次轴。",
+          "summary-en": "Set the primary and secondary axes for the joint.",
+          "meta": [
+            {
+              "label": "axis",
+              "value": "主轴。",
+              "value-en": "The primary axis."
+            },
+            {
+              "label": "secendary",
+              "value": "次轴。",
+              "value-en": "The secondary axis."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setMotion",
+          "name": "setMotion",
+          "signature": "setMotion(axis: D6Axis, motionType: D6MotionType): void;",
+          "summary": "设置指定轴的运动类型。",
+          "summary-en": "Set the motion type around the specified axis.",
+          "meta": [
+            {
+              "label": "axis",
+              "value": "轴。",
+              "value-en": "The axis to set."
+            },
+            {
+              "label": "motionType",
+              "value": "运动类型。",
+              "value-en": "The type of motion to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setDistanceLimit",
+          "name": "setDistanceLimit",
+          "signature": "setDistanceLimit(limit: number, bounciness: number, bounceThreshold: number, spring: number, damp: number): void;",
+          "summary": "设置关节的距离限制参数。",
+          "summary-en": "Set Distance limit Params",
+          "meta": [
+            {
+              "label": "limit",
+              "value": "距离限制。",
+              "value-en": "The distance limit."
+            },
+            {
+              "label": "bounciness",
+              "value": "限制的弹性。",
+              "value-en": "The bounciness of the limit."
+            },
+            {
+              "label": "bounceThreshold",
+              "value": "弹跳阈值。",
+              "value-en": "The bounce threshold."
+            },
+            {
+              "label": "spring",
+              "value": "弹簧系数。",
+              "value-en": "The spring coefficient."
+            },
+            {
+              "label": "damp",
+              "value": "阻尼系数。",
+              "value-en": "The damping coefficient."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setLinearLimit",
+          "name": "setLinearLimit",
+          "signature": "setLinearLimit(linearAxis: D6MotionType, upper: number, lower: number, bounciness: number, bounceThreshold: number, spring: number, damping: number): void;",
+          "summary": "设置x,y,z轴的线性限制。",
+          "summary-en": "x,y,z linear Limit.",
+          "meta": [
+            {
+              "label": "linearAxis",
+              "value": "轴。",
+              "value-en": "The axis to set the limit for."
+            },
+            {
+              "label": "upper",
+              "value": "上限。",
+              "value-en": "The upper limit."
+            },
+            {
+              "label": "lower",
+              "value": "下限。",
+              "value-en": "The lower limit."
+            },
+            {
+              "label": "bounciness",
+              "value": "弹性。",
+              "value-en": "The bounciness of the limit."
+            },
+            {
+              "label": "bounceThreshold",
+              "value": "弹跳阈值。",
+              "value-en": "The bounce threshold."
+            },
+            {
+              "label": "spring",
+              "value": "弹簧系数。",
+              "value-en": "The spring coefficient."
+            },
+            {
+              "label": "damping",
+              "value": "阻尼系数。",
+              "value-en": "The damping coefficient."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setTwistLimit",
+          "name": "setTwistLimit",
+          "signature": "setTwistLimit(upper: number, lower: number, bounciness: number, bounceThreshold: number, spring: number, damping: number): void;",
+          "summary": "扭转限制控制绕扭转轴的运动范围。",
+          "summary-en": "The twist limit controls the range of motion around the twist axis.",
+          "meta": [
+            {
+              "label": "upper",
+              "value": "扭转轴的上限。",
+              "value-en": "The upper limit of the twist."
+            },
+            {
+              "label": "lower",
+              "value": "扭转轴的下限。",
+              "value-en": "The lower limit of the twist."
+            },
+            {
+              "label": "bounciness",
+              "value": "弹性。",
+              "value-en": "The bounciness of the limit."
+            },
+            {
+              "label": "bounceThreshold",
+              "value": "弹跳阈值。",
+              "value-en": "The bounce threshold."
+            },
+            {
+              "label": "spring",
+              "value": "弹簧系数。",
+              "value-en": "The spring coefficient."
+            },
+            {
+              "label": "damping",
+              "value": "阻尼系数。",
+              "value-en": "The damping coefficient."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setSwingLimit",
+          "name": "setSwingLimit",
+          "signature": "setSwingLimit(yAngle: number, zAngle: number, bounciness: number, bounceThreshold: number, spring: number, damping: number): void;",
+          "summary": "设置关节的锥形摆动限制。",
+          "summary-en": "Set the cone-like swing limit for the joint.",
+          "meta": [
+            {
+              "label": "yAngle",
+              "value": "Y轴的角度限制。",
+              "value-en": "The angle limit around the Y axis."
+            },
+            {
+              "label": "zAngle",
+              "value": "Z轴的角度限制。",
+              "value-en": "The angle limit around the Z axis."
+            },
+            {
+              "label": "bounciness",
+              "value": "弹性。",
+              "value-en": "The bounciness of the limit."
+            },
+            {
+              "label": "bounceThreshold",
+              "value": "弹跳阈值。",
+              "value-en": "The bounce threshold."
+            },
+            {
+              "label": "spring",
+              "value": "弹簧系数。",
+              "value-en": "The spring coefficient."
+            },
+            {
+              "label": "damping",
+              "value": "阻尼系数。",
+              "value-en": "The damping coefficient."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setDrive",
+          "name": "setDrive",
+          "signature": "setDrive(index: D6Drive, stiffness: number, damping: number, forceLimit: number): void;",
+          "summary": "设置特定驱动类型的驱动参数。",
+          "summary-en": "Set the drive parameters for a specific drive type.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "驱动类型。",
+              "value-en": "The drive type to set."
+            },
+            {
+              "label": "stiffness",
+              "value": "刚度。",
+              "value-en": "The stiffness of the drive."
+            },
+            {
+              "label": "damping",
+              "value": "阻尼。",
+              "value-en": "The damping of the drive."
+            },
+            {
+              "label": "forceLimit",
+              "value": "力限。",
+              "value-en": "The force limit of the drive."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setDriveTransform",
+          "name": "setDriveTransform",
+          "signature": "setDriveTransform(position: Vector3, rotate: Quaternion): void;",
+          "summary": "设置关节的驱动变换。",
+          "summary-en": "Set the drive transform for the joint.",
+          "meta": [
+            {
+              "label": "position",
+              "value": "目标位置。",
+              "value-en": "The target position."
+            },
+            {
+              "label": "rotate",
+              "value": "目标旋转。",
+              "value-en": "The target rotation."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setDriveVelocity",
+          "name": "setDriveVelocity",
+          "signature": "setDriveVelocity(position: Vector3, angular: Vector3): void;",
+          "summary": "设置关节的驱动速度。",
+          "summary-en": "Set the drive velocity for the joint.",
+          "meta": [
+            {
+              "label": "position",
+              "value": "线速度。",
+              "value-en": "The linear velocity."
+            },
+            {
+              "label": "angular",
+              "value": "角速度。",
+              "value-en": "The angular velocity."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getTwistAngle",
+          "name": "getTwistAngle",
+          "signature": "getTwistAngle(): number;",
+          "summary": "获取关节的扭转角度，范围为(-2*Pi, 2*Pi]。",
+          "summary-en": "Get the twist angle of the joint, in the range (-2*Pi, 2*Pi].",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getSwingYAngle",
+          "name": "getSwingYAngle",
+          "signature": "getSwingYAngle(): number;",
+          "summary": "获取关节相对于Y轴的摆动角度。",
+          "summary-en": "Get the swing angle of the joint from the Y axis.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getSwingZAngle",
+          "name": "getSwingZAngle",
+          "signature": "getSwingZAngle(): number;",
+          "summary": "获取关节相对于Z轴的摆动角度。",
+          "summary-en": "Get the swing angle of the joint from the Z axis.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "物理系统中6自由度关节的接口。",
+    "summary-en": "Interface for a 6-degree-of-freedom joint in the physics system.",
+    "letter": "I",
+    "keywords": "setAxis setMotion setDistanceLimit setLinearLimit setTwistLimit setSwingLimit setDrive setDriveTransform setDriveVelocity getTwistAngle getSwingYAngle getSwingZAngle"
+  }
+}

@@ -1,0 +1,455 @@
+{
+  "slug": "SpineSkeleton",
+  "name": "Laya.SpineSkeleton",
+  "shortName": "SpineSkeleton",
+  "kind": "类",
+  "signature": "class SpineSkeleton extends Sprite",
+  "signatures": [
+    "class SpineSkeleton extends Sprite"
+  ],
+  "summary": "",
+  "meta": [
+    {
+      "label": "事件 Event.PLAYED",
+      "value": "动画开始播放调度"
+    },
+    {
+      "label": "事件 Event.STOPPED",
+      "value": "动画停止播放调度"
+    },
+    {
+      "label": "事件 Event.PAUSED",
+      "value": "动画暂停播放调度"
+    },
+    {
+      "label": "事件 Event.LABEL",
+      "value": "自定义事件。"
+    },
+    {
+      "label": "已弃用",
+      "value": "请使用Sprite+Spine2DRenderNode组件\nspine动画由SpineTemplet，SpineSkeletonRender，SpineSkeleton三部分组成。"
+    }
+  ],
+  "deprecated": true,
+  "deprecatedReason": "请使用Sprite+Spine2DRenderNode组件\nspine动画由SpineTemplet，SpineSkeletonRender，SpineSkeleton三部分组成。",
+  "extends": [
+    {
+      "name": "Laya.Sprite",
+      "slug": "Sprite"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-externalSkins",
+          "name": "get externalSkins",
+          "signature": "get externalSkins(): ExternalSkin[];",
+          "summary": "外部皮肤",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-externalSkins",
+          "name": "set externalSkins",
+          "signature": "set externalSkins(value: ExternalSkin[]);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-source",
+          "name": "get source",
+          "signature": "get source(): string;",
+          "summary": "动画源",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-source",
+          "name": "set source",
+          "signature": "set source(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-skinName",
+          "name": "get skinName",
+          "signature": "get skinName(): string;",
+          "summary": "皮肤名",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-skinName",
+          "name": "set skinName",
+          "signature": "set skinName(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-animationName",
+          "name": "get animationName",
+          "signature": "get animationName(): string;",
+          "summary": "动画名",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-animationName",
+          "name": "set animationName",
+          "signature": "set animationName(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-loop",
+          "name": "get loop",
+          "signature": "get loop(): boolean;",
+          "summary": "是否循环",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-loop",
+          "name": "set loop",
+          "signature": "set loop(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-templet",
+          "name": "get templet",
+          "signature": "get templet(): SpineTemplet;",
+          "summary": "得到动画模板的引用",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "templet"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-templet",
+          "name": "set templet",
+          "signature": "set templet(value: SpineTemplet);",
+          "summary": "设置动画模板的引用",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-currentTime",
+          "name": "set currentTime",
+          "signature": "set currentTime(value: number);",
+          "summary": "设置当前播放位置",
+          "meta": [
+            {
+              "label": "value",
+              "value": "当前时间"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-playState",
+          "name": "get playState",
+          "signature": "get playState(): number;",
+          "summary": "获取当前播放状态",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "当前播放状态"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-spineItem",
+          "name": "get spineItem",
+          "signature": "get spineItem(): ISpineOptimizeRender;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-spineItem",
+          "name": "set spineItem",
+          "signature": "set spineItem(value: ISpineOptimizeRender);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-resetExternalSkin",
+          "name": "resetExternalSkin",
+          "signature": "resetExternalSkin(): void;",
+          "summary": "重置外部加载的皮肤的样式",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-play",
+          "name": "play",
+          "signature": "play(nameOrIndex: any, loop: boolean, force?: boolean, start?: number, end?: number, freshSkin?: boolean, playAudio?: boolean): void;",
+          "summary": "播放动画",
+          "meta": [
+            {
+              "label": "nameOrIndex",
+              "value": "动画名字或者索引"
+            },
+            {
+              "label": "loop",
+              "value": "是否循环播放"
+            },
+            {
+              "label": "force",
+              "value": "false,如果要播的动画跟上一个相同就不生效,true,强制生效"
+            },
+            {
+              "label": "start",
+              "value": "起始时间"
+            },
+            {
+              "label": "end",
+              "value": "结束时间"
+            },
+            {
+              "label": "freshSkin",
+              "value": "是否刷新皮肤数据"
+            },
+            {
+              "label": "playAudio",
+              "value": "是否播放音频"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getAnimNum",
+          "name": "getAnimNum",
+          "signature": "getAnimNum(): number;",
+          "summary": "得到当前动画的数量",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "当前动画的数量"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getAniNameByIndex",
+          "name": "getAniNameByIndex",
+          "signature": "getAniNameByIndex(index: number): string;",
+          "summary": "得到指定动画的名字",
+          "meta": [
+            {
+              "label": "index",
+              "value": "动画的索引"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getSlotByName",
+          "name": "getSlotByName",
+          "signature": "getSlotByName(slotName: string): spine.Slot;",
+          "summary": "通过名字得到插槽的引用",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-playbackRate",
+          "name": "playbackRate",
+          "signature": "playbackRate(value: number): void;",
+          "summary": "设置动画播放速率",
+          "meta": [
+            {
+              "label": "value",
+              "value": "1为标准速率"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-showSkinByName",
+          "name": "showSkinByName",
+          "signature": "showSkinByName(name: string): void;",
+          "summary": "通过名字显示一套皮肤",
+          "meta": [
+            {
+              "label": "name",
+              "value": "皮肤的名字"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-showSkinByIndex",
+          "name": "showSkinByIndex",
+          "signature": "showSkinByIndex(skinIndex: number): void;",
+          "summary": "通过索引显示一套皮肤",
+          "meta": [
+            {
+              "label": "skinIndex",
+              "value": "皮肤索引"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-stop",
+          "name": "stop",
+          "signature": "stop(): void;",
+          "summary": "停止动画",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-paused",
+          "name": "paused",
+          "signature": "paused(): void;",
+          "summary": "暂停动画的播放",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-resume",
+          "name": "resume",
+          "signature": "resume(): void;",
+          "summary": "恢复动画的播放",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(destroyChild?: boolean): void;",
+          "summary": "销毁当前动画",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addAnimation",
+          "name": "addAnimation",
+          "signature": "addAnimation(nameOrIndex: any, loop?: boolean, delay?: number): void;",
+          "summary": "添加一个动画",
+          "meta": [
+            {
+              "label": "nameOrIndex",
+              "value": "动画名字或者索引"
+            },
+            {
+              "label": "loop",
+              "value": "是否循环播放"
+            },
+            {
+              "label": "delay",
+              "value": "延迟调用，可以为负数"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setMix",
+          "name": "setMix",
+          "signature": "setMix(fromNameOrIndex: any, toNameOrIndex: any, duration: number): void;",
+          "summary": "设置当动画被改变时，存储混合(交叉淡出)的持续时间",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getBoneByName",
+          "name": "getBoneByName",
+          "signature": "getBoneByName(boneName: string): spine.Bone;",
+          "summary": "获取骨骼信息(spine.Bone)\n注意: 获取到的是spine运行时的骨骼信息(spine.Bone)，不适用引擎的方法",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getSkeleton",
+          "name": "getSkeleton",
+          "signature": "getSkeleton(): spine.Skeleton;",
+          "summary": "获取Skeleton(spine.Skeleton)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setSlotAttachment",
+          "name": "setSlotAttachment",
+          "signature": "setSlotAttachment(slotName: string, attachmentName: string): void;",
+          "summary": "替换插槽皮肤",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "",
+    "letter": "S",
+    "keywords": "constructor externalSkins resetExternalSkin source skinName animationName loop templet currentTime playState spineItem play getAnimNum getAniNameByIndex getSlotByName playbackRate showSkinByName showSkinByIndex stop paused resume destroy addAnimation setMix getBoneByName getSkeleton setSlotAttachment"
+  }
+}

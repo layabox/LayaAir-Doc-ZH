@@ -1,0 +1,259 @@
+{
+  "slug": "TextInput",
+  "name": "Laya.TextInput",
+  "shortName": "TextInput",
+  "kind": "类",
+  "signature": "class TextInput extends Label",
+  "signatures": [
+    "class TextInput extends Label"
+  ],
+  "summary": "TextInput 类用于创建显示对象以显示和输入文本。",
+  "summary-en": "TextInput class is used to create display objects to display and enter text.",
+  "meta": [
+    {
+      "label": "示例",
+      "value": "import Stage = laya.display.Stage;\nimport TextInput = laya.ui.TextInput;\nimport Handler = laya.utils.Handler;\nclass TextInput_Example {\n    constructor() {\n        Laya.init(640, 800);//设置游戏画布宽高、渲染模式。\n        Laya.stage.bgColor = \"#efefef\";//设置画布的背景颜色。\n        Laya.loader.load([\"resource/ui/input.png\"], Handler.create(this, this.onLoadComplete));//加载资源。\n    }\n    private onLoadComplete(): void {\n        var textInput: TextInput = new TextInput(\"这是一个TextInput实例。\");//创建一个 TextInput 类的实例对象 textInput 。\n        textInput.skin = \"resource/ui/input.png\";//设置 textInput 的皮肤。\n        textInput.sizeGrid = \"4,4,4,4\";//设置 textInput 的网格信息。\n        textInput.color = \"#008fff\";//设置 textInput 的文本颜色。\n        textInput.font = \"Arial\";//设置 textInput 的文本字体。\n        textInput.bold = true;//设置 textInput 的文本显示为粗体。\n        textInput.fontSize = 30;//设置 textInput 的字体大小。\n        textInput.wordWrap = true;//设置 textInput 的文本自动换行。\n        textInput.x = 100;//设置 textInput 对象的属性 x 的值，用于控制 textInput 对象的显示位置。\n        textInput.y = 100;//设置 textInput 对象的属性 y 的值，用于控制 textInput 对象的显示位置。\n        textInput.width = 300;//设置 textInput 的宽度。\n        textInput.height = 200;//设置 textInput 的高度。\n        Laya.stage.addChild(textInput);//将 textInput 添加到显示列表。\n    }\n}",
+      "value-en": "import Stage = laya.display.Stage;\nimport TextInput = laya.ui.TextInput;\nimport Handler = laya.utils.Handler;\nclass TextInput_Example {\n    constructor() {\nLaya.init (640,800);// set up a wide-banded, rendering mode.\nLaya.staage. bgColor = \"#efefef\";// set the background color for the canvas.\nLaya.loader.load ([\"resource/ui/input.png\"), Handler.create (this, this.onLoadComplete));//loading resources.\n    }\n    private onLoadComplete(): void {\nvar textInput: TextInput = new TextInput(\"This is a TextInput example.\" / Creates a textInput instance object.\nTextInput.skin = \"resource/ui/input.png\";// set textInput's skin.\nTextInput. sizeGrid = \"4,4,4\";// set grid information for textInput.\nTextInput. color = \"#008fff\";// set textInput's text color.\nTextInput.font = \"Arial \"; / Set textInput fonts.\nTextInput.bold = True;/ set textInput to be bold.\nTextInput. FortSize = 30;/ set font size for textInput.\nTextInput. WordWrap = true;/ set textInput text automatically.\nTextInput.x = 100;/ sets the value x of the properties of the textInput object to control the display position of the textInput object.\nTextInput.y = 100;/ sets the value of properties y of the textInput object to control the display position of the textInput object.\nTextInput. width = 300;/ set the width of textInput.\nTextInput. Height = 200;/ sets the height of textInput.\nLaya.staage.adchild(textInput); / Add textInput to the display list.\n    }\n}"
+    }
+  ],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Label",
+      "slug": "Label"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(text?: string);",
+          "summary": "创建一个新的 TextInput 类实例。",
+          "summary-en": "Creates a TextInput instance.",
+          "meta": [
+            {
+              "label": "text",
+              "value": "文本内容。",
+              "value-en": "Text content."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(destroyChild?: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-select",
+          "name": "select",
+          "signature": "select(): void;",
+          "summary": "选中输入框内的文本。",
+          "summary-en": "Select the text in the input box",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setSelection",
+          "name": "setSelection",
+          "signature": "setSelection(startIndex: number, endIndex: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-bg",
+          "name": "bg",
+          "signature": "bg: AutoBitmap;",
+          "summary": "表示此对象包含的文本背景 AutoBitmap 组件实例。",
+          "summary-en": "Indicates the text background of the AutoBitmap component that this object contains.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-skin",
+          "name": "skin",
+          "signature": "skin: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sizeGrid",
+          "name": "sizeGrid",
+          "signature": "sizeGrid: string;",
+          "summary": "当前实例的背景图（ AutoBitmap ）实例的有效缩放网格数据。\n\n\n数据格式：\"上边距,右边距,下边距,左边距,是否重复填充(值为0：不重复填充，1：重复填充)\"，以逗号分隔。\n<ul><li>例如：\"4,4,4,4,1\"</li></ul>",
+          "summary-en": "The valid scaling grid data for the current example of the AutoBitmap example.\n\n\nData format: \"Up margin, right margin, lower margin, left margin, whether to double fill (value 0: no repeat fill, 1: repeated fill)\", separated by comma.\nLike: \"4,4,4,1,\" </li> </ul>",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-text",
+          "name": "text",
+          "signature": "text: string;",
+          "summary": "当前文本内容字符串。",
+          "summary-en": "Current text content string.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-width",
+          "name": "width",
+          "signature": "width: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-height",
+          "name": "height",
+          "signature": "height: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-multiline",
+          "name": "multiline",
+          "signature": "multiline: boolean;",
+          "summary": "指示当前是否是文本域。\n\n值为true表示当前是文本域，否则不是文本域。",
+          "summary-en": "Indicates whether the current text domain is a text field.\n\nValue is true to indicate that the current text domain is not the text domain.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-editable",
+          "name": "editable",
+          "signature": "editable: boolean;",
+          "summary": "设置可编辑状态。",
+          "summary-en": "Sets the editable state.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-inputElementXAdjuster",
+          "name": "inputElementXAdjuster",
+          "signature": "inputElementXAdjuster: number;",
+          "summary": "设置原生input输入框的x坐标偏移。",
+          "summary-en": "Sets the x-coordinate deviation of the original input input box.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-inputElementYAdjuster",
+          "name": "inputElementYAdjuster",
+          "signature": "inputElementYAdjuster: number;",
+          "summary": "设置原生input输入框的y坐标偏移。",
+          "summary-en": "Sets the y-coordinate deviation of the raw input input box.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-restrict",
+          "name": "restrict",
+          "signature": "restrict: string;",
+          "summary": "限制输入的字符。",
+          "summary-en": "The pattern that restricts the input.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-prompt",
+          "name": "prompt",
+          "signature": "prompt: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-promptColor",
+          "name": "promptColor",
+          "signature": "promptColor: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-maxChars",
+          "name": "maxChars",
+          "signature": "maxChars: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-focus",
+          "name": "focus",
+          "signature": "focus: boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-type",
+          "name": "type",
+          "signature": "type: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-asPassword",
+          "name": "asPassword",
+          "signature": "asPassword: boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "TextInput 类用于创建显示对象以显示和输入文本。",
+    "summary-en": "TextInput class is used to create display objects to display and enter text.",
+    "letter": "T",
+    "keywords": "constructor destroy bg skin sizeGrid text width height multiline editable inputElementXAdjuster inputElementYAdjuster select restrict prompt promptColor maxChars focus type asPassword setSelection"
+  }
+}

@@ -1,0 +1,449 @@
+{
+  "slug": "Loader",
+  "name": "Laya.Loader",
+  "shortName": "Loader",
+  "kind": "类",
+  "signature": "class Loader extends EventDispatcher",
+  "signatures": [
+    "class Loader extends EventDispatcher"
+  ],
+  "summary": "Loader 类可用来加载文本、JSON、XML、二进制、图像等资源。",
+  "summary-en": "The Loader class can be used to load resources such as text, JSON, XML, binary, image, etc.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.EventDispatcher",
+      "slug": "EventDispatcher"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-TEXT",
+          "name": "TEXT",
+          "signature": "static TEXT: string;",
+          "summary": "文本类型，加载完成后返回文本。",
+          "summary-en": "text type, and when loaded, returns the text.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-JSON",
+          "name": "JSON",
+          "signature": "static JSON: string;",
+          "summary": "JSON 类型，加载完成后返回json数据。",
+          "summary-en": "JSON type, returns json data after loading.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-XML",
+          "name": "XML",
+          "signature": "static XML: string;",
+          "summary": "XML 类型，加载完成后返回domXML。",
+          "summary-en": "XML type, returns domXML after loading.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BUFFER",
+          "name": "BUFFER",
+          "signature": "static BUFFER: string;",
+          "summary": "二进制类型，加载完成后返回arraybuffer二进制数据。",
+          "summary-en": "Binary type, when loaded, returns the arraybuffer binary data.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-IMAGE",
+          "name": "IMAGE",
+          "signature": "static IMAGE: string;",
+          "summary": "纹理类型，加载完成后返回Texture。",
+          "summary-en": "Texture type, load back to Texture after completion.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SOUND",
+          "name": "SOUND",
+          "signature": "static SOUND: string;",
+          "summary": "声音类型，加载完成后返回sound。",
+          "summary-en": "Sound type, load complete and return to sound.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ATLAS",
+          "name": "ATLAS",
+          "signature": "static ATLAS: string;",
+          "summary": "图集类型，加载完成后返回图集json信息(并创建图集内小图Texture)。",
+          "summary-en": "Atlas type, when loaded, returns the atlas json information (and creates a small picture of Textture in the atlas).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-FONT",
+          "name": "FONT",
+          "signature": "static FONT: string;",
+          "summary": "位图字体类型，加载完成后返回BitmapFont。",
+          "summary-en": "Bitmap font type, returns BitmapFont after loading.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TTF",
+          "name": "TTF",
+          "signature": "static TTF: string;",
+          "summary": "TTF字体类型，加载完成后返回null。",
+          "summary-en": "TTF font type, returns null when loaded.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-PKM",
+          "name": "PKM",
+          "signature": "static PKM: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-typeMap",
+          "name": "typeMap",
+          "signature": "static typeMap: any;",
+          "summary": "文件后缀和类型对应表。",
+          "summary-en": "File suffixes and type corresponding tables.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-parserMap",
+          "name": "parserMap",
+          "signature": "static parserMap: any;",
+          "summary": "资源解析函数对应表，用来扩展更多类型的资源加载解析。",
+          "summary-en": "Resource Parsing Function Counter Table, which expands more types of resource loads.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-groupMap",
+          "name": "groupMap",
+          "signature": "static groupMap: any;",
+          "summary": "资源分组对应表。",
+          "summary-en": "Resource group mapping table.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-maxTimeOut",
+          "name": "maxTimeOut",
+          "signature": "static maxTimeOut: number;",
+          "summary": "每帧回调最大超时时间，如果超时，则下帧再处理。",
+          "summary-en": "The maximum time spent per frame is returned and, if overtime is exceeded, the frame is treated below.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-loadedMap",
+          "name": "loadedMap",
+          "signature": "static loadedMap: any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-preLoadedAtlasConfigMap",
+          "name": "preLoadedAtlasConfigMap",
+          "signature": "static preLoadedAtlasConfigMap: any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-url",
+          "name": "url",
+          "signature": "readonly url: string;",
+          "summary": "加载地址。",
+          "summary-en": "Load the address.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-type",
+          "name": "type",
+          "signature": "readonly type: string;",
+          "summary": "加载类型。",
+          "summary-en": "Load type.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cache",
+          "name": "cache",
+          "signature": "readonly cache: boolean;",
+          "summary": "是否缓存。",
+          "summary-en": "Whether to cache.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-data",
+          "name": "data",
+          "signature": "readonly data: any;",
+          "summary": "返回的数据。",
+          "summary-en": "returns the data.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-load",
+          "name": "load",
+          "signature": "load(url: string, type?: string, cache?: boolean, group?: string, ignoreCache?: boolean): void;",
+          "summary": "加载资源。加载错误会派发 Event.ERROR 事件，参数为错误信息。",
+          "summary-en": "Loading resources. Loading errors send messages for Event.ERROR events.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "资源地址。",
+              "value-en": "Resource address."
+            },
+            {
+              "label": "type",
+              "value": "(default = null)资源类型。可选值为：Loader.TEXT、Loader.JSON、Loader.XML、Loader.BUFFER、Loader.IMAGE、Loader.SOUND、Loader.ATLAS、Loader.FONT。如果为null，则根据文件后缀分析类型。",
+              "value-en": "(default = non-full) resource type. The optional values are:Loader.TEXT、Loader.JSON、Loader.XML、Loader.BUFFER、Loader.IMAGE、Loader.SOUND、Loader.ATLAS、Loader.FONT. If null, the type is analysed according to the file suffix."
+            },
+            {
+              "label": "cache",
+              "value": "(default = true)是否缓存数据。",
+              "value-en": "(default = true) is cached."
+            },
+            {
+              "label": "group",
+              "value": "(default = null)分组名称。",
+              "value-en": "(default = net) group name."
+            },
+            {
+              "label": "ignoreCache",
+              "value": "(default = false)是否忽略缓存，强制重新加载。",
+              "value-en": "(default = false) Whether to ignore the cache and make it reload."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-endLoad",
+          "name": "endLoad",
+          "signature": "endLoad(content?: any): void;",
+          "summary": "结束加载，处理是否缓存及派发完成事件 Event.COMPLETE 。",
+          "summary-en": "End loading, handle cache and dispatch completion Event.COMPLETE 。",
+          "meta": [
+            {
+              "label": "content",
+              "value": "加载后的数据",
+              "value-en": "Loaded Data"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearRes",
+          "name": "clearRes",
+          "signature": "static clearRes(url: string, forceDispose?: boolean): void;",
+          "summary": "清理指定资源地址的缓存。\n如果是Texture，则采用引用计数方式销毁，【注意】如果图片本身在自动合集里面（默认图片小于512*512），内存是不能被销毁的，此图片会被大图合集管理器管理",
+          "summary-en": "Clears the cache of the specified resource address.\nIn the case of Texture, the citations are used for destruction, and if the picture itself is in an automatic set (default picture less than 512*512), the memory cannot be destroyed and the picture will be managed by the big picture pool manager.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "资源地址。",
+              "value-en": "Resource address."
+            },
+            {
+              "label": "forceDispose",
+              "value": "是否强制销毁，有些资源是采用引用计数方式销毁，如果forceDispose=true，则忽略引用计数，直接销毁，比如Texture，默认为false",
+              "value-en": "For mandatory destruction, some resources are destroyed using citation counts, and if forceDispose=true, the citation counts are ignored and directly destroyed, e.g. Textture, defaults to false"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearTextureRes",
+          "name": "clearTextureRes",
+          "signature": "static clearTextureRes(url: string): void;",
+          "summary": "销毁Texture使用的图片资源，保留texture壳，如果下次渲染的时候，发现texture使用的图片资源不存在，则会自动恢复\n相比clearRes，clearTextureRes只是清理texture里面使用的图片资源，并不销毁texture，再次使用到的时候会自动恢复图片资源\n而clearRes会彻底销毁texture，导致不能再使用；clearTextureRes能确保立即销毁图片资源，并且不用担心销毁错误，clearRes则采用引用计数方式销毁\n【注意】如果图片本身在自动合集里面（默认图片小于512*512），内存是不能被销毁的，此图片被大图合集管理器管理",
+          "summary-en": "Destruction of the photo resources used by Texture, retention of the textture shell, and recovery if the photo resources used by Texture are found to be non-existent at the next rewrite\nCompared to ClearRes, ClearTextureRes simply cleans up the picture resources used in the textture, does not destroy the texture, and automatically restores the picture resources when it is used again.\nClearRes destroys texture completely, leading to non-use; clearTextureRes ensures immediate destruction of photo resources and does not worry about destruction errors, and clearRRes destroys by reference count\n[Note:] If the picture itself is in an automatic collection (default picture less than 512*512), memory cannot be destroyed, and this picture is managed by the Great Atlas Manager.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "图集地址或者texture地址，比如 Loader.clearTextureRes(\"res/atlas/comp.atlas\"); Loader.clearTextureRes(\"hall/bg.jpg\");",
+              "value-en": "Atlas addresses or textture addresses, such as Loader.clearTextureRes (\"res/atlas/comp.atlas\"); Loader.clearTextureRes (\"hall/bg.jpg\");"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setAtlasConfigs",
+          "name": "setAtlasConfigs",
+          "signature": "static setAtlasConfigs(url: string, config: any): void;",
+          "summary": "设置预加载的图集配置文件",
+          "summary-en": "Setup preloaded Atlas configuration file",
+          "meta": [
+            {
+              "label": "url",
+              "value": "资源地址。",
+              "value-en": "Resource address."
+            },
+            {
+              "label": "configO",
+              "value": "配置数据",
+              "value-en": "Configure Data"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getRes",
+          "name": "getRes",
+          "signature": "static getRes(url: string): any;",
+          "summary": "获取指定资源地址的资源。",
+          "summary-en": "Retrieve resources from the specified resource address.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "资源地址。",
+              "value-en": "Resource address."
+            },
+            {
+              "label": "返回值",
+              "value": "返回资源。",
+              "value-en": "Returns the resource."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getAtlas",
+          "name": "getAtlas",
+          "signature": "static getAtlas(url: string): Array<any>;",
+          "summary": "获取指定资源地址的图集地址列表。",
+          "summary-en": "List of atlas addresses to get the specified resource address.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "图集地址。",
+              "value-en": "The URL of the atlas."
+            },
+            {
+              "label": "返回值",
+              "value": "返回地址集合。",
+              "value-en": "Return the set of addresses."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cacheRes",
+          "name": "cacheRes",
+          "signature": "static cacheRes(url: string, data: any): void;",
+          "summary": "缓存资源。",
+          "summary-en": "Cache a resource.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "资源地址。",
+              "value-en": "Resource address."
+            },
+            {
+              "label": "data",
+              "value": "要缓存的内容。",
+              "value-en": "The content to be cached."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setGroup",
+          "name": "setGroup",
+          "signature": "static setGroup(url: string, group: string): void;",
+          "summary": "设置资源分组。",
+          "summary-en": "Set the resource group.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "资源地址。",
+              "value-en": "The URL of the resource."
+            },
+            {
+              "label": "group",
+              "value": "分组名。",
+              "value-en": "The name of the group."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearResByGroup",
+          "name": "clearResByGroup",
+          "signature": "static clearResByGroup(group: string): void;",
+          "summary": "根据分组清理资源。",
+          "summary-en": "Clean up resources based on grouping.",
+          "meta": [
+            {
+              "label": "group",
+              "value": "分组名。",
+              "value-en": "The name of the group."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Loader 类可用来加载文本、JSON、XML、二进制、图像等资源。",
+    "summary-en": "The Loader class can be used to load resources such as text, JSON, XML, binary, image, etc.",
+    "letter": "L",
+    "keywords": "TEXT JSON XML BUFFER IMAGE SOUND ATLAS FONT TTF PKM typeMap parserMap groupMap maxTimeOut loadedMap preLoadedAtlasConfigMap load endLoad url type cache data clearRes clearTextureRes setAtlasConfigs getRes getAtlas cacheRes setGroup clearResByGroup"
+  }
+}

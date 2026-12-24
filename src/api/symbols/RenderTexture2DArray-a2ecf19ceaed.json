@@ -1,0 +1,135 @@
+{
+  "slug": "RenderTexture2DArray",
+  "name": "Laya.RenderTexture2DArray",
+  "shortName": "RenderTexture2DArray",
+  "kind": "类",
+  "signature": "class RenderTexture2DArray extends RenderTexture",
+  "signatures": [
+    "class RenderTexture2DArray extends RenderTexture"
+  ],
+  "summary": "基于 Texture2DArray 的渲染纹理。通过 `bindLayer(layer)` 渲染到指定层；作为数组纹理采样。",
+  "summary-en": "RenderTexture backed by a Texture2DArray. Render to a layer via `bindLayer(layer)`; sample as array.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.RenderTexture",
+      "slug": "RenderTexture"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-depth",
+          "name": "depth",
+          "signature": "depth: number;",
+          "summary": "数组层数。",
+          "summary-en": "Layer count.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-layerIndex",
+          "name": "layerIndex",
+          "signature": "layerIndex: number;",
+          "summary": "当前渲染目标层。",
+          "summary-en": "Current render target layer.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(width: number, height: number, depth: number, colorFormat: RenderTargetFormat, depthFormat: RenderTargetFormat, generateMipmap?: boolean, multiSamples?: number, sRGB?: boolean);",
+          "summary": "创建 `RenderTexture2DArray`。",
+          "summary-en": "Create a `RenderTexture2DArray`.",
+          "meta": [
+            {
+              "label": "width",
+              "value": "每层宽度。",
+              "value-en": "Width of each layer."
+            },
+            {
+              "label": "height",
+              "value": "每层高度。",
+              "value-en": "Height of each layer."
+            },
+            {
+              "label": "depth",
+              "value": "层数。",
+              "value-en": "Layer count."
+            },
+            {
+              "label": "colorFormat",
+              "value": "颜色格式。",
+              "value-en": "Color format."
+            },
+            {
+              "label": "depthFormat",
+              "value": "深度格式。",
+              "value-en": "Depth format."
+            },
+            {
+              "label": "generateMipmap",
+              "value": "是否生成多级纹理。",
+              "value-en": "Whether to generate mipmaps."
+            },
+            {
+              "label": "multiSamples",
+              "value": "MSAA 采样数(当前仅 1)。",
+              "value-en": "MSAA samples (only 1 supported currently)."
+            },
+            {
+              "label": "sRGB",
+              "value": "是否 sRGB。",
+              "value-en": "Whether sRGB color space."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-bindLayer",
+          "name": "bindLayer",
+          "signature": "bindLayer(layer: number): void;",
+          "summary": "将渲染目标切到指定层。渲染该层前调用。",
+          "summary-en": "Switch render target to the given layer. Call before rendering that layer.",
+          "meta": [
+            {
+              "label": "layer",
+              "value": "目标层号。",
+              "value-en": "Layer index."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "基于 Texture2DArray 的渲染纹理。通过 `bindLayer(layer)` 渲染到指定层；作为数组纹理采样。",
+    "summary-en": "RenderTexture backed by a Texture2DArray. Render to a layer via `bindLayer(layer)`; sample as array.",
+    "letter": "R",
+    "keywords": "depth layerIndex constructor bindLayer"
+  }
+}

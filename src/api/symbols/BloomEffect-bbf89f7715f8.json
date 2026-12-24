@@ -1,0 +1,296 @@
+{
+  "slug": "BloomEffect",
+  "name": "Laya.BloomEffect",
+  "shortName": "BloomEffect",
+  "kind": "类",
+  "signature": "class BloomEffect extends PostProcessEffect",
+  "signatures": [
+    "class BloomEffect extends PostProcessEffect"
+  ],
+  "summary": "BloomEffect 类用于创建泛光效果。",
+  "summary-en": "The BloomEffect class is used to create a flood effect.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.PostProcessEffect",
+      "slug": "PostProcessEffect"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-clamp",
+          "name": "get clamp",
+          "signature": "get clamp(): number;",
+          "summary": "泛光像素的数量,该值在伽马空间",
+          "summary-en": "The number of the bloom pixel, this value is in gamma space",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-clamp",
+          "name": "set clamp",
+          "signature": "set clamp(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-color",
+          "name": "get color",
+          "signature": "get color(): Color;",
+          "summary": "泛光颜色。",
+          "summary-en": "Flood color.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-color",
+          "name": "set color",
+          "signature": "set color(value: Color);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-fastMode",
+          "name": "get fastMode",
+          "signature": "get fastMode(): boolean;",
+          "summary": "快速模式",
+          "summary-en": "Fast mode.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-fastMode",
+          "name": "set fastMode",
+          "signature": "set fastMode(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-dirtTexture",
+          "name": "get dirtTexture",
+          "signature": "get dirtTexture(): BaseTexture;",
+          "summary": "脏迹贴图",
+          "summary-en": "Dirty texture",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-dirtTexture",
+          "name": "set dirtTexture",
+          "signature": "set dirtTexture(value: BaseTexture);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-intensity",
+          "name": "get intensity",
+          "signature": "get intensity(): number;",
+          "summary": "泛光过滤器强度,最小值为0。",
+          "summary-en": "Intensity of floodlight filter, the minimum value is 0.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-intensity",
+          "name": "set intensity",
+          "signature": "set intensity(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-threshold",
+          "name": "get threshold",
+          "signature": "get threshold(): number;",
+          "summary": "泛光阈值,在该阈值亮度以下的像素会被过滤掉,该值在伽马空间。",
+          "summary-en": "The flood threshold, below which pixels with brightness will be filtered out, is in gamma space.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-threshold",
+          "name": "set threshold",
+          "signature": "set threshold(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-softKnee",
+          "name": "get softKnee",
+          "signature": "get softKnee(): number;",
+          "summary": "软膝盖过渡强度，在阈值以下进行渐变过渡（0为完全硬过度，1为完全软过度）。",
+          "summary-en": "Soft knee transition strength. Gradual transition occurs below the threshold (0 for completely hard transition, 1 for completely soft transition).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-softKnee",
+          "name": "set softKnee",
+          "signature": "set softKnee(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-diffusion",
+          "name": "get diffusion",
+          "signature": "get diffusion(): number;",
+          "summary": "扩散值，改变泛光的扩散范围。最好使用整数值以保证效果，该值会改变内部的迭代次数，范围是1到10。",
+          "summary-en": "Diffusion value, changes the bloom spread range. It's best to use integer values for the best effect. This value changes the internal iteration count, range is 1 to 10.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-diffusion",
+          "name": "set diffusion",
+          "signature": "set diffusion(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-anamorphicRatio",
+          "name": "get anamorphicRatio",
+          "signature": "get anamorphicRatio(): number;",
+          "summary": "形变比，通过扭曲泛光产生视觉上的形变。负值为垂直扭曲，正值为水平扭曲。范围：-1到1。",
+          "summary-en": "Anamorphic ratio, distorts the bloom to produce a visual deformation. Negative values for vertical distortion, positive values for horizontal distortion. Range: -1 to 1.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-anamorphicRatio",
+          "name": "set anamorphicRatio",
+          "signature": "set anamorphicRatio(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-dirtIntensity",
+          "name": "get dirtIntensity",
+          "signature": "get dirtIntensity(): number;",
+          "summary": "污渍强度。范围：0到1。",
+          "summary-en": "Dirt intensity. Range: 0 to 1.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-dirtIntensity",
+          "name": "set dirtIntensity",
+          "signature": "set dirtIntensity(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "初始化泛光效果实例。",
+          "summary-en": "initializate the bloom effect instance.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-effectInit",
+          "name": "effectInit",
+          "signature": "effectInit(postprocess: PostProcess): void;",
+          "summary": "添加到后期处理栈时调用。",
+          "summary-en": "Called when added to the post-processing stack.",
+          "meta": [
+            {
+              "label": "postprocess",
+              "value": "后期处理组件。",
+              "value-en": "The post-processing component."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getCameraDepthTextureModeFlag",
+          "name": "getCameraDepthTextureModeFlag",
+          "signature": "getCameraDepthTextureModeFlag(): number;",
+          "summary": "根据后期处理设置获取相机深度纹理模式标志。",
+          "summary-en": "Get the camera depth texture mode flag according to the post-processing settings.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "相机深度纹理模式标志。",
+              "value-en": "The camera depth texture mode flag."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-release",
+          "name": "release",
+          "signature": "release(postprocess: PostProcess): void;",
+          "summary": "释放Effect。",
+          "summary-en": "Release the Effect.",
+          "meta": [
+            {
+              "label": "postprocess",
+              "value": "后期处理组件。",
+              "value-en": "The post-processing component."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "BloomEffect 类用于创建泛光效果。",
+    "summary-en": "The BloomEffect class is used to create a flood effect.",
+    "letter": "B",
+    "keywords": "clamp color fastMode dirtTexture intensity threshold softKnee diffusion anamorphicRatio dirtIntensity constructor effectInit getCameraDepthTextureModeFlag release"
+  }
+}

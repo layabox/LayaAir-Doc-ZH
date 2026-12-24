@@ -1,0 +1,174 @@
+{
+  "slug": "Geolocation",
+  "name": "Laya.Geolocation",
+  "shortName": "Geolocation",
+  "kind": "类",
+  "signature": "class Geolocation",
+  "signatures": [
+    "class Geolocation"
+  ],
+  "summary": "使用前可用supported查看浏览器支持。",
+  "summary-en": "Supported by a viewer before use.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-PERMISSION_DENIED",
+          "name": "PERMISSION_DENIED",
+          "signature": "static PERMISSION_DENIED: number;",
+          "summary": "由于权限被拒绝造成的地理信息获取失败。",
+          "summary-en": "Access to geographic information has failed as a result of the denial of access.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-POSITION_UNAVAILABLE",
+          "name": "POSITION_UNAVAILABLE",
+          "signature": "static POSITION_UNAVAILABLE: number;",
+          "summary": "由于内部位置源返回了内部错误导致地理信息获取失败。",
+          "summary-en": "Access to geo-information has failed because internal location sources have returned to internal errors.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TIMEOUT",
+          "name": "TIMEOUT",
+          "signature": "static TIMEOUT: number;",
+          "summary": "信息获取所用时长超出timeout所设置时长。",
+          "summary-en": "Information is accessed for more time than the time frame set bytimeout.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-supported",
+          "name": "supported",
+          "signature": "static supported: boolean;",
+          "summary": "是否支持。",
+          "summary-en": "Whether or not to support.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-enableHighAccuracy",
+          "name": "enableHighAccuracy",
+          "signature": "static enableHighAccuracy: boolean;",
+          "summary": "如果enableHighAccuracy为true，并且设备能够提供一个更精确的位置，则会获取最佳可能的结果。\r\n请注意,这可能会导致较慢的响应时间或增加电量消耗（如使用GPS）。\r\n另一方面，如果设置为false，将会得到更快速的响应和更少的电量消耗。\r\n默认值为false。",
+          "summary-en": "The best possible result would be obtained if the installation were to be established and the equipment could provide a more precise location.\nPlease note that this may lead to slower response times or increased power consumption (e.g., the use of GPS).\nOn the other hand, if set to false, it will receive a faster response and less electricity consumption.\nThe default value is false.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-timeout",
+          "name": "timeout",
+          "signature": "static timeout: number;",
+          "summary": "表示允许设备获取位置的最长时间。默认为Infinity，意味着getCurentPosition()直到位置可用时才会返回信息。",
+          "summary-en": "is the maximum time that the device is allowed to get a location. Default is Infinity, meaning that the getCurrentPosition() does not return the information until the position is available.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-maximumAge",
+          "name": "maximumAge",
+          "signature": "static maximumAge: number;",
+          "summary": "表示可被返回的缓存位置信息的最大时限。\r\n如果设置为0，意味着设备不使用缓存位置，并且尝试获取实时位置。\r\n如果设置为Infinity，设备必须返回缓存位置而无论其时限。",
+          "summary-en": "represents the maximum time limit for the cache information that can be returned. If set 0, which means that the device does not use the cache position and tries to get a real-time location. If set to Infinity, the device must return to the cache location regardless of the time frame.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getCurrentPosition",
+          "name": "getCurrentPosition",
+          "signature": "static getCurrentPosition(onSuccess: Handler, onError?: Handler): void;",
+          "summary": "获取设备当前位置。",
+          "summary-en": "Gets the device's current position.",
+          "meta": [
+            {
+              "label": "onSuccess",
+              "value": "带有唯一Position参数的回调处理器。",
+              "value-en": "Returns processor with a single Position parameter."
+            },
+            {
+              "label": "onError",
+              "value": "可选的。带有错误信息的回调处理器。错误代码为Geolocation.PERMISSION_DENIED、Geolocation.POSITION_UNAVAILABLE和Geolocation.TIMEOUT之一。",
+              "value-en": "Optional. The error code is one of the Geolocation. PERMISSION_DENIED, Geooculation.POSISION_UNAVAILABLE and Geolable.TIMEOUT."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-watchPosition",
+          "name": "watchPosition",
+          "signature": "static watchPosition(onSuccess: Handler, onError: Handler): number;",
+          "summary": "监视设备当前位置。回调处理器在设备位置改变时被执行。",
+          "summary-en": "Watches the device's current position. The callback handler is executed when the device's position changes.",
+          "meta": [
+            {
+              "label": "onSuccess",
+              "value": "带有唯一Position参数的回调处理器。",
+              "value-en": "Returns processor with a single Position parameter."
+            },
+            {
+              "label": "onError",
+              "value": "可选的。带有错误信息的回调处理器。错误代码为Geolocation.PERMISSION_DENIED、Geolocation.POSITION_UNAVAILABLE和Geolocation.TIMEOUT之一。",
+              "value-en": "Optional. The error code is one of the Geolocation. PERMISSION_DENIED, Geooculation.POSISION_UNAVAILABLE and Geolable.TIMEOUT."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearWatch",
+          "name": "clearWatch",
+          "signature": "static clearWatch(id: number): void;",
+          "summary": "移除watchPosition安装的指定处理器。",
+          "summary-en": "Removes the specified processor installed by watchPosition.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "使用前可用supported查看浏览器支持。",
+    "summary-en": "Supported by a viewer before use.",
+    "letter": "G",
+    "keywords": "PERMISSION_DENIED POSITION_UNAVAILABLE TIMEOUT supported enableHighAccuracy timeout maximumAge constructor getCurrentPosition watchPosition clearWatch"
+  }
+}

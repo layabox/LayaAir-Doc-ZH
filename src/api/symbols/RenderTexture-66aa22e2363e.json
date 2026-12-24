@@ -1,0 +1,227 @@
+{
+  "slug": "RenderTexture",
+  "name": "Laya.RenderTexture",
+  "shortName": "RenderTexture",
+  "kind": "类",
+  "signature": "class RenderTexture extends BaseTexture",
+  "signatures": [
+    "class RenderTexture extends BaseTexture"
+  ],
+  "summary": "RenderTarget 类用于创建渲染目标。",
+  "summary-en": "RenderTarget class is used to create a renderer target.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.BaseTexture",
+      "slug": "BaseTexture"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-surfaceFormat",
+          "name": "surfaceFormat",
+          "signature": "readonly surfaceFormat: number;",
+          "summary": "获取表面格式。",
+          "summary-en": "Gets surface formatting.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "表面格式。",
+              "value-en": "surface format."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-surfaceType",
+          "name": "surfaceType",
+          "signature": "readonly surfaceType: number;",
+          "summary": "获取表面类型。",
+          "summary-en": "Get the surface type.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "表面类型。",
+              "value-en": "Surface type."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-depthStencilFormat",
+          "name": "depthStencilFormat",
+          "signature": "readonly depthStencilFormat: number;",
+          "summary": "获取深度格式。",
+          "summary-en": "Gets depth formatting.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "深度格式。",
+              "value-en": "Depth format."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-frameBuffer",
+          "name": "frameBuffer",
+          "signature": "readonly frameBuffer: any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-depthStencilBuffer",
+          "name": "depthStencilBuffer",
+          "signature": "readonly depthStencilBuffer: any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-source",
+          "name": "source",
+          "signature": "readonly source: any;",
+          "summary": "获取RenderTarget数据源,如果alreadyResolved等于false，则返回null。",
+          "summary-en": "Render Target data sources are available and returns null if alreadyResolved equals false.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "RenderTarget数据源。",
+              "value-en": "Reder Target data source."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(width: number, height: number, surfaceFormat?: number, surfaceType?: number, depthStencilFormat?: number, mipMap?: boolean, repeat?: boolean, minFifter?: number, magFifter?: number);",
+          "summary": "创建一个 RenderTarget 实例。",
+          "summary-en": "Creates a Reder Target instance.",
+          "meta": [
+            {
+              "label": "width",
+              "value": "宽度。",
+              "value-en": "Width."
+            },
+            {
+              "label": "height",
+              "value": "高度。",
+              "value-en": "Height."
+            },
+            {
+              "label": "mipMap",
+              "value": "是否生成mipMap。",
+              "value-en": "Whether to generate mipMap."
+            },
+            {
+              "label": "surfaceFormat",
+              "value": "表面格式。",
+              "value-en": "surface format."
+            },
+            {
+              "label": "surfaceType",
+              "value": "表面类型。",
+              "value-en": "Surface type."
+            },
+            {
+              "label": "depthFormat",
+              "value": "深度格式。",
+              "value-en": "Depth format."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-start",
+          "name": "start",
+          "signature": "start(): void;",
+          "summary": "开始绑定。",
+          "summary-en": "Start binding.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-end",
+          "name": "end",
+          "signature": "end(): void;",
+          "summary": "结束绑定。",
+          "summary-en": "End of tie.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getData",
+          "name": "getData",
+          "signature": "getData(x: number, y: number, width: number, height: number): Uint8Array;",
+          "summary": "获得像素数据。",
+          "summary-en": "Get pixel data.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "X像素坐标。",
+              "value-en": "X pixel coordinates."
+            },
+            {
+              "label": "y",
+              "value": "Y像素坐标。",
+              "value-en": "Y-pixels coordinates."
+            },
+            {
+              "label": "width",
+              "value": "宽度。",
+              "value-en": "Width."
+            },
+            {
+              "label": "height",
+              "value": "高度。",
+              "value-en": "Height."
+            },
+            {
+              "label": "返回值",
+              "value": "像素数据。",
+              "value-en": "Pixel data."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "RenderTarget 类用于创建渲染目标。",
+    "summary-en": "RenderTarget class is used to create a renderer target.",
+    "letter": "R",
+    "keywords": "surfaceFormat surfaceType depthStencilFormat frameBuffer depthStencilBuffer source constructor start end getData"
+  }
+}

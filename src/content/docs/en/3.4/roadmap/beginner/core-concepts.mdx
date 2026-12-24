@@ -1,0 +1,135 @@
+---
+title: "Mastering Core Concepts"
+description: "Programs beginner route phase 3: to create node, scene, stage, display lists and ECS component script mental models, to identify the location of events, timers and resources loaded in the project, and to lay a common foundation for the division of 2D or 3D directions."
+lastUpdated: 2026-07-15
+slug: "roadmap/beginner/core-concepts"
+---
+
+import { Steps, LinkCard, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
+
+From here on, the learning will go from "Put button" to "know what the engine is doing."**Dictionary + Map**: establishment of a noun relationship, details to be returned as required.
+
+<span id="本阶段目标"></span>
+
+## Objective for the current phase
+
+- Can explain in your own words: node, scene, stage, display list
+- Know how to divide the "node + component competit" (ECS How to land in LayaAir)
+- Know what the event, the timer, the loader solves.
+- When new features are encountered, you can judge whether they belong to the editor configuration or the script logic.
+
+<span id="先建立一张总图"></span>
+
+## Create a master chart first
+
+```
+场景 Scene
+ └─ 节点树（Node）
+     ├─ 2D：Sprite / UI 组件 …
+     └─ 3D：Sprite3D / Camera / Light …
+         └─ 组件脚本（Laya.Script）← 你的游戏逻辑主要写这里
+```
+
+Remember that two sentences are long enough:
+
+1. **Most of it is node in Hierarchy panel.**
+2. **Hang on node with a life cycle logic, mostly associated script.**
+
+<span id="推荐阅读顺序"></span>
+
+## Recommended Reading Order
+
+<Steps>
+
+1. **What's the engine doing?**
+
+   Flower 15～30 sweeps the functional overview and structure outline in minutes and asks only "I've seen the noun".
+
+   → [Engine function overview](/basics/) · [Engine Structure Overview](/basics/architecture/)
+
+2. **Base concept: canvas/ stage/ node/ display list**
+
+   This is the basis for understanding all the signs and interactions.
+
+   → [Engineering Foundations Concepts](/basics/common/basicconcepts/)
+
+3. **Scene and none**
+
+   Find out how the scene is organized, how node adds and deletes, fathers and sons, activates.
+
+   → [Scene management](/basics/common/scene/) · [Node Management](/basics/common/node/)
+
+4. **Component and Script Life Cycle**
+
+   Focus on when to create, when to activate, when to update each frame, when to collide/trigger, and when to destroy. IDE Custom Script.
+
+   → [Entity Component System (ECS)](/basics/common/component/) · [Built method for component cript](/ide/customcomponent/system/) · [Component Decorator Description](/ide/customcomponent/decorators/)
+
+5. **Three generic "tool chains."**
+
+   Almost all projects will be encountered, and it is recommended that index-level awareness be established:
+
+   | Capacity | What are you doing with it? | Document |
+   |---|---|---|
+   | Events | Click, send custom messages | [Event management](/basics/common/event/) |
+   | Timer | Time delay, frame loop, countdown. | [Timer](/basics/common/timer/) |
+   | Load | atlas, scene, model, configuration | [Loading of Resources](/basics/common/loader/) |
+
+</Steps>
+
+<span id="必读清单"></span>
+
+## Book List
+
+<CardGrid>
+  <LinkCard
+    title="Engineering Foundations Concepts"
+    href="/basics/common/basicconcepts/"
+    description="Canvas, stage, node, list."
+  />
+  <LinkCard
+    title="Entity component system"
+    href="/basics/common/component/"
+    description="Core development paradigm for node entities + component model."
+  />
+  <LinkCard
+    title="Component Decorator Description"
+    href="/ide/customcomponent/decorators/"
+    description="IDE Hanged on the script with the daily writing of @property exposure."
+  />
+  <LinkCard
+    title="Event Timer Loading"
+    href="/basics/common/event/"
+    description="Go from the event to the required timer/ loader."
+  />
+</CardGrid>
+
+<span id="用问题驱动巩固"></span>
+
+## ♪ With problem-driven consolidation ♪
+
+<Tabs>
+  <TabItem label="I want to control an object moving.">
+    Priority Path: Hang up node script → on `onUpdate` Change `transform` / Coordinates → need to be entered to pick up the event again.
+  </TabItem>
+  <TabItem label="I want to press the button and open the door.">
+    Priority path: UI Button event → Send or call target script method → Target script change node state. Logically put it in the door or level management. Do not plug all buttons.
+  </TabItem>
+  <TabItem label="I want to switch levels / interface">
+    Priority path: first understand [Scene management](/basics/common/scene/) and preload; UI multi-available view/window node visible, not every interface is required to stagger the scene.
+  </TabItem>
+</Tabs>
+
+<span id="进入下一阶段前请确认"></span>
+
+## Please confirm before proceeding to the next stage.
+
+- Can distinguish between "node logic" and "script logic"
+- Knows the use of at least two life-cycle methods (e.g. enable and update each frame)
+- It explains why it's recommended that "a script, just one thing."
+- We're going to hit, delay, load the resources, and we're going to find out where we're going.
+
+:::tip[You'll have to go back to school.]
+The next stage starts with the **Main attack 2D or one of 3D**. The other one can be added later to avoid a sense of frustration caused by deep digging on both sides.
+:::
+

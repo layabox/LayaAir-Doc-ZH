@@ -1,0 +1,12 @@
+---
+title: "文本类API概述"
+description: "LayaAir 2.x 开发教程，介绍文本类API概述。"
+slug: "layaair-ts/2d/beginners/text/api-list"
+---
+
+LayaAir可以通过laya.display.Text类添加文本，给文本设置字体样式、颜色、大小等。关于Text类给文本设置样式的方法如下：
+![1](/zh/2.x/layaair-ts/2d-beginners-text-api-list-1-38094c48.png)
+
+上图中的这些属性基本上就是我们Text比较常用的方法了，更多Text API的详细用法，可以点击下面的API文档URL查看
+
+[https://layaair.ldc.layabox.com/api/index.html?category=Core&class=laya.display.Text](/docs/2.x/api/Text.html)

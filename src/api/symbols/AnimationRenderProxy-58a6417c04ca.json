@@ -1,0 +1,221 @@
+{
+  "slug": "AnimationRenderProxy",
+  "name": "Laya.AnimationRenderProxy",
+  "shortName": "AnimationRenderProxy",
+  "kind": "类",
+  "signature": "class AnimationRenderProxy",
+  "signatures": [
+    "class AnimationRenderProxy"
+  ],
+  "summary": "动画渲染代理类，用于管理动画状态和渲染。",
+  "summary-en": "Animation rendering proxy class for managing animation state and rendering.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-state",
+          "name": "state",
+          "signature": "state: spine.AnimationState;",
+          "summary": "动画状态。",
+          "summary-en": "The animation state.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-currentTime",
+          "name": "currentTime",
+          "signature": "currentTime: number;",
+          "summary": "当前动画时间。",
+          "summary-en": "The current animation time.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-currentFrameIndex",
+          "name": "currentFrameIndex",
+          "signature": "currentFrameIndex: number;",
+          "summary": "当前帧索引。",
+          "summary-en": "The current frame index.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-animator",
+          "name": "animator",
+          "signature": "animator: AnimationRender;",
+          "summary": "动画渲染器。",
+          "summary-en": "The animation renderer.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-currentSKin",
+          "name": "currentSKin",
+          "signature": "currentSKin: SkinAniRenderData;",
+          "summary": "当前皮肤动画渲染数据。",
+          "summary-en": "The current skin animation render data.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-skinIndex",
+          "name": "set skinIndex",
+          "signature": "set skinIndex(value: number);",
+          "summary": "设置皮肤索引。",
+          "summary-en": "Sets the skin index.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "要设置的皮肤索引。",
+              "value-en": "The skin index to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-name",
+          "name": "get name",
+          "signature": "get name(): string;",
+          "summary": "获取动画器的名称。",
+          "summary-en": "Gets the name of the animator.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "动画器的名称。",
+              "value-en": "The name of the animator."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(animator: AnimationRender);",
+          "summary": "创建 AnimationRenderProxy 的实例。",
+          "summary-en": "Creates an instance of AnimationRenderProxy.",
+          "meta": [
+            {
+              "label": "animator",
+              "value": "动画渲染器。",
+              "value-en": "The animation renderer."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-reset",
+          "name": "reset",
+          "signature": "reset(): void;",
+          "summary": "重置动画状态。",
+          "summary-en": "Resets the animation state.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-renderWithOutMat",
+          "name": "renderWithOutMat",
+          "signature": "renderWithOutMat(slots: spine.Slot[], updator: SkinRenderUpdate, curTime: number): void;",
+          "summary": "不进行矩阵变换的动画渲染。",
+          "summary-en": "Renders the animation without matrix transformation.",
+          "meta": [
+            {
+              "label": "slots",
+              "value": "要渲染的插槽。",
+              "value-en": "The slots to render."
+            },
+            {
+              "label": "updator",
+              "value": "VB/IB 更新器。",
+              "value-en": "The VB/IB updater."
+            },
+            {
+              "label": "curTime",
+              "value": "当前动画时间。",
+              "value-en": "The current animation time."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-render",
+          "name": "render",
+          "signature": "render(bones: spine.Bone[], slots: spine.Slot[], updator: SkinRenderUpdate, curTime: number, boneMat: Float32Array, ofx: number, ofy: number): void;",
+          "summary": "进行矩阵变换的动画渲染。",
+          "summary-en": "Renders the animation with matrix transformation.",
+          "meta": [
+            {
+              "label": "bones",
+              "value": "要渲染的骨骼。",
+              "value-en": "The bones to render."
+            },
+            {
+              "label": "slots",
+              "value": "要渲染的插槽。",
+              "value-en": "The slots to render."
+            },
+            {
+              "label": "updator",
+              "value": "VB/IB 更新器。",
+              "value-en": "The VB/IB updater."
+            },
+            {
+              "label": "curTime",
+              "value": "当前动画时间。",
+              "value-en": "The current animation time."
+            },
+            {
+              "label": "boneMat",
+              "value": "骨骼矩阵。",
+              "value-en": "The bone matrix."
+            },
+            {
+              "label": "ofx",
+              "value": "偏移x。"
+            },
+            {
+              "label": "ofy",
+              "value": "偏移y。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "动画渲染代理类，用于管理动画状态和渲染。",
+    "summary-en": "Animation rendering proxy class for managing animation state and rendering.",
+    "letter": "A",
+    "keywords": "state currentTime currentFrameIndex animator currentSKin constructor skinIndex name reset renderWithOutMat render"
+  }
+}

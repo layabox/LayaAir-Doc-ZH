@@ -1,0 +1,340 @@
+{
+  "slug": "CharacterController",
+  "name": "Laya.CharacterController",
+  "shortName": "CharacterController",
+  "kind": "类",
+  "signature": "class CharacterController extends PhysicsColliderComponent",
+  "signatures": [
+    "class CharacterController extends PhysicsColliderComponent"
+  ],
+  "summary": "CharacterController 类用于创建角色控制器。",
+  "summary-en": "CharacterController class is used to create a character controller.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.PhysicsColliderComponent",
+      "slug": "PhysicsColliderComponent"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-radius",
+          "name": "get radius",
+          "signature": "get radius(): number;",
+          "summary": "胶囊碰撞形状的半径。",
+          "summary-en": "The capsule radius.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-radius",
+          "name": "set radius",
+          "signature": "set radius(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-height",
+          "name": "get height",
+          "signature": "get height(): number;",
+          "summary": "胶囊碰撞形状的高度。",
+          "summary-en": "The capsule height.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-height",
+          "name": "set height",
+          "signature": "set height(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-minDistance",
+          "name": "get minDistance",
+          "signature": "get minDistance(): number;",
+          "summary": "角色移动（通过move）时的单步最小距离。该功能只在PhysX引擎中有效。",
+          "summary-en": "The minimum step distance when a character moves using `move`. This feature is only effective in the PhysX engine.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-minDistance",
+          "name": "set minDistance",
+          "signature": "set minDistance(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-centerOffset",
+          "name": "get centerOffset",
+          "signature": "get centerOffset(): Vector3;",
+          "summary": "胶囊碰撞形状的本地偏移",
+          "summary-en": "The center offset of the capsule.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-centerOffset",
+          "name": "set centerOffset",
+          "signature": "set centerOffset(value: Vector3);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-gravity",
+          "name": "get gravity",
+          "signature": "get gravity(): Vector3;",
+          "summary": "重力。重力会影响刚体的运动，使其向某个方向（通常是向下，即 Y 轴负方向）持续加速，从而模拟真实世界中的自由落体效果。默认的重力值为 **(0, -9.8, 0)**，表示物体会以 9.8 m/s² 的加速度向下坠落",
+          "summary-en": "gravity.  The gravity will affect the movement of rigidbody, making it accelerate in a certain direction (usually downward, negative Y-axis) and simulate the free fall effect in real world.\nThe default gravity value is **(0, -9.8, 0)**, which means the object will fall with an acceleration of 9.8 m/s² downward.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-gravity",
+          "name": "set gravity",
+          "signature": "set gravity(value: Vector3);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-skinWidth",
+          "name": "get skinWidth",
+          "signature": "get skinWidth(): number;",
+          "summary": "碰撞器外表的宽度;\n- 该属性仅在 PhysX 引擎中有效。\n- 用于定义碰撞器表面与实际发生碰撞检测的距离，用于提前触发碰撞检测和响应，从而提高物体在物理模拟中的稳定性和可靠性。",
+          "summary-en": "The skin width of the CharacterController.\n- This property is only effective in the PhysX engine.\n- It defines the distance between the collider surface and where collision detection actually occurs. This helps in triggering collision detection and response earlier, improving the stability and reliability of the object's physical simulation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-skinWidth",
+          "name": "set skinWidth",
+          "signature": "set skinWidth(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-maxSlope",
+          "name": "get maxSlope",
+          "signature": "get maxSlope(): number;",
+          "summary": "角色行走的最大坡度（角度值）。\n如果坡度角度超过设定的值，角色将无法继续向上移动，可能会开始滑落或停在斜坡下方。",
+          "summary-en": "The maximum slope angle that the character can climb.\nIf the slope angle exceeds the set value, the character will be unable to continue moving upward and may start sliding down or stop at the bottom of the slope.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-maxSlope",
+          "name": "set maxSlope",
+          "signature": "set maxSlope(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-stepHeight",
+          "name": "get stepHeight",
+          "signature": "get stepHeight(): number;",
+          "summary": "角色行走的脚步高度，表示角色能够跨越的最大台阶高度。",
+          "summary-en": "The height of the character's step. It represents the maximum height that the character can step over.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-stepHeight",
+          "name": "set stepHeight",
+          "signature": "set stepHeight(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-upAxis",
+          "name": "get upAxis",
+          "signature": "get upAxis(): Vector3;",
+          "summary": "角色的向上轴, 由于和其它方法设置存在冲突, 为避免开发者误解, 废弃掉.",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "此接口已标记为弃用。",
+              "value-en": "This API is deprecated."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "此接口已标记为弃用。",
+          "deprecatedReason-en": "This API is deprecated."
+        },
+        {
+          "id": "m-set-upAxis",
+          "name": "set upAxis",
+          "signature": "set upAxis(value: Vector3);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-position",
+          "name": "get position",
+          "signature": "get position(): Vector3;",
+          "summary": "角色位置",
+          "summary-en": "The character's position.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-position",
+          "name": "set position",
+          "signature": "set position(v: Vector3);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-pushForce",
+          "name": "get pushForce",
+          "signature": "get pushForce(): number;",
+          "summary": "推动力的大小。",
+          "summary-en": "The magnitude of the push force.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-pushForce",
+          "name": "set pushForce",
+          "signature": "set pushForce(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-jumpSpeed",
+          "name": "get jumpSpeed",
+          "signature": "get jumpSpeed(): number;",
+          "summary": "原本是用于jump没有设置值的时候,用于影响向上轴的跳跃速度与高度.考虑到建议在jump时设置速度,避免开发者的误解,所以废弃了这个属性.",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "此接口已标记为弃用。",
+              "value-en": "This API is deprecated."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "此接口已标记为弃用。",
+          "deprecatedReason-en": "This API is deprecated."
+        },
+        {
+          "id": "m-set-jumpSpeed",
+          "name": "set jumpSpeed",
+          "signature": "set jumpSpeed(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getVerticalVel",
+          "name": "getVerticalVel",
+          "signature": "getVerticalVel(): number;",
+          "summary": "获取角色的垂直速度。\n- 当角色执行跳跃动作时，垂直速度会从正值开始（上升阶段），然后逐渐减小到零，再变为负值（下落阶段）。\n开发者可以通过检测垂直速度的变化来判断角色处于上升、顶点或下落状态",
+          "summary-en": "Gets the vertical speed.\n- When the character performs a jump action, the vertical speed starts from a positive value (rising phase), then decreases to zero and finally becomes negative (falling phase).\nDevelopers can detect changes in vertical speed to determine whether the character is rising, at the peak or falling.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-move",
+          "name": "move",
+          "signature": "move(movement: Vector3): void;",
+          "summary": "通过指定移动向量移动角色。通过不断调用 `move` 方法并传入移动向量，角色会按照指定的方向和距离进行移动。\n当需要停止的时候，不仅仅是停止调用move移动向量。还要将move的移动向量重置为零向量。否则会一直基于最后一次设置的向量移动。",
+          "summary-en": "Moves the character by the specified movement vector. By continuously calling the `move` method and passing in a movement vector, the character will move in the specified direction and distance.\nWhen you need to stop, not only stopping calling the move movement vector. But also resetting the move's movement vector to zero vector. Otherwise it will continue moving based on the last set vector",
+          "meta": [
+            {
+              "label": "movement",
+              "value": "移动向量。",
+              "value-en": "The movement vector."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-jump",
+          "name": "jump",
+          "signature": "jump(velocity?: Vector3): void;",
+          "summary": "用于控制角色控制器的跳跃方向和高度，通常是重力相反的方向（Y轴正方向），绝对值越大，单次跳跃的高度越高。",
+          "summary-en": "The jump vector, direction and height.\nIt is usually the opposite direction of gravity (positive Y axis), and the absolute value is larger, the higher the single jump height.",
+          "meta": [
+            {
+              "label": "velocity",
+              "value": "跳跃向量，各轴的方向与高度。",
+              "value-en": "The jump vector, each axis's direction and height."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isGrounded",
+          "name": "isGrounded",
+          "signature": "isGrounded(): boolean;",
+          "summary": "是否在地面上。",
+          "summary-en": "Whether the character is on the ground.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "是否在地面上。",
+              "value-en": "Whether the character is on the ground."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "CharacterController 类用于创建角色控制器。",
+    "summary-en": "CharacterController class is used to create a character controller.",
+    "letter": "C",
+    "keywords": "radius height minDistance centerOffset gravity skinWidth maxSlope stepHeight upAxis position pushForce jumpSpeed getVerticalVel move jump isGrounded"
+  }
+}

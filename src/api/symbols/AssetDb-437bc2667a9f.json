@@ -1,0 +1,301 @@
+{
+  "slug": "AssetDb",
+  "name": "Laya.AssetDb",
+  "shortName": "AssetDb",
+  "kind": "类",
+  "signature": "class AssetDb",
+  "signatures": [
+    "class AssetDb"
+  ],
+  "summary": "此类用来描述资源",
+  "summary-en": "This class is used to describe resources.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-inst",
+          "name": "inst",
+          "signature": "static inst: AssetDb;",
+          "summary": "默认资源实例。",
+          "summary-en": "Default resource instance.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-uuidMap",
+          "name": "uuidMap",
+          "signature": "uuidMap: Record<string, string>;",
+          "summary": "UUID 数据。",
+          "summary-en": "UUID data.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-shaderNameMap",
+          "name": "shaderNameMap",
+          "signature": "shaderNameMap: Record<string, string>;",
+          "summary": "着色器名称数据。",
+          "summary-en": "Shader name data.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-metaMap",
+          "name": "metaMap",
+          "signature": "metaMap: Record<string, any>;",
+          "summary": "资源的元数据。",
+          "summary-en": "Metadata for resources.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-i18nUrlMap",
+          "name": "i18nUrlMap",
+          "signature": "i18nUrlMap: Record<string, string>;",
+          "summary": "I18n URL 映射。",
+          "summary-en": "I18n URL map.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-UUID_to_URL",
+          "name": "UUID_to_URL",
+          "signature": "UUID_to_URL(uuid: string): string;",
+          "summary": "根据 UUID 获取 URL。",
+          "summary-en": "Gets the URL from the UUID.",
+          "meta": [
+            {
+              "label": "uuid",
+              "value": "UUID",
+              "value-en": "The UUID."
+            },
+            {
+              "label": "返回值",
+              "value": "UUID 对应的 URL",
+              "value-en": "The URL corresponding to the UUID."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-UUID_to_URL_async",
+          "name": "UUID_to_URL_async",
+          "signature": "UUID_to_URL_async(uuid: string): Promise<string>;",
+          "summary": "异步根据 uuid 获取 URL。",
+          "summary-en": "Asynchronously gets the URL from the UUID.",
+          "meta": [
+            {
+              "label": "uuid",
+              "value": "UUID",
+              "value-en": "The UUID."
+            },
+            {
+              "label": "返回值",
+              "value": "一个promise。",
+              "value-en": "A promise."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-URL_to_UUID_async",
+          "name": "URL_to_UUID_async",
+          "signature": "URL_to_UUID_async(url: string): Promise<string>;",
+          "summary": "异步根据 URL 获取 UUID。",
+          "summary-en": "Asynchronously gets the UUID from the URL.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "URL",
+              "value-en": "The URL."
+            },
+            {
+              "label": "返回值",
+              "value": "一个 promise。",
+              "value-en": "A promise."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-resolveURL",
+          "name": "resolveURL",
+          "signature": "resolveURL(url: string, onResolve?: (url: string) => void): Promise<string>;",
+          "summary": "根据给定的 URL 解析真实的 URL。",
+          "summary-en": "Resolves the real URL from a given URL.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "原始 URL。",
+              "value-en": "The original URL."
+            },
+            {
+              "label": "onResolve",
+              "value": "可选的回调函数，当 URL 被解析时调用。",
+              "value-en": "Optional callback when the URL is resolved."
+            },
+            {
+              "label": "返回值",
+              "value": "一个promise，解析为真实的 URL。",
+              "value-en": "A promise that resolves to the real URL."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-shaderName_to_URL",
+          "name": "shaderName_to_URL",
+          "signature": "shaderName_to_URL(shaderName: string): string;",
+          "summary": "根据着色器名称查找 URL。",
+          "summary-en": "Finds the URL for a shader name.",
+          "meta": [
+            {
+              "label": "shaderName",
+              "value": "着色器名称。",
+              "value-en": "The shader name."
+            },
+            {
+              "label": "返回值",
+              "value": "着色器名称对应的 URL。",
+              "value-en": "The URL corresponding to the shader name."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-shaderName_to_URL_async",
+          "name": "shaderName_to_URL_async",
+          "signature": "shaderName_to_URL_async(shaderName: string): Promise<string>;",
+          "summary": "异步根据着色器名称查找 URL。",
+          "summary-en": "Asynchronously finds the URL for a shader name.",
+          "meta": [
+            {
+              "label": "shaderName",
+              "value": "着色器名称。",
+              "value-en": "The shader name."
+            },
+            {
+              "label": "返回值",
+              "value": "一个 promise。",
+              "value-en": "A promise."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getMeta",
+          "name": "getMeta",
+          "signature": "getMeta(url: string, uuid: string): Promise<any>;",
+          "summary": "获取资源的元数据。",
+          "summary-en": "Gets the metadata for a resource.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "资源的 URL。",
+              "value-en": "The resource URL."
+            },
+            {
+              "label": "uuid",
+              "value": "资源的 UUID。",
+              "value-en": "The resource UUID."
+            },
+            {
+              "label": "返回值",
+              "value": "一个 promise。",
+              "value-en": "A promise."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getSubAssetURL",
+          "name": "getSubAssetURL",
+          "signature": "getSubAssetURL(url: string, uuid: string, subAssetName: string, subAssetExt: string): string;",
+          "summary": "获取子资源的 URL。",
+          "summary-en": "Gets the URL for a sub-asset.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "基础资源的 URL。",
+              "value-en": "The base resource URL."
+            },
+            {
+              "label": "uuid",
+              "value": "基础资源的 UUID。",
+              "value-en": "The UUID of the base resource."
+            },
+            {
+              "label": "subAssetName",
+              "value": "子资源的名称。",
+              "value-en": "The name of the sub-asset."
+            },
+            {
+              "label": "subAssetExt",
+              "value": "子资源的文件扩展名。",
+              "value-en": "The file extension of the sub-asset."
+            },
+            {
+              "label": "返回值",
+              "value": "子资源的 URL。",
+              "value-en": "The URL for the sub-asset."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getI18nSettingsURL",
+          "name": "getI18nSettingsURL",
+          "signature": "getI18nSettingsURL(id: string): string;",
+          "summary": "获取 I18n 设置的 URL。",
+          "summary-en": "Gets the URL for the I18n settings.",
+          "meta": [
+            {
+              "label": "id",
+              "value": "I18n 设置的 ID。",
+              "value-en": "The I18n settings ID."
+            },
+            {
+              "label": "返回值",
+              "value": "I18n 设置的 URL。",
+              "value-en": "The URL for the I18n settings."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "此类用来描述资源",
+    "summary-en": "This class is used to describe resources.",
+    "letter": "A",
+    "keywords": "inst uuidMap shaderNameMap metaMap i18nUrlMap UUID_to_URL UUID_to_URL_async URL_to_UUID_async resolveURL shaderName_to_URL shaderName_to_URL_async getMeta getSubAssetURL getI18nSettingsURL"
+  }
+}

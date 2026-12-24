@@ -1,0 +1,126 @@
+{
+  "slug": "WebGLUniformBufferManager",
+  "name": "Laya.WebGLUniformBufferManager",
+  "shortName": "WebGLUniformBufferManager",
+  "kind": "类",
+  "signature": "class WebGLUniformBufferManager extends UniformBufferManager",
+  "signatures": [
+    "class WebGLUniformBufferManager extends UniformBufferManager"
+  ],
+  "summary": "",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.UniformBufferManager",
+      "slug": "UniformBufferManager"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-engine",
+          "name": "engine",
+          "signature": "engine: WebGLEngine;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(engine: WebGLEngine, offsetAlignment: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-upload",
+          "name": "upload",
+          "signature": "upload(): void;",
+          "summary": "先 apply 各 ShaderData 攒的 set 改动(经 setter 自动标脏),再走 cluster 合并上传。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createGPUBuffer",
+          "name": "createGPUBuffer",
+          "signature": "createGPUBuffer(size: number, name?: string, data?: ArrayBuffer): GLBuffer;",
+          "summary": "创建GPU内存对象",
+          "meta": [
+            {
+              "label": "size",
+              "value": "字节长度"
+            },
+            {
+              "label": "name",
+              "value": "名称"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-writeBuffer",
+          "name": "writeBuffer",
+          "signature": "writeBuffer(buffer: GLBuffer, data: ArrayBuffer, offset: number, size: number): void;",
+          "summary": "将数据写入GPU内存",
+          "meta": [
+            {
+              "label": "buffer",
+              "value": "GPU内存对象"
+            },
+            {
+              "label": "data",
+              "value": "CPU数据对象"
+            },
+            {
+              "label": "offset",
+              "value": "数据在大内存中的偏移量（字节）"
+            },
+            {
+              "label": "size",
+              "value": "写入的数据长度（字节）"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "",
+    "letter": "W",
+    "keywords": "engine constructor upload destroy createGPUBuffer writeBuffer"
+  }
+}

@@ -1,0 +1,610 @@
+{
+  "slug": "Byte",
+  "name": "Laya.Byte",
+  "shortName": "Byte",
+  "kind": "类",
+  "signature": "class Byte",
+  "signatures": [
+    "class Byte"
+  ],
+  "summary": "Byte 类提供用于优化读取、写入以及处理二进制数据的方法和属性。\n\n\n注意： Byte 类适用于需要在字节层访问数据的高级开发人员。",
+  "summary-en": "Byte provides the methods and attributes for optimizing reading, writing and processing binary data.\n\n\nNote: The Byte class applies to senior developers who need access to data on byte levels.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-BIG_ENDIAN",
+          "name": "BIG_ENDIAN",
+          "signature": "static BIG_ENDIAN: string;",
+          "summary": "主机字节序，是 CPU 存放数据的两种不同顺序，包括小端字节序和大端字节序。通过 getSystemEndian 可以获取当前系统的字节序。\n\n\n BIG_ENDIAN ：大端字节序，地址低位存储值的高位，地址高位存储值的低位。有时也称之为网络字节序。\n\n LITTLE_ENDIAN ：小端字节序，地址低位存储值的低位，地址高位存储值的高位。",
+          "summary-en": "The host byte order is the two different order in which the CPU stores the data, including the lower byte and the larger byte. The byte order of the current system can be obtained by getting SystemEndian.\n\n\nBIG_ENDIAN: Large-end byte sequence, high-level address low-bit storage value, low-level address storage value. Sometimes it is called network byte order.\n\nLITTE_ENDIAN: Small byte sequence, low address value for low location storage, high address value for high location storage.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-LITTLE_ENDIAN",
+          "name": "LITTLE_ENDIAN",
+          "signature": "static LITTLE_ENDIAN: string;",
+          "summary": "主机字节序，是 CPU 存放数据的两种不同顺序，包括小端字节序和大端字节序。通过 getSystemEndian 可以获取当前系统的字节序。\n\n\n LITTLE_ENDIAN ：小端字节序，地址低位存储值的低位，地址高位存储值的高位。\n\n BIG_ENDIAN ：大端字节序，地址低位存储值的高位，地址高位存储值的低位。有时也称之为网络字节序。",
+          "summary-en": "The host byte order is the two different order in which the CPU stores the data, including the lower byte and the larger byte. The byte order of the current system can be obtained by getting SystemEndian.\n\n\nLITTE_ENDIAN: Small byte sequence, low address value for low location storage, high address value for high location storage.\n\nBIG_ENDIAN: Large-end byte sequence, high-level address low-bit storage value, low-level address storage value. Sometimes it is called network byte order.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-buffer",
+          "name": "buffer",
+          "signature": "readonly buffer: ArrayBuffer;",
+          "summary": "获取此对象的 ArrayBuffer 数据，数据只包含有效数据部分。",
+          "summary-en": "Fetchs the ArrayBuffer data for this object, which contains only the valid data part.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-endian",
+          "name": "endian",
+          "signature": "endian: string;",
+          "summary": "Byte 实例的字节序。取值为：BIG_ENDIAN 或 BIG_ENDIAN 。\n\n\n主机字节序，是 CPU 存放数据的两种不同顺序，包括小端字节序和大端字节序。通过 getSystemEndian 可以获取当前系统的字节序。\n\n\n BIG_ENDIAN ：大端字节序，地址低位存储值的高位，地址高位存储值的低位。有时也称之为网络字节序。\n\n LITTLE_ENDIAN ：小端字节序，地址低位存储值的低位，地址高位存储值的高位。",
+          "summary-en": "Byte instance byte order. Values are: BIG_ENDIAN or BIG_ENDIAN.\n\n\nThe host byte order is the two different order in which the CPU stores the data, including the lower byte and the larger byte. The byte order of the current system can be obtained by getting SystemEndian.\n\n\nBIG_ENDIAN: Large-end byte sequence, high-level address low-bit storage value, low-level address storage value. Sometimes it is called network byte order.\n\nLITTE_ENDIAN: Small byte sequence, low address value for low location storage, high address value for high location storage.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-length",
+          "name": "length",
+          "signature": "length: number;",
+          "summary": "Byte 对象的长度（以字节为单位）。\n\n\n如果将长度设置为大于当前长度的值，则用零填充字节数组的右侧；如果将长度设置为小于当前长度的值，将会截断该字节数组。\n\n\n如果要设置的长度大于当前已分配的内存空间的字节长度，则重新分配内存空间，大小为以下两者较大者：要设置的长度、当前已分配的长度的2倍，并将原有数据拷贝到新的内存空间中；如果要设置的长度小于当前已分配的内存空间的字节长度，也会重新分配内存空间，大小为要设置的长度，并将原有数据从头截断为要设置的长度存入新的内存空间中。",
+          "summary-en": "Length of Byte objects (in bytes).\n\n\nIf you set the length to a value greater than the current length, use the right side of the zero-filled byte array; if you set the length to a value smaller than the current byte array.\n\n\nIf the size of the space is larger than the byte length of the currently assigned memory space, then the memory space is redistributed to the larger of the length to be set, the current number of space to be allocated twice the length and the original data to be copied into the new memory space; if the byte length of the space currently allocated is smaller than the byte length of the space, the memory space is redistributed to the length to be set and the original data is stored in the new memory space from the head to the length to be set.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-pos",
+          "name": "pos",
+          "signature": "pos: number;",
+          "summary": "移动或返回 Byte 对象的读写指针的当前位置（以字节为单位）。下一次调用读取方法时将在此位置开始读取，或者下一次调用写入方法时将在此位置开始写入。",
+          "summary-en": "Moves or returns the current position of the reading and writing pointer for the Byte object (in bytes). The next call will start reading at this location, or the next call will start writing at this location.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-bytesAvailable",
+          "name": "bytesAvailable",
+          "signature": "readonly bytesAvailable: number;",
+          "summary": "可从字节流的当前位置到末尾读取的数据的字节数。",
+          "summary-en": "The bytes of the data that you can read from the current position of the byte stream to the end.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getSystemEndian",
+          "name": "getSystemEndian",
+          "signature": "static getSystemEndian(): string;",
+          "summary": "获取当前主机的字节序。\n\n\n主机字节序，是 CPU 存放数据的两种不同顺序，包括小端字节序和大端字节序。\n\n\n BIG_ENDIAN ：大端字节序，地址低位存储值的高位，地址高位存储值的低位。有时也称之为网络字节序。\n\n LITTLE_ENDIAN ：小端字节序，地址低位存储值的低位，地址高位存储值的高位。",
+          "summary-en": "Gets the byte order of the current host.\n\n\nThe host byte order is the two different order in which the CPU stored the data, including the small byte and the large byte order.\n\n\nBIG_ENDIAN: Large-end byte sequence, high-level address low-bit storage value, low-level address storage value. Sometimes it is called network byte order.\n\nLITTE_ENDIAN: Small byte sequence, low address value for low location storage, high address value for high location storage.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "当前系统的字节序。",
+              "value-en": "The byte order of the current system."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getString",
+          "name": "getString",
+          "signature": "getString(): string;",
+          "summary": "常用于解析固定格式的字节流。\n\n\n先从字节流的当前字节偏移位置处读取一个 Uint16 值，然后以此值为长度，读取此长度的字符串。",
+          "summary-en": "A byte stream that is often used to parsing a fixed format.\n\n\nReads a Enter16 value from the current byte offset position of the byte stream, and then the string of this length is read at this value.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "读取的字符串。",
+              "value-en": "The read string."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getFloat32Array",
+          "name": "getFloat32Array",
+          "signature": "getFloat32Array(start: number, len: number): any;",
+          "summary": "从字节流中 start 参数指定的位置开始，读取 len 参数指定的字节数的数据，用于创建一个 Float32Array 对象并返回此对象。",
+          "summary-en": "Read the data of the byte number specified in the len parameter starting with the location specified in the byte stream of the start parameter, to create a Float32Array and returns this object.",
+          "meta": [
+            {
+              "label": "start",
+              "value": "开始位置。",
+              "value-en": "Start position."
+            },
+            {
+              "label": "len",
+              "value": "需要读取的字节长度。如果要读取的长度超过可读取范围，则只返回可读范围内的值。",
+              "value-en": "The byte length that you want to read. If you want to read longer than readable range, only the values within readable range are returned."
+            },
+            {
+              "label": "返回值",
+              "value": "读取的 Float32Array 对象。",
+              "value-en": "The read `Float32Array` object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getUint8Array",
+          "name": "getUint8Array",
+          "signature": "getUint8Array(start: number, len: number): Uint8Array;",
+          "summary": "从字节流中 start 参数指定的位置开始，读取 len 参数指定的字节数的数据，用于创建一个 Uint8Array 对象并返回此对象。",
+          "summary-en": "Reads the data of the byte number specified in the logen parameter from the location specified in the byte stream to create a Uint8Array object and returns this object.",
+          "meta": [
+            {
+              "label": "start",
+              "value": "开始位置。",
+              "value-en": "Start position."
+            },
+            {
+              "label": "len",
+              "value": "需要读取的字节长度。如果要读取的长度超过可读取范围，则只返回可读范围内的值。",
+              "value-en": "The byte length that you want to read. If you want to read longer than readable range, only the values within readable range are returned."
+            },
+            {
+              "label": "返回值",
+              "value": "读取的 Uint8Array 对象。",
+              "value-en": "Reads the Uint8Array object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getInt16Array",
+          "name": "getInt16Array",
+          "signature": "getInt16Array(start: number, len: number): any;",
+          "summary": "从字节流中 start 参数指定的位置开始，读取 len 参数指定的字节数的数据，用于创建一个 Int16Array 对象并返回此对象。",
+          "summary-en": "Reads the data of the byte number specified in the logen parameter starting with the location specified in the byte stream for the start of the int16Array object and returns this object.",
+          "meta": [
+            {
+              "label": "start",
+              "value": "开始读取的字节偏移量位置。",
+              "value-en": "The byte offset from the start of the stream to begin reading."
+            },
+            {
+              "label": "len",
+              "value": "需要读取的字节长度。如果要读取的长度超过可读取范围，则只返回可读范围内的值。",
+              "value-en": "The byte length that you want to read. If you want to read longer than readable range, only the values within readable range are returned."
+            },
+            {
+              "label": "返回值",
+              "value": "读取的 Uint8Array 对象。",
+              "value-en": "Reads the Uint8Array object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getFloat32",
+          "name": "getFloat32",
+          "signature": "getFloat32(): number;",
+          "summary": "从字节流的当前字节偏移位置处读取一个 IEEE 754 单精度（32 位）浮点数。",
+          "summary-en": "Reads a 32-bit floating-point number from the current position in the byte stream using IEEE 754 format.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "单精度（32 位）浮点数。",
+              "value-en": "The 32-bit floating-point number."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getFloat64",
+          "name": "getFloat64",
+          "signature": "getFloat64(): number;",
+          "summary": "从字节流的当前字节偏移量位置处读取一个 IEEE 754 双精度（64 位）浮点数。",
+          "summary-en": "Reads a 64-bit floating-point number from the current position in the byte stream using IEEE 754 format.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "双精度（64 位）浮点数。",
+              "value-en": "The 64-bit floating-point number."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-writeFloat32",
+          "name": "writeFloat32",
+          "signature": "writeFloat32(value: number): void;",
+          "summary": "在字节流的当前字节偏移量位置处写入一个 IEEE 754 单精度（32 位）浮点数。",
+          "summary-en": "Writes an IEEE 754 single-precision (32-bit) floating point number to the byte stream at the current position.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "单精度（32 位）浮点数。",
+              "value-en": "The 32-bit floating-point number."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-writeFloat64",
+          "name": "writeFloat64",
+          "signature": "writeFloat64(value: number): void;",
+          "summary": "在字节流的当前字节偏移量位置处写入一个 IEEE 754 双精度（64 位）浮点数。",
+          "summary-en": "Writes an IEEE 754 double-precision (64-bit) floating point number to the byte stream at the current position.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "双精度（64 位）浮点数。",
+              "value-en": "The 64-bit floating-point number."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getInt32",
+          "name": "getInt32",
+          "signature": "getInt32(): number;",
+          "summary": "从字节流的当前字节偏移量位置处读取一个 Int32 值。",
+          "summary-en": "Reads an Int32 value from the current position in the byte stream.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "Int32 值。",
+              "value-en": "Int32 value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getUint32",
+          "name": "getUint32",
+          "signature": "getUint32(): number;",
+          "summary": "从字节流的当前字节偏移量位置处读取一个 Uint32 值。",
+          "summary-en": "Reads a Uint32 value from the current position in the byte stream.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "Uint32 值。",
+              "value-en": "Uint32 value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-writeInt32",
+          "name": "writeInt32",
+          "signature": "writeInt32(value: number): void;",
+          "summary": "在字节流的当前字节偏移量位置处写入指定的 Int32 值。",
+          "summary-en": "Writes the specified Int32 value to the byte stream at the current position.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "需要写入的 Int32 值。",
+              "value-en": "The Int32 value to be written."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-writeUint32",
+          "name": "writeUint32",
+          "signature": "writeUint32(value: number): void;",
+          "summary": "在字节流的当前字节偏移量位置处写入 Uint32 值。",
+          "summary-en": "Writes the specified Uint32 value to the byte stream at the current position.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "需要写入的 Uint32 值。",
+              "value-en": "The Uint32 value to be written."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getInt16",
+          "name": "getInt16",
+          "signature": "getInt16(): number;",
+          "summary": "从字节流的当前字节偏移量位置处读取一个 Int16 值。",
+          "summary-en": "Reads an Int16 value from the current byte offset in the byte stream.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "Int16 值。",
+              "value-en": "Int16 value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getUint16",
+          "name": "getUint16",
+          "signature": "getUint16(): number;",
+          "summary": "从字节流的当前字节偏移量位置处读取一个 Uint16 值。",
+          "summary-en": "Reads a Uint16 value from the current byte offset in the byte stream.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "Uint16 值。",
+              "value-en": "Uint16 value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-writeUint16",
+          "name": "writeUint16",
+          "signature": "writeUint16(value: number): void;",
+          "summary": "在字节流的当前字节偏移量位置处写入指定的 Uint16 值。",
+          "summary-en": "Writes the specified Uint16 value to the byte stream at the current byte offset.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "需要写入的Uint16 值。",
+              "value-en": "The Uint16 value to write."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-writeInt16",
+          "name": "writeInt16",
+          "signature": "writeInt16(value: number): void;",
+          "summary": "在字节流的当前字节偏移量位置处写入指定的 Int16 值。",
+          "summary-en": "Writes the specified Int16 value to the byte stream at the current byte offset.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "需要写入的 Int16 值。",
+              "value-en": "The Int16 value to be written."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getUint8",
+          "name": "getUint8",
+          "signature": "getUint8(): number;",
+          "summary": "从字节流的当前字节偏移量位置处读取一个 Uint8 值。",
+          "summary-en": "Reads a Uint8 value from the current byte offset in the byte stream.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "Uint8 值。",
+              "value-en": "Uint8 value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-writeUint8",
+          "name": "writeUint8",
+          "signature": "writeUint8(value: number): void;",
+          "summary": "在字节流的当前字节偏移量位置处写入指定的 Uint8 值。",
+          "summary-en": "Writes the specified Uint8 value to the byte stream at the current byte offset.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "需要写入的 Uint8 值。",
+              "value-en": "The Uint8 value to be written."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clear",
+          "name": "clear",
+          "signature": "clear(): void;",
+          "summary": "清除字节数组的内容，并将 length 和 pos 属性重置为 0。调用此方法将释放 Byte 实例占用的内存。",
+          "summary-en": "Clears the content of the byte array and resets the length and pos properties to 0. Calling this method will release the memory occupied by the Byte instance.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-writeUTFBytes",
+          "name": "writeUTFBytes",
+          "signature": "writeUTFBytes(value: string): void;",
+          "summary": "将 UTF-8 字符串写入字节流。类似于 writeUTF() 方法，但 writeUTFBytes() 不使用 16 位长度的字为字符串添加前缀。\n\n\n对应的读取方法为： getUTFBytes 。",
+          "summary-en": "Writes the UTF-8 string to the byte stream. Similar to the writeUTF() method, but without using the 16-bit length word to add a prefix to the string.\n\n\nThe corresponding reading method is: getUTFBytes.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "要写入的字符串。",
+              "value-en": "The string to write."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-writeUTFString",
+          "name": "writeUTFString",
+          "signature": "writeUTFString(value: string): void;",
+          "summary": "将 UTF-8 字符串写入字节流。先写入以字节表示的 UTF-8 字符串长度（作为 16 位整数），然后写入表示字符串字符的字节。\n\n\n对应的读取方法为： getUTFString 。",
+          "summary-en": "Writes the UTF-8 string into the byte stream. First you write the length of the UTF-8 string in bytes (as 16-bit integer), then you write the byte that represents the string.\n\n\nThe corresponding reading method is: getUTFstring.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "要写入的字符串值。",
+              "value-en": "The string value to write."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getUTFString",
+          "name": "getUTFString",
+          "signature": "getUTFString(): string;",
+          "summary": "从字节流中读取一个 UTF-8 字符串。假定字符串的前缀是一个无符号的短整型（以此字节表示要读取的长度）。\n\n\n对应的写入方法为： writeUTFString 。",
+          "summary-en": "Reads a UTF-8 string from the byte stream. Assuming that the prefix of the string is a short integer without a symbol (this byte represents the length of the reading).\n\n\nThe corresponding writing method is: writeUTFstring.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "读取的字符串。",
+              "value-en": "The read string."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getUTFBytes",
+          "name": "getUTFBytes",
+          "signature": "getUTFBytes(len?: number): string;",
+          "summary": "从字节流中读取一个由 length 参数指定的长度的 UTF-8 字节序列，并返回一个字符串。\n\n\n一般读取的是由 writeUTFBytes 方法写入的字符串。",
+          "summary-en": "Reads a UTF-8 byte sequence from the byte stream for the length specified in the Length parameter and returns a string.\n\n\nUsually read a string that is written by the writeUTFBytes method.",
+          "meta": [
+            {
+              "label": "len",
+              "value": "要读的buffer长度，默认将读取缓冲区全部数据。",
+              "value-en": "The length of the buffer to read. If set to -1, all data in the buffer will be read."
+            },
+            {
+              "label": "返回值",
+              "value": "读取的字符串。",
+              "value-en": "The read string."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-writeByte",
+          "name": "writeByte",
+          "signature": "writeByte(value: number): void;",
+          "summary": "在字节流中写入一个字节。\n\n\n使用参数的低 8 位。忽略高 24 位。",
+          "summary-en": "Writes a byte in the byte stream.\n\n\nUse the low 8 bit of arguments. Ignore the high 24 bits.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getByte",
+          "name": "getByte",
+          "signature": "getByte(): number;",
+          "summary": "从字节流中读取带符号的字节。\n\n\n返回值的范围是从 -128 到 127。",
+          "summary-en": "Reads the bytes with symbols from the byte stream.\n\n\nThe range of returned values ranges from -128 to 127.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "介于 -128 和 127 之间的整数。",
+              "value-en": "An integer between -128 and 127."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ensureWrite",
+          "name": "ensureWrite",
+          "signature": "ensureWrite(lengthToEnsure: number): void;",
+          "summary": "保证该字节流的可用长度不小于 lengthToEnsure 参数指定的值。",
+          "summary-en": "Ensures that the byte flow is not less usable than the value specified in the LengthToEnusure parameter.",
+          "meta": [
+            {
+              "label": "lengthToEnsure",
+              "value": "指定的长度。",
+              "value-en": "Specifies the length."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-writeArrayBuffer",
+          "name": "writeArrayBuffer",
+          "signature": "writeArrayBuffer(arraybuffer: any, offset?: number, length?: number): void;",
+          "summary": "将指定 arraybuffer 对象中的以 offset 为起始偏移量， length 为长度的字节序列写入字节流。\n\n\n如果省略 length 参数，则使用默认长度 0，该方法将从 offset 开始写入整个缓冲区；如果还省略了 offset 参数，则写入整个缓冲区。\n\n\n如果 offset 或 length 小于0，本函数将抛出异常。\n\n$NEXTBIG 由于没有判断length和arraybuffer的合法性，当开发者填写了错误的length值时，会导致写入多余的空白数据甚至内存溢出，为了避免影响开发者正在使用此方法的功能，下个重大版本会修复这些问题。",
+          "summary-en": "Writes the byte series of the bytes of the length that specify arraybuffer objects as the initial offset of the infset.\n\n\nIf the length parameter is omitted, use default length 0, which will be written throughout the buffer zone from the overfset; if the outfset parameter is omitted, the whole buffer zone will be written.\n\n\nIf the function or length is less than 0, this function will be thrown out abnormally.\n\nIn the absence of a judgement as to the legitimacy of Length and Arraybuffer, $NEXTBIG will result in the inclusion of excess blank data or even an internal overflow when the developers fill out the wrong Length values, so that the next major version will fix these problems in order to avoid affecting the functionality of the method being used by the developers.",
+          "meta": [
+            {
+              "label": "arraybuffer",
+              "value": "需要写入的 Arraybuffer 对象。",
+              "value-en": "The ArrayBuffer object to write from."
+            },
+            {
+              "label": "offset",
+              "value": "Arraybuffer 对象的索引的偏移量（以字节为单位）",
+              "value-en": "Offset of the index of Arraybuffer objects (in bytes)"
+            },
+            {
+              "label": "length",
+              "value": "从 Arraybuffer 对象写入到 Byte 对象的长度（以字节为单位）",
+              "value-en": "Length from Arraybuffer object to Byte object (in bytes)"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(data?: any);",
+          "summary": "创建一个 Byte 类的实例。",
+          "summary-en": "Creates an example of Byte class.",
+          "meta": [
+            {
+              "label": "data",
+              "value": "用于指定初始化的元素数目，或者用于初始化的TypedArray对象、ArrayBuffer对象。如果为 null ，则预分配一定的内存空间，当可用空间不足时，优先使用这部分内存，如果还不够，则重新分配所需内存。",
+              "value-en": "Specifies the number of elements for initialization, or a TypedArray object or ArrayBuffer object for initialization. If null, allocate a certain amount of memory in advance. When available space is not enough, use this part of the memory first, and reallocate the required memory if it is still not enough."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Byte 类提供用于优化读取、写入以及处理二进制数据的方法和属性。 注意： Byte 类适用于需要在字节层访问数据的高级开发人员。",
+    "summary-en": "Byte provides the methods and attributes for optimizing reading, writing and processing binary data. Note: The Byte class applies to senior developers who need ",
+    "letter": "B",
+    "keywords": "BIG_ENDIAN LITTLE_ENDIAN getSystemEndian constructor buffer endian length getString getFloat32Array getUint8Array getInt16Array getFloat32 getFloat64 writeFloat32 writeFloat64 getInt32 getUint32 writeInt32 writeUint32 getInt16 getUint16 writeUint16 writeInt16 getUint8 writeUint8 pos bytesAvailable clear writeUTFBytes writeUTFString getUTFString getUTFBytes writeByte getByte ensureWrite writeArrayBuffer"
+  }
+}

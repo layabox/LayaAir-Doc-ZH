@@ -1,0 +1,259 @@
+{
+  "slug": "ComputeCommandBuffer",
+  "name": "Laya.ComputeCommandBuffer",
+  "shortName": "ComputeCommandBuffer",
+  "kind": "类",
+  "signature": "class ComputeCommandBuffer",
+  "signatures": [
+    "class ComputeCommandBuffer"
+  ],
+  "summary": "",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-clearCMDs",
+          "name": "clearCMDs",
+          "signature": "clearCMDs(): void;",
+          "summary": "清理所有指令",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addDispatchCommand",
+          "name": "addDispatchCommand",
+          "signature": "addDispatchCommand(computeshader: ComputeShader, kernel: string, shaderDefine: IDefineDatas, datas: ShaderData[], dispatchParams: Vector3): void;",
+          "summary": "添加运行ComputeShader的命令",
+          "summary-en": "Adds a command to run a ComputeShader.",
+          "meta": [
+            {
+              "label": "computeshader",
+              "value": "计算着色器实例",
+              "value-en": "The ComputeShader instance to run."
+            },
+            {
+              "label": "kernel",
+              "value": "计算着色器的内核名称",
+              "value-en": "The name of the kernel in the ComputeShader."
+            },
+            {
+              "label": "shaderDefine",
+              "value": "着色器定义数据",
+              "value-en": "The shader define data."
+            },
+            {
+              "label": "datas",
+              "value": "需要传递给着色器的数据列表",
+              "value-en": "The list of ShaderData to pass to the shader."
+            },
+            {
+              "label": "dispatchParams",
+              "value": "调度参数，通常是一个Vector3，表示计算的工作组大小。",
+              "value-en": "The dispatch parameters, typically a Vector3 representing the workgroup size"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addSetShaderDataCommand",
+          "name": "addSetShaderDataCommand",
+          "signature": "addSetShaderDataCommand(shaderData: ShaderData, propertyID: number, shaderDataType: ShaderDataType, value: ShaderDataItem): void;",
+          "summary": "添加修改ShaderData值的命令",
+          "meta": [
+            {
+              "label": "shaderData",
+              "value": "要修改的ShaderData"
+            },
+            {
+              "label": "propertyID",
+              "value": "属性名称"
+            },
+            {
+              "label": "shaderDataType",
+              "value": "ShaderData的类型"
+            },
+            {
+              "label": "value",
+              "value": "要设置的值"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addBufferToBufferCommand",
+          "name": "addBufferToBufferCommand",
+          "signature": "addBufferToBufferCommand(src: IDeviceBuffer | IVertexBuffer | IIndexBuffer, dest: IDeviceBuffer | IVertexBuffer | IIndexBuffer, sourceOffset?: number, destinationOffset?: number, size?: number): void;",
+          "summary": "添加Buffer拷贝到Buffer的命令",
+          "meta": [
+            {
+              "label": "src",
+              "value": "源缓冲区"
+            },
+            {
+              "label": "dest",
+              "value": "目标缓冲区"
+            },
+            {
+              "label": "sourceOffset",
+              "value": "源偏移量（字节）"
+            },
+            {
+              "label": "destinationOffset",
+              "value": "目标偏移量（字节）"
+            },
+            {
+              "label": "size",
+              "value": "拷贝大小（字节）"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addClearBufferCommand",
+          "name": "addClearBufferCommand",
+          "signature": "addClearBufferCommand(dest: IDeviceBuffer, destoffset: number, destCount: number): void;",
+          "summary": "清理buffer数据",
+          "meta": [
+            {
+              "label": "dest",
+              "value": "清理数据的buffer"
+            },
+            {
+              "label": "destoffset",
+              "value": "位置"
+            },
+            {
+              "label": "destCount",
+              "value": "长度"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addBufferToTextureCommand",
+          "name": "addBufferToTextureCommand",
+          "signature": "addBufferToTextureCommand(src: IDeviceBuffer | IVertexBuffer, srcTextureInfo: any, destTextureInfo: any, copySize: any): void;",
+          "summary": "添加Buffer拷贝到Texture的命令",
+          "meta": [
+            {
+              "label": "src",
+              "value": "源缓冲区"
+            },
+            {
+              "label": "srcTextureInfo",
+              "value": "源纹理信息"
+            },
+            {
+              "label": "destTextureInfo",
+              "value": "目标纹理信息"
+            },
+            {
+              "label": "copySize",
+              "value": "拷贝大小"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addTextureToBufferCommand",
+          "name": "addTextureToBufferCommand",
+          "signature": "addTextureToBufferCommand(srcTextureInfo: any, rc: IDeviceBuffer | IVertexBuffer, destTextureInfo: any, copySize: any): void;",
+          "summary": "添加Texture拷贝到Buffer的命令",
+          "meta": [
+            {
+              "label": "srcTextureInfo",
+              "value": "源纹理信息"
+            },
+            {
+              "label": "rc",
+              "value": "目标缓冲区"
+            },
+            {
+              "label": "destTextureInfo",
+              "value": "目标纹理信息"
+            },
+            {
+              "label": "copySize",
+              "value": "拷贝大小"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addTextureToTextureCommand",
+          "name": "addTextureToTextureCommand",
+          "signature": "addTextureToTextureCommand(srcTextureInfo: CopyTextureInfo, destTextureInfo: CopyTextureInfo, copySize: any): void;",
+          "summary": "添加Texture拷贝到Texture的命令",
+          "meta": [
+            {
+              "label": "srcTextureInfo",
+              "value": "源纹理信息"
+            },
+            {
+              "label": "destTextureInfo",
+              "value": "目标纹理信息"
+            },
+            {
+              "label": "copySize",
+              "value": "拷贝大小"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-executeCMDs",
+          "name": "executeCMDs",
+          "signature": "executeCMDs(): void;",
+          "summary": "执行所有命令",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "销毁计算上下文，清空所有命令",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "",
+    "letter": "C",
+    "keywords": "constructor clearCMDs addDispatchCommand addSetShaderDataCommand addBufferToBufferCommand addClearBufferCommand addBufferToTextureCommand addTextureToBufferCommand addTextureToTextureCommand executeCMDs destroy"
+  }
+}

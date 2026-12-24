@@ -1,0 +1,68 @@
+{
+  "slug": "KeyBoardManager",
+  "name": "Laya.KeyBoardManager",
+  "shortName": "KeyBoardManager",
+  "kind": "类",
+  "signature": "class KeyBoardManager",
+  "signatures": [
+    "class KeyBoardManager"
+  ],
+  "summary": "KeyBoardManager 是键盘事件管理类。该类从浏览器中接收键盘事件，并派发该事件。\n\r\n\n派发事件时若 Stage.focus 为空则只从 Stage 上派发该事件，否则将从 Stage.focus 对象开始一直冒泡派发该事件。所以在 Laya.stage 上监听键盘事件一定能够收到，如果在其他地方监听，则必须处在Stage.focus的冒泡链上才能收到该事件。\n\r\n\n用户可以通过代码 Laya.stage.focus=someNode 的方式来设置focus对象。\n\r\n\n用户可统一的根据事件对象中 e.keyCode 来判断按键类型，该属性兼容了不同浏览器的实现。",
+  "summary-en": "KeyBoardManager is the keyboard event management class. This class receives the keyboard event from the browser and sends the event. Stage.focus ♪ And empty only from Stage Send out the incident, or it will be Stage.focus The subject started to pop up the event. So, here. Laya.stage The listening keyboard event must be received, and if it is monitored elsewhere, it must be on the bubble chain of Stage.focus. Users can access the code. Laya.stage.focus=someNode. The user can set the object in a uniform way according to the event object. e.keyCode to determine the type of key button, the attribute is compatible with the realization of different browsers.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-enabled",
+          "name": "enabled",
+          "signature": "static enabled: boolean;",
+          "summary": "是否开启键盘事件，默认为true",
+          "summary-en": "Whether keyboard events should be opened by default as True",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-hasKeyDown",
+          "name": "hasKeyDown",
+          "signature": "static hasKeyDown(key: number): boolean;",
+          "summary": "返回指定键是否被按下。",
+          "summary-en": "Check if a specific key is pressed.",
+          "meta": [
+            {
+              "label": "key",
+              "value": "键值。",
+              "value-en": "The value to store."
+            },
+            {
+              "label": "返回值",
+              "value": "是否被按下。",
+              "value-en": "Whether the key is pressed."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "KeyBoardManager 是键盘事件管理类。该类从浏览器中接收键盘事件，并派发该事件。 派发事件时若 Stage.focus 为空则只从 Stage 上派发该事件，否则将从 Stage.focus 对象开始一直冒泡派发该事件。所以在 Laya.stage 上监听键盘事件一定能够收到，如果在其他地方监听，则必须处在",
+    "summary-en": "KeyBoardManager is the keyboard event management class. This class receives the keyboard event from the browser and sends the event. Stage.focus ♪ And empty onl",
+    "letter": "K",
+    "keywords": "enabled hasKeyDown"
+  }
+}

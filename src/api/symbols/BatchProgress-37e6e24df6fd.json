@@ -1,0 +1,126 @@
+{
+  "slug": "BatchProgress",
+  "name": "Laya.BatchProgress",
+  "shortName": "BatchProgress",
+  "kind": "类",
+  "signature": "class BatchProgress implements IBatchProgress",
+  "signatures": [
+    "class BatchProgress implements IBatchProgress"
+  ],
+  "summary": "表示一个批量进度跟踪器,用于管理多个进度项。",
+  "summary-en": "Represents a batch progress tracker that manages multiple progress items.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IBatchProgress",
+      "slug": "IBatchProgress"
+    }
+  ],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(callback: ProgressCallback);",
+          "summary": "创建一个新的 BatchProgress 实例。",
+          "summary-en": "Creates a new BatchProgress instance.",
+          "meta": [
+            {
+              "label": "callback",
+              "value": "进度更新时要调用的回调函数。",
+              "value-en": "The callback function to be called when progress updates."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-itemCount",
+          "name": "get itemCount",
+          "signature": "get itemCount(): number;",
+          "summary": "进度项的数量。",
+          "summary-en": "The number of progress items.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-reset",
+          "name": "reset",
+          "signature": "reset(): void;",
+          "summary": "重置进度跟踪器,清除所有项目和权重。",
+          "summary-en": "Resets the progress tracker, clearing all items and weights.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createCallback",
+          "name": "createCallback",
+          "signature": "createCallback(weight?: number): ProgressCallback;",
+          "summary": "为新的进度项创建一个回调函数。",
+          "summary-en": "Creates a callback function for a new progress item.",
+          "meta": [
+            {
+              "label": "weight",
+              "value": "进度项的权重。默认为null。",
+              "value-en": "The weight of the progress item. Defaults to null."
+            },
+            {
+              "label": "返回值",
+              "value": "用于更新此项目进度的回调函数。",
+              "value-en": "A callback function for updating the progress of this item."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-update",
+          "name": "update",
+          "signature": "update(index: number, value: number): void;",
+          "summary": "更新特定项目的进度并重新计算总体进度。",
+          "summary-en": "Updates the progress of a specific item and recalculates the overall progress.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "要更新的项目索引。使用-1直接更新总体进度。",
+              "value-en": "The index of the item to update. Use -1 to update overall progress directly."
+            },
+            {
+              "label": "value",
+              "value": "新的进度值(0-1)。",
+              "value-en": "The new progress value (0-1)."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "表示一个批量进度跟踪器,用于管理多个进度项。",
+    "summary-en": "Represents a batch progress tracker that manages multiple progress items.",
+    "letter": "B",
+    "keywords": "constructor itemCount reset createCallback update"
+  }
+}

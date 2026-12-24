@@ -1,0 +1,182 @@
+{
+  "slug": "ITransform2DChunkBuffers",
+  "name": "Laya.ITransform2DChunkBuffers",
+  "shortName": "ITransform2DChunkBuffers",
+  "kind": "接口",
+  "signature": "interface ITransform2DChunkBuffers",
+  "signatures": [
+    "interface ITransform2DChunkBuffers"
+  ],
+  "summary": "一个 chunk 的全部列 buffer。\n     *\n     * 关键点：无论内存是 JS 分配还是从 C++ FFI 层来，在 JS 侧都表现为\n     * `Float32Array` / `Uint32Array` 等 TypedArray —— FFI 情况只是 view over\n     * native ArrayBuffer。因此 chunk 结构、accessor、mark/sweep 算法完全共享，\n     * 唯一可变的是这些 TypedArray 的「来源」，即由 {@link ITransform2DMemoryFactory}提供。\n     *\n     * 各列长度(以 capacity = Chunk.Capacity, dirtyWords = Chunk.DirtyWords 计)：\n     * - localTrs:       capacity * LocalTrs.Stride\n     * - localAlpha:     capacity\n     * - localFlags:     capacity\n     * - world:          capacity * WorldData.Stride\n     * - parent:         capacity\n     * - childCount:     capacity\n     * - childrenInline: capacity * ChildrenStore.Stride\n     * - selfDirtyX / treeDirtyX: dirtyWords\n     * - slotGen:        capacity",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-localTrs",
+          "name": "localTrs",
+          "signature": "readonly localTrs: Float32Array;",
+          "summary": "local 输入：交错的 TRS(x,y,sx,sy,rot,skewX,skewY,pivotX,pivotY)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-localAlpha",
+          "name": "localAlpha",
+          "signature": "readonly localAlpha: Float32Array;",
+          "summary": "local 输入：自身 alpha",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-localFlags",
+          "name": "localFlags",
+          "signature": "readonly localFlags: Uint8Array;",
+          "summary": "local 输入：LocalFlag 位集(自身 culling 等)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-world",
+          "name": "world",
+          "signature": "readonly world: Float32Array;",
+          "summary": "world 输出：交错的 [a,b,c,d,tx,ty,worldAlpha,flags]，即渲染消费格式",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-parent",
+          "name": "parent",
+          "signature": "readonly parent: Int32Array;",
+          "summary": "层级：父 slot(SlotConst.None=根)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-childCount",
+          "name": "childCount",
+          "signature": "readonly childCount: Uint16Array;",
+          "summary": "层级：孩子数",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-childrenInline",
+          "name": "childrenInline",
+          "signature": "readonly childrenInline: Int32Array;",
+          "summary": "层级：inline-8 孩子槽；count>8 时 [0] 改存溢出表索引",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-selfDirtyM",
+          "name": "selfDirtyM",
+          "signature": "readonly selfDirtyM: Uint32Array;",
+          "summary": "脏：Matrix 通道(自身 / 子树)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-treeDirtyM",
+          "name": "treeDirtyM",
+          "signature": "readonly treeDirtyM: Uint32Array;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-selfDirtyA",
+          "name": "selfDirtyA",
+          "signature": "readonly selfDirtyA: Uint32Array;",
+          "summary": "脏：Alpha 通道",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-treeDirtyA",
+          "name": "treeDirtyA",
+          "signature": "readonly treeDirtyA: Uint32Array;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-selfDirtyC",
+          "name": "selfDirtyC",
+          "signature": "readonly selfDirtyC: Uint32Array;",
+          "summary": "脏：Culling 通道",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-treeDirtyC",
+          "name": "treeDirtyC",
+          "signature": "readonly treeDirtyC: Uint32Array;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-slotGen",
+          "name": "slotGen",
+          "signature": "readonly slotGen: Uint16Array;",
+          "summary": "slot 复用代数(free 时 ++)，防 use-after-free",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-matrixFrame",
+          "name": "matrixFrame",
+          "signature": "readonly matrixFrame: Uint32Array;",
+          "summary": "每通道\"world 真正变化\"的帧号(sweep 里仅在结果与旧值不同时盖章)。渲染层据此判断是否需重传。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-alphaFrame",
+          "name": "alphaFrame",
+          "signature": "readonly alphaFrame: Uint32Array;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cullingFrame",
+          "name": "cullingFrame",
+          "signature": "readonly cullingFrame: Uint32Array;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "一个 chunk 的全部列 buffer。 * * 关键点：无论内存是 JS 分配还是从 C++ FFI 层来，在 JS 侧都表现为 * `Float32Array` / `Uint32Array` 等 TypedArray —— FFI 情况只是 view over * native ArrayBuffer。因此 c",
+    "letter": "I",
+    "keywords": "localTrs localAlpha localFlags world parent childCount childrenInline selfDirtyM treeDirtyM selfDirtyA treeDirtyA selfDirtyC treeDirtyC slotGen matrixFrame alphaFrame cullingFrame"
+  }
+}

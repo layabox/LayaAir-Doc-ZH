@@ -1,0 +1,48 @@
+---
+title: "1 7 20"
+description: "LayaAir 1.x 文档，介绍1 7 20。"
+slug: "log/layaairide/1-7-20"
+draft: true
+---
+
+- **完善小游戏发布流程**
+
+   增加是否重新编译选项
+
+   增加是否删除旧的资源文件选项
+
+   改进资源树筛选方式，同时支持文件和文件夹方式
+
+   ![publish2](/zh/1.x/log/layaairide-publish2-f14976e9.jpg)
+
+   
+
+- **增加ETH，NEO区块链项目支持，提供区块链项目的创建，编译，部署等功能**
+
+   新增对ETH，NEO区块链应用开发的支持
+
+   集成智能合约开发，编译，签名，部署等流程
+
+![heyue](/zh/1.x/log/layaairide-heyue-30200bd1.jpg)
+
+
+
+- **完善ViewStack编辑行为，通过节点控制器进行显示隐藏，使用更加方便**
+
+![viewstack](/zh/1.x/log/layaairide-viewstack-eec97a95.jpg)
+
+
+
+- **1.9.20.1修复bug**
+
+  修复帧属性面板特定情况下不显示的bug
+
+  修复mac压缩png和jpg报错
+
+  
+
+- **1.9.20.2修复bug**
+
+  修复发布面板，排除压缩不对的bug
+
+  修复mac下，发布layanative不对的bug

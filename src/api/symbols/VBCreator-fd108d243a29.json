@@ -1,0 +1,367 @@
+{
+  "slug": "VBCreator",
+  "name": "Laya.VBCreator",
+  "shortName": "VBCreator",
+  "kind": "类",
+  "signature": "abstract class VBCreator implements IGetBone",
+  "signatures": [
+    "abstract class VBCreator implements IGetBone"
+  ],
+  "summary": "用于在spine骨骼动画系统中创建顶点缓冲区的抽象类。",
+  "summary-en": "Abstract class for creating vertex buffers in a spine skeleton animation system.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IGetBone",
+      "slug": "IGetBone"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-mapIndex",
+          "name": "mapIndex",
+          "signature": "mapIndex: Map<number, number>;",
+          "summary": "骨骼索引到骨骼ID的映射。",
+          "summary-en": "Map of bone index to bone ID.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-boneArray",
+          "name": "boneArray",
+          "signature": "boneArray: number[];",
+          "summary": "骨骼ID和索引的数组。",
+          "summary-en": "Array of bone IDs and indices.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-vb",
+          "name": "vb",
+          "signature": "vb: Float32Array;",
+          "summary": "顶点缓冲区数据。",
+          "summary-en": "Vertex buffer data.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-vbLength",
+          "name": "vbLength",
+          "signature": "vbLength: number;",
+          "summary": "顶点缓冲区的长度。",
+          "summary-en": "Length of the vertex buffer.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-slotVBMap",
+          "name": "slotVBMap",
+          "signature": "slotVBMap: Map<number, Map<string, TAttamentPos>>;",
+          "summary": "插槽ID到附件位置数据的映射。",
+          "summary-en": "Map of slot ID to attachment position data.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-boneMat",
+          "name": "boneMat",
+          "signature": "boneMat: Float32Array;",
+          "summary": "骨骼矩阵数据。",
+          "summary-en": "Bone matrix data.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-maxVertexCount",
+          "name": "maxVertexCount",
+          "signature": "maxVertexCount: number;",
+          "summary": "顶点缓冲区的最大长度。",
+          "summary-en": "The Max Length of the vertex buffer.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-vertexSize",
+          "name": "get vertexSize",
+          "signature": "abstract get vertexSize(): number;",
+          "summary": "顶点缓冲区中每个顶点的大小。",
+          "summary-en": "The size of each vertex in the vertex buffer.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(autoNew?: boolean, maxVertexCount?: number);",
+          "summary": "创建 VBCreator 的新实例。",
+          "summary-en": "Create a new instance of the VBCreator.",
+          "meta": [
+            {
+              "label": "autoNew",
+              "value": "是否自动创建新的顶点缓冲区。默认为true。",
+              "value-en": "Whether to automatically create a new vertex buffer. Default is true."
+            },
+            {
+              "label": "maxVertexCount",
+              "value": "顶点缓冲区中的最大顶点数。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-init",
+          "name": "init",
+          "signature": "init(autoNew: boolean): void;",
+          "summary": "初始化VBCreator。",
+          "summary-en": "Initialize the VBCreator.",
+          "meta": [
+            {
+              "label": "autoNew",
+              "value": "是否自动创建新的顶点缓冲区。",
+              "value-en": "Whether to automatically create a new vertex buffer."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setBufferLength",
+          "name": "setBufferLength",
+          "signature": "setBufferLength(maxVertexCount: number): void;",
+          "summary": "设置顶点缓冲长度。",
+          "summary-en": "set vertex buffer length.",
+          "meta": [
+            {
+              "label": "maxVertexCount",
+              "value": "顶点缓存区最大个数。",
+              "value-en": "The Max length of Vertex count."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-appendVertexArray",
+          "name": "appendVertexArray",
+          "signature": "abstract appendVertexArray(attachmentParse: AttachmentParse, vertexArray: Float32Array, offset: number, boneGet: IGetBone): number;",
+          "summary": "将顶点数据追加到顶点缓冲区。",
+          "summary-en": "Append vertex data to the vertex buffer.",
+          "meta": [
+            {
+              "label": "attachmentParse",
+              "value": "附件解析数据。",
+              "value-en": "Attachment parse data."
+            },
+            {
+              "label": "vertexArray",
+              "value": "要追加的顶点数组。",
+              "value-en": "Vertex array to append."
+            },
+            {
+              "label": "offset",
+              "value": "顶点缓冲区中的偏移量。",
+              "value-en": "Offset in the vertex buffer."
+            },
+            {
+              "label": "boneGet",
+              "value": "获取骨骼数据的接口。",
+              "value-en": "Interface for getting bone data."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-appendDeform",
+          "name": "appendDeform",
+          "signature": "abstract appendDeform(attachmentParse: AttachmentParse, deform: Array<number>, offset: number, out: Float32Array): void;",
+          "summary": "将变形数据追加到输出数组。",
+          "summary-en": "Append deform data to the output array.",
+          "meta": [
+            {
+              "label": "attachmentParse",
+              "value": "附件解析数据。",
+              "value-en": "Attachment parse data."
+            },
+            {
+              "label": "deform",
+              "value": "变形数据数组。",
+              "value-en": "Deform data array."
+            },
+            {
+              "label": "offset",
+              "value": "输出数组中的偏移量。",
+              "value-en": "Offset in the output array."
+            },
+            {
+              "label": "out",
+              "value": "输出数组。",
+              "value-en": "Output array."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-appendAndCreateIB",
+          "name": "appendAndCreateIB",
+          "signature": "appendAndCreateIB(attach: AttachmentParse): void;",
+          "summary": "为附件追加顶点缓冲区并创建索引缓冲区。",
+          "summary-en": "Append vertex buffer and create index buffer for an attachment.",
+          "meta": [
+            {
+              "label": "attach",
+              "value": "附件解析数据。",
+              "value-en": "Attachment parse data."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getBoneId",
+          "name": "getBoneId",
+          "signature": "getBoneId(boneIndex: number): number;",
+          "summary": "获取给定骨骼索引的骨骼ID。",
+          "summary-en": "Get the bone ID for a given bone index.",
+          "meta": [
+            {
+              "label": "boneIndex",
+              "value": "骨骼索引。",
+              "value-en": "Bone index."
+            },
+            {
+              "label": "返回值",
+              "value": "骨骼ID。",
+              "value-en": "Bone ID."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-initBoneMat",
+          "name": "initBoneMat",
+          "signature": "initBoneMat(): void;",
+          "summary": "初始化骨骼矩阵。",
+          "summary-en": "Initialize the bone matrix.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-appendVB",
+          "name": "appendVB",
+          "signature": "appendVB(attach: AttachmentParse): number | TAttamentPos;",
+          "summary": "为附件追加顶点缓冲区数据。",
+          "summary-en": "Append vertex buffer data for an attachment.",
+          "meta": [
+            {
+              "label": "attach",
+              "value": "附件解析数据。",
+              "value-en": "Attachment parse data."
+            },
+            {
+              "label": "返回值",
+              "value": "顶点缓冲区中的偏移量。",
+              "value-en": "Offset in the vertex buffer."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateBone",
+          "name": "updateBone",
+          "signature": "updateBone(bones: spine.Bone[], boneMat: Float32Array): void;",
+          "summary": "更新骨骼矩阵。",
+          "summary-en": "Update bone matrices.",
+          "meta": [
+            {
+              "label": "bones",
+              "value": "骨骼数组。",
+              "value-en": "Array of bones."
+            },
+            {
+              "label": "boneMat",
+              "value": "骨骼矩阵数组。",
+              "value-en": "Bone matrix array."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateBoneCache",
+          "name": "updateBoneCache",
+          "signature": "updateBoneCache(boneFrames: Float32Array[][], frames: number, boneMat: Float32Array): void;",
+          "summary": "更新骨骼缓存。",
+          "summary-en": "Update bone cache.",
+          "meta": [
+            {
+              "label": "boneFrames",
+              "value": "骨骼帧数据数组。",
+              "value-en": "Array of bone frame data."
+            },
+            {
+              "label": "frames",
+              "value": "帧数。",
+              "value-en": "Frame number."
+            },
+            {
+              "label": "boneMat",
+              "value": "骨骼矩阵数组。",
+              "value-en": "Bone matrix array."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clone",
+          "name": "clone",
+          "signature": "clone(): VBCreator;",
+          "summary": "克隆此VBCreator。",
+          "summary-en": "Clone this VBCreator.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "用于在spine骨骼动画系统中创建顶点缓冲区的抽象类。",
+    "summary-en": "Abstract class for creating vertex buffers in a spine skeleton animation system.",
+    "letter": "V",
+    "keywords": "mapIndex boneArray vb vbLength slotVBMap boneMat maxVertexCount constructor init setBufferLength vertexSize appendVertexArray appendDeform appendAndCreateIB getBoneId initBoneMat appendVB updateBone updateBoneCache clone"
+  }
+}

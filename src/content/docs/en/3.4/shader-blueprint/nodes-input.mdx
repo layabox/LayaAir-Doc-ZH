@@ -1,0 +1,307 @@
+---
+title: "Node Reference · Inputs and Coordinates"
+description: "A full reference for Shader Blueprint data source class node: constants and vector structures, top and world space geometry data, cameras and screens, scenes and lighting, object information,PBR physical constants, UV transformations, texture sampling and program conversion graphic mask."
+slug: "shader-blueprint/nodes-input"
+---
+
+This page is included.**Provide data for graphs**node: constant, geometry, camera, scene, UV, texture, program graphics, 67
+The " dynamic " in the table indicates that the port is multi-stated and the actual type is derived from the link (see [Concept](/shader-blueprint/concepts/#多态节点).
+
+<span id="basic--常量与向量构造"></span>
+
+## Basic - Constants and Vector Structures
+
+Menu: `basic`
+
+| node | Input | Output | illustrate |
+|---|---|---|---|
+| `Boolean` | boolean (bool, default true) | bool | Boolean constant. Shortcut key `b` |
+| `Int` | int (int) | int | Integer constant. Shortcut key `I` |
+| `Float` | x (float) | float | Float constant. Shortcut Keys `1` |
+| `Vector2` | x, y (float) | vec2 | Two scalar vec2 |
+| `Vector2` (with in) | in (vec2)、x, y (float) | vec2 | You can access a vec2 as a whole, or you can give value in fractions. Shortcuts `2` |
+| `Vector3` | x, y, z (float) | vec3 | Three scalals vec3 |
+| `Vector3` (with in) | in (vec3)、x, y, z (float) | vec3 | Idem. Shortcuts `3` |
+| `Vector4` | x, y, z, w (float) | vec4 | Four scalar vec4 |
+| `Vector4` (with in) | in (vec4)、x, y, z, w (float) | vec4 | Idem. Shortcuts `4` |
+| `mat2` | h1, h2 (vec2) | mat2 | Two vec2 each form 2x2 matrix |
+| `mat3` | H1, h2, h3 (vec3, default unit array) | mat3 | Three vec3 each in one row 3×3 matrix |
+| `mat4` | h1~h4 (vec4, default unit) | mat4 | Four vec4 each in one row 4×4 matrix |
+
+:::note[Load with in: in and split to one]
+`Vector2/3/4` There are two versions. The one with `in` allows you to access a whole vector **or** to give a fractional value -- **They're both repulsive.**:
+Connecting `in` automatically breaks the connection to the fractions, which in turn breaks the fractions `in`. Shortcut keys `2`, `4` generation belts `in`,
+`3` Generate a three-point version.
+:::
+
+:::note[Color Constant is not in this menu]
+Color constant node **Params Panel**Say one. `Color` The variable drags back into the canvas -- it is also a finer version of the profile.
+If you need to write the dead colour in the graph, use `Vector4` or just have no colorer in IDE.
+:::
+
+<span id="inputdatavertex--顶点属性"></span>
+
+## inputdata/ vertex --top
+
+Menu: `inputdata` → `vertex`. These are the top points of the model ' s own tape, all at **Object Space**.
+
+| node | Output | illustrate |
+|---|---|---|
+| `positionOS` | vec3 | Position of the object space vertex |
+| `normalOS` | vec3 | Object Space Law Line |
+| `tangentOS` | vec4 | Object Space Cut, w-Stagger Direction |
+| `uv` | vec2 | First set UV |
+| `uv1` | vec2 | Second set UV (often used for lightmap). Shortcuts `u` |
+| `VertexColor` | color | Top colour. Always used to store mask, random numbers, etc. for each vertex |
+
+<span id="inputdatageometry--世界空间几何"></span>
+
+## inputdata/geometry -- world space geometry
+
+Menu: `inputdata` → `geometry`
+
+| node | Output | illustrate |
+|---|---|---|
+| `positionWS` | vec3 | The world ceiling position. Three-level map of world coordinates, altitude gradients are common |
+| `normalWS` | vec3 | World space law line, lighting the basis for calculations |
+| `tangentWS` | vec3 | World Space Cut |
+| `biNormalWS` | vec3 | World space by-line |
+| `TBNMatrix` | mat3 | Toggles world space changes to matrix. Use the noral Map sample value when moving to world space |
+
+<span id="inputdatacamera--相机与屏幕"></span>
+
+## inputdata/camera --camera and screen
+
+Menu: `inputdata` → `camera`
+
+| node | Output | illustrate |
+|---|---|---|
+| `viewDirection` | vec3 | View orientation (pointing from surface to camera) |
+| `viewVector` | vec3 | Camera position minus surface position, **Not normalized**. Distance information retained. |
+| `cameraPosition` | vec3 | Camera's world coordinates |
+| `cameraDirection` | vec3 | Camera orientation |
+| `cameraUp` | vec3 | Camera up orientation |
+| `cameraNear` | float | Close Cut face distance |
+| `cameraFar` | float | Expansive Cut face distance |
+| `viewport` | vec4 + x / y / width / height | The first output is a packaged vec4, and the remaining four are split. |
+
+:::tip[The edge of Freer.]
+`normalWS` with `viewDirection` in `math/effect/fresnel`, turn power to get the edges to shine,
+is one of the most common combinations.
+:::
+
+<span id="inputdatascene--场景数据"></span>
+
+## inputdata/scene - scene data
+
+Menu: `inputdata` → `scene`
+
+| node | Output | illustrate |
+|---|---|---|
+| `Time` | float | Runs time (seconds). Drives the source of all animations |
+| `fog` | RGBA (vec4) + Color (vec3) + Density (float) | Scene fog. Color is fog, Density is the current concentration of pixels. |
+| `sceneDepth` | float | The depth of the scene (Linear01). The key to making soft particles, the waterfront boundary. |
+| `sceneColor` | vec3 | Opacity colours rendered on screen for distorted refraction |
+
+:::caution[sceneDepth / sceneColor Camera turn on texture]
+`sceneDepth` Camera-dependent **Depth**, `sceneColor` Camera-dependent **Opaque texture**. Node can still do it when the camera is not on.
+Compile, but it's a default value (in constant colour). This is a configuration switch for render pipeline, not a blueprint.
+:::
+
+<span id="inputdatalight--光照"></span>
+
+## inputdata/light ——  lighting
+
+Menu: `inputdata` → `light`
+
+| node | Output | illustrate |
+|---|---|---|
+| `mainLightDirection` | vec3 | Direction of the Main Dictional Light |
+| `mainLightColor` | vec3 | Colour of the main directactional light |
+
+:::note[Only PBR + True value when there is direct light]
+These two nodes take true lighting data when **Type of material is PBR and the scene exists direct light**; Unlit realial or no direct light
+It takes a built-in spin value (normal copy, but not real lighting).
+:::
+
+<span id="inputdataobject--物体信息"></span>
+
+## inputdata/object - object information
+
+Menu: `inputdata` → `object`
+
+| node | Output | illustrate |
+|---|---|---|
+| `world matrix` | mat4 | World transformation of objects |
+| `objectPosition` | vec3 | World coordinates of the axis of the object. Used for "random by object position" |
+| `objectScale` | vec3 | Scale of the object |
+
+:::caution[GPU Instantiate failed to get the exact value]
+`objectPosition` / `objectScale` Read a unified world, matrix. Open. `enableInstancing` After, for each instance,
+Matrix is the top of the page, the fragments cannot be read -- at this point the two node returns the same result for the same batch of cases. Turns off the instantial when you need to use the instantial data.
+or switch to a vertex channel like colour.
+:::
+
+<span id="inputdatabasic--数学与物理常量"></span>
+
+## inputdata/basic -- Mathematical and Physic Constant
+
+Menu: `inputdata` → `basic`
+
+| node | Input | Output | illustrate |
+|---|---|---|---|
+| `constant` | — | float | Math Constants, with drops |
+| `blackbody` | Temperature (float, default 512) | vec3 | Bold radiation colour: Corvin temperature corresponds to light color, candle fires, lava, light wires |
+
+`constant` optional value:
+
+| Options | Value | Meaning |
+|---|---|---|
+| `PI` | 3.1415926 | Circle Rate |
+| `TAU` | 6.28318530 | 2π |
+| `PHI` | 1.618034 | Gold ratio |
+| `E` | 2.718282 | Natural constant |
+| `SQRT2` | 1.414214 | √2 |
+
+<span id="inputdatapbr--pbr-物理常数"></span>
+
+## inputdata/ pbr --PBR Physic constant
+
+Menu: `inputdata` → `pbr`
+
+### dielectricSpecular
+
+F0 mirror reflection rate for insulation (non-metal), receiving the `Specular` slot at the PBR terminal.
+
+| Input | Type | Default | illustrate |
+|---|---|---|---|
+| Range | float | 0.5 | Use only `Common` mode |
+| IOR | float | 1 | Use only `Custom` mode |
+
+| Material Mode | Results |
+|---|---|
+| `Common` | `mix(0.034, 0.048, Range)` - Common insulation zone |
+| `RustedMetal` | 0.030 |
+| `Water` | 0.020 |
+| `Ice` | 0.018 |
+| `Glass` | 0.040 |
+| `Custom` | From IOR Conversion:`(IOR−1)² / (IOR+1)²` |
+
+### metalReflectance
+
+Metal reflectivity F0 (vec3, coloured). PBR received at the end of `BaseColor` (the base colour of the metal is F0).
+
+| Material | F0 (R, G, B) |
+|---|---|
+| `Iron` | 0.560, 0.570, 0.580 |
+| `Silver` | 0.972, 0.960, 0.915 |
+| `Aluminium` | 0.913, 0.921, 0.925 |
+| `Gold` | 1.000, 0.766, 0.336 |
+| `Copper` | 0.955, 0.637, 0.538 |
+| `Chromium` | 0.550, 0.556, 0.554 |
+| `Nickel` | 0.660, 0.609, 0.526 |
+| `Titanium` | 0.542, 0.497, 0.449 |
+| `Cobalt` | 0.662, 0.655, 0.634 |
+| `Platinum` | 0.672, 0.637, 0.585 |
+
+<span id="uv--uv-变换"></span>
+
+## uv --UV Change
+
+menu: `uv`. All UV node `uv` input the first set UV when not connected.
+
+| node | Input | Output | illustrate |
+|---|---|---|---|
+| `screenTexcoord` | — | vec2 | Screen Space UV, full screen effect, screen distortion |
+| `Tiling And Offset` | uv, tiling (vec2, default 1,1), offset (vec2) | vec2 | `uv × tiling + offset`, the most commonly used UV scale migration |
+| `transformUV` | texcoord (vec2)、tilingOffset (vec4) | vec2 | Idem, but scale shift pack in vec4 |
+| `panner` | uv、time (float)、speed (vec2) | vec2 | UV Swift flow, rivers, waterfalls, and cleaning. **Internal fixed engine time** See note below. Shortcuts `p` |
+| `rotate` | uv, Center (vec2, default 0.5, 0.5), Rotation (float) | vec2 | Rotation around center UV。**Unit Mode**：Radians / Degrees |
+| `twirl` | uv, Center, Strength(float, default 10), Offset (vec2) | vec2 | The vortex is twisted, the bigger it turns out. |
+| `spherize` | uv, Center, Strength (vec2, default 10, 10), Offfset | vec2 | Sphere convex deformation |
+| `radialShear` | uv, Center, Strength (vec2, default 10, 10), Offfset | vec2 | Cut in diameter, vortex. |
+| `polarCoordinates` | uv、Center、RadialScale (float)、LengthScale (float) | vec2 | Direct angle coordinates turn polar coordinates, radar scans, circular progress, radiation stripes. |
+| `flipbook` | uv, Width, Height, Tile (float), InvertX (bool), InvertY (bool, default true) | vec2 | Sequence Frame: press atlas to the WidthxHeight Cut, Tile selects the number of grids |
+| `parallax` | uv、h (float)、parallaxScale (float)、viewDir (vec3) | vec2 | One-step deviations, a high-altitude image of a punctuated stereo. |
+
+:::caution[Time input of panner does not work.]
+`panner` The code generated direct reference engines, `u_Time`, **Value of input slot not used `time`**. Want to use custom time
+Control the flow, please use `Tiling And Offset`: pick up your time value by multiplying it.
+IT'S OF FSET ON.
+:::
+
+:::tip[How do you get an animation of the sequence?]
+`Time` → `multiply` (by playing speed) → `flipbook` , and pick up the output of the flipbook `sampler2D` It's... UV。
+The number of columns and rows that Width/ Height fills in atlas.
+:::
+
+<span id="texture--纹理"></span>
+
+## texture ——  texture
+
+Menu: `texture`. Sample node takes the texture value at the specified coordinates, and the texture itself is provided by **Assets**.
+
+<span id="采样节点"></span>
+
+### Sample none
+
+| node | Input | Output | illustrate |
+|---|---|---|---|
+| `sampler2D` | path (sampler2D)、UV (vec2) | vec4 | Standard 2D texture sample. Shortcuts `t` |
+| `sampler2DNormal(OpenGL)` | path、UV | vec3 | Sample Nomal Map, **OpenGL Promise** (Green Channel Up) |
+| `sampler2DNormal(DX)` | path、UV | vec3 | Sample Nomal Map, **DirectX Promise** (Green Channel Down) |
+| `samplerCube` | path (samplerCube)、position (vec3) | vec4 | Cube texture Map sample, input is direction rather than vector UV |
+| `sample2DArray` | Tex (sampler2DArray)、Coord (vec3) | vec4 | Texture array sample, Coord = `vec3` |
+| `sample3D` | Tex (sampler3D)、Coord (vec3) | vec4 | 3D texture sample, Coord = `vec3(u, v, w)` |
+
+<span id="资产节点从-params-面板添加"></span>
+
+<span id="asset-nonee-add-from-params-panel"></span>
+
+### Asset node (add from Params panel)
+
+An asset node introduces a texture resource into the map and then provides a texture input to the sample node; a texture can be reused by multiple sampling node.
+**They're not in the context menu** - Drag into canvas after Params Panel + selects the corresponding type of statement.
+
+| node | Output | Params Type | illustrate |
+|---|---|---|---|
+| `texture2D` | sampler2D | Texture2D | 2D texture asset |
+| `textureCube` | samplerCube | TextureCube | Cube texture map asset. **defaultColor**: White / black / gray |
+| `texture2DArray` | sampler2DArray | Texture2DArray | Texture Group Assets. **defaultColor**: White / black / gray |
+| `texture3D` | sampler3D | Texture3D | 3D texture asset. **defaultColor**: White / black / gray |
+
+`defaultColor` Decides that the colours taken when the texture is not specified on the database will avoid the non-initial sampling results.
+
+:::note[No, no, no, no.]
+The difference between two lines of French sampling node is only in the direction of the green channel. texture map from Unity / Unreal et al. DirectX is used in the tool chain `(DX)`,
+The default export from Blender / Substance is usually used for `(OpenGL)`. **The wrong one is the other way around.**,
+The most obvious is in the tilt light.
+:::
+
+<span id="procedural--程序化图形"></span>
+
+## Procedural --Program
+
+Menu: `procedural`. Mask is mathematically calculated, without texture Map, unlimited resolution. Enter `uv` default first set UV,
+Mask (out of 0~1) `checkerboard` Except for the one on the edge. `fwidth` Do the anti-sawing.
+
+| node | Input | Output | illustrate |
+|---|---|---|---|
+| `ellipse` | uv、Width (0.5)、Height (0.5) | float | Ellipse mask, internal to 1 |
+| `rectangle` | uv、Width (0.5)、Height (0.5) | float | Rectangular mask. **Clamp Mode**: `Fastest` (hard edge, least cost)/ `Nicest` (anti-sawing) |
+| `roundedRectangle` | uv、Width、Height、Radius (0.1) | float | Rounded rectangles |
+| `polygon` | uv、Sides (6)、Width、Height | float | solid polygon mask, Sids as margin |
+| `roundedPolygon` | uv、Width、Height、Sides (5)、Roundness (0.3) | float | rounded orthodox mask |
+| `checkerboard` | uv、ColorA、ColorB、Frequency (vec2) | vec3 | Chess table, Frequency control grid density |
+
+:::caution[A preview of the ball will make the pattern very deformed.]
+Programmatic Graphics**Flat UV Pattern**. On the preview ball, you can see the quintograms, the chess plate. UV It's a deformation. I don't even see it.
+The original shape. To determine whether node is correct, see if there is a clear hard edge, depending on the standard shape, and use a graphic preview.
+:::
+
+<span id="下一步"></span>
+
+## Next
+
+- Operation upon receipt of data: [Node Handbook. Math and Logic](/shader-blueprint/nodes-math/)
+- Change colour and do effect: [Node Handbook. Colours and Artistic Effects](/shader-blueprint/nodes-color/)

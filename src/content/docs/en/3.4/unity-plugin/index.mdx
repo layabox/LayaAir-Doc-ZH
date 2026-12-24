@@ -1,0 +1,368 @@
+---
+title: "Unity Export Plugin · Features"
+description: "Feature comparison based on Unity export plugin 1.1.7, covering scenes, meshes, materials, particles, animation, 2D sprites, and links to detailed export workflows."
+slug: "unity-plugin"
+---
+
+import FeatureTable from '../../../../../components/FeatureTable.astro';
+
+This reference is based on a module-by-module review of the plugin source. It lists Unity features that can be exported to LayaAir 3.0 and their support levels. Follow the export workflow links for details.
+
+- **Plugin Version**：1.1.7
+- **Entrance**: Unity menu `LayaAir3D 3.0 / Export Tool`
+- **Export Root Mode**: Scene / prefab Sprite3D
+
+:::tip[First use?]
+Start with the [installation and export window](/unity-plugin/install/) to learn the setup steps and controls. For an overview of the plugin, documentation order, and loading exported assets in LayaAir-IDE, see the [Unity asset export plugin](/3d/advanced/unity/).
+:::
+
+<span id="一场景--节点--组件"></span>
+
+## i. The scene / none / component
+
+GameObject hierarchy → Sprite3D node tree, including conversion from left-handed to right-handed coordinates. [Export workflow →](/unity-plugin/overview/)
+
+<FeatureTable cols={["Unity feature", "LayaAir target", "Support level", "Notes"]} rows={[
+  {
+    "feat": "GameObject + Transform hierarchy",
+    "target": "Sprite3D node + transform",
+    "level": "full",
+    "note": "name / active / layer / tag / isStatic; automatic X-axis flip and Y180 compensation for cameras and lights."
+  },
+  {
+    "feat": "Camera",
+    "target": "Camera node",
+    "level": "part",
+    "note": "Exports clearFlags, orthographic mode, near/far clipping, HDR, viewport and background color. <b>FOV is recalculated for Laya’s design resolution 1334/750</b>; cullingMask, targetTexture and physical camera parameters are not exported."
+  },
+  {
+    "feat": "Light (directional / point / spot)",
+    "target": "DirectionLightCom / PointLightCom / SpotLightCom",
+    "level": "full",
+    "note": "Intensity, color, shadow mode (hard/soft), baking type, range, spotAngle. <b>Area/Disc/Rectangle lights are not exported.</b>"
+  },
+  {
+    "feat": "MeshFilter + MeshRenderer",
+    "target": "MeshFilter + MeshRenderer",
+    "level": "full",
+    "note": "Materials, enabled, receiveShadow, castShadow. Lightmap indices, probe usage, and motion vectors are not exported."
+  },
+  {
+    "feat": "SkinnedMeshRenderer",
+    "target": "MeshFilter + SkinnedMeshRenderer",
+    "level": "full",
+    "note": "Includes bone references, rootBone, bindpose, localBounds."
+  },
+  {
+    "feat": "ReflectionProbe",
+    "target": "ReflectionProbe",
+    "level": "part",
+    "note": "Exports bounds / importance / boxProjection and similar properties; cullingMask, ambientColor, and IBL sample count are hard-coded constants. Baked cubemaps are not exported."
+  },
+  {
+    "feat": "LODGroup",
+    "target": "LODGroup",
+    "level": "full",
+    "note": "LOD levels, transition ratios, and renderer references."
+  },
+  {
+    "feat": "Scene render settings",
+    "target": "Scene root node",
+    "level": "full",
+    "note": "Skybox, ambient light / mode, spherical harmonics (SH), and fog (start/range/color)."
+  },
+  {
+    "feat": "Prefab instance",
+    "target": "_$prefab reference + override delta",
+    "level": "part",
+    "note": "Only effective in the prefab / Sprite3D export path. <b>Whole-scene export expands prefabs inline and does not retain prefab references.</b>"
+  }
+]} />
+
+<span id="二网格-mesh"></span>
+
+## II. Mesh Mesh
+
+Binary `.lm` format (LAYAMODEL:0501). [Export workflow →](/unity-plugin/mesh/)
+
+<FeatureTable cols={["Unity feature", "LayaAir target", "Support level", "Notes"]} rows={[
+  {
+    "feat": "Vertex Position / Normal / Tangent / Color",
+    "target": "Interleaved vertex buffer",
+    "level": "conf",
+    "note": "Streams can be stripped individually (IgnoreVertices*); X-axis flip."
+  },
+  {
+    "feat": "UV0 / UV1 (mesh.uv / uv2)",
+    "target": "UV / UV1",
+    "level": "part",
+    "note": "V is flipped to a top-left origin. Static and skinned meshes handle ignore flags differently."
+  },
+  {
+    "feat": "Skinning (bone weights + indices)",
+    "target": "BLENDWEIGHT / BLENDINDICES",
+    "level": "full",
+    "note": "<b>≤24 bones per draw call.</b> Exceeding this limit splits draw groups and duplicates vertices."
+  },
+  {
+    "feat": "Submeshes (multiple materials)",
+    "target": "SUBMESH index ranges",
+    "level": "full",
+    "note": "Independent index ranges for each submesh."
+  },
+  {
+    "feat": "Mesh simplification / LOD polygon reduction",
+    "target": "Simplified Mesh",
+    "level": "conf",
+    "note": "Standalone polygon reduction tool (mainly for particle meshes), <b>not</b> a Unity LODGroup importer. High-quality QEM requires an optional package and a compilation macro."
+  },
+  {
+    "feat": "BlendShape deformation / UV2-7 / geometry compression",
+    "target": "—",
+    "level": "no",
+    "note": "Not read or exported. Vertex data is raw float32 without compression or quantization."
+  }
+]} />
+
+<span id="三材质--内置-shader"></span>
+
+## III. MATERIAL & Internal Shader
+
+Exact Shader-name mapping → `.lmat` (LAYAMATERIAL:04). [Export workflow →](/unity-plugin/material-shader/)
+
+<FeatureTable cols={["Unity Shader", "LayaAir material", "Support level", "Notes"]} rows={[
+  {
+    "feat": "Standard (Metallic)",
+    "target": "PBR",
+    "level": "full",
+    "note": "Albedo, normal, metallic/gloss, detail, emission, AO and parallax."
+  },
+  {
+    "feat": "Standard (Specular setup)",
+    "target": "—",
+    "level": "no",
+    "note": "<b>No mapping entry.</b> Warns or switches to custom Shader export."
+  },
+  {
+    "feat": "URP / Lit · Simple Lit · Unlit",
+    "target": "PBR / BlinnPhong / Unlit",
+    "level": "full",
+    "note": "Maps the corresponding texture slots and properties for each shader."
+  },
+  {
+    "feat": "HDRP / Lit",
+    "target": "PBR",
+    "level": "part",
+    "note": "MaskMap channel semantics differ from Laya. No AO/detail/parallax slots."
+  },
+  {
+    "feat": "Skybox (6 Sided / Procedural / Panoramic)",
+    "target": "SkyBox / SkyProcedural / SkyPanoramic",
+    "level": "full",
+    "note": "6 Sided generates a <code>.cubemap</code> resource."
+  },
+  {
+    "feat": "Legacy / Mobile (Diffuse · Bumped · Specular · VertexLit)",
+    "target": "BlinnPhong",
+    "level": "full",
+    "note": "Main texture, normals and specular are mapped according to the variant."
+  },
+  {
+    "feat": "Render states (Cull / Blend / AlphaTest / RenderQueue)",
+    "target": "s_Cull / s_Blend / ...",
+    "level": "part",
+    "note": "Can be derived. <b>ZWrite/ZTest are written only for particle materials</b>; regular materials use Laya defaults."
+  }
+]} />
+
+<span id="四自定义-shader-导出"></span>
+
+## iv. Custom Shader Export
+
+Any ShaderLab/CG/HLSL → LayaAir GLSL (disabled by default). [Export workflow →](/unity-plugin/custom-shader/)
+
+<FeatureTable cols={["Capability", "LayaAir target", "Support level", "Notes"]} rows={[
+  {
+    "feat": "Properties / HLSL types / math functions / texture sampling",
+    "target": "Laya .shader + GLSL",
+    "level": "part",
+    "note": "Regex-based heuristic rewriting, approximately 150 property-name mappings, JSON mapping tables, and hand-written pre-converted templates (recommended)."
+  },
+  {
+    "feat": "Multiple Passes / #include contents / URP-HDRP macros / multi_compile variants",
+    "target": "—",
+    "level": "no",
+    "note": "Only the first Pass is parsed. Includes are not inlined. CBUFFER/TEXTURE2D macros are not processed. Only <code>vert</code>/<code>frag</code> entry points are recognized."
+  },
+  {
+    "feat": "Overall conversion quality",
+    "target": "—",
+    "level": "exp",
+    "note": "The tool prints an estimated conversion rate. Below 80%, it warns that <b>manual adjustment is required</b>."
+  }
+]} />
+
+<span id="五粒子系统"></span>
+
+## V. Particle system
+
+LayaAir has three particle systems: GPU (engine built-in), CPU (requires the enterprise CPU particle plugin), and VFX (requires the free VFX particle plugin). For Unity Shuriken particles (`ParticleSystem`), the exporter automatically selects one of the mutually exclusive GPU or CPU paths per object. **The new plugin also supports exporting VFX Graph (`VisualEffect`) to LayaAir’s VFX particle system.** [Export workflow →](/unity-plugin/particle/)
+
+The following table shows the support of the Shuriken particle modules under two paths:
+
+| Unity module | GPU mode | CPU mode | Notes |
+| --- | --- | --- | --- |
+| Main / Emission / Shape | Partial | **Full** | GPU reduces curves to constants; some Shape types fall back to a sphere |
+| Velocity / Color / Size / Rotation over Lifetime | **Full** | **Full** | All four curve modes are supported |
+| Texture Sheet Animation | Partial | Partial | Grid mode only; Sprites mode is not supported |
+| Renderer (Billboard / Stretch / Mesh) | **Full** | **Full** | 5 render modes |
+| Trails / Noise / Collision / Limit·Inherit Velocity / Force / by Speed / External Forces / Sub Emitters | Unsupported | **Full** | **Enabling Trails / Noise / LimitVelocity automatically forces CPU mode**, so these features are normally retained |
+| Lights / Trigger / Custom Data | Unsupported | Unsupported | Not exported in either mode |
+
+<span id="六动画"></span>
+
+## VI. Animation
+
+3D property animation `.lani`; 2D animation `.mc` / `.mcc`. [Export workflow →](/unity-plugin/animation/)
+
+<FeatureTable cols={["Unity feature", "LayaAir target", "Support level", "Notes"]} rows={[
+  {
+    "feat": "Transform / position / rotation / scale / Euler curves",
+    "target": ".lani nodes",
+    "level": "full",
+    "note": "Includes coordinate conversion, events, frame rate, and looping."
+  },
+  {
+    "feat": "Material property curves / material switching",
+    "target": "sharedMaterials nodes / MaterialSwap",
+    "level": "conf",
+    "note": "Properties must appear in the Shader mapping table."
+  },
+  {
+    "feat": "Camera / custom script / other component property curves",
+    "target": "Corresponding nodes (type inferred by reflection)",
+    "level": "part",
+    "note": "int/bool are represented by Float keyframes."
+  },
+  {
+    "feat": "2D SpriteRenderer color animation + Animator state machine",
+    "target": ".mc + .mcc",
+    "level": "part",
+    "note": "Only m_Color; the 2D state machine exports top-level states, transitions, and parameters only."
+  },
+  {
+    "feat": "3D Animator + AnimatorController",
+    "target": "Animator + AnimationController JSON",
+    "level": "part",
+    "note": "Only states whose motion is an AnimationClip."
+  },
+  {
+    "feat": "BlendTree / IK / root motion / humanoid retargeting / BlendShape curves / weighted tangents",
+    "target": "—",
+    "level": "no",
+    "note": "Blend trees, Mecanim retargeting, and the other listed features are not processed."
+  }
+]} />
+
+<span id="七2d--sprite"></span>
+
+## VII, 2D / Sprite
+
+SpriteRenderer → UI3D + Mesh2DRender + atlas. [Export workflow →](/unity-plugin/sprite-2d/)
+
+<FeatureTable cols={["Unity feature", "LayaAir target", "Support level", "Notes"]} rows={[
+  {
+    "feat": "SpriteRenderer (whole texture)",
+    "target": "UI3D + 2D prefab .lh",
+    "level": "full",
+    "note": "Mesh2DRender references the texture."
+  },
+  {
+    "feat": "SpriteRenderer (subregion / atlas)",
+    "target": ".atlas + fileconfig.json",
+    "level": "full",
+    "note": "All sub-sprites on the texture are packed into the atlas, including unused ones."
+  },
+  {
+    "feat": "SpriteRenderer m_Color animation",
+    "target": "Animator2D + .mcc",
+    "level": "part",
+    "note": "<b>m_Sprite frame-switching animation is not supported.</b>"
+  }
+]} />
+
+<span id="八纹理资源"></span>
+
+## VIII. Texture Resources
+
+Texture2D → png / jpg / hdr + .meta importer configuration.
+
+<FeatureTable cols={["Unity feature", "LayaAir target", "Support level", "Notes"]} rows={[
+  {
+    "feat": "Texture2D (regular / normal / Sprite / HDR)",
+    "target": ".png (with alpha) / .jpg / .hdr",
+    "level": "full",
+    "note": "Sampling state (wrap/filter/mipmap/anisotropy/sRGB) is mapped. JPEG quality is fixed at 75."
+  },
+  {
+    "feat": "Compressed formats (DXT/ETC/ASTC)",
+    "target": "Forced uncompressed R8G8B8(A8)",
+    "level": "part",
+    "note": "<b>Compression is deliberately discarded</b> to avoid compatibility problems with compressed textures in Laya."
+  },
+  {
+    "feat": "Platform-specific overrides (iOS/Android/WebGL)",
+    "target": "Single platformDefault",
+    "level": "no",
+    "note": "HDR export depends on Windows msvcrt.dll (Windows only)."
+  }
+]} />
+
+<span id="九自定义脚本--导出配置"></span>
+
+## Custom Script & Export Configuration
+
+MonoBehaviour → LayaAir TypeScript script (UUID mapping).
+
+<FeatureTable cols={["Capability", "LayaAir target", "Support level", "Notes"]} rows={[
+  {
+    "feat": "Custom script UUID mapping",
+    "target": "Mapped _$comp + serialized properties",
+    "level": "full",
+    "note": "Use the Component Script Export Configuration menu. Supports property-name remapping. <b>Unmapped scripts are silently discarded.</b> UUIDs must be entered manually."
+  },
+  {
+    "feat": "Serialized property types",
+    "target": "—",
+    "level": "full",
+    "note": "Float / Int / Bool / String / Enum / Color / Vector2-4 / Quaternion / Rect."
+  },
+  {
+    "feat": "Built-in runtime TS script injection",
+    "target": "_src_/ directory",
+    "level": "full",
+    "note": "Currently only <code>Animator2DSync.ts</code>."
+  },
+  {
+    "feat": "Export configuration",
+    "target": "Configuration.xml",
+    "level": "full",
+    "note": "Root mode, ignore inactive objects, batch export, vertex-stream stripping, automatic UV1, output directory, enable custom Shader, default particle mode, and Chinese/English language."
+  }
+]} />
+
+<span id="十明确不支持的组件"></span>
+
+## X. COMPONENTS THAT ARE CLEARLY NOT SUPPORTED
+
+Export detected and warned on the console/dialogue, but **Do not block export**, the function was quietly discarded:
+
+Rigidbody · Box/Sphere/Capsule/Mesh Collider · CharacterController · all Joints · AudioSource · AudioListener · TrailRenderer · LineRenderer · Cloth · WindZone · Canvas (uGUI) · VideoPlayer · Terrain.
+
+:::note
+**TrailRenderer (Independent drag end component)** does not export; but **Trails tailing module for particle system** may export (see " V, particle system ", which automatically leaves CPU mode when enabled). LayaAir The engine itself has the drag tail capability, and the plugin is not converted to the component.
+:::
+
+---
+
+This capability table is based on the plugin source-by-module verification (box version 1.1.7). The complex export process details are provided in the " View the export process → " link to the groups.

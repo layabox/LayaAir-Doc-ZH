@@ -1,0 +1,451 @@
+{
+  "slug": "Button",
+  "name": "Laya.Button",
+  "shortName": "Button",
+  "kind": "类",
+  "signature": "class Button extends UIComponent implements ISelect",
+  "signatures": [
+    "class Button extends UIComponent implements ISelect"
+  ],
+  "summary": "`Button` 组件用来表示多种状态的按钮。`Button` 组件可显示文本标签、图标或同时显示两者。\n多种状态，可以是单态，两态（移出、按下）和三态(移出、悬停、按下)，默认是三态。",
+  "summary-en": "The Button component is used to represent a button with multiple states. The Button component can display a text label, an icon, or both.\nThe states can be single-state, two-state (normal, pressed), or three-state (normal, hover, pressed). By default, it is three-state.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.UIComponent",
+      "slug": "UIComponent"
+    }
+  ],
+  "implements": [
+    {
+      "name": "Laya.ISelect",
+      "slug": "ISelect"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-toggle",
+          "name": "toggle",
+          "signature": "toggle: boolean;",
+          "summary": "用于控制按钮是否可切换显示状态；值为 true 时，才可以在运行后通过点击切换显示状态。例如选中状态和未选中状态。",
+          "summary-en": "Controls whether the button can toggle its display state. When the value is true, the display state can be toggled by clicking, such as switching between selected and unselected states.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-skin",
+          "name": "get skin",
+          "signature": "get skin(): string;",
+          "summary": "对象的皮肤资源地址。\n支持单态，两态和三态，用 `stateNum` 属性设置",
+          "summary-en": "The skin resource address of the object.\nSupports single state, two states and three states, set with the `stateNum` property.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-skin",
+          "name": "set skin",
+          "signature": "set skin(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-stateNum",
+          "name": "get stateNum",
+          "signature": "get stateNum(): number;",
+          "summary": "指定对象的状态值，以数字表示。\n默认值为3。此值决定皮肤资源图片的切割方式。\n取值：\n- 1：单态。图片不做切割，按钮的皮肤状态只有一种。\n- 2：两态。图片将以竖直方向被等比切割为2部分，从上向下，依次为弹起状态皮肤、按下和经过及选中状态皮肤。\n- 3：三态。图片将以竖直方向被等比切割为3部分，从上向下，依次为弹起状态皮肤、经过状态皮肤、按下和选中状态皮肤",
+          "summary-en": "The state value of the object, expressed as a number.\nThe default value is 3. This value determines how the skin resource image is sliced.\nValues:\n- 1: Single state. The image is not sliced, and the button has only one skin state.\n- 2: Two states. The image will be sliced equally in the vertical direction into 2 parts, from top to bottom, the up state skin and the down and over and selected state skin, respectively.\n- 3: Three states. The image will be sliced equally in the vertical direction into 3 parts, from top to bottom, the up state skin, the over state skin, and the down and selected state skin, respectively.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-stateNum",
+          "name": "set stateNum",
+          "signature": "set stateNum(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-label",
+          "name": "get label",
+          "signature": "get label(): string;",
+          "summary": "按钮的文本内容。",
+          "summary-en": "The text content of the button.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-label",
+          "name": "set label",
+          "signature": "set label(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-selected",
+          "name": "get selected",
+          "signature": "get selected(): boolean;",
+          "summary": "表示按钮的选中状态。\n如果值为true，表示该对象处于选中状态。否则该对象处于未选中状态。",
+          "summary-en": "Indicates the selected state of the button.\nIf the value is true, it indicates that the object is in the selected state. Otherwise, it is not selected.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-selected",
+          "name": "set selected",
+          "signature": "set selected(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-labelColors",
+          "name": "get labelColors",
+          "signature": "get labelColors(): string;",
+          "summary": "表示按钮各个状态下的文本颜色。\n格式: \"upColor,overColor,downColor\"。",
+          "summary-en": "The text color of the button in each state.\nFormat: \"upColor,overColor,downColor\".",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-labelColors",
+          "name": "set labelColors",
+          "signature": "set labelColors(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-strokeColors",
+          "name": "get strokeColors",
+          "signature": "get strokeColors(): string;",
+          "summary": "表示按钮各个状态下的描边颜色。\n格式: \"upColor,overColor,downColor\"。",
+          "summary-en": "The stroke color of the button in each state.\nFormat: \"upColor,overColor,downColor\".",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-strokeColors",
+          "name": "set strokeColors",
+          "signature": "set strokeColors(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-labelPadding",
+          "name": "get labelPadding",
+          "signature": "get labelPadding(): string;",
+          "summary": "表示按钮文本标签的边距。\n格式：\"上边距,右边距,下边距,左边距\"。",
+          "summary-en": "The margins of the button's text label.\nFormat: \"top,right,bottom,left\".",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-labelPadding",
+          "name": "set labelPadding",
+          "signature": "set labelPadding(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-labelSize",
+          "name": "get labelSize",
+          "signature": "get labelSize(): number;",
+          "summary": "表示按钮文本标签的字体大小。",
+          "summary-en": "The font size of the button's text label.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-labelSize",
+          "name": "set labelSize",
+          "signature": "set labelSize(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-labelStroke",
+          "name": "get labelStroke",
+          "signature": "get labelStroke(): number;",
+          "summary": "描边宽度（以像素为单位）。\n默认值0，表示不描边。",
+          "summary-en": "The stroke width, in pixels.\nDefault value is 0, indicating no stroke.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-labelStroke",
+          "name": "set labelStroke",
+          "signature": "set labelStroke(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-labelStrokeColor",
+          "name": "get labelStrokeColor",
+          "signature": "get labelStrokeColor(): string;",
+          "summary": "描边颜色，以字符串表示。\n默认值为 \"#000000\"（黑色）;",
+          "summary-en": "The stroke color, represented by a string.\nThe default value is \"#000000\" (black).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-labelStrokeColor",
+          "name": "set labelStrokeColor",
+          "signature": "set labelStrokeColor(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-labelBold",
+          "name": "get labelBold",
+          "signature": "get labelBold(): boolean;",
+          "summary": "表示按钮文本标签是否为粗体字。",
+          "summary-en": "Indicates whether the button's text label is bold.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-labelBold",
+          "name": "set labelBold",
+          "signature": "set labelBold(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-labelFont",
+          "name": "get labelFont",
+          "signature": "get labelFont(): string;",
+          "summary": "表示按钮文本标签的字体名称，以字符串形式表示。",
+          "summary-en": "The font name of the button's text label, expressed as a string.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-labelFont",
+          "name": "set labelFont",
+          "signature": "set labelFont(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-labelAlign",
+          "name": "get labelAlign",
+          "signature": "get labelAlign(): string;",
+          "summary": "标签水平对齐模式。",
+          "summary-en": "The text alignment mode.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-labelAlign",
+          "name": "set labelAlign",
+          "signature": "set labelAlign(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-labelVAlign",
+          "name": "get labelVAlign",
+          "signature": "get labelVAlign(): string;",
+          "summary": "标签垂直对齐模式。",
+          "summary-en": "The vertical alignment mode.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-labelVAlign",
+          "name": "set labelVAlign",
+          "signature": "set labelVAlign(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-clickHandler",
+          "name": "get clickHandler",
+          "signature": "get clickHandler(): Handler;",
+          "summary": "对象的点击事件处理器函数（无默认参数）。",
+          "summary-en": "The click event handler of the object (without default parameters).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-clickHandler",
+          "name": "set clickHandler",
+          "signature": "set clickHandler(value: Handler);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-text",
+          "name": "get text",
+          "signature": "get text(): Text;",
+          "summary": "按钮文本标签 `Text` 控件。",
+          "summary-en": "The button's text label `Text` control.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-text",
+          "name": "set text",
+          "signature": "set text(value: Text);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sizeGrid",
+          "name": "get sizeGrid",
+          "signature": "get sizeGrid(): string;",
+          "summary": "皮肤纹理的九宫格数据。\n九宫格是一种将纹理分成3x3格的方式，使得纹理缩放时保持角和边缘不失真。\n数组包含五个值，分别代表上边距、右边距、下边距、左边距以及是否重复填充（0：不重复填充，1：重复填充）。\n值以逗号分隔。例如：\"6,6,6,6,1\"。",
+          "summary-en": "The size grid of the texture.\nThe size grid is a 3x3 division of the texture, allowing it to be scaled without distorting the corners and edges.\nThe array contains five values representing the top, right, bottom, and left margins, and whether to repeat the fill (0: no repeat, 1: repeat).\nThe values are separated by commas. For example: \"6,6,6,6,1\".",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-sizeGrid",
+          "name": "set sizeGrid",
+          "signature": "set sizeGrid(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-iconOffset",
+          "name": "get iconOffset",
+          "signature": "get iconOffset(): string;",
+          "summary": "图标x,y偏移，格式：100,100",
+          "summary-en": "The x and y offset of the icon, format: 100,100",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-iconOffset",
+          "name": "set iconOffset",
+          "signature": "set iconOffset(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(skin?: string, label?: string);",
+          "summary": "创建一个新的 `Button` 类实例。",
+          "summary-en": "Creates a new instance of the `Button` class.",
+          "meta": [
+            {
+              "label": "skin",
+              "value": "皮肤资源地址。",
+              "value-en": "The address of the skin resource."
+            },
+            {
+              "label": "label",
+              "value": "按钮的文本内容。",
+              "value-en": "The text content of the button."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(destroyChild?: boolean): void;",
+          "summary": "销毁",
+          "summary-en": "Destroy the object and release resources.",
+          "meta": [
+            {
+              "label": "destroyChild",
+              "value": "是否删除子节点"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_dataSource",
+          "name": "set_dataSource",
+          "signature": "set_dataSource(value: any): void;",
+          "summary": "设置数据源。",
+          "summary-en": "Sets the data source.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "`Button` 组件用来表示多种状态的按钮。`Button` 组件可显示文本标签、图标或同时显示两者。 多种状态，可以是单态，两态（移出、按下）和三态(移出、悬停、按下)，默认是三态。",
+    "summary-en": "The Button component is used to represent a button with multiple states. The Button component can display a text label, an icon, or both. The states can be sing",
+    "letter": "B",
+    "keywords": "toggle skin stateNum label selected labelColors strokeColors labelPadding labelSize labelStroke labelStrokeColor labelBold labelFont labelAlign labelVAlign clickHandler text sizeGrid iconOffset constructor destroy set_dataSource"
+  }
+}

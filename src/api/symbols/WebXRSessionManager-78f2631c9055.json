@@ -1,0 +1,371 @@
+{
+  "slug": "WebXRSessionManager",
+  "name": "Laya.WebXRSessionManager",
+  "shortName": "WebXRSessionManager",
+  "kind": "类",
+  "signature": "class WebXRSessionManager extends EventDispatcher",
+  "signatures": [
+    "class WebXRSessionManager extends EventDispatcher"
+  ],
+  "summary": "管理 XRSession 用以与 LayaAir 引擎协同工作。",
+  "summary-en": "Manages an XRSession to work with the LayaAir engine.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.EventDispatcher",
+      "slug": "EventDispatcher"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-EVENT_MANAGER_END",
+          "name": "EVENT_MANAGER_END",
+          "signature": "static EVENT_MANAGER_END: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-EVENT_FRAME_LOOP",
+          "name": "EVENT_FRAME_LOOP",
+          "signature": "static EVENT_FRAME_LOOP: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-session",
+          "name": "session",
+          "signature": "session: any;",
+          "summary": "被管理的底层 XR 会话。",
+          "summary-en": "The underlying XR session being managed.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-viewerReferenceSpace",
+          "name": "viewerReferenceSpace",
+          "signature": "viewerReferenceSpace: any;",
+          "summary": "用于设置观察者参考空间的 XRReferenceSpace。",
+          "summary-en": "The XRReferenceSpace used for setting up the viewer's reference space.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-baseReferenceSpace",
+          "name": "baseReferenceSpace",
+          "signature": "baseReferenceSpace: any;",
+          "summary": "XR 会话的基参考空间。",
+          "summary-en": "The base reference space for the XR session.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-currentFrame",
+          "name": "currentFrame",
+          "signature": "currentFrame: any;",
+          "summary": "会话中的当前 XR 帧。",
+          "summary-en": "The current XR frame in the session.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-currentTimestamp",
+          "name": "currentTimestamp",
+          "signature": "currentTimestamp: number;",
+          "summary": "每帧更新的 WebXR 时间戳。",
+          "summary-en": "The WebXR timestamp updated every frame.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-defaultHeightCompensation",
+          "name": "defaultHeightCompensation",
+          "signature": "defaultHeightCompensation: number;",
+          "summary": "初始化失败后使用的高度补偿默认值。",
+          "summary-en": "The default height compensation used when initialization fails.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-referenceSpace",
+          "name": "get referenceSpace",
+          "signature": "get referenceSpace(): any;",
+          "summary": "当前会话中使用参考空间。",
+          "summary-en": "The current reference space used in this session.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-referenceSpace",
+          "name": "set referenceSpace",
+          "signature": "set referenceSpace(newReferenceSpace: any);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sessionMode",
+          "name": "get sessionMode",
+          "signature": "get sessionMode(): any;",
+          "summary": "管理 XR 会话的模式。",
+          "summary-en": "The mode for the managed XR session.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-currentFrameRate",
+          "name": "get currentFrameRate",
+          "signature": "get currentFrameRate(): number | undefined;",
+          "summary": "设备报告的当前帧率。",
+          "summary-en": "The current frame rate reported by the device.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-supportedFrameRates",
+          "name": "get supportedFrameRates",
+          "signature": "get supportedFrameRates(): Float32Array | undefined;",
+          "summary": "支持的帧率列表，此属性仅在会话中可用。",
+          "summary-en": "A list of supported frame rates, available only while in a session.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-exitXR",
+          "name": "exitXR",
+          "signature": "exitXR(): void;",
+          "summary": "停止 XR 会话并恢复渲染循环。",
+          "summary-en": "Stops the XR session and restores the render loop.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-initializeXRGL",
+          "name": "initializeXRGL",
+          "signature": "initializeXRGL(xrSession: any, gl: WebGLRenderingContext): Promise<boolean>;",
+          "summary": "为会话初始化 XR 层。",
+          "summary-en": "Initializes the XR layer for the session.",
+          "meta": [
+            {
+              "label": "xrSession",
+              "value": "要初始化的 XR 会话。",
+              "value-en": "The XR session to initialize."
+            },
+            {
+              "label": "gl",
+              "value": "WebGL 渲染上下文。",
+              "value-en": "The WebGL rendering context."
+            },
+            {
+              "label": "返回值",
+              "value": "一个承诺，该承诺在 XR 层成功初始化时解决为 true。。",
+              "value-en": "A promise that resolves to true if the XR layer is successfully initialized."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-initializeAsync",
+          "name": "initializeAsync",
+          "signature": "initializeAsync(): Promise<void>;",
+          "summary": "检查浏览器是否支持 WebXR。",
+          "summary-en": "Checks if the browser supports WebXR.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "如果支持 WebXR 则返回一个解决的承诺。",
+              "value-en": "A promise that resolves if WebXR is supported."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isSessionSupportedAsync",
+          "name": "isSessionSupportedAsync",
+          "signature": "isSessionSupportedAsync(sessionMode: string): Promise<boolean>;",
+          "summary": "检查会话模式是否得到浏览器支持。",
+          "summary-en": "Checks if the session mode is supported by the browser.",
+          "meta": [
+            {
+              "label": "sessionMode",
+              "value": "要检查的会话模式，可以是 \"inline\"、\"immersive-vr\" 或 \"immersive-ar\"。",
+              "value-en": "The session mode to check, \"inline\", \"immersive-vr\", or \"immersive-ar\"."
+            },
+            {
+              "label": "返回值",
+              "value": "如果会话模式得到支持则返回一个解决为 true 的承诺，如果不支持则为 false。",
+              "value-en": "A promise that resolves to true if the session mode is supported, and false if not."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-initializeSessionAsync",
+          "name": "initializeSessionAsync",
+          "signature": "initializeSessionAsync(xrSessionMode?: string, xrSessionInit?: {}): Promise<any>;",
+          "summary": "使用指定的模式和初始化信息初始化 XR 会话。",
+          "summary-en": "Initializes the XR session with the specified mode and initialization info.",
+          "meta": [
+            {
+              "label": "xrSessionMode",
+              "value": "XR 会话的模式。",
+              "value-en": "The mode for the XR session."
+            },
+            {
+              "label": "xrSessionInit",
+              "value": "XR 会话的初始化信息。",
+              "value-en": "The initialization info for the XR session."
+            },
+            {
+              "label": "返回值",
+              "value": "如果成功，返回一个解决为 XR 会话的承诺。",
+              "value-en": "A promise that resolves with the XR session if successful."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-resetReferenceSpace",
+          "name": "resetReferenceSpace",
+          "signature": "resetReferenceSpace(): void;",
+          "summary": "将参考空间重置为会话开始时使用的空间。",
+          "summary-en": "Resets the reference space to the one used at the start of the session.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-runXRRenderLoop",
+          "name": "runXRRenderLoop",
+          "signature": "runXRRenderLoop(): void;",
+          "summary": "启动 XR 会话的渲染循环，并将其绑定到会话的动画帧请求。",
+          "summary-en": "Starts the rendering loop for the XR session and binds it to the session's animation frame request.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-endXRRenderLoop",
+          "name": "endXRRenderLoop",
+          "signature": "endXRRenderLoop(): void;",
+          "summary": "结束 XR 会话的渲染循环。",
+          "summary-en": "Ends the rendering loop for the XR session.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setReferenceSpaceTypeAsync",
+          "name": "setReferenceSpaceTypeAsync",
+          "signature": "setReferenceSpaceTypeAsync(referenceSpaceType?: string): Promise<any>;",
+          "summary": "在 XR 会话上设置参考空间。",
+          "summary-en": "Sets the reference space on the XR session.",
+          "meta": [
+            {
+              "label": "referenceSpaceType",
+              "value": "要设置的参考空间类型，默认为 \"local-floor\"。",
+              "value-en": "The type of space to set, defaults to \"local-floor\"."
+            },
+            {
+              "label": "返回值",
+              "value": "一个promise，该promise在参考空间已被设置时解决。",
+              "value-en": "A promise that resolves once the reference space has been set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateRenderStateAsync",
+          "name": "updateRenderStateAsync",
+          "signature": "updateRenderStateAsync(state: any): any;",
+          "summary": "更新 WebXR 会话的渲染状态。",
+          "summary-en": "Updates the render state of the WebXR session.",
+          "meta": [
+            {
+              "label": "state",
+              "value": "要应用的新渲染状态。",
+              "value-en": "The new render state to be applied."
+            },
+            {
+              "label": "返回值",
+              "value": "一个promise，该promise在渲染状态已被更新时解决。",
+              "value-en": "A promise that resolves once the render state has been updated."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateTargetFrameRate",
+          "name": "updateTargetFrameRate",
+          "signature": "updateTargetFrameRate(rate: number): Promise<void>;",
+          "summary": "为 WebXR 会话设置帧率。",
+          "summary-en": "Sets the frame rate for the WebXR session.",
+          "meta": [
+            {
+              "label": "rate",
+              "value": "要设置的新帧率，必须在支持的帧率范围内。",
+              "value-en": "The new frame rate to be set, must be within the supportedFrameRates range."
+            },
+            {
+              "label": "返回值",
+              "value": "一个承诺，该承诺在帧率已被设置时解决。",
+              "value-en": "A promise that resolves once the frame rate has been set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "清理并销毁 WebXR 会话管理器。",
+          "summary-en": "Cleans up and destroys the WebXR session manager.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "管理 XRSession 用以与 LayaAir 引擎协同工作。",
+    "summary-en": "Manages an XRSession to work with the LayaAir engine.",
+    "letter": "W",
+    "keywords": "EVENT_MANAGER_END EVENT_FRAME_LOOP session viewerReferenceSpace baseReferenceSpace currentFrame currentTimestamp defaultHeightCompensation referenceSpace sessionMode exitXR initializeXRGL initializeAsync isSessionSupportedAsync initializeSessionAsync resetReferenceSpace runXRRenderLoop endXRRenderLoop setReferenceSpaceTypeAsync updateRenderStateAsync currentFrameRate supportedFrameRates updateTargetFrameRate destroy"
+  }
+}

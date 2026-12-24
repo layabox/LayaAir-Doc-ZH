@@ -1,0 +1,205 @@
+{
+  "slug": "Laya",
+  "name": "Laya",
+  "shortName": "Laya",
+  "kind": "类",
+  "signature": "declare class Laya",
+  "signatures": [
+    "declare class Laya"
+  ],
+  "summary": "Laya 是全局对象的引用入口集。",
+  "summary-en": "Laya is the reference set for global objects.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-stage",
+          "name": "stage",
+          "signature": "static stage: laya.display.Stage;",
+          "summary": "舞台对象的引用。",
+          "summary-en": "Reference to the stage object.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-timer",
+          "name": "timer",
+          "signature": "static timer: laya.utils.Timer;",
+          "summary": "时间管理器的引用。",
+          "summary-en": "The reference to the time manager.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-loader",
+          "name": "loader",
+          "signature": "static loader: laya.net.LoaderManager;",
+          "summary": "加载管理器的引用。",
+          "summary-en": "Reference to the loading manager.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-render",
+          "name": "render",
+          "signature": "static render: laya.renders.Render;",
+          "summary": "Render 类的引用。",
+          "summary-en": "Reference to the Render class.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-version",
+          "name": "version",
+          "signature": "static version: string;",
+          "summary": "引擎版本。",
+          "summary-en": "Engine version.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-conchMarket",
+          "name": "conchMarket",
+          "signature": "static conchMarket: laya.runtime.IMarket;",
+          "summary": "Market对象 只有加速器模式下才有值",
+          "summary-en": "Market objects only have value in accelerator mode.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-PlatformClass",
+          "name": "PlatformClass",
+          "signature": "static PlatformClass: laya.runtime.ICPlatformClass;",
+          "summary": "PlatformClass类，只有加速器模式下才有值",
+          "summary-en": "PlatformClass class, value only in accelerator mode",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-alertGlobalError",
+          "name": "alertGlobalError",
+          "signature": "static alertGlobalError: boolean;",
+          "summary": "表示是否捕获全局错误并弹出提示。",
+          "summary-en": "represents whether to capture global errors and pop up tips.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-init",
+          "name": "init",
+          "signature": "static init(width: number, height: number, ...plugins: any[]): any;",
+          "summary": "初始化引擎。",
+          "summary-en": "Initialize the engine.",
+          "meta": [
+            {
+              "label": "width",
+              "value": "游戏窗口宽度。",
+              "value-en": "Game window width."
+            },
+            {
+              "label": "height",
+              "value": "游戏窗口高度。",
+              "value-en": "Game window height."
+            },
+            {
+              "label": "插件列表",
+              "value": "，比如 WebGL。",
+              "value-en": "Like WebGL."
+            },
+            {
+              "label": "返回值",
+              "value": "返回原生canvas，方便控制",
+              "value-en": "Return to native Canvas, easy to control"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-class",
+          "name": "class",
+          "signature": "static class(functionRef: Function, fullQulifiedName: String, superClass: Function, miniName: String): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getset",
+          "name": "getset",
+          "signature": "static getset(isStatic: Boolean, target: any, name: String, getter: Function, setter: Function): void;",
+          "summary": "JS中为目标定义getter/setter。\nfunction getter() { console.log('getter'); }\nfunction setter(val) { console.log('setter'); }\nLaya.getset(true, Laya.Sprite, \"foo\", getter, setter);\n上述代码为Laya.Sprite类加入了名为foo的getter/setter。通过Laya.Sprite.foo和Laya.Sprite.foo = val即可触发对应函数。\n下面的代码为Laya.Sprite实例加入名为foo的getter/setter。\nfunction getter() { console.log('getter'); } function setter(val) { console.log('setter'); } var sp = new Laya.Sprite(); Laya.getset(false, sp, \"foo\", getter, setter); 通过sp.foo和sp.foo = val即可触发对应函数。",
+          "summary-en": "The target definition in JS is etter/seter.\nfunction getter() { console.log('getter'); }\nfunction setter(val) { console.log('setter'); }\nLaya.getset(true, Laya.Sprite, \"foo\", getter, setter);\nThe code above adds a newer/setter called fao to the Laya. Sprite class. The corresponding function can be triggered by Laya. Sprite.foo and Laya. Sprite.foo = val.\nThe code below adds a geetter/setter called foo for the Laya.Sprite example.\nThe function can be triggered by sp.foo and sp. foo = val.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-imps",
+          "name": "imps",
+          "signature": "static imps(prototypeChain: any, superInterfaces: Object): void;",
+          "summary": "JS中实现接口。如： 使Myclass实现接口a.interface: Laya.imps(Myclass.prototype, { a.interface: true});\n使MyClass2实现接口a.interface和a.interface2: Laya.imps(MyClass2.prototype, { a.interface: true, a.interface2: true});",
+          "summary-en": "Implementation of interfaces in JS. e.g.: make Myclas interface a. international: Laya.imps (Myclas.prototype, {a.interface: true});\n(a. interface2 and a. interface2: Laya.imps (MyClass2.prototype, {a.interface: true, a.interface2: true});",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-interface",
+          "name": "interface",
+          "signature": "static interface(name: String, superClass: Function): void;",
+          "summary": "JS中定义接口。如 Laya.interface(\"a.b.myinterface\", null); Laya.interface(\"a.b.myInterface2\", BaseInterface);",
+          "summary-en": "The interface is defined in JS. For example, Laya.interface(\"a.b.myinterface\", null); Laya.interface(\"a.b.myInterface2, BaseInterface);",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-superSet",
+          "name": "superSet",
+          "signature": "static superSet(clas: any, o: any, prop: any, value: any);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-superGet",
+          "name": "superGet",
+          "signature": "static superGet(clas: any, o: any, prop: any);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Laya 是全局对象的引用入口集。",
+    "summary-en": "Laya is the reference set for global objects.",
+    "letter": "L",
+    "keywords": "stage timer loader render version conchMarket PlatformClass init alertGlobalError class getset imps interface superSet superGet"
+  }
+}

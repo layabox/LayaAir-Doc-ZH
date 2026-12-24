@@ -1,0 +1,441 @@
+{
+  "slug": "UIGroup",
+  "name": "Laya.UIGroup",
+  "shortName": "UIGroup",
+  "kind": "类",
+  "signature": "class UIGroup extends Box",
+  "signatures": [
+    "class UIGroup extends Box"
+  ],
+  "summary": "Group 是一个可以自动布局的项集合控件。\n\n Group 的默认项对象为 Button 类实例。\nGroup 是 Tab 和 RadioGroup 的基类。",
+  "meta": [
+    {
+      "label": "事件 laya.events.Event",
+      "value": "当 Group 实例的 selectedIndex 属性发生变化时调度。"
+    }
+  ],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Box",
+      "slug": "Box"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-selectHandler",
+          "name": "selectHandler",
+          "signature": "selectHandler: Handler;",
+          "summary": "改变 Group 的选择项时执行的处理器，(默认返回参数： 项索引（index:int）)。",
+          "summary-en": "The processor executed when changing the selection of the Group, (Default return parameter: item index (index: int)).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-selectedIndex",
+          "name": "get selectedIndex",
+          "signature": "get selectedIndex(): number;",
+          "summary": "表示当前选择的项索引。默认值为-1。",
+          "summary-en": "Indicates the index of the currently selected item. The default value is -1.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-selectedIndex",
+          "name": "set selectedIndex",
+          "signature": "set selectedIndex(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-skin",
+          "name": "get skin",
+          "signature": "get skin(): string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-skin",
+          "name": "set skin",
+          "signature": "set skin(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-labels",
+          "name": "get labels",
+          "signature": "get labels(): string;",
+          "summary": "标签集合字符串。以逗号做分割，如\"item0,item1,item2,item3,item4,item5\"。",
+          "summary-en": "The labels string, separated by commas, such as \"item0,item1,item2,item3,item4,item5\".",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-labels",
+          "name": "set labels",
+          "signature": "set labels(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-labelColors",
+          "name": "get labelColors",
+          "signature": "get labelColors(): string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-labelColors",
+          "name": "set labelColors",
+          "signature": "set labelColors(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-labelStroke",
+          "name": "get labelStroke",
+          "signature": "get labelStroke(): number;",
+          "summary": "描边宽度（以像素为单位）。\n\n默认值0，表示不描边。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-labelStroke",
+          "name": "set labelStroke",
+          "signature": "set labelStroke(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-labelStrokeColor",
+          "name": "get labelStrokeColor",
+          "signature": "get labelStrokeColor(): string;",
+          "summary": "描边颜色，以字符串表示。\n\n默认值为 \"#000000\"（黑色）;",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-labelStrokeColor",
+          "name": "set labelStrokeColor",
+          "signature": "set labelStrokeColor(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-strokeColors",
+          "name": "get strokeColors",
+          "signature": "get strokeColors(): string;",
+          "summary": "表示各个状态下的描边颜色。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-strokeColors",
+          "name": "set strokeColors",
+          "signature": "set strokeColors(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-labelSize",
+          "name": "get labelSize",
+          "signature": "get labelSize(): number;",
+          "summary": "表示按钮文本标签的字体大小。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-labelSize",
+          "name": "set labelSize",
+          "signature": "set labelSize(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-stateNum",
+          "name": "get stateNum",
+          "signature": "get stateNum(): number;",
+          "summary": "表示按钮的状态值，以数字表示，默认为3态。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-stateNum",
+          "name": "set stateNum",
+          "signature": "set stateNum(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-labelBold",
+          "name": "get labelBold",
+          "signature": "get labelBold(): boolean;",
+          "summary": "表示按钮文本标签是否为粗体字。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-labelBold",
+          "name": "set labelBold",
+          "signature": "set labelBold(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-labelFont",
+          "name": "get labelFont",
+          "signature": "get labelFont(): string;",
+          "summary": "表示按钮文本标签的字体名称，以字符串形式表示。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-labelFont",
+          "name": "set labelFont",
+          "signature": "set labelFont(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-labelPadding",
+          "name": "get labelPadding",
+          "signature": "get labelPadding(): string;",
+          "summary": "表示按钮文本标签的边距。\n\n格式：\"上边距,右边距,下边距,左边距\"。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-labelPadding",
+          "name": "set labelPadding",
+          "signature": "set labelPadding(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-direction",
+          "name": "get direction",
+          "signature": "get direction(): string;",
+          "summary": "布局方向。\n\n默认值为\"horizontal\"。\n\n\n取值：\n<li>\"horizontal\"：表示水平布局。</li>\n<li>\"vertical\"：表示垂直布局。</li>",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-direction",
+          "name": "set direction",
+          "signature": "set direction(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-space",
+          "name": "get space",
+          "signature": "get space(): number;",
+          "summary": "项对象们之间的间隔（以像素为单位）。",
+          "summary-en": "The space between items in pixels.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-space",
+          "name": "set space",
+          "signature": "set space(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-items",
+          "name": "get items",
+          "signature": "get items(): ISelect[];",
+          "summary": "项对象们的存放数组。",
+          "summary-en": "The array where the item objects are stored.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-selection",
+          "name": "get selection",
+          "signature": "get selection(): ISelect;",
+          "summary": "获取或设置当前选择的项对象。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-selection",
+          "name": "set selection",
+          "signature": "set selection(value: ISelect);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(labels?: string, skin?: string);",
+          "summary": "创建一个新的 Group 类实例。",
+          "meta": [
+            {
+              "label": "labels",
+              "value": "标签集字符串。以逗号做分割，如\"item0,item1,item2,item3,item4,item5\"。"
+            },
+            {
+              "label": "skin",
+              "value": "皮肤。",
+              "value-en": "The skin."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(destroyChild?: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addItem",
+          "name": "addItem",
+          "signature": "addItem(item: ISelect, autoLayout?: boolean): number;",
+          "summary": "添加一个项对象，返回此项对象的索引id。",
+          "meta": [
+            {
+              "label": "item",
+              "value": "需要添加的项对象。",
+              "value-en": "The item object to be added."
+            },
+            {
+              "label": "autoLayout",
+              "value": "是否自动布局，如果为true，会根据 direction 和 space 属性计算item的位置。",
+              "value-en": "Whether to automatically layout the item. If true, the position of the item will be calculated based on the direction and space properties."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-delItem",
+          "name": "delItem",
+          "signature": "delItem(item: ISelect, autoLayout?: boolean): void;",
+          "summary": "删除一个项对象。",
+          "summary-en": "Removes an item object.",
+          "meta": [
+            {
+              "label": "item",
+              "value": "需要删除的项对象。",
+              "value-en": "The item object to be added."
+            },
+            {
+              "label": "autoLayout",
+              "value": "是否自动布局，如果为true，会根据 direction 和 space 属性计算item的位置。",
+              "value-en": "Whether to automatically layout the item. If true, the position of the item will be calculated based on the direction and space properties. Default is true."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onAfterDeserialize",
+          "name": "onAfterDeserialize",
+          "signature": "onAfterDeserialize(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-initItems",
+          "name": "initItems",
+          "signature": "initItems(): void;",
+          "summary": "初始化项对象们。",
+          "summary-en": "Initializes the item objects.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_dataSource",
+          "name": "set_dataSource",
+          "signature": "set_dataSource(value: any): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Group 是一个可以自动布局的项集合控件。 Group 的默认项对象为 Button 类实例。 Group 是 Tab 和 RadioGroup 的基类。",
+    "letter": "U",
+    "keywords": "selectHandler constructor destroy addItem delItem onAfterDeserialize initItems selectedIndex skin labels labelColors labelStroke labelStrokeColor strokeColors labelSize stateNum labelBold labelFont labelPadding direction space items selection set_dataSource"
+  }
+}

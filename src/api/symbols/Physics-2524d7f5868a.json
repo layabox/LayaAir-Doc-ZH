@@ -1,0 +1,239 @@
+{
+  "slug": "Physics",
+  "name": "Laya.Physics",
+  "shortName": "Physics",
+  "kind": "类",
+  "signature": "class Physics",
+  "signatures": [
+    "class Physics"
+  ],
+  "summary": "Physics 类用于简单物理检测。",
+  "summary-en": "The Physics class is used for simple physical testing.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-collisionManager",
+          "name": "collisionManager",
+          "signature": "static collisionManager: CollisionManager;",
+          "summary": "碰撞管理器。",
+          "summary-en": "Collision manager.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-gravity",
+          "name": "gravity",
+          "signature": "static gravity: Vector3;",
+          "summary": "重力值。",
+          "summary-en": "Gravity value.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "创建一个 Physics 实例。",
+          "summary-en": "Creates a Physics instance.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-setLayerCollision",
+          "name": "setLayerCollision",
+          "signature": "static setLayerCollision(layer1: Layer, layer2: Layer, collison: boolean): void;",
+          "summary": "是否忽略两个层之间所有碰撞器的碰撞检测。",
+          "summary-en": "Whether to ignore the collision detection of all collisions between the two layers.",
+          "meta": [
+            {
+              "label": "layer1",
+              "value": "层一。",
+              "value-en": "Level one."
+            },
+            {
+              "label": "layer2",
+              "value": "层二。",
+              "value-en": "Tier two."
+            },
+            {
+              "label": "ignore",
+              "value": "是否忽略。",
+              "value-en": "Whether to ignore."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getLayerCollision",
+          "name": "getLayerCollision",
+          "signature": "static getLayerCollision(layer1: Layer, layer2: Layer): boolean;",
+          "summary": "获取两个层之间是否忽略碰撞检测。",
+          "summary-en": "Obtains whether collision detection is ignored between the two layers.",
+          "meta": [
+            {
+              "label": "layer1",
+              "value": "层一。",
+              "value-en": "Level one."
+            },
+            {
+              "label": "layer2",
+              "value": "层二。",
+              "value-en": "Tier two."
+            },
+            {
+              "label": "返回值",
+              "value": "是否忽略。",
+              "value-en": "Whether to ignore."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setColliderCollision",
+          "name": "setColliderCollision",
+          "signature": "static setColliderCollision(collider1: Collider, collider2: Collider, collsion: boolean): void;",
+          "summary": "是否忽略两个碰撞器的碰撞检测。",
+          "summary-en": "Whether to ignore the collision detection of two colliders.",
+          "meta": [
+            {
+              "label": "collider1",
+              "value": "碰撞器一。",
+              "value-en": "Collider One."
+            },
+            {
+              "label": "collider2",
+              "value": "碰撞器二。",
+              "value-en": "Collider two."
+            },
+            {
+              "label": "ignore",
+              "value": "是否忽略。",
+              "value-en": "Whether to ignore."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getIColliderCollision",
+          "name": "getIColliderCollision",
+          "signature": "static getIColliderCollision(collider1: Collider, collider2: Collider): boolean;",
+          "summary": "获取是否忽略两个碰撞器的碰撞检测。",
+          "summary-en": "Get whether to ignore the collision detection of two collideres.",
+          "meta": [
+            {
+              "label": "collider1",
+              "value": "碰撞器一。",
+              "value-en": "Collider One."
+            },
+            {
+              "label": "collider2",
+              "value": "碰撞器二。",
+              "value-en": "Collider two."
+            },
+            {
+              "label": "返回值",
+              "value": "是否忽略。",
+              "value-en": "Whether to ignore."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-rayCast",
+          "name": "rayCast",
+          "signature": "static rayCast(ray: Ray, outHitInfo: RaycastHit, distance?: number, layer?: number): void;",
+          "summary": "在场景中投下可与所有碰撞器碰撞的一条光线,获取发生碰撞的第一个碰撞器。",
+          "summary-en": "A light that could collide with all the colliders was dropped in the scene to obtain the first collator to collide.",
+          "meta": [
+            {
+              "label": "ray",
+              "value": "射线",
+              "value-en": "Light"
+            },
+            {
+              "label": "outHitInfo",
+              "value": "与该射线发生碰撞的第一个碰撞器的碰撞信息",
+              "value-en": "Collision information on the first collider that collide with the ray"
+            },
+            {
+              "label": "distance",
+              "value": "射线长度,默认为最大值",
+              "value-en": "Ray length, default maximum"
+            },
+            {
+              "label": "layer",
+              "value": "选定制定层内的碰撞器,其他层内碰撞器忽略",
+              "value-en": "Select to define the collator in the layer, and the other collator in the layer ignores"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-rayCastAll",
+          "name": "rayCastAll",
+          "signature": "static rayCastAll(ray: Ray, outHitAllInfo: Array<RaycastHit>, distance?: number, layer?: number): void;",
+          "summary": "在场景中投下可与所有碰撞器碰撞的一条光线,获取发生碰撞的所有碰撞器。",
+          "summary-en": "A light that can collide with all impactors is dropped in the scene to capture all collisions.",
+          "meta": [
+            {
+              "label": "ray",
+              "value": "射线",
+              "value-en": "Light"
+            },
+            {
+              "label": "outHitAllInfo",
+              "value": "与该射线发生碰撞的所有碰撞器的碰撞信息",
+              "value-en": "Collision information on all collisions with the ray"
+            },
+            {
+              "label": "distance",
+              "value": "射线长度,默认为最大值",
+              "value-en": "Ray length, default maximum"
+            },
+            {
+              "label": "layer",
+              "value": "选定制定层内的碰撞器,其他层内碰撞器忽略",
+              "value-en": "Select to define the collator in the layer, and the other collator in the layer ignores"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Physics 类用于简单物理检测。",
+    "summary-en": "The Physics class is used for simple physical testing.",
+    "letter": "P",
+    "keywords": "collisionManager gravity constructor setLayerCollision getLayerCollision setColliderCollision getIColliderCollision rayCast rayCastAll"
+  }
+}

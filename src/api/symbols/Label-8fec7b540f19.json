@@ -1,0 +1,289 @@
+{
+  "slug": "Label",
+  "name": "Laya.Label",
+  "shortName": "Label",
+  "kind": "类",
+  "signature": "class Label extends Component",
+  "signatures": [
+    "class Label extends Component"
+  ],
+  "summary": "Label 类用于创建显示对象以显示文本。",
+  "summary-en": "The Label class is used to create display objects to display text.",
+  "meta": [
+    {
+      "label": "示例",
+      "value": "import Label = laya.ui.Label;\nclass Label_Example {\n    constructor() {\n        Laya.init(640, 800);//设置游戏画布宽高。\n        Laya.stage.bgColor = \"#efefef\";//设置画布的背景颜色。\n        this.onInit();\n    }\n    private onInit(): void {\n        var label: Label = new Label();//创建一个 Label 类的实例对象 label 。\n        label.font = \"Arial\";//设置 label 的字体。\n        label.bold = true;//设置 label 显示为粗体。\n        label.leading = 4;//设置 label 的行间距。\n        label.wordWrap = true;//设置 label 自动换行。\n        label.padding = \"10,10,10,10\";//设置 label 的边距。\n        label.color = \"#ff00ff\";//设置 label 的颜色。\n        label.text = \"Hello everyone,我是一个可爱的文本！\";//设置 label 的文本内容。\n        label.x = 100;//设置 label 对象的属性 x 的值，用于控制 label 对象的显示位置。\n        label.y = 100;//设置 label 对象的属性 y 的值，用于控制 label 对象的显示位置。\n        label.width = 300;//设置 label 的宽度。\n        label.height = 200;//设置 label 的高度。\n        Laya.stage.addChild(label);//将 label 添加到显示列表。\n        var passwordLabel: Label = new Label(\"请原谅我，我不想被人看到我心里话。\");//创建一个 Label 类的实例对象 passwordLabel 。\n        passwordLabel.asPassword = true;//设置 passwordLabel 的显示反式为密码显示。\n        passwordLabel.x = 100;//设置 passwordLabel 对象的属性 x 的值，用于控制 passwordLabel 对象的显示位置。\n        passwordLabel.y = 350;//设置 passwordLabel 对象的属性 y 的值，用于控制 passwordLabel 对象的显示位置。\n        passwordLabel.width = 300;//设置 passwordLabel 的宽度。\n        passwordLabel.color = \"#000000\";//设置 passwordLabel 的文本颜色。\n        passwordLabel.bgColor = \"#ccffff\";//设置 passwordLabel 的背景颜色。\n        passwordLabel.fontSize = 20;//设置 passwordLabel 的文本字体大小。\n        Laya.stage.addChild(passwordLabel);//将 passwordLabel 添加到显示列表。\n    }\n}",
+      "value-en": "import Label = laya.ui.Label;\nclass Label_Example {\n    constructor() {\nLaya.init (640,800);// set up a wide canvas.\nLaya.staage. bgColor = \"#efefef\";// set the background color for the canvas.\n        this.onInit();\n    }\n    private onInit(): void {\nvar label: Label = new Label(); / Creates a Label class example object label.\nAbel.font = \"Arab \";// set the font for label.\nLabel.bold = true;// set label to be bold.\nLabor. leaving = 4;// setting label's line spacing.\nLabor. WordWrap = true;/ / set label automatically.\nAbel.padding = \"10,10,10,10\";// set label margin.\nLabor = \"#ff00ff\"; // set the color of the label.\nAbel. text = \"Hello everyone, I'm a lovely text!\";// set the text content of label.\nLabel.x = 100;/ Sets the value of the properties x of the label object to control the display position of the label object.\nLabel.y = 100; / Sets the value of properties y of the label object to control the display position of the label object.\nAbel. width = 300;/ / set the width of the label.\nAbel. height = 200;/ set the height of the label.\nLaya.staage.adchild (label); / Adds label to the display list.\nvar passwordLabel: Label = new Label(\"Please forgive me, I don't want to be seen in my heart.\" // Create a Label class example object passwordLabel.\nPasswordLabel. As Password = True;/ Sets the display reverse for passwordLabel.\nPasswordLabel.x =100;// Sets the value x of the properties of the passwordLabel object to control the display position of the passwordLabel object.\nPasswordLabel.y = 350;// set the value of the attribute y of the passwordLabel object to control the display position of the passwordLabel object.\nPasswordLabel. width = 300;/ set the width of passwordLabel.\nPasswordLabel.color = \"#00000\";// set the text color for passwordLabel.\nPasswordLabel. bgColor = \"#ccffff\";/ set the background color for passwordLabel.\nPasswordLabel.fontSize=20;/ set the text font size for passwordLabel.\nLaya.staage.adchild (passwordlabel); / Add passwordlabel to the display list.\n    }\n}"
+    }
+  ],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Component",
+      "slug": "Component"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(text?: string);",
+          "summary": "创建一个新的 Label 实例。",
+          "summary-en": "Creates a Label instance.",
+          "meta": [
+            {
+              "label": "text",
+              "value": "文本内容字符串。",
+              "value-en": "Text content string."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(destroyChild?: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-changeText",
+          "name": "changeText",
+          "signature": "changeText(text: string): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-text",
+          "name": "text",
+          "signature": "text: string;",
+          "summary": "当前文本内容字符串。",
+          "summary-en": "Current text content string.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-wordWrap",
+          "name": "wordWrap",
+          "signature": "wordWrap: boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-color",
+          "name": "color",
+          "signature": "color: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-font",
+          "name": "font",
+          "signature": "font: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-align",
+          "name": "align",
+          "signature": "align: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-valign",
+          "name": "valign",
+          "signature": "valign: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-bold",
+          "name": "bold",
+          "signature": "bold: boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-italic",
+          "name": "italic",
+          "signature": "italic: boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-leading",
+          "name": "leading",
+          "signature": "leading: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-fontSize",
+          "name": "fontSize",
+          "signature": "fontSize: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-padding",
+          "name": "padding",
+          "signature": "padding: string;",
+          "summary": "边距信息\n\n\n\"上边距，右边距，下边距 , 左边距（边距以像素为单位）\"",
+          "summary-en": "Margin Information\n\n\nTop, right, lower, left (in pixels)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-bgColor",
+          "name": "bgColor",
+          "signature": "bgColor: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-borderColor",
+          "name": "borderColor",
+          "signature": "borderColor: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-stroke",
+          "name": "stroke",
+          "signature": "stroke: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-strokeColor",
+          "name": "strokeColor",
+          "signature": "strokeColor: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-textField",
+          "name": "textField",
+          "signature": "readonly textField: Text;",
+          "summary": "文本控件实体 Text 实例。",
+          "summary-en": "Text control entity Text instance.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-width",
+          "name": "width",
+          "signature": "width: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-height",
+          "name": "height",
+          "signature": "height: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-dataSource",
+          "name": "dataSource",
+          "signature": "dataSource: any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-overflow",
+          "name": "overflow",
+          "signature": "overflow: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-underline",
+          "name": "underline",
+          "signature": "underline: boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-underlineColor",
+          "name": "underlineColor",
+          "signature": "underlineColor: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Label 类用于创建显示对象以显示文本。",
+    "summary-en": "The Label class is used to create display objects to display text.",
+    "letter": "L",
+    "keywords": "constructor destroy text changeText wordWrap color font align valign bold italic leading fontSize padding bgColor borderColor stroke strokeColor textField width height dataSource overflow underline underlineColor"
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "slug": "BlitScreenQuadCMD",
+  "name": "Laya.BlitScreenQuadCMD",
+  "shortName": "BlitScreenQuadCMD",
+  "kind": "类",
+  "signature": "class BlitScreenQuadCMD extends Command",
+  "signatures": [
+    "class BlitScreenQuadCMD extends Command"
+  ],
+  "summary": "BlitScreenQuadCMD 类用于创建通过全屏四边形将源纹理渲染到目标渲染纹理的指令",
+  "summary-en": "The BlitScreenQuadCMD class is used to create render the source texture to the destination render texture by using the full screen quad command.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Command",
+      "slug": "Command"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-create",
+          "name": "create",
+          "signature": "static create(source: BaseTexture, dest: RenderTexture, offsetScale?: Vector4, shader?: Shader3D, shaderData?: ShaderData, subShader?: number, screenType?: number, commandbuffer?: CommandBuffer, color0Only?: boolean): BlitScreenQuadCMD;",
+          "summary": "创建命令流",
+          "summary-en": "Create command stream",
+          "meta": [
+            {
+              "label": "source",
+              "value": "原始贴图 如果设置为null  将会使用默认的Camera流程中的原RenderTexture",
+              "value-en": "The source texture. If set to null, it will use the default RenderTexture from the Camera process."
+            },
+            {
+              "label": "dest",
+              "value": "目标贴图 如果设置为null，将会使用默认的camera渲染目标",
+              "value-en": "The destination texture. If set to null, it will use the default rendering target of the camera."
+            },
+            {
+              "label": "offsetScale",
+              "value": "偏移缩放",
+              "value-en": "Offset scaling."
+            },
+            {
+              "label": "shader",
+              "value": "用于渲染的着色器。。",
+              "value-en": "The shader to use for rendering."
+            },
+            {
+              "label": "shaderData",
+              "value": "用于渲染的着色器数据。",
+              "value-en": "The shader data for rendering."
+            },
+            {
+              "label": "subShader",
+              "value": "subshader的节点",
+              "value-en": "The subShader index. Default is 0."
+            },
+            {
+              "label": "screenType",
+              "value": "渲染的屏幕类型",
+              "value-en": "The screen type for rendering."
+            },
+            {
+              "label": "commandbuffer",
+              "value": "命令缓冲",
+              "value-en": "The command buffer to use."
+            },
+            {
+              "label": "color0Only",
+              "value": "是否仅绑定目标的颜色附件 0。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setshader",
+          "name": "setshader",
+          "signature": "setshader(shader: Shader3D, subShader: number, shaderData: ShaderData): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-run",
+          "name": "run",
+          "signature": "run(): void;",
+          "summary": "执行命令。",
+          "summary-en": "Execute the command.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-recover",
+          "name": "recover",
+          "signature": "recover(): void;",
+          "summary": "回收命令以重复使用。",
+          "summary-en": "Recover the command for reuse.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "销毁命令并释放资源。",
+          "summary-en": "Destroy the command and release resources.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-offsetScale",
+          "name": "get offsetScale",
+          "signature": "get offsetScale(): Vector4;",
+          "summary": "渲染的偏移和缩放。",
+          "summary-en": "The offset and scale for rendering.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-offsetScale",
+          "name": "set offsetScale",
+          "signature": "set offsetScale(value: Vector4);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-dest",
+          "name": "get dest",
+          "signature": "get dest(): RenderTexture;",
+          "summary": "目标渲染纹理。",
+          "summary-en": "The destination render texture.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-dest",
+          "name": "set dest",
+          "signature": "set dest(value: RenderTexture);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-shaderData",
+          "name": "set shaderData",
+          "signature": "set shaderData(value: ShaderData);",
+          "summary": "渲染的着色器数据。",
+          "summary-en": "The shader data for rendering.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "BlitScreenQuadCMD 类用于创建通过全屏四边形将源纹理渲染到目标渲染纹理的指令",
+    "summary-en": "The BlitScreenQuadCMD class is used to create render the source texture to the destination render texture by using the full screen quad command.",
+    "letter": "B",
+    "keywords": "create offsetScale dest shaderData setshader run recover destroy"
+  }
+}

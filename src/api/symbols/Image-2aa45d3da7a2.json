@@ -1,0 +1,198 @@
+{
+  "slug": "Image",
+  "name": "Laya.Image",
+  "shortName": "Image",
+  "kind": "类",
+  "signature": "class Image extends UIComponent",
+  "signatures": [
+    "class Image extends UIComponent"
+  ],
+  "summary": "Image 类是用于表示位图图像或绘制图形的显示对象。\nImage和Clip组件是唯一支持异步加载的两个组件，比如img.skin = \"abc/xxx.png\"，其他UI组件均不支持异步加载。",
+  "meta": [
+    {
+      "label": "事件 Event.LOADED",
+      "value": "资源加载完成后调度。"
+    },
+    {
+      "label": "示例",
+      "value": "class Image_Example {\n    constructor() {\n        Laya.init(640, 800);//设置游戏画布宽高。\n        Laya.stage.bgColor = \"#efefef\";//设置画布的背景颜色。\n        this.onInit();\n    }\n    private onInit(): void {\n        var bg: laya.ui.Image = new laya.ui.Image(\"resource/ui/bg.png\");//创建一个 Image 类的实例对象 bg ,并传入它的皮肤。\n        bg.x = 100;//设置 bg 对象的属性 x 的值，用于控制 bg 对象的显示位置。\n        bg.y = 100;//设置 bg 对象的属性 y 的值，用于控制 bg 对象的显示位置。\n        bg.sizeGrid = \"40,10,5,10\";//设置 bg 对象的网格信息。\n        bg.width = 150;//设置 bg 对象的宽度。\n        bg.height = 250;//设置 bg 对象的高度。\n        Laya.stage.addChild(bg);//将此 bg 对象添加到显示列表。\n        var image: laya.ui.Image = new laya.ui.Image(\"resource/ui/image.png\");//创建一个 Image 类的实例对象 image ,并传入它的皮肤。\n        image.x = 100;//设置 image 对象的属性 x 的值，用于控制 image 对象的显示位置。\n        image.y = 100;//设置 image 对象的属性 y 的值，用于控制 image 对象的显示位置。\n        Laya.stage.addChild(image);//将此 image 对象添加到显示列表。\n    }\n}"
+    }
+  ],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.UIComponent",
+      "slug": "UIComponent"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(skin?: string | null);",
+          "summary": "创建一个 Image 实例。",
+          "meta": [
+            {
+              "label": "skin",
+              "value": "皮肤资源地址。",
+              "value-en": "The skin resource address."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-dispose",
+          "name": "dispose",
+          "signature": "dispose(): void;",
+          "summary": "销毁对象并释放加载的皮肤资源。",
+          "summary-en": "Destroy the object and release the loaded skin resources.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_dataSource",
+          "name": "set_dataSource",
+          "signature": "set_dataSource(value: any): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-skin",
+          "name": "get skin",
+          "signature": "get skin(): string;",
+          "summary": "对象的皮肤地址，以字符串表示。\n\n\n如果资源未加载，则先加载资源，加载完成后应用于此对象。\n\n注意：资源加载完成后，会自动缓存至资源库中。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-skin",
+          "name": "set skin",
+          "signature": "set skin(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-source",
+          "name": "get source",
+          "signature": "get source(): Texture;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-source",
+          "name": "set source",
+          "signature": "set source(value: Texture);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-color",
+          "name": "get color",
+          "signature": "get color(): string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-color",
+          "name": "set color",
+          "signature": "set color(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-group",
+          "name": "get group",
+          "signature": "get group(): string;",
+          "summary": "资源分组。",
+          "summary-en": "The resource group.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-group",
+          "name": "set group",
+          "signature": "set group(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-useSourceSize",
+          "name": "get useSourceSize",
+          "signature": "get useSourceSize(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-useSourceSize",
+          "name": "set useSourceSize",
+          "signature": "set useSourceSize(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sizeGrid",
+          "name": "get sizeGrid",
+          "signature": "get sizeGrid(): string;",
+          "summary": "当前实例的位图 AutoImage 实例的有效缩放网格数据。\n\n\n数据格式：\"上边距,右边距,下边距,左边距,是否重复填充(值为0：不重复填充，1：重复填充)\"，以逗号分隔。\n<ul><li>例如：\"4,4,4,4,1\"。</li></ul>",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-sizeGrid",
+          "name": "set sizeGrid",
+          "signature": "set sizeGrid(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Image 类是用于表示位图图像或绘制图形的显示对象。 Image和Clip组件是唯一支持异步加载的两个组件，比如img.skin = \"abc/xxx.png\"，其他UI组件均不支持异步加载。",
+    "letter": "I",
+    "keywords": "constructor dispose skin source color group useSourceSize sizeGrid set_dataSource"
+  }
+}

@@ -1,0 +1,1003 @@
+{
+  "slug": "ShurikenParticleSystem",
+  "name": "Laya.ShurikenParticleSystem",
+  "shortName": "ShurikenParticleSystem",
+  "kind": "类",
+  "signature": "class ShurikenParticleSystem extends GeometryElement implements IClone",
+  "signatures": [
+    "class ShurikenParticleSystem extends GeometryElement implements IClone"
+  ],
+  "summary": "ShurikenParticleSystem 类用于创建3D粒子数据模板。",
+  "summary-en": "The ShurikenParticleSystem class is used to create 3D particle data templates.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.GeometryElement",
+      "slug": "GeometryElement"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-duration",
+          "name": "duration",
+          "signature": "duration: number;",
+          "summary": "粒子运行的总时长，单位为秒。",
+          "summary-en": "Total duration of particle system runtime, in seconds.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-looping",
+          "name": "looping",
+          "signature": "looping: boolean;",
+          "summary": "是否循环。",
+          "summary-en": "Whether the particle system is looping.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-prewarm",
+          "name": "prewarm",
+          "signature": "prewarm: boolean;",
+          "summary": "是否预热。暂不支持。",
+          "summary-en": "Whether to prewarm the particle system. Currently not supported.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-startDelayType",
+          "name": "startDelayType",
+          "signature": "startDelayType: number;",
+          "summary": "开始延迟类型，0为常量模式，1为随机双常量模式。不能和prewarm一起使用。",
+          "summary-en": "Start delay type. 0 for constant mode, 1 for random between two constants. Cannot be used with prewarm.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-startDelay",
+          "name": "startDelay",
+          "signature": "startDelay: number;",
+          "summary": "开始播放延迟。不能和prewarm一起使用。",
+          "summary-en": "Start play delay. Cannot be used with prewarm.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-startDelayMin",
+          "name": "startDelayMin",
+          "signature": "startDelayMin: number;",
+          "summary": "开始播放最小延迟。不能和prewarm一起使用。",
+          "summary-en": "Minimum start play delay. Cannot be used with prewarm.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-startDelayMax",
+          "name": "startDelayMax",
+          "signature": "startDelayMax: number;",
+          "summary": "开始播放最大延迟。不能和prewarm一起使用。",
+          "summary-en": "Maximum start play delay. Cannot be used with prewarm.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-startSpeedType",
+          "name": "startSpeedType",
+          "signature": "startSpeedType: number;",
+          "summary": "开始速度模式。0为恒定速度，2为两个恒定速度的随机插值。缺少1、3模式。",
+          "summary-en": "Start speed mode. 0 for constant speed, 2 for random between two constants. Modes 1 and 3 are missing.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-startSpeedConstant",
+          "name": "startSpeedConstant",
+          "signature": "startSpeedConstant: number;",
+          "summary": "开始速度，0模式。",
+          "summary-en": "Start speed for mode 0.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-startSpeedConstantMin",
+          "name": "startSpeedConstantMin",
+          "signature": "startSpeedConstantMin: number;",
+          "summary": "最小开始速度，1模式。",
+          "summary-en": "Minimum start speed for mode 1.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-startSpeedConstantMax",
+          "name": "startSpeedConstantMax",
+          "signature": "startSpeedConstantMax: number;",
+          "summary": "最大开始速度，1模式。",
+          "summary-en": "Maximum start speed for mode 1.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-dragType",
+          "name": "dragType",
+          "signature": "dragType: number;",
+          "summary": "阻力模式。0为恒定速度，2为两个恒定速度的随机插值。",
+          "summary-en": "Drag type. 0 for constant speed, 2 for random between two constants.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-dragConstant",
+          "name": "dragConstant",
+          "signature": "dragConstant: number;",
+          "summary": "恒定阻力，0模式。",
+          "summary-en": "Constant drag for mode 0.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-dragSpeedConstantMin",
+          "name": "dragSpeedConstantMin",
+          "signature": "dragSpeedConstantMin: number;",
+          "summary": "最小阻力速度，1模式。",
+          "summary-en": "Minimum drag speed for mode 1.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-dragSpeedConstantMax",
+          "name": "dragSpeedConstantMax",
+          "signature": "dragSpeedConstantMax: number;",
+          "summary": "最大阻力速度，1模式。",
+          "summary-en": "Maximum drag speed for mode 1.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-threeDStartSize",
+          "name": "threeDStartSize",
+          "signature": "threeDStartSize: boolean;",
+          "summary": "开始尺寸是否为3D模式。",
+          "summary-en": "Whether the start size is in 3D mode.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-startSizeType",
+          "name": "startSizeType",
+          "signature": "startSizeType: number;",
+          "summary": "开始尺寸模式。0为恒定尺寸，2为两个恒定尺寸的随机插值。缺少1、3模式和对应的两种3D模式。",
+          "summary-en": "Start size mode. 0 for constant size, 2 for random between two constants. Modes 1 and 3 and corresponding 3D modes are missing.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-startSizeConstant",
+          "name": "startSizeConstant",
+          "signature": "startSizeConstant: number;",
+          "summary": "开始尺寸，0模式。",
+          "summary-en": "Start size for mode 0.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-startSizeConstantSeparate",
+          "name": "startSizeConstantSeparate",
+          "signature": "startSizeConstantSeparate: Vector3;",
+          "summary": "开始三维尺寸，0模式。",
+          "summary-en": "Start 3D size for mode 0.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-startSizeConstantMin",
+          "name": "startSizeConstantMin",
+          "signature": "startSizeConstantMin: number;",
+          "summary": "最小开始尺寸，2模式。",
+          "summary-en": "Minimum start size for mode 2.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-startSizeConstantMax",
+          "name": "startSizeConstantMax",
+          "signature": "startSizeConstantMax: number;",
+          "summary": "最大开始尺寸，2模式。",
+          "summary-en": "Maximum start size for mode 2.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-startSizeConstantMinSeparate",
+          "name": "startSizeConstantMinSeparate",
+          "signature": "startSizeConstantMinSeparate: Vector3;",
+          "summary": "最小三维开始尺寸，2模式。",
+          "summary-en": "Minimum 3D start size for mode 2.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-startSizeConstantMaxSeparate",
+          "name": "startSizeConstantMaxSeparate",
+          "signature": "startSizeConstantMaxSeparate: Vector3;",
+          "summary": "最大三维开始尺寸，2模式。",
+          "summary-en": "Maximum 3D start size for mode 2.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-threeDStartRotation",
+          "name": "threeDStartRotation",
+          "signature": "threeDStartRotation: boolean;",
+          "summary": "是否使用3D开始旋转。",
+          "summary-en": "Whether to use 3D start rotation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-startRotationType",
+          "name": "startRotationType",
+          "signature": "startRotationType: number;",
+          "summary": "开始旋转模式。0为恒定旋转，2为两个恒定旋转的随机插值。缺少2种模式和对应的四种3D模式。",
+          "summary-en": "Start rotation mode. 0 for constant rotation, 2 for random between two constants. Two modes and corresponding four 3D modes are missing.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-startRotationConstant",
+          "name": "startRotationConstant",
+          "signature": "startRotationConstant: number;",
+          "summary": "开始旋转，0模式。",
+          "summary-en": "Start rotation for mode 0.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-startRotationConstantSeparate",
+          "name": "startRotationConstantSeparate",
+          "signature": "startRotationConstantSeparate: Vector3;",
+          "summary": "开始三维旋转，0模式。",
+          "summary-en": "Start 3D rotation for mode 0.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-startRotationConstantMin",
+          "name": "startRotationConstantMin",
+          "signature": "startRotationConstantMin: number;",
+          "summary": "最小开始旋转，1模式。",
+          "summary-en": "Minimum start rotation for mode 1.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-startRotationConstantMax",
+          "name": "startRotationConstantMax",
+          "signature": "startRotationConstantMax: number;",
+          "summary": "最大开始旋转，1模式。",
+          "summary-en": "Maximum start rotation for mode 1.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-startRotationConstantMinSeparate",
+          "name": "startRotationConstantMinSeparate",
+          "signature": "startRotationConstantMinSeparate: Vector3;",
+          "summary": "最小开始三维旋转，1模式。",
+          "summary-en": "Minimum start 3D rotation for mode 1.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-startRotationConstantMaxSeparate",
+          "name": "startRotationConstantMaxSeparate",
+          "signature": "startRotationConstantMaxSeparate: Vector3;",
+          "summary": "最大开始三维旋转，1模式。",
+          "summary-en": "Maximum start 3D rotation for mode 1.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-randomizeRotationDirection",
+          "name": "randomizeRotationDirection",
+          "signature": "randomizeRotationDirection: number;",
+          "summary": "随机旋转方向，范围为0.0到1.0。",
+          "summary-en": "Random rotation direction, range from 0.0 to 1.0.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-startColorType",
+          "name": "startColorType",
+          "signature": "startColorType: number;",
+          "summary": "开始颜色模式。0为恒定颜色，2为两个恒定颜色的随机插值。缺少2种模式。",
+          "summary-en": "Start color mode. 0 for constant color, 2 for random between two constant colors. Two modes are missing.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-startColorConstant",
+          "name": "startColorConstant",
+          "signature": "startColorConstant: Vector4;",
+          "summary": "开始颜色，0模式。",
+          "summary-en": "Start color for mode 0.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-startColorConstantMin",
+          "name": "startColorConstantMin",
+          "signature": "startColorConstantMin: Vector4;",
+          "summary": "最小开始颜色，1模式。",
+          "summary-en": "Minimum start color for mode 1.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-startColorConstantMax",
+          "name": "startColorConstantMax",
+          "signature": "startColorConstantMax: Vector4;",
+          "summary": "最大开始颜色，1模式。",
+          "summary-en": "Maximum start color for mode 1.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-gravityModifier",
+          "name": "gravityModifier",
+          "signature": "gravityModifier: number;",
+          "summary": "重力敏感度。",
+          "summary-en": "Gravity modifier.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-simulationSpace",
+          "name": "simulationSpace",
+          "signature": "simulationSpace: number;",
+          "summary": "模拟器空间。0为World，1为Local。暂不支持Custom。",
+          "summary-en": "Simulation space. 0 for World, 1 for Local. Custom is currently not supported.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-simulationSpeed",
+          "name": "simulationSpeed",
+          "signature": "simulationSpeed: number;",
+          "summary": "粒子的播放速度。",
+          "summary-en": "Playback speed of particles.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-scaleMode",
+          "name": "scaleMode",
+          "signature": "scaleMode: number;",
+          "summary": "缩放模式。0为Hierarchy (world)，1为Local，2为World。",
+          "summary-en": "Scale mode. 0 for Hierarchy (world), 1 for Local, 2 for World.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-playOnAwake",
+          "name": "playOnAwake",
+          "signature": "playOnAwake: boolean;",
+          "summary": "激活时是否自动播放。",
+          "summary-en": "Whether to play automatically when activated.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-randomSeed",
+          "name": "randomSeed",
+          "signature": "randomSeed: Uint32Array;",
+          "summary": "随机种子。注：在play()之前设置有效。",
+          "summary-en": "Random seed. Note: Effective when set before play().",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-autoRandomSeed",
+          "name": "autoRandomSeed",
+          "signature": "autoRandomSeed: boolean;",
+          "summary": "是否使用随机种子。",
+          "summary-en": "Whether to use a random seed.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isPerformanceMode",
+          "name": "isPerformanceMode",
+          "signature": "isPerformanceMode: boolean;",
+          "summary": "是否为性能模式。性能模式下会延迟粒子释放。",
+          "summary-en": "Whether it's in performance mode. In performance mode, particle release will be delayed.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-maxParticles",
+          "name": "get maxParticles",
+          "signature": "get maxParticles(): number;",
+          "summary": "最大粒子数。",
+          "summary-en": "Maximum number of particles",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-maxParticles",
+          "name": "set maxParticles",
+          "signature": "set maxParticles(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-emission",
+          "name": "get emission",
+          "signature": "get emission(): Emission;",
+          "summary": "发射器。",
+          "summary-en": "Emission.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-aliveParticleCount",
+          "name": "get aliveParticleCount",
+          "signature": "get aliveParticleCount(): number;",
+          "summary": "粒子存活个数。",
+          "summary-en": "Number of alive particles",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-emissionTime",
+          "name": "get emissionTime",
+          "signature": "get emissionTime(): number;",
+          "summary": "一次循环内的累计时间。",
+          "summary-en": "Accumulated time within one cycle.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-shape",
+          "name": "get shape",
+          "signature": "get shape(): BaseShape;",
+          "summary": "粒子形状。",
+          "summary-en": "Particle shape",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-shape",
+          "name": "set shape",
+          "signature": "set shape(value: BaseShape);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-isAlive",
+          "name": "get isAlive",
+          "signature": "get isAlive(): boolean;",
+          "summary": "粒子系统是否仍然存活。",
+          "summary-en": "If the particle system is still alive.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-isEmitting",
+          "name": "get isEmitting",
+          "signature": "get isEmitting(): boolean;",
+          "summary": "粒子系统是否正在发射粒子。",
+          "summary-en": "If the particle system is currently emitting particles.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-isPlaying",
+          "name": "get isPlaying",
+          "signature": "get isPlaying(): boolean;",
+          "summary": "粒子系统是否正在播放。",
+          "summary-en": "If the particle system is currently playing.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-isPaused",
+          "name": "get isPaused",
+          "signature": "get isPaused(): boolean;",
+          "summary": "粒子系统是否已暂停。",
+          "summary-en": "If the particle system is currently paused.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-startLifetimeType",
+          "name": "get startLifetimeType",
+          "signature": "get startLifetimeType(): number;",
+          "summary": "粒子的生命周期模式。0: 固定时间, 1: 渐变时间, 2: 两个固定值之间的随机插值, 3: 两个渐变时间的随机插值。",
+          "summary-en": "The lifectime mode of particles. 0: Constant, 1: Gradient, 2: Random Between Two Constants, 3: Random Between Two Gradients.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-startLifetimeType",
+          "name": "set startLifetimeType",
+          "signature": "set startLifetimeType(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-startLifetimeConstant",
+          "name": "get startLifetimeConstant",
+          "signature": "get startLifetimeConstant(): number;",
+          "summary": "粒子生命周期模式：固定时间(模式0)，单位为秒。",
+          "summary-en": "The lifecycle mode of particles: Constant(0), unit is seconds.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-startLifetimeConstant",
+          "name": "set startLifetimeConstant",
+          "signature": "set startLifetimeConstant(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-startLifeTimeGradient",
+          "name": "get startLifeTimeGradient",
+          "signature": "get startLifeTimeGradient(): GradientDataNumber;",
+          "summary": "粒子生命周期模式：渐变时间(模式1)，单位为秒。",
+          "summary-en": "The lifecycle mode of particles: Gradient(1), unit is seconds.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-startLifeTimeGradient",
+          "name": "set startLifeTimeGradient",
+          "signature": "set startLifeTimeGradient(value: GradientDataNumber);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-startLifetimeConstantMin",
+          "name": "get startLifetimeConstantMin",
+          "signature": "get startLifetimeConstantMin(): number;",
+          "summary": "最小粒子生命周期，粒子生命周期模式: 两个固定值之间的随机插值(模式2)，单位为秒。",
+          "summary-en": "The minimum particle lifecycle, the lifecycle mode of particles: Random Between Two Constants（2）, unit is seconds.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-startLifetimeConstantMin",
+          "name": "set startLifetimeConstantMin",
+          "signature": "set startLifetimeConstantMin(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-startLifetimeConstantMax",
+          "name": "get startLifetimeConstantMax",
+          "signature": "get startLifetimeConstantMax(): number;",
+          "summary": "最大粒子生命周期，粒子生命周期模式: 两个固定值之间的随机插值(模式2)，单位为秒。",
+          "summary-en": "The maximum particle lifecycle, the lifecycle mode of particles: Random Between Two Constants（2）, unit is seconds.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-startLifetimeConstantMax",
+          "name": "set startLifetimeConstantMax",
+          "signature": "set startLifetimeConstantMax(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-startLifeTimeGradientMin",
+          "name": "get startLifeTimeGradientMin",
+          "signature": "get startLifeTimeGradientMin(): GradientDataNumber;",
+          "summary": "渐变时间的最小值，粒子生命周期模式: 两个渐变时间的随机插值(模式3)，单位为秒。",
+          "summary-en": "Minimum value of gradient time, the lifecycle mode of particles: Random Between Two Gradients（3）, unit is seconds.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-startLifeTimeGradientMin",
+          "name": "set startLifeTimeGradientMin",
+          "signature": "set startLifeTimeGradientMin(value: GradientDataNumber);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-startLifeTimeGradientMax",
+          "name": "get startLifeTimeGradientMax",
+          "signature": "get startLifeTimeGradientMax(): GradientDataNumber;",
+          "summary": "渐变时间的最大值，粒子生命周期模式: 两个渐变时间的随机插值(模式3)，单位为秒。",
+          "summary-en": "Maximum value of gradient time, the lifecycle mode of particles: Random Between Two Gradients（3）, unit is seconds.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-startLifeTimeGradientMax",
+          "name": "set startLifeTimeGradientMax",
+          "signature": "set startLifeTimeGradientMax(value: GradientDataNumber);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-velocityOverLifetime",
+          "name": "get velocityOverLifetime",
+          "signature": "get velocityOverLifetime(): VelocityOverLifetime;",
+          "summary": "生命周期速度。注意：如修改该值的某些属性，需重新赋值此属性才可生效。",
+          "summary-en": "The velocity over lifetime. Note: If you modify certain properties of this value, you need to reassign this property for it to take effect.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-velocityOverLifetime",
+          "name": "set velocityOverLifetime",
+          "signature": "set velocityOverLifetime(value: VelocityOverLifetime);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-colorOverLifetime",
+          "name": "get colorOverLifetime",
+          "signature": "get colorOverLifetime(): ColorOverLifetime;",
+          "summary": "生命周期颜色。注意：如修改该值的某些属性，需重新赋值此属性才可生效。",
+          "summary-en": "The color over lifetime. Note: If you modify certain properties of this value, you need to reassign this property for it to take effect.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-colorOverLifetime",
+          "name": "set colorOverLifetime",
+          "signature": "set colorOverLifetime(value: ColorOverLifetime);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sizeOverLifetime",
+          "name": "get sizeOverLifetime",
+          "signature": "get sizeOverLifetime(): SizeOverLifetime;",
+          "summary": "生命周期尺寸。注意：如修改该值的某些属性，需重新赋值此属性才可生效。",
+          "summary-en": "The size over lifetime. Note: If you modify certain properties of this value, you need to reassign this property for it to take effect.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-sizeOverLifetime",
+          "name": "set sizeOverLifetime",
+          "signature": "set sizeOverLifetime(value: SizeOverLifetime);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-rotationOverLifetime",
+          "name": "get rotationOverLifetime",
+          "signature": "get rotationOverLifetime(): RotationOverLifetime;",
+          "summary": "生命周期旋转。注意：如修改该值的某些属性，需重新赋值此属性才可生效。",
+          "summary-en": "The rotation over lifetime. Note: If you modify certain properties of this value, you need to reassign this property for it to take effect.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-rotationOverLifetime",
+          "name": "set rotationOverLifetime",
+          "signature": "set rotationOverLifetime(value: RotationOverLifetime);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-textureSheetAnimation",
+          "name": "get textureSheetAnimation",
+          "signature": "get textureSheetAnimation(): TextureSheetAnimation;",
+          "summary": "生命周期纹理动画。注意：如修改该值的某些属性，需重新赋值此属性才可生效。",
+          "summary-en": "The texture sheet animation over lifetime. Note: If you modify certain properties of this value, you need to reassign this property for it to take effect.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-textureSheetAnimation",
+          "name": "set textureSheetAnimation",
+          "signature": "set textureSheetAnimation(value: TextureSheetAnimation);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-customBounds",
+          "name": "get customBounds",
+          "signature": "get customBounds(): Bounds;",
+          "summary": "自定义 包围盒",
+          "summary-en": "Custom bounds",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-customBounds",
+          "name": "set customBounds",
+          "signature": "set customBounds(value: Bounds);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(render: ShurikenParticleRenderer, meshTopology?: MeshTopology, drawType?: DrawType);",
+          "summary": "创建ShuriknParticleSystem类的新实例。",
+          "summary-en": "Creates a new instance of the ParticleSystem class.",
+          "meta": [
+            {
+              "label": "render",
+              "value": "与该粒子系统关联的 ShurikenParticleRenderer。",
+              "value-en": "The ShurikenParticleRenderer associated with this particle system."
+            },
+            {
+              "label": "meshTopology",
+              "value": "网格使用的拓扑结构，默认为 MeshTopology.Triangles。",
+              "value-en": "The topology used by the mesh, default is MeshTopology.Triangles."
+            },
+            {
+              "label": "drawType",
+              "value": "用于渲染的绘制类型，默认为 DrawType.DrawElement。",
+              "value-en": "The draw type used for rendering, default is DrawType.DrawElement."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-emit",
+          "name": "emit",
+          "signature": "emit(time: number, elapsedTime: number): boolean;",
+          "summary": "发射一个粒子。",
+          "summary-en": "Emits a particle.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addParticle",
+          "name": "addParticle",
+          "signature": "addParticle(position: Vector3, direction: Vector3, time: number, elapsedTime: number): boolean;",
+          "summary": "向粒子系统添加一个新粒子。",
+          "summary-en": "Add a new particle to the particle system.",
+          "meta": [
+            {
+              "label": "position",
+              "value": "粒子的初始位置。",
+              "value-en": "The initial position of the particle."
+            },
+            {
+              "label": "direction",
+              "value": "粒子的初始方向。",
+              "value-en": "The initial direction of the particle."
+            },
+            {
+              "label": "time",
+              "value": "当前的模拟时间。",
+              "value-en": "The current simulation time."
+            },
+            {
+              "label": "返回值",
+              "value": "粒子是否成功添加。",
+              "value-en": "Whether the particle was successfully added."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addNewParticlesToVertexBuffer",
+          "name": "addNewParticlesToVertexBuffer",
+          "signature": "addNewParticlesToVertexBuffer(): void;",
+          "summary": "将新粒子添加到顶点缓冲区。",
+          "summary-en": "Add new particles to the vertex buffer.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-play",
+          "name": "play",
+          "signature": "play(): void;",
+          "summary": "开始发射粒子。",
+          "summary-en": "Start emitting particles",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-pause",
+          "name": "pause",
+          "signature": "pause(): void;",
+          "summary": "暂停发射粒子。",
+          "summary-en": "Pause emitting particles",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-simulate",
+          "name": "simulate",
+          "signature": "simulate(time: number, restart?: boolean): void;",
+          "summary": "通过指定时间增加粒子播放进度，并暂停播放。",
+          "summary-en": "Advance the particle simulation by a specified time and pause playback.",
+          "meta": [
+            {
+              "label": "time",
+              "value": "进度时间。如果restart为true，粒子播放时间会归零后再更新进度。",
+              "value-en": "The time to advance the simulation. If restart is true, the particle playback time will be reset to zero before updating progress."
+            },
+            {
+              "label": "restart",
+              "value": "是否重置播放状态。默认为true。",
+              "value-en": "Whether to reset the playback state. Default is true."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-stop",
+          "name": "stop",
+          "signature": "stop(): void;",
+          "summary": "停止发射粒子。",
+          "summary-en": "Stop emitting particles.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cloneTo",
+          "name": "cloneTo",
+          "signature": "cloneTo(destObject: ShurikenParticleSystem): void;",
+          "summary": "克隆到目标对象。",
+          "summary-en": "Clones to a target object.",
+          "meta": [
+            {
+              "label": "destObject",
+              "value": "要克隆到的目标对象。",
+              "value-en": "The target object to clone to."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clone",
+          "name": "clone",
+          "signature": "clone(): any;",
+          "summary": "克隆。",
+          "summary-en": "Clone.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "克隆副本。",
+              "value-en": "Clone copy."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "ShurikenParticleSystem 类用于创建3D粒子数据模板。",
+    "summary-en": "The ShurikenParticleSystem class is used to create 3D particle data templates.",
+    "letter": "S",
+    "keywords": "duration looping prewarm startDelayType startDelay startDelayMin startDelayMax startSpeedType startSpeedConstant startSpeedConstantMin startSpeedConstantMax dragType dragConstant dragSpeedConstantMin dragSpeedConstantMax threeDStartSize startSizeType startSizeConstant startSizeConstantSeparate startSizeConstantMin startSizeConstantMax startSizeConstantMinSeparate startSizeConstantMaxSeparate threeDStartRotation startRotationType startRotationConstant startRotationConstantSeparate startRotationConstantMin startRotationConstantMax startRotationConstantMinSeparate startRotationConstantMaxSeparate randomizeRotationDirection startColorType startColorConstant startColorConstantMin startColorConstantMax gravityModifier simulationSpace simulationSpeed scaleMode playOnAwake randomSeed autoRandomSeed isPerformanceMode maxParticles emission aliveParticleCount emissionTime shape isAlive isEmitting isPlaying isPaused startLifetimeType startLifetimeConstant startLifeTimeGradient startLifetimeConstantMin startLifetimeConstantMax startLifeTimeGradientMin startLifeTimeGradientMax velocityOverLifetime colorOverLifetime sizeOverLifetime rotationOverLifetime textureSheetAnimation constructor customBounds emit addParticle addNewParticlesToVertexBuffer play pause simulate stop cloneTo clone"
+  }
+}

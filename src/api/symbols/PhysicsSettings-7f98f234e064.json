@@ -1,0 +1,91 @@
+{
+  "slug": "PhysicsSettings",
+  "name": "Laya.PhysicsSettings",
+  "shortName": "PhysicsSettings",
+  "kind": "类",
+  "signature": "class PhysicsSettings",
+  "signatures": [
+    "class PhysicsSettings"
+  ],
+  "summary": "PhysicsSettings 类用于创建物理配置信息。",
+  "summary-en": "The PhysicsSettings class is used to create physics configuration information.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-flags",
+          "name": "flags",
+          "signature": "flags: number;",
+          "summary": "标志位，用于确定物理引擎的行为。",
+          "summary-en": "Flags that determine the behavior of the physics engine.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-maxSubSteps",
+          "name": "maxSubSteps",
+          "signature": "maxSubSteps: number;",
+          "summary": "单帧最大追帧步数限制一帧内最多执行的物理步数量，用于在掉帧时控制 CPU 峰值并防止物理追赶过度。数值越大，物理跟随时间越准确，但负载也越高。",
+          "summary-en": "maxSubSteps limits the maximum number of physics steps executed in a single frame. It helps control CPU spikes during frame drops. Higher values keep physics closer to real time but increase computational load.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-fixedTimeStep",
+          "name": "fixedTimeStep",
+          "signature": "fixedTimeStep: number;",
+          "summary": "固定模拟步长用于定义物理世界中每个模拟步（Step）的时间长度（秒），保证物理计算在不同帧率下具有一致性和稳定性。步长越小，物理精度越高，但 CPU 开销增加。",
+          "summary-en": "fixedTimeStep defines the duration of a single physics simulation step (in seconds), ensuring consistent and stable physics results across different frame rates. Smaller values increase simulation accuracy at the cost of higher CPU usage.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-enableCCD",
+          "name": "enableCCD",
+          "signature": "enableCCD: boolean;",
+          "summary": "连续碰撞检测全局开关用于指示物理系统是否允许使用 CCD 机制，以减少高速物体穿透。开启表示允许 CCD，但是否生效还需结合刚体模式及 CCD 相关参数。",
+          "summary-en": "enableCCD specifies whether the physics system allows the use of Continuous Collision Detection (CCD) to reduce high-speed object penetration. Enabling it permits CCD, but actual effect depends on rigid body settings and CCD parameters.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ccdThreshold",
+          "name": "ccdThreshold",
+          "signature": "ccdThreshold: number;",
+          "summary": "CCD 启动位移阈值定义物体在单个物理步内位移超过多少时触发 CCD，从而降低不必要的高成本计算。建议根据物体尺寸和速度设置。",
+          "summary-en": "ccdThreshold defines the displacement within a single physics step that triggers CCD. It prevents unnecessary high-cost calculations. Recommended to set based on object size and velocity.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ccdSphereRadius",
+          "name": "ccdSphereRadius",
+          "signature": "ccdSphereRadius: number;",
+          "summary": "CCD 扫掠球半径用于近似物体在单步运动路径上的体积，用于检测高速穿透。半径应接近物体最小厚度或有效半径，以保证碰撞检测可靠性。",
+          "summary-en": "ccdSphereRadius approximates the object’s volume along its motion path in a single physics step, used to detect high-speed penetration. The radius should be close to the object’s minimum thickness or effective radius for reliable collision detection.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "PhysicsSettings 类用于创建物理配置信息。",
+    "summary-en": "The PhysicsSettings class is used to create physics configuration information.",
+    "letter": "P",
+    "keywords": "flags maxSubSteps fixedTimeStep enableCCD ccdThreshold ccdSphereRadius"
+  }
+}

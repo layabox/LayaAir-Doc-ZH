@@ -1,0 +1,154 @@
+{
+  "slug": "ChangeDeform",
+  "name": "Laya.ChangeDeform",
+  "shortName": "ChangeDeform",
+  "kind": "类",
+  "signature": "class ChangeDeform implements IVBChange",
+  "signatures": [
+    "class ChangeDeform implements IVBChange"
+  ],
+  "summary": "表示骨骼动画中一个插槽的变形变化。",
+  "summary-en": "Represents a change in deformation for a slot in a spine animation.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IVBChange",
+      "slug": "IVBChange"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-slotId",
+          "name": "slotId",
+          "signature": "slotId: number;",
+          "summary": "受此变形变化影响的插槽ID。",
+          "summary-en": "The ID of the slot affected by this deformation change.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sizeMap",
+          "name": "sizeMap",
+          "signature": "sizeMap: Map<string, TAttamentPos>;",
+          "summary": "存储插槽附件位置的映射。",
+          "summary-en": "Map storing the attachment positions for the slot.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-startFrame",
+          "name": "startFrame",
+          "signature": "startFrame: number;",
+          "summary": "变化的起始帧。",
+          "summary-en": "The start frame of this Change.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-endFrame",
+          "name": "endFrame",
+          "signature": "endFrame: number;",
+          "summary": "变化的结束帧。",
+          "summary-en": "The end frame of this Change.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-apply",
+          "name": "apply",
+          "signature": "apply(frame: number, vb: VBCreator, slots: spine.Slot[]): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-initChange",
+          "name": "initChange",
+          "signature": "initChange(vb: VBCreator): boolean;",
+          "summary": "使用给定的VBCreator初始化变化。",
+          "summary-en": "Initializes the change with the given VBCreator.",
+          "meta": [
+            {
+              "label": "vb",
+              "value": "用于初始化的VBCreator。",
+              "value-en": "The VBCreator to initialize with."
+            },
+            {
+              "label": "返回值",
+              "value": "如果初始化成功则返回true，否则返回false。",
+              "value-en": "True if initialization is successful, false otherwise."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateVB",
+          "name": "updateVB",
+          "signature": "updateVB(vb: VBCreator, slots: spine.Slot[]): boolean;",
+          "summary": "根据变形变化更新顶点缓冲区。",
+          "summary-en": "Updates the vertex buffer based on the deformation change.",
+          "meta": [
+            {
+              "label": "vb",
+              "value": "要更新的VBCreator。",
+              "value-en": "The VBCreator to update."
+            },
+            {
+              "label": "slots",
+              "value": "骨骼插槽数组。",
+              "value-en": "Array of spine slots."
+            },
+            {
+              "label": "返回值",
+              "value": "如果更新成功则返回true，否则返回false。",
+              "value-en": "True if the update is successful, false otherwise."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clone",
+          "name": "clone",
+          "signature": "clone(): IVBChange;",
+          "summary": "创建此ChangeDeform实例的克隆。",
+          "summary-en": "Creates a clone of this ChangeDeform instance.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "具有与此实例相同属性的新IVBChange实例。",
+              "value-en": "A new IVBChange instance with the same properties as this one."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "表示骨骼动画中一个插槽的变形变化。",
+    "summary-en": "Represents a change in deformation for a slot in a spine animation.",
+    "letter": "C",
+    "keywords": "slotId sizeMap startFrame endFrame apply initChange updateVB clone"
+  }
+}

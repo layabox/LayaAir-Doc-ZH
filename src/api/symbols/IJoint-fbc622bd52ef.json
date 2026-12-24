@@ -1,0 +1,279 @@
+{
+  "slug": "IJoint",
+  "name": "Laya.IJoint",
+  "shortName": "IJoint",
+  "kind": "接口",
+  "signature": "interface IJoint",
+  "signatures": [
+    "interface IJoint"
+  ],
+  "summary": "物理系统中关节的接口。",
+  "summary-en": "Interface for a joint in a physics system.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-setOwner",
+          "name": "setOwner",
+          "signature": "setOwner(value: Node): void;",
+          "summary": "设置关节的所有者节点。",
+          "summary-en": "Sets the owner node of the joint.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "要设置为所有者的节点。",
+              "value-en": "The node to set as the owner."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setCollider",
+          "name": "setCollider",
+          "signature": "setCollider(owner: ICollider): void;",
+          "summary": "设置此关节的碰撞体。",
+          "summary-en": "Sets the collider for this joint.",
+          "meta": [
+            {
+              "label": "owner",
+              "value": "要设置的碰撞体。",
+              "value-en": "The collider to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setConnectedCollider",
+          "name": "setConnectedCollider",
+          "signature": "setConnectedCollider(owner: ICollider): void;",
+          "summary": "设置此关节连接的碰撞体。",
+          "summary-en": "Sets the connected collider for this joint.",
+          "meta": [
+            {
+              "label": "owner",
+              "value": "要连接的碰撞体。",
+              "value-en": "The collider to connect to."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setConnectedMassScale",
+          "name": "setConnectedMassScale",
+          "signature": "setConnectedMassScale(value: number): void;",
+          "summary": "设置应用于连接碰撞体逆质量的缩放比例，用于解析此约束。",
+          "summary-en": "The scale to apply to the inverse mass of collider 0 for resolving this constraint.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "要设置的缩放值。",
+              "value-en": "The scale value to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setConnectedInertiaScale",
+          "name": "setConnectedInertiaScale",
+          "signature": "setConnectedInertiaScale(value: number): void;",
+          "summary": "设置应用于连接碰撞体逆惯性的缩放比例，用于解析此约束。",
+          "summary-en": "The scale to apply to the inverse inertia of collider0 for resolving this constraint.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "要设置的缩放值。",
+              "value-en": "The scale value to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setMassScale",
+          "name": "setMassScale",
+          "signature": "setMassScale(value: number): void;",
+          "summary": "设置应用于主碰撞体逆质量的缩放比例，用于解析此约束。",
+          "summary-en": "The scale to apply to the inverse mass of collider 1 for resolving this constraint.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "要设置的缩放值。",
+              "value-en": "The scale value to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setInertiaScale",
+          "name": "setInertiaScale",
+          "signature": "setInertiaScale(value: number): void;",
+          "summary": "设置应用于主碰撞体逆惯性的缩放比例，用于解析此约束。",
+          "summary-en": "The scale to apply to the inverse inertia of collider1 for resolving this constraint.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "要设置的缩放值。",
+              "value-en": "The scale value to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setBreakForce",
+          "name": "setBreakForce",
+          "signature": "setBreakForce(value: number): void;",
+          "summary": "设置关节在断裂前可施加的最大力。",
+          "summary-en": "The maximum force the joint can apply before breaking.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "最大力值。",
+              "value-en": "The maximum force value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setBreakTorque",
+          "name": "setBreakTorque",
+          "signature": "setBreakTorque(value: number): void;",
+          "summary": "设置关节在断裂前可施加的最大扭矩。",
+          "summary-en": "The maximum torque the joint can apply before breaking.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "最大扭矩值。",
+              "value-en": "The maximum torque value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setLocalPos",
+          "name": "setLocalPos",
+          "signature": "setLocalPos(pos: Vector3): void;",
+          "summary": "设置主执行体的本地锚点/框架位置。",
+          "summary-en": "Sets the local anchor/frame position for the main actor.",
+          "meta": [
+            {
+              "label": "pos",
+              "value": "要设置的本地位置。",
+              "value-en": "The local position to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setConnectLocalPos",
+          "name": "setConnectLocalPos",
+          "signature": "setConnectLocalPos(pos: Vector3): void;",
+          "summary": "设置连接执行体的本地锚点/框架位置。",
+          "summary-en": "Sets the local anchor/frame position for the connected actor.",
+          "meta": [
+            {
+              "label": "pos",
+              "value": "要设置的本地位置。",
+              "value-en": "The local position to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getlinearForce",
+          "name": "getlinearForce",
+          "signature": "getlinearForce(): Vector3;",
+          "summary": "获取关节施加的线性力。",
+          "summary-en": "Gets the linear force applied by the joint.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getAngularForce",
+          "name": "getAngularForce",
+          "signature": "getAngularForce(): Vector3;",
+          "summary": "获取关节施加的角力。",
+          "summary-en": "Gets the angular force applied by the joint.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isValid",
+          "name": "isValid",
+          "signature": "isValid(): boolean;",
+          "summary": "检查关节是否仍然有效（未断裂）。",
+          "summary-en": "Checks if the joint is still valid (not broken).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isEnable",
+          "name": "isEnable",
+          "signature": "isEnable(value: boolean): void;",
+          "summary": "启用或禁用关节。",
+          "summary-en": "Enables or disables the joint.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "为true时启用，为false时禁用。",
+              "value-en": "True to enable, false to disable."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isCollision",
+          "name": "isCollision",
+          "signature": "isCollision(value: boolean): void;",
+          "summary": "设置是否启用连接体之间的碰撞。",
+          "summary-en": "Sets whether collision is enabled between the connected bodies.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "为true时启用碰撞，为false时禁用。",
+              "value-en": "True to enable collision, false to disable."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "销毁关节。",
+          "summary-en": "Destroy the joint.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "物理系统中关节的接口。",
+    "summary-en": "Interface for a joint in a physics system.",
+    "letter": "I",
+    "keywords": "setOwner setCollider setConnectedCollider setConnectedMassScale setConnectedInertiaScale setMassScale setInertiaScale setBreakForce setBreakTorque setLocalPos setConnectLocalPos getlinearForce getAngularForce isValid isEnable isCollision destroy"
+  }
+}

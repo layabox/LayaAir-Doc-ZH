@@ -1,0 +1,253 @@
+{
+  "slug": "AnimatorClip2D",
+  "name": "Laya.AnimatorClip2D",
+  "shortName": "AnimatorClip2D",
+  "kind": "类",
+  "signature": "class AnimatorClip2D extends Animator2DBase",
+  "signatures": [
+    "class AnimatorClip2D extends Animator2DBase"
+  ],
+  "summary": "直接播放单个 2D 动画片段的组件，无需状态机。",
+  "summary-en": "2D animator component that plays a single AnimationClip2D directly, without a state machine.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Animator2DBase",
+      "slug": "Animator2DBase"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-clip",
+          "name": "get clip",
+          "signature": "get clip(): AnimationClip2D | null;",
+          "summary": "要播放的动画片段。",
+          "summary-en": "The animation clip to play.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-clip",
+          "name": "set clip",
+          "signature": "set clip(value: AnimationClip2D | null);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-defaultWeight",
+          "name": "get defaultWeight",
+          "signature": "get defaultWeight(): number;",
+          "summary": "写入节点时的权重，默认 1。",
+          "summary-en": "Apply weight when writing to node (default 1).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-defaultWeight",
+          "name": "set defaultWeight",
+          "signature": "set defaultWeight(v: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-additive",
+          "name": "get additive",
+          "signature": "get additive(): boolean;",
+          "summary": "是否叠加混合。",
+          "summary-en": "Whether to blend additively.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-additive",
+          "name": "set additive",
+          "signature": "set additive(v: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-autoPlay",
+          "name": "get autoPlay",
+          "signature": "get autoPlay(): boolean;",
+          "summary": "为 true 时，组件启用且已设置 clip 时自动播放。",
+          "summary-en": "If true, automatically call play() when the component is enabled and clip is set.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-autoPlay",
+          "name": "set autoPlay",
+          "signature": "set autoPlay(v: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-loop",
+          "name": "get loop",
+          "signature": "get loop(): number;",
+          "summary": "循环次数：-1 使用 clip 的 islooping，0 无限，1 一次，2 两次等。",
+          "summary-en": "Number of loops: -1 use clip's islooping, 0 infinite, 1 once, 2 twice, etc.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-loop",
+          "name": "set loop",
+          "signature": "set loop(v: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-yoyo",
+          "name": "get yoyo",
+          "signature": "get yoyo(): boolean;",
+          "summary": "是否往返播放（先正向后反向）。",
+          "summary-en": "Whether to play forward then backward (yoyo).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-yoyo",
+          "name": "set yoyo",
+          "signature": "set yoyo(v: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-play",
+          "name": "play",
+          "signature": "play(normalizedTime?: number): void;",
+          "summary": "播放片段，可从开头或指定归一化时间开始。",
+          "summary-en": "Play the clip from start or from the given normalized time.",
+          "meta": [
+            {
+              "label": "normalizedTime",
+              "value": "0~1, omit to start from 0"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-stop",
+          "name": "stop",
+          "signature": "stop(): void;",
+          "summary": "停止播放。",
+          "summary-en": "Stop playing.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-gotoAndStop",
+          "name": "gotoAndStop",
+          "signature": "gotoAndStop(normalizedTime: number): void;",
+          "summary": "跳转到指定归一化时间并停止。",
+          "summary-en": "Go to the given normalized time and stop.",
+          "meta": [
+            {
+              "label": "normalizedTime",
+              "value": "0~1"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-gotoAndStopByFrame",
+          "name": "gotoAndStopByFrame",
+          "signature": "gotoAndStopByFrame(frame: number): void;",
+          "summary": "跳转到指定帧并停止。",
+          "summary-en": "Jump to the given frame and stop.",
+          "meta": [
+            {
+              "label": "frame",
+              "value": "Frame index"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onEnable",
+          "name": "onEnable",
+          "signature": "onEnable(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onUpdate",
+          "name": "onUpdate",
+          "signature": "onUpdate(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onDestroy",
+          "name": "onDestroy",
+          "signature": "onDestroy(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "直接播放单个 2D 动画片段的组件，无需状态机。",
+    "summary-en": "2D animator component that plays a single AnimationClip2D directly, without a state machine.",
+    "letter": "A",
+    "keywords": "constructor clip defaultWeight additive autoPlay loop yoyo play stop gotoAndStop gotoAndStopByFrame onEnable onUpdate onDestroy"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "slug": "PostProcessRenderContext",
+  "name": "Laya.PostProcessRenderContext",
+  "shortName": "PostProcessRenderContext",
+  "kind": "类",
+  "signature": "class PostProcessRenderContext",
+  "signatures": [
+    "class PostProcessRenderContext"
+  ],
+  "summary": "* PostProcessRenderContext 类用于创建后期处理渲染上下文。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-source",
+          "name": "source",
+          "signature": "source: RenderTexture | null;",
+          "summary": "origan RenderTexture 原始渲染RT,禁止改变此RT",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-indirectTarget",
+          "name": "indirectTarget",
+          "signature": "indirectTarget: RenderTexture | null;",
+          "summary": "forward effect target 上个后期处理的结果",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destination",
+          "name": "destination",
+          "signature": "destination: RenderTexture | null;",
+          "summary": "dest RenderTexture 需要将处理后的结果画入此RT",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-camera",
+          "name": "camera",
+          "signature": "camera: Camera | null;",
+          "summary": "渲染相机。",
+          "summary-en": "The rendering camera.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-compositeShaderData",
+          "name": "compositeShaderData",
+          "signature": "compositeShaderData: ShaderData | null;",
+          "summary": "合成着色器数据。",
+          "summary-en": "The composite shader data.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-command",
+          "name": "command",
+          "signature": "command: CommandBuffer | null;",
+          "summary": "后期处理指令流。",
+          "summary-en": "The post-processing command buffer.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-deferredReleaseTextures",
+          "name": "deferredReleaseTextures",
+          "signature": "deferredReleaseTextures: RenderTexture[];",
+          "summary": "临时纹理数组。可以将创建的纹理放入此,也可以从这里选取要用的RT来节省显存",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-createRTByContextReleaseTexture",
+          "name": "createRTByContextReleaseTexture",
+          "signature": "createRTByContextReleaseTexture(width: number, height: number, colorFormat: RenderTargetFormat, depthFormat: RenderTargetFormat, mipmap?: boolean, multiSamples?: number, depthTexture?: boolean, sRGB?: boolean): RenderTexture;",
+          "summary": "从回收的RT中选择一个RT 用来节省内存",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "* PostProcessRenderContext 类用于创建后期处理渲染上下文。",
+    "letter": "P",
+    "keywords": "source indirectTarget destination camera compositeShaderData command deferredReleaseTextures createRTByContextReleaseTexture"
+  }
+}

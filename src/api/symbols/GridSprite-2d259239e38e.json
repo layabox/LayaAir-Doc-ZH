@@ -1,0 +1,179 @@
+{
+  "slug": "GridSprite",
+  "name": "Laya.GridSprite",
+  "shortName": "GridSprite",
+  "kind": "类",
+  "signature": "class GridSprite extends Sprite",
+  "signatures": [
+    "class GridSprite extends Sprite"
+  ],
+  "summary": "地图的每层都会分块渲染处理\r\n本类就是地图的块数据",
+  "summary-en": "Each layer of the map will be rendered in bits.\nThis is the map block data.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Sprite",
+      "slug": "Sprite"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-relativeX",
+          "name": "relativeX",
+          "signature": "relativeX: number;",
+          "summary": "相对于地图X轴的坐标",
+          "summary-en": "Coordinates relative to map X axis",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-relativeY",
+          "name": "relativeY",
+          "signature": "relativeY: number;",
+          "summary": "相对于地图Y轴的坐标",
+          "summary-en": "Coordinates relative to the Y axis of the map",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isAloneObject",
+          "name": "isAloneObject",
+          "signature": "isAloneObject: boolean;",
+          "summary": "是否用于对象层的独立物件",
+          "summary-en": "Whether to use separate objects in the object layer",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isHaveAnimation",
+          "name": "isHaveAnimation",
+          "signature": "isHaveAnimation: boolean;",
+          "summary": "当前GRID中是否有动画",
+          "summary-en": "Is there animated in the current GRID",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-aniSpriteArray",
+          "name": "aniSpriteArray",
+          "signature": "aniSpriteArray: any[];",
+          "summary": "当前GRID包含的动画",
+          "summary-en": "Animation of the current GRID",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-drawImageNum",
+          "name": "drawImageNum",
+          "signature": "drawImageNum: number;",
+          "summary": "当前GRID包含多少个TILE(包含动画)",
+          "summary-en": "How many Tiles are currently included in GRID (including animations)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-initData",
+          "name": "initData",
+          "signature": "initData(map: TiledMap, objectKey?: boolean): void;",
+          "summary": "传入必要的参数，用于裁剪，跟确认此对象类型",
+          "summary-en": "Enter the parameters necessary for cropping and confirming the object type",
+          "meta": [
+            {
+              "label": "map",
+              "value": "把地图的引用传进来，参与一些裁剪计算",
+              "value-en": "Send in the map quotes and participate in some crop calculations."
+            },
+            {
+              "label": "objectKey",
+              "value": "true:表示当前GridSprite是个活动对象，可以控制，false:地图层的组成块",
+              "value-en": "True: indicates that the current GridSprite is an active object that can be controlled."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addAniSprite",
+          "name": "addAniSprite",
+          "signature": "addAniSprite(sprite: TileAniSprite): void;",
+          "summary": "把一个动画对象绑定到当前GridSprite",
+          "summary-en": "Bind an animated object to the current GridSprite",
+          "meta": [
+            {
+              "label": "sprite",
+              "value": "动画的显示对象",
+              "value-en": "Animated display object"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-show",
+          "name": "show",
+          "signature": "show(): void;",
+          "summary": "显示当前GridSprite，并把上面的动画全部显示",
+          "summary-en": "Displays the current GridSprite and displays all the animations above",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-hide",
+          "name": "hide",
+          "signature": "hide(): void;",
+          "summary": "隐藏当前GridSprite，并把上面绑定的动画全部移除",
+          "summary-en": "Hides the current GridSprite and removes all the animations tied up above",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updatePos",
+          "name": "updatePos",
+          "signature": "updatePos(): void;",
+          "summary": "刷新坐标，当我们自己控制一个GridSprite移动时，需要调用此函数，手动刷新",
+          "summary-en": "Refresh Coordinates. When we control a GradSprite moving, we need to call this function and refresh manually",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearAll",
+          "name": "clearAll",
+          "signature": "clearAll(): void;",
+          "summary": "重置当前对象的所有属性",
+          "summary-en": "Reset all properties of the current object",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "地图的每层都会分块渲染处理 本类就是地图的块数据",
+    "summary-en": "Each layer of the map will be rendered in bits. This is the map block data.",
+    "letter": "G",
+    "keywords": "relativeX relativeY isAloneObject isHaveAnimation aniSpriteArray drawImageNum initData addAniSprite show hide updatePos clearAll"
+  }
+}

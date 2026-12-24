@@ -1,0 +1,110 @@
+{
+  "slug": "UniformBufferField",
+  "name": "Laya.UniformBufferField",
+  "shortName": "UniformBufferField",
+  "kind": "类",
+  "signature": "class UniformBufferField",
+  "signatures": [
+    "class UniformBufferField"
+  ],
+  "summary": "预解析的 UBO 属性直写句柄(最优路径)。\n\n持 uniform 布局项(其 .view 在块 _rebuildViews 时就地重绑,故读 uniform.view 始终最新且非 map 查找)\n+ 归属 ShaderData(用 _uboLayoutVersion 廉价校验句柄是否过期)。稳态每次写只做一次整数比较,零 map。\n\n由调用方缓存复用,生命期跟绑定走。仅适用于被池化成 cluster 块、每帧重推、且不经 getXxx 回读的 uniform。\n\n注意:field 只更新 UBO 内存 view,不会同步 ShaderData._data。通过 field 更新后,\nShaderData.getXxx / getShaderData / clone 等读取或复制路径取得的仍是上一次普通 ShaderData setter\n写入的值,可能是旧值或未初始化值。需要从 ShaderData 回读的属性不得使用 field 更新。\n\nsetXxx 返回 false 表示该属性当前未池化成 cluster 块(如 WebGL 节点变换、独立 UBO)或句柄已失效,\n调用方据此回退 ShaderData.setXxx。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-setInt",
+          "name": "setInt",
+          "signature": "setInt(value: number): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setFloat",
+          "name": "setFloat",
+          "signature": "setFloat(value: number): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setVector2",
+          "name": "setVector2",
+          "signature": "setVector2(value: Vector2): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setVector3",
+          "name": "setVector3",
+          "signature": "setVector3(value: Vector3): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setVector4",
+          "name": "setVector4",
+          "signature": "setVector4(value: Vector4): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setMatrix3x3",
+          "name": "setMatrix3x3",
+          "signature": "setMatrix3x3(value: Matrix3x3): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setMatrix4x4",
+          "name": "setMatrix4x4",
+          "signature": "setMatrix4x4(value: Matrix4x4): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setBuffer",
+          "name": "setBuffer",
+          "signature": "setBuffer(value: Float32Array): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setArray",
+          "name": "setArray",
+          "signature": "setArray(value: Float32Array): boolean;",
+          "summary": "数组类型(mat4[] / vec4[] 等,按 layout 的 stride 展开)。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "预解析的 UBO 属性直写句柄(最优路径)。 持 uniform 布局项(其 .view 在块 _rebuildViews 时就地重绑,故读 uniform.view 始终最新且非 map 查找) + 归属 ShaderData(用 _uboLayoutVersion 廉价校验句柄是否过期)。稳态每次写只做一次整数比较",
+    "letter": "U",
+    "keywords": "setInt setFloat setVector2 setVector3 setVector4 setMatrix3x3 setMatrix4x4 setBuffer setArray"
+  }
+}

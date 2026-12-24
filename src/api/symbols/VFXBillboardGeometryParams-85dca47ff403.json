@@ -1,0 +1,74 @@
+{
+  "slug": "VFXBillboardGeometryParams",
+  "name": "Laya.VFXBillboardGeometryParams",
+  "shortName": "VFXBillboardGeometryParams",
+  "kind": "类",
+  "signature": "class VFXBillboardGeometryParams",
+  "signatures": [
+    "class VFXBillboardGeometryParams"
+  ],
+  "summary": "VFXBillboardGeometry — 对齐 Unity VFXPlanarPrimitiveOutput\n\nProcedural billboard 渲染：不依赖 mesh 资源，vertex shader 根据 gl_VertexID\n生成 Quad(6)/Triangle(3)/Octagon(18) 的顶点。配合 per-particle instance buffer。\n\n每粒子 1 instance，每 instance 生成 vertexCount 个顶点。\n使用 DrawArrayIndirect：[vertexCount, instanceCount, firstVertex, firstInstance]\n - vertexCount: 编译时固定（Quad=6 / Triangle=3 / Octagon=18）\n - instanceCount: output compute shader 原子累加（offset 4）",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-capacity",
+          "name": "capacity",
+          "signature": "capacity: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-vertexCount",
+          "name": "vertexCount",
+          "signature": "vertexCount: number;",
+          "summary": "每 instance 的顶点数（Quad=6, Triangle=3, Octagon=18）",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-particleBuffer",
+          "name": "particleBuffer",
+          "signature": "particleBuffer: VertexBuffer3D;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-particleDeviceBuffer",
+          "name": "particleDeviceBuffer",
+          "signature": "particleDeviceBuffer: DeviceBuffer;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-indirectBuffer",
+          "name": "indirectBuffer",
+          "signature": "indirectBuffer: DeviceBuffer;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "VFXBillboardGeometry — 对齐 Unity VFXPlanarPrimitiveOutput Procedural billboard 渲染：不依赖 mesh 资源，vertex shader 根据 gl_VertexID 生成 Quad(6)/Triangle(3)/Octagon(18) 的顶点",
+    "letter": "V",
+    "keywords": "capacity vertexCount particleBuffer particleDeviceBuffer indirectBuffer"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "slug": "Accelerator",
+  "name": "Laya.Accelerator",
+  "shortName": "Accelerator",
+  "kind": "类",
+  "signature": "class Accelerator extends EventDispatcher",
+  "signatures": [
+    "class Accelerator extends EventDispatcher"
+  ],
+  "summary": "Accelerator.instance获取唯一的Accelerator引用，请勿调用构造函数。\n\n\n\nlisten()的回调处理器接受四个参数：\n<ol>\n<li>acceleration: 表示用户给予设备的加速度。</li>\n<li>accelerationIncludingGravity: 设备受到的总加速度（包含重力）。</li>\n<li>rotationRate: 设备的自转速率。</li>\n<li>interval: 加速度获取的时间间隔（毫秒）。</li>\n</ol>\n\n\n\n\nNOTE\n\n如，rotationRate的alpha在apple和moz文档中都是z轴旋转角度，但是实测是x轴旋转角度。为了使各属性表示的值与文档所述相同，实际值与其他属性进行了对调。\n其中：\n<ul>\n<li>alpha使用gamma值。</li>\n<li>beta使用alpha值。</li>\n<li>gamma使用beta。</li>\n</ul>\n目前孰是孰非尚未可知，以此为注。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.EventDispatcher",
+      "slug": "EventDispatcher"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-instance",
+          "name": "get instance",
+          "signature": "static get instance(): Accelerator;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getTransformedAcceleration",
+          "name": "getTransformedAcceleration",
+          "signature": "static getTransformedAcceleration(acceleration: AccelerationInfo): AccelerationInfo;",
+          "summary": "把加速度值转换为视觉上正确的加速度值。依赖于Browser.window.orientation，可能在部分低端机无效。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Accelerator.instance获取唯一的Accelerator引用，请勿调用构造函数。 listen()的回调处理器接受四个参数： <ol> <li>acceleration: 表示用户给予设备的加速度。</li> <li>accelerationIncludingGravity: 设备受到的总加速度（包含重",
+    "letter": "A",
+    "keywords": "instance constructor getTransformedAcceleration"
+  }
+}

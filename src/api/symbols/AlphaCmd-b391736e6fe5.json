@@ -1,0 +1,129 @@
+{
+  "slug": "AlphaCmd",
+  "name": "Laya.AlphaCmd",
+  "shortName": "AlphaCmd",
+  "kind": "类",
+  "signature": "class AlphaCmd implements IGraphicCMD",
+  "signatures": [
+    "class AlphaCmd implements IGraphicCMD"
+  ],
+  "summary": "透明命令",
+  "summary-en": "Alpha command.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IGraphicCMD",
+      "slug": "IGraphicCMD"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-ID",
+          "name": "ID",
+          "signature": "static ID: string;",
+          "summary": "透明命令的标识符",
+          "summary-en": "Identifier for the AlphaCmd",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-alpha",
+          "name": "alpha",
+          "signature": "alpha: number;",
+          "summary": "透明度值。",
+          "summary-en": "The opacity level of the command.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-cmdID",
+          "name": "get cmdID",
+          "signature": "get cmdID(): string;",
+          "summary": "获得透明命令的标识符",
+          "summary-en": "Get the identifier for the AlphaCmd",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-create",
+          "name": "create",
+          "signature": "static create(alpha: number): AlphaCmd;",
+          "summary": "从对象池创建或获取一个 AlphaCmd 实例，并使用指定的 alpha 值进行初始化。",
+          "summary-en": "Creates or retrieves an AlphaCmd instance from the object pool and initializes it with the specified alpha value.",
+          "meta": [
+            {
+              "label": "alpha",
+              "value": "用于设置 AlphaCmd 实例的 alpha 值。",
+              "value-en": "The alpha value to set for the AlphaCmd instance."
+            },
+            {
+              "label": "返回值",
+              "value": "一个已用给定 alpha 值初始化的 AlphaCmd 实例。",
+              "value-en": "An AlphaCmd instance initialized with the given alpha value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-recover",
+          "name": "recover",
+          "signature": "recover(): void;",
+          "summary": "将 `AlphaCmd` 实例回收到对象池以供重用。",
+          "summary-en": "Recovers the `AlphaCmd` instance to the object pool for reuse.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-run",
+          "name": "run",
+          "signature": "run(context: Context, gx: number, gy: number): void;",
+          "summary": "在给定的上下文中执行 alpha 命令。",
+          "summary-en": "Execute the alpha command in the given context.",
+          "meta": [
+            {
+              "label": "context",
+              "value": "渲染上下文。",
+              "value-en": "The rendering context."
+            },
+            {
+              "label": "gx",
+              "value": "全局 x 坐标（本方法中未使用）。",
+              "value-en": "The global x coordinate (unused in this method)."
+            },
+            {
+              "label": "gy",
+              "value": "全局 y 坐标（本方法中未使用）。",
+              "value-en": "The global y coordinate (unused in this method)."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "透明命令",
+    "summary-en": "Alpha command.",
+    "letter": "A",
+    "keywords": "ID alpha create recover run cmdID"
+  }
+}

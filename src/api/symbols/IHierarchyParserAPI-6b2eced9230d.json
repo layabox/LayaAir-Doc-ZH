@@ -1,0 +1,87 @@
+{
+  "slug": "IHierarchyParserAPI",
+  "name": "Laya.IHierarchyParserAPI",
+  "shortName": "IHierarchyParserAPI",
+  "kind": "接口",
+  "signature": "interface IHierarchyParserAPI",
+  "signatures": [
+    "interface IHierarchyParserAPI"
+  ],
+  "summary": "层次结构分析器 API。",
+  "summary-en": "Hierarchy parser API.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-collectResourceLinks",
+          "name": "collectResourceLinks",
+          "signature": "collectResourceLinks: (data: any, basePath: string) => (string | ILoadURL)[];",
+          "summary": "收集数据所需的资源链接。",
+          "summary-en": "Collect resource links required by the data.",
+          "meta": [
+            {
+              "label": "data",
+              "value": "需要处理的数据对象。",
+              "value-en": "The data object to process."
+            },
+            {
+              "label": "basePath",
+              "value": "用于解析资源链接的基础路径。",
+              "value-en": "The base path used to resolve resource links."
+            },
+            {
+              "label": "返回值",
+              "value": "返回表示资源链接的字符串或 ILoadURL 对象数组。",
+              "value-en": "An array of strings or ILoadURL objects representing the resource links."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-parse",
+          "name": "parse",
+          "signature": "parse: (data: any, options?: Record<string, any>, errors?: Array<any>) => Array<Node> | Node;",
+          "summary": "解析数据并创建节点的层次结构。",
+          "summary-en": "Parse the data and create a hierarchy of nodes.",
+          "meta": [
+            {
+              "label": "data",
+              "value": "需要解析的数据对象。",
+              "value-en": "The data object to parse."
+            },
+            {
+              "label": "options",
+              "value": "解析的可选设置。",
+              "value-en": "Optional settings for parsing."
+            },
+            {
+              "label": "errors",
+              "value": "存储解析过程中遇到的错误的数组。",
+              "value-en": "Array to store any errors encountered during parsing."
+            },
+            {
+              "label": "返回值",
+              "value": "An array of nodes or a single node if only one is created."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "层次结构分析器 API。",
+    "summary-en": "Hierarchy parser API.",
+    "letter": "I",
+    "keywords": "collectResourceLinks parse"
+  }
+}

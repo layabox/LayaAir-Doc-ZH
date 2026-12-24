@@ -1,0 +1,35 @@
+{
+  "slug": "HScrollBar",
+  "name": "Laya.HScrollBar",
+  "shortName": "HScrollBar",
+  "kind": "类",
+  "signature": "class HScrollBar extends ScrollBar",
+  "signatures": [
+    "class HScrollBar extends ScrollBar"
+  ],
+  "summary": "使用 HScrollBar （水平 ScrollBar ）控件，可以在因数据太多而不能在显示区域完全显示时控制显示的数据部分。",
+  "summary-en": "With HScrollBar (Story ScrollBar) controls, you can control the data parts shown when the display area is not fully displayed because of too many data.",
+  "meta": [
+    {
+      "label": "示例",
+      "value": "import HScrollBar = laya.ui.HScrollBar;\rimport Handler = laya.utils.Handler;\rclass HScrollBar_Example {\rprivate hScrollBar: HScrollBar;\rconstructor() {\rLaya.init(640, 800);//设置游戏画布宽高。\rLaya.stage.bgColor = \"#efefef\";//设置画布的背景颜色。\rLaya.loader.load([\"resource/ui/hscroll.png\", \"resource/ui/hscroll$bar.png\", \"resource/ui/hscroll$down.png\", \"resource/ui/hscroll$up.png\"], Handler.create(this, this.onLoadComplete));//加载资源。\r}\rprivate onLoadComplete(): void {\rthis.hScrollBar = new HScrollBar();//创建一个 HScrollBar 类的实例对象 hScrollBar 。\rthis.hScrollBar.skin = \"resource/ui/hscroll.png\";//设置 hScrollBar 的皮肤。\rthis.hScrollBar.x = 100;//设置 hScrollBar 对象的属性 x 的值，用于控制 hScrollBar 对象的显示位置。\rthis.hScrollBar.y = 100;//设置 hScrollBar 对象的属性 y 的值，用于控制 hScrollBar 对象的显示位置。\rthis.hScrollBar.changeHandler = new Handler(this, this.onChange);//设置 hScrollBar 的滚动变化处理器。\rLaya.stage.addChild(this.hScrollBar);//将此 hScrollBar 对象添加到显示列表。\r}\rprivate onChange(value: number): void {\rconsole.log(\"滚动条的位置： value=\" + value);\r}\r}",
+      "value-en": "import HScrollBar = laya.ui.HScrollBar;\nimport Handler = laya.utils.Handler;\nclass HScrollBar_Example {\nprivate hScrollBar: HScrollBar;\nconstructor() {\nLaya.init(640, 800);// Sets the layout width of the game.\nLaya.stage.bgColor = \"#efefef\";// Sets the background colour for the canvas.\nLaya.loader.load([\"resource/ui/hscroll.png\", \"resource/ui/hscroll$bar.png\", \"resource/ui/hscroll$down.png\", \"resource/ui/hscroll$up.png\"], Handler.create(this, this.onLoadComplete));// Load resources.\n}\nprivate onLoadComplete(): void {\nthis.hScrollBar = new HScrollBar();// Create HScrollBar Type of example object hScrollBar 。\nthis.hScrollBar.skin = \"resource/ui/hscroll.png\";// Settings hScrollBar Skin.\nthis.hScrollBar.x = 100;// Settings hScrollBar Properties of the object x value, for control hScrollBar displays the position of the object.\nthis.hScrollBar.y = 100;// Settings hScrollBar Properties of the object y value, for control hScrollBar displays the position of the object.\nthis.hScrollBar.changeHandler = new Handler(this, this.onChange);// Settings hScrollBar, the rolling change processor.\nLaya.stage.addChild(this.hScrollBar);// Take this hScrollBar object is added to the display list.\n}\nprivate onChange(value: number): void {\nconsole.log(\" Position of scrollbar: value=\" + value);\n}\n}"
+    }
+  ],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.ScrollBar",
+      "slug": "ScrollBar"
+    }
+  ],
+  "implements": [],
+  "sections": [],
+  "search": {
+    "summary": "使用 HScrollBar （水平 ScrollBar ）控件，可以在因数据太多而不能在显示区域完全显示时控制显示的数据部分。",
+    "summary-en": "With HScrollBar (Story ScrollBar) controls, you can control the data parts shown when the display area is not fully displayed because of too many data.",
+    "letter": "H",
+    "keywords": ""
+  }
+}

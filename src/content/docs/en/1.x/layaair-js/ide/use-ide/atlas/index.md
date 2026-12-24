@@ -1,0 +1,226 @@
+---
+title: "Create Atlas and details usage"
+description: "LayaAir 1.x documentation for Create Atlas and details usage."
+slug: "layaair-js/ide/use-ide/atlas"
+draft: true
+---
+
+*[Note] This article is based on LayaAirIDE 1.7.3 screenshot, if there are difference, please download the latest LayaAirIDE version.*
+
+
+
+Atlas  is a common art resource in game development. It combines many pictures into a large one (spritesheet) through the tool. Stores the original picture resource information into files such as Atlas and json. Figure 1  is a PNG atlas resource packaged with LayaAirIDE.
+
+
+
+![1](/zh/1.x/layaair-js/ide-use-ide-atlas-1-d8c5786c.png) <br /> (Picture 1)
+
+
+
+
+
+## 1. Why use Atlas resources?
+
+** In the game, using multiple pictures Atlas resources as art resources, have the following advantages :**
+
+#### 1.1 optimize memory
+
+　　When the atlas is synthesized, the blank area around each image is remove, and a variety of optimization algorithms can be implemented on the whole. It can greatly reduce the occupation of the game package and memory footprint.
+
+#### 1.2 Reduce CPU operation
+
+　　Whether multiple `Sprite` is rendering from the same Atlas picture, these `Sprite` can use the same rendering batch, greatly reduce CPU computing time and improving operational efficiency.
+
+
+
+
+
+## 2.Format to support atlas packaging
+
+LayaAirIDE supports both PNG and JPG resource formats packaged as atlas. But the original set of packaging resources recommended is the use of PNG. JPG volume can be larger and not support transparency.
+
+*Tips: it should be noted that the depth of the original PNG resources can not exceed 32, otherwise the render may display wrong  blurred pixels. In addition, PNG and JPG resources can not be other formats of resources renamed PNG and JPG format.*
+
+
+
+
+
+
+## 3.Way to make atlas with LayaAirIDE
+
+There are two ways to package atlas in LayaAirIDE.
+
+#### 3.1 Use IDE atlas packaging tool
+
+　　In the IDE navigation `tool` menu, click the ` atlas package`, open it with packaging tool panel, as shown in Figure 2 and figure 3.
+
+　　![Figure 2](/zh/1.x/layaair-as3/ide-use-ide-atlas-2-d00d380c.png) <br />(picture 2)
+
+　　![Figure 3](/zh/1.x/layaair-as3/ide-use-ide-atlas-3-77450f02.png) <br /> （picture 3）
+
+
+
+**Atlas package tool panel instructions**
+
+**`Resource root directory`**
+
+　　The `resource root directory` refers to the parent directory of the original resource location before the atlas is packed.  each directory corresponds to a single atlas file, and multiple directories generate multiple Atlas files.( The packed atlas file is named in the directory under the root of the resource, as shown in Figure 4 and figure 5)
+
+　　![Figure 4](/zh/1.x/layaair-as3/ide-use-ide-atlas-4-2c798544.png) <br /> (Figure 4)
+
+　　![Figure 5](/zh/1.x/layaair-js/ide-use-ide-atlas-5-da27fa55.png) <br />(Figure 5)
+
+　　Drag the directory directly to the `Resource root` input box, or click `Browse`to get the directory path at the same time, will automatically fill in the `output directory` and `resource root directory` equivalent path.
+
+**`Output directory`**
+
+　　`The output directory` refers to the packaged catalog resource storage directory.
+
+　　The default is the same as the root of the resource. You can click `browse` or manually change the path in the `output directory` input box.
+
+　　*Tips: changing the output directory can not be dragged by the directory, otherwise it will affect the path to the root directory of the resource.*
+
+**`Picture size maximum width \ height`**
+
+　　The default value is `2048×2048`, which determines the maximum Picture size of a single atlas. If the original image is too large and exceeds the maximum width of a single atlas, a new atlas file (multiple Atlas) will be generated during packing.
+
+**`Single Atlas maximum width \ height`**
+
+　　The default value is `512×512`, and a single Atlas that exceeds this size will not be packed into the graph set.
+
+　　*Tips: more than 512 × 512 single image is not recommended to pack to the Atlas, you can preload the map alone, but the load can not be more than 1024 × 1024, otherwise it will affect the performance.*
+
+**`The whole power of 2`**
+
+　　If checked, the width of the generated image will be the whole power of 2.
+
+**`Blank clipping`** options
+
+　　If checked, the generated image will automatically cut out the blank area in the original image.
+
+
+
+#### 3.2 Automatic packing atlas librairy in resource manager
+
+##### 3.2.1 Atlas packing method
+
+　　**Pack all resources**
+
+　　All resources in the Explorer directory, when exported by `F12` or `Ctrl+F12`, are **automatically packaged **. As shown in Figure 6-1.
+
+　　![Figure 4](/zh/1.x/layaair-js/ide-use-ide-atlas-6-1-d8e8736d.png) <br /> (picture 6-1)
+
+
+
+　　**Do not package unused resources**
+
+　　If the `resources in the explorer` are not used in the `project manager` ,  through the menu `export`--> `publishing` function, and  F12 package is the same effect. But the unused resources can not be packaged. Because this package needs to traverse the usage state of all resources, resulting in slower packaging, so this approach is usually used only for the online release version.
+
+
+
+　　**Do not pack the single resource settings**
+
+　　Select the resource, right-click to `set the default properties`, in the property settings panel, set `Package Type option`and not `Pack Type`. The resource will not Was packed into the chart.
+
+　　![Figure 6-2](/zh/1.x/layaair-js/ide-use-ide-atlas-6-2-0d5bbf8c.png) <br >(figures 6-2)
+
+　　![Figure 6-3](/zh/1.x/layaair-js/ide-use-ide-atlas-6-3-7ae75474.png) <br />(Figures 6-3)
+
+　
+
+3.2.1 Atlas export path in Explorer
+
+　　To export items, automatically packaged in “`the default project root Atlas located at /bin/h5/res/atlas/`” directory, named atlas and packing tools as same as directory name, as shown in figure 7.
+
+　　![Figure 7](/zh/1.x/layaair-js/ide-use-ide-atlas-7-1-bbed2fa7.png) <br /> (picture 7-1)
+
+　　If you want to change the default export directory of the atlas, you can change the export path at the resource publishing directory of the project settings panel through the shortcut key F9. You can also set the maximum width and height of the atlas, and do not pack a single spritesheet width and height limits standards.
+
+　　![Figure 7-2](/zh/1.x/layaair-as3/ide-use-ide-atlas-7-2-702efb23.png) <br /> (picture 7-2)
+
+
+
+
+
+## 4. Package generated by the introduction of the album file
+
+#### 4.1 Package the generated file
+
+　　After the package, will generate a dedicated set of Atlas resources files (`.atlas`,`.json` and `.png`with same name file name). Atlas packaging will generate also a `rec` file（*internal data use by software,useless for developers*）, as shown in Figure 7 above.
+
+#### 4.2 The difference between atlas and json
+
+　　`.atlas` and `.json` files are independent of each other, both are the configuration information of the PNG atlas. The difference between them lies in their following differences :
+
+　　`.atlas`s extension is a LayaAirIDE specific configuration file information, only for the`.atlas` data. There is no need to fill out the type of loading. Here is a sample Atlas mode loading code :
+
+```javascript
+//Use example for atlas-style atlas
+Laya.loader.load("./res/atlas/ui.atlas", Handler.create(this, onLoaded));
+```
+
+　　`.json`It's a third-party compatible atlas configuration, because`.json`The file is widely used, not only for atlases, so to identify whether to configure information for atlases, it is loaded`.json`When you enter a collection of files, you need to fill in the type to distinguish. The example code for the json loads the atlas is:
+
+```javascript
+//Example for json-style atlas
+Laya.loader.load([{url: "res/atlas/ui.json", type: Loader.ATLAS}], Handler.create(this, onLoaded));
+```
+
+
+
+
+## 5. Package common mistakes
+
+#### 5.1  Atlas packing tools in the resource directory settings error
+
+Using the `atlas packing tool`,  if the developer's `resource root directory` is not set to the  ` original atlas resource parent directory`, the packaging tool will not report an error and still generate the atlas resource, as shown in Figure 8, shown in figure 9. However, this kind of atlas is not available in the project.
+
+  　　![8](/zh/1.x/layaair-as3/ide-use-ide-atlas-8-1dbda804.png) <br />  (picture 8)
+
+  　　![9](/zh/1.x/layaair-as3/ide-use-ide-atlas-9-f4b43943.png) <br /> (picture 9)
+
+
+
+#### 5.2  After deleting the atlas file, can not be re export problems
+
+When the user manually deleted the atlas file, but did not delete the rec file, as shown in figure 10. In this case, **if the original resource does not change, it is unable to re-export the atlas file directly using F12.**
+
+At this point, you can use the shortcut keys `Ctrl+F12` to clean up and export. Or delete the rec file directly, and then export it with F12. You can normally export the Atlas.
+
+![Figure 10](/zh/1.x/layaair-js/ide-use-ide-atlas-10-710ebf68.png) <br /> (Figure 10)
+
+
+
+
+
+## 6. how to use the atlas in the project
+
+In the project if you use the resources in the Atlas, you need to preload the atlas resources, and then set the image of the（*skin*） attribute value as the “original spritesheet directory name / original resource name .png”。
+
+For example: the resource in Figure 6 above is packaged as shown in Figure 1, and now we show the small figure `monkey1.png` in the `ui` directory in Figure 6 through the atlas in the project. The example code is as follows:
+
+**Main.js Entry class ：**
+
+```javascript
+Laya.init(1334, 750);
+
+//Preload Atlas resources ui. atlas and then implement echo methodonLoaded
+Laya.loader.load("res/atlas/ui.atlas",Laya.Handler.create(this,onLoaded));
+
+function onLoaded(){
+    //Create Image Example
+    var img = new Laya.Image();
+    //Set skin (the way to take a small picture of a small picture is by the original image directory/original small figure resource name.png)
+    img.skin = "ui/monkey1.png";
+    //Add to the stage display
+    Laya.stage.addChild(img);
+}
+```
+
+The code runs as follows:
+
+![Figure 11](/zh/1.x/layaair-as3/ide-use-ide-atlas-11-af5e9cb6.png) <br />（picture 11）
+
+As shown in Figure 11, we successfully take out the thumbnail resource from the atlas and applied it to the project, and the `sink` value of `ui/monkey1.png` in the code is actually the path resource name and directory before the atlas is packed.
+
+This is the end of this article. If you have any questions, please come to the community：http://ask.layabox.com

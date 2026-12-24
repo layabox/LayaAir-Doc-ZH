@@ -1,0 +1,108 @@
+{
+  "slug": "Accelerator",
+  "name": "Laya.Accelerator",
+  "shortName": "Accelerator",
+  "kind": "类",
+  "signature": "class Accelerator extends EventDispatcher",
+  "signatures": [
+    "class Accelerator extends EventDispatcher"
+  ],
+  "summary": "Accelerator.instance获取唯一的Accelerator引用，请勿调用构造函数。\r\n\r\n\n\r\nlisten()的回调处理器接受四个参数：\r\n<ol>\r\n<li>acceleration: 表示用户给予设备的加速度。</li>\r\n<li>accelerationIncludingGravity: 设备受到的总加速度（包含重力）。</li>\r\n<li>rotationRate: 设备的自转速率。</li>\r\n<li>interval: 加速度获取的时间间隔（毫秒）。</li>\r\n</ol>\r\n\n\r\n\n\r\nNOTE\n\r\n如，rotationRate的alpha在apple和moz文档中都是z轴旋转角度，但是实测是x轴旋转角度。为了使各属性表示的值与文档所述相同，实际值与其他属性进行了对调。\r\n其中：\r\n<ul>\r\n<li>alpha使用gamma值。</li>\r\n<li>beta使用alpha值。</li>\r\n<li>gamma使用beta。</li>\r\n</ul>\r\n目前孰是孰非尚未可知，以此为注。",
+  "summary-en": "Accelerator. Instance obtains the only Accelerator reference. Do not call the construction function.\n\r\n\n\r\nThe listen() echo processor accepts four parameters:\n<ol>\r\n<li>acceleration: means the acceleration the user gives to the device. </li>\n<li>accelerationIncludingGravity: Total acceleration (including gravity) of equipment. </li>\n<li>rotationRate: Rate of rotation of equipment. </li>\n<li>interval: interval between acceleration acquisition (ms). </li>\n</ol>\r\n\n\r\n\n\r\nNOTE\n\r\nFor example, the alpha of the RotationRate is a z-axis rotation angle in the apple and moz documents, but the result is a x-axis rotation angle. In order for each attribute to be expressed at the same value as the document, the actual value is reconciled with the other properties.\nOf which:\n<ul>\r\n<li>alpha uses the gamma value. </li>\n<li>beta uses alpha values. </li>\n<li>gamma uses Beta. </li>\n</ul>\r\nWhat is at present not known is noted.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.EventDispatcher",
+      "slug": "EventDispatcher"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-instance",
+          "name": "get instance",
+          "signature": "static get instance(): Accelerator;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(singleton: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-on",
+          "name": "on",
+          "signature": "on(type: string, caller: any, listener: Function, args?: any[]): EventDispatcher;",
+          "summary": "侦听加速器运动。",
+          "summary-en": "Listen to the accelerator movement.",
+          "meta": [
+            {
+              "label": "observer",
+              "value": "回调函数接受4个参数，见类说明。",
+              "value-en": "Callback function accepted 4 For one parameter, see category description."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-off",
+          "name": "off",
+          "signature": "off(type: string, caller: any, listener: Function, onceOnly?: boolean): EventDispatcher;",
+          "summary": "取消侦听加速器。",
+          "summary-en": "Disable listening accelerator.",
+          "meta": [
+            {
+              "label": "handle",
+              "value": "侦听加速器所用处理器。",
+              "value-en": "The processor used for listening accelerators."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getTransformedAcceleration",
+          "name": "getTransformedAcceleration",
+          "signature": "static getTransformedAcceleration(acceleration: AccelerationInfo): AccelerationInfo;",
+          "summary": "把加速度值转换为视觉上正确的加速度值。依赖于Browser.window.orientation，可能在部分低端机无效。",
+          "summary-en": "Converts the acceleration value to the correct visual acceleration value. Depending on Brownserver.window.orientation, it may not work in some low-end machines.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Accelerator.instance获取唯一的Accelerator引用，请勿调用构造函数。 listen()的回调处理器接受四个参数： <ol> <li>acceleration: 表示用户给予设备的加速度。</li> <li>accelerationIncludingGravity: 设备受到的总加速度（包含重",
+    "summary-en": "Accelerator. Instance obtains the only Accelerator reference. Do not call the construction function. The listen() echo processor accepts four parameters: <ol> <",
+    "letter": "A",
+    "keywords": "instance constructor on off getTransformedAcceleration"
+  }
+}

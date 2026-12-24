@@ -1,0 +1,278 @@
+{
+  "slug": "GLESComputeShader",
+  "name": "Laya.GLESComputeShader",
+  "shortName": "GLESComputeShader",
+  "kind": "类",
+  "signature": "class GLESComputeShader implements IComputeShader",
+  "signatures": [
+    "class GLESComputeShader implements IComputeShader"
+  ],
+  "summary": "OpenGL ES计算着色器实现\n管理计算着色器的编译、内核函数和uniform映射",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IComputeShader",
+      "slug": "IComputeShader"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-idCounter",
+          "name": "idCounter",
+          "signature": "static idCounter: number;",
+          "summary": "ID计数器",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-name",
+          "name": "name",
+          "signature": "name: string;",
+          "summary": "着色器名称",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-compilete",
+          "name": "compilete",
+          "signature": "compilete: boolean;",
+          "summary": "是否编译完成",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-uniformCommandMap",
+          "name": "uniformCommandMap",
+          "signature": "uniformCommandMap: GLESCommandUniformMap[];",
+          "summary": "uniform命令映射",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-uniformBindingMap",
+          "name": "uniformBindingMap",
+          "signature": "uniformBindingMap: Map<number, any>;",
+          "summary": "uniform绑定信息映射",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-id",
+          "name": "get id",
+          "signature": "get id(): number;",
+          "summary": "获取着色器ID",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-nativeObj",
+          "name": "get nativeObj",
+          "signature": "get nativeObj(): any;",
+          "summary": "获取原生着色器对象",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(name: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-HasKernel",
+          "name": "HasKernel",
+          "signature": "HasKernel(kernel: string): boolean;",
+          "summary": "检查是否包含指定的内核函数",
+          "meta": [
+            {
+              "label": "kernel",
+              "value": "内核函数名称"
+            },
+            {
+              "label": "返回值",
+              "value": "是否包含该内核"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addKernel",
+          "name": "addKernel",
+          "signature": "addKernel(kernel: string): void;",
+          "summary": "添加内核函数",
+          "meta": [
+            {
+              "label": "kernel",
+              "value": "内核函数名称"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeKernel",
+          "name": "removeKernel",
+          "signature": "removeKernel(kernel: string): void;",
+          "summary": "移除内核函数",
+          "meta": [
+            {
+              "label": "kernel",
+              "value": "内核函数名称"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getKernels",
+          "name": "getKernels",
+          "signature": "getKernels(): string[];",
+          "summary": "获取所有内核函数",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "内核函数数组"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-compile",
+          "name": "compile",
+          "signature": "compile(info: ComputeShaderProcessInfo): void;",
+          "summary": "编译计算着色器",
+          "meta": [
+            {
+              "label": "info",
+              "value": "着色器编译信息"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getProgram",
+          "name": "getProgram",
+          "signature": "getProgram(kernel: string): any;",
+          "summary": "获取计算着色器程序对象",
+          "meta": [
+            {
+              "label": "kernel",
+              "value": "内核函数名称"
+            },
+            {
+              "label": "返回值",
+              "value": "着色器程序对象"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-bind",
+          "name": "bind",
+          "signature": "bind(kernel?: string): void;",
+          "summary": "绑定计算着色器到OpenGL上下文",
+          "meta": [
+            {
+              "label": "kernel",
+              "value": "使用的内核函数名称"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-unbind",
+          "name": "unbind",
+          "signature": "unbind(): void;",
+          "summary": "解绑计算着色器",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setUniform",
+          "name": "setUniform",
+          "signature": "setUniform(location: number, value: any): void;",
+          "summary": "设置uniform值",
+          "meta": [
+            {
+              "label": "location",
+              "value": "uniform位置"
+            },
+            {
+              "label": "value",
+              "value": "值"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getUniformLocation",
+          "name": "getUniformLocation",
+          "signature": "getUniformLocation(name: string): number;",
+          "summary": "获取uniform位置",
+          "meta": [
+            {
+              "label": "name",
+              "value": "uniform名称"
+            },
+            {
+              "label": "返回值",
+              "value": "uniform位置"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "销毁计算着色器",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "OpenGL ES计算着色器实现 管理计算着色器的编译、内核函数和uniform映射",
+    "letter": "G",
+    "keywords": "idCounter name compilete uniformCommandMap uniformBindingMap constructor HasKernel addKernel removeKernel getKernels compile getProgram bind unbind setUniform getUniformLocation id nativeObj destroy"
+  }
+}

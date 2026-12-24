@@ -1,0 +1,24 @@
+---
+title: "修复Bug"
+description: "LayaAir 1.x 文档，介绍修复Bug。"
+slug: "log/layanative/0-9-9"
+draft: true
+---
+
+1、解决了由于texSubImage导致部分android手机，一直打印opengl错误警告。  
+
+2、解决了扇形遮罩和圆形动态扩散遮罩的显示bug。  
+
+3、解决了iOS设备，通话过后再返回应用，导致已经停止的背景音乐又会继续播放的bug。  
+
+4、解决了drawPie方向混乱的bug。  
+
+5、解决了部分colorFilter显示错误的bug。  
+
+6、在LayaAir中调用texture.destory()函数，会立即通知加速器将显卡资源释放，不用等到js的垃圾回收。  
+
+7、优化了文字下划线的效率。  
+
+8、去掉了LayaNative命令行，只创建url项目，还需要强制输入res目录的限制。  
+
+9、解决了LayaPlayer测试器，在iOS设备无法安装的问题。

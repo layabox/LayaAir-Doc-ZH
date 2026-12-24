@@ -1,0 +1,200 @@
+{
+  "slug": "URL",
+  "name": "Laya.URL",
+  "shortName": "URL",
+  "kind": "类",
+  "signature": "class URL",
+  "signatures": [
+    "class URL"
+  ],
+  "summary": "URL 提供URL格式化，URL版本管理的类。\n\r\n\n引擎加载资源的时候，会自动调用formatURL函数格式化URL路径\n\r\n\n通过basePath属性可以设置网络基础路径\n\r\n\n通过设置customFormat函数，可以自定义URL格式化的方式\n\r\n\n除了默认的通过增加后缀的格式化外，通过VersionManager类，可以开启IDE提供的，基于目录的管理方式来替代 \"?v=\" 的管理方式",
+  "summary-en": "URL provides the type of URL formatting, URL version management.\n\r\n\nAutomatically call URL path formatted by theformaturl function when engine loads resources\n\r\n\nThe network base path can be set up by basePath properties\n\r\n\nCustomize the formatting of URLs by setting thecustomFormat function\n\r\n\nIn addition to the default formatting by adding a suffix, through the VersionManager category, IDE-based management could be opened to replace \"?v=\" management.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-version",
+          "name": "version",
+          "signature": "static version: any;",
+          "summary": "URL地址版本映射表，比如{\"aaa/bb.png\":99,\"aaa/bb.png\":12}，默认情况下，通过formatURL格式化后，会自动生成为\"aaa/bb.png?v=99\"的一个地址",
+          "summary-en": "URL version map, e.g. {aaa/bb.png\":99, \"aaaa/bb.png\":12} by default, automatically becomes an address \"aaa/bb.png?v=99\"",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-exportSceneToJson",
+          "name": "exportSceneToJson",
+          "signature": "static exportSceneToJson: boolean;",
+          "summary": "兼容微信不支持加载scene后缀场景，设置为true，则会把scene加载替换为json",
+          "summary-en": "Compatibility micro-mail does not support loading scene suffix and setting it to tue will replace scene with json",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-url",
+          "name": "get url",
+          "signature": "get url(): string;",
+          "summary": "格式化后的地址。",
+          "summary-en": "The formatted address.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-path",
+          "name": "get path",
+          "signature": "get path(): string;",
+          "summary": "地址的文件夹路径（不包括文件名）。",
+          "summary-en": "The folder path of the address (excluding the file name).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-rootPath",
+          "name": "rootPath",
+          "signature": "static rootPath: string;",
+          "summary": "root路径。只针对'~'类型的url路径有效",
+          "summary-en": "Root path. Only the '~' url path is valid",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-basePath",
+          "name": "set basePath",
+          "signature": "static set basePath(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-basePath",
+          "name": "get basePath",
+          "signature": "static get basePath(): string;",
+          "summary": "基础路径。如果不设置，默认为当前网页的路径。最终地址将被格式化为 basePath+相对URL地址，",
+          "summary-en": "base path. If not set, default is the path to the current web page. The final address will be formatted as basePath+ relative URL,",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-customFormat",
+          "name": "customFormat",
+          "signature": "static customFormat: Function;",
+          "summary": "自定义URL格式化的方式。例如： customFormat = function(url:String):String{}",
+          "summary-en": "Customizes the formatting of URLs. For example:customFormat = function (url:string): String ⁇",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(url: string);",
+          "summary": "创建一个新的 URL 实例。",
+          "summary-en": "Creates a URL instance.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-formatURL",
+          "name": "formatURL",
+          "signature": "static formatURL(url: string): string;",
+          "summary": "格式化指定的地址并返回。",
+          "summary-en": "Formats the specified address and returns it.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "地址。",
+              "value-en": "The URL address."
+            },
+            {
+              "label": "base",
+              "value": "基础路径，如果没有，则使用basePath。",
+              "value-en": "Base path, if not, use basePath."
+            },
+            {
+              "label": "返回值",
+              "value": "格式化处理后的地址。",
+              "value-en": "Formatting the processed address."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getPath",
+          "name": "getPath",
+          "signature": "static getPath(url: string): string;",
+          "summary": "获取指定 URL 的文件夹路径（不包括文件名）。\r\n\n注意：末尾有斜杠（/）。",
+          "summary-en": "Can not delete folder: %s: No such folder\n\nNote: Slash at the end (/).",
+          "meta": [
+            {
+              "label": "url",
+              "value": "url地址。",
+              "value-en": "URL."
+            },
+            {
+              "label": "返回值",
+              "value": "返回文件夹路径。",
+              "value-en": "Returns the folder path."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getFileName",
+          "name": "getFileName",
+          "signature": "static getFileName(url: string): string;",
+          "summary": "获取指定 URL 的文件名。",
+          "summary-en": "Get the file name of the specified URL.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "地址。",
+              "value-en": "The URL address."
+            },
+            {
+              "label": "返回值",
+              "value": "返回文件名。",
+              "value-en": "Returns the filename."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "URL 提供URL格式化，URL版本管理的类。 引擎加载资源的时候，会自动调用formatURL函数格式化URL路径 通过basePath属性可以设置网络基础路径 通过设置customFormat函数，可以自定义URL格式化的方式 除了默认的通过增加后缀的格式化外，通过VersionManager类，可以开启IDE提供",
+    "summary-en": "URL provides the type of URL formatting, URL version management. Automatically call URL path formatted by theformaturl function when engine loads resources The ",
+    "letter": "U",
+    "keywords": "version exportSceneToJson constructor url path rootPath basePath customFormat formatURL getPath getFileName"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "slug": "SpineNormalBatch",
+  "name": "Laya.SpineNormalBatch",
+  "shortName": "SpineNormalBatch",
+  "kind": "类",
+  "signature": "class SpineNormalBatch implements IBatch2DProvider",
+  "signatures": [
+    "class SpineNormalBatch implements IBatch2DProvider"
+  ],
+  "summary": "SpineNormalBatch - 重构使用 Context 模式避免 GC。\n使用 View 的双缓冲区架构实现高效合批。\n流程：\n1. RenderUpdate 阶段：Views 分配到原始 buffers\n2. Batch 阶段：兼容的 views 转移到批次 buffers 并计算偏移\n3. Upload 阶段：原始和批次 buffers 都上传各自的 views",
+  "summary-en": "SpineNormalBatch - Refactored to use Context pattern to avoid GC.\nUses View's dual-buffer architecture for efficient batching.\nProcess:\n1. RenderUpdate stage: Views are allocated to original buffers\n2. Batch stage: Compatible views are transferred to batch buffers with calculated offsets\n3. Upload stage: Both original and batch buffers upload their views",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-batch",
+          "name": "batch",
+          "signature": "batch(list: FastSinglelist<IRenderElement2D>, start: number, end: number, _allowReorder?: boolean): void;",
+          "summary": "根据 IBatch2DProvider 接口批量渲染元素",
+          "summary-en": "Batch render elements according to IBatch2DProvider interface",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-reset",
+          "name": "reset",
+          "signature": "reset(): void;",
+          "summary": "为新帧重置批次状态",
+          "summary-en": "Reset batch state for new frame",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "销毁批处理提供者并清理资源",
+          "summary-en": "Destroy batch provider and clean up resources",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "SpineNormalBatch - 重构使用 Context 模式避免 GC。 使用 View 的双缓冲区架构实现高效合批。 流程： 1. RenderUpdate 阶段：Views 分配到原始 buffers 2. Batch 阶段：兼容的 views 转移到批次 buffers 并计算偏移 3. Upload 阶",
+    "summary-en": "SpineNormalBatch - Refactored to use Context pattern to avoid GC. Uses View's dual-buffer architecture for efficient batching. Process: 1. RenderUpdate stage: V",
+    "letter": "S",
+    "keywords": "batch reset destroy"
+  }
+}

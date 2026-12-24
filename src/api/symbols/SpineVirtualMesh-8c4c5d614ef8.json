@@ -1,0 +1,202 @@
+{
+  "slug": "SpineVirtualMesh",
+  "name": "Laya.SpineVirtualMesh",
+  "shortName": "SpineVirtualMesh",
+  "kind": "类",
+  "signature": "class SpineVirtualMesh extends SpineMeshBase",
+  "signatures": [
+    "class SpineVirtualMesh extends SpineMeshBase"
+  ],
+  "summary": "SpineVirtualMesh 类用于处理 Spine 骨骼网格渲染。",
+  "summary-en": "SpineVirtualMesh class for handling Spine skeleton mesh rendering.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.SpineMeshBase",
+      "slug": "SpineMeshBase"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-vertexSize",
+          "name": "vertexSize",
+          "signature": "static vertexSize: number;",
+          "summary": "顶点数组中每个顶点的大小。",
+          "summary-en": "Size of each vertex in the vertex array.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-vertexSize_TwoColor",
+          "name": "vertexSize_TwoColor",
+          "signature": "static vertexSize_TwoColor: number;",
+          "summary": "双顶点色模式顶点数组中每个顶点的大小。",
+          "summary-en": "Size of each vertex in the vertex array with Two Color.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-vertexArray",
+          "name": "vertexArray",
+          "signature": "static vertexArray: Float32Array;",
+          "summary": "所有实例共享的顶点数组。",
+          "summary-en": "Shared vertex array for all instances.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-indexArray",
+          "name": "indexArray",
+          "signature": "static indexArray: Uint16Array;",
+          "summary": "所有实例共享的索引数组。",
+          "summary-en": "Shared index array for all instances.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-vertexDeclarition",
+          "name": "get vertexDeclarition",
+          "signature": "get vertexDeclarition(): VertexDeclaration;",
+          "summary": "网格的顶点声明。",
+          "summary-en": "The vertex declaration for the mesh.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(material: Material);",
+          "summary": "创建 SpineVirtualMesh 实例。",
+          "summary-en": "Create a SpineVirtualMesh instance.",
+          "meta": [
+            {
+              "label": "material",
+              "value": "用于渲染的材质。",
+              "value-en": "Material to be used for rendering."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-appendVerticesClip",
+          "name": "appendVerticesClip",
+          "signature": "appendVerticesClip(vertices: ArrayLike<number>, indices: ArrayLike<number>): void;",
+          "summary": "裁剪后的顶点和索引。",
+          "summary-en": "Append clipped vertices and indices.",
+          "meta": [
+            {
+              "label": "vertices",
+              "value": "顶点数据数组。",
+              "value-en": "Array of vertex data."
+            },
+            {
+              "label": "indices",
+              "value": "索引数据数组。",
+              "value-en": "Array of index data."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-canAppend",
+          "name": "canAppend",
+          "signature": "canAppend(verticesLength: number, indicesLength: number): boolean;",
+          "summary": "检查网格是否能够添加更多的顶点和索引。",
+          "summary-en": "Check if the mesh can append more vertices and indices.",
+          "meta": [
+            {
+              "label": "verticesLength",
+              "value": "要添加的顶点数量。",
+              "value-en": "Number of vertices to be appended."
+            },
+            {
+              "label": "indicesLength",
+              "value": "要添加的索引数量。",
+              "value-en": "Number of indices to be appended."
+            },
+            {
+              "label": "返回值",
+              "value": "如果网格可以添加则返回 true，否则返回 false。",
+              "value-en": "True if the mesh can append, false otherwise."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-appendVertices",
+          "name": "appendVertices",
+          "signature": "appendVertices(vertices: ArrayLike<number>, verticesLength: number, indices: number[], indicesLength: number, finalColor: spine.Color, uvs: ArrayLike<number>): void;",
+          "summary": "向网格添加顶点。",
+          "summary-en": "Append vertices to the mesh.",
+          "meta": [
+            {
+              "label": "vertices",
+              "value": "顶点位置数组。",
+              "value-en": "Array of vertex positions."
+            },
+            {
+              "label": "verticesLength",
+              "value": "要添加的顶点数量。",
+              "value-en": "Number of vertices to append."
+            },
+            {
+              "label": "indices",
+              "value": "索引数组。",
+              "value-en": "Array of indices."
+            },
+            {
+              "label": "indicesLength",
+              "value": "要添加的索引数量。",
+              "value-en": "Number of indices to append."
+            },
+            {
+              "label": "finalColor",
+              "value": "应用于顶点的颜色。",
+              "value-en": "Color to apply to vertices."
+            },
+            {
+              "label": "uvs",
+              "value": "UV 坐标数组。",
+              "value-en": "Array of UV coordinates."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "SpineVirtualMesh 类用于处理 Spine 骨骼网格渲染。",
+    "summary-en": "SpineVirtualMesh class for handling Spine skeleton mesh rendering.",
+    "letter": "S",
+    "keywords": "vertexSize vertexSize_TwoColor vertexArray indexArray constructor appendVerticesClip canAppend appendVertices vertexDeclarition"
+  }
+}

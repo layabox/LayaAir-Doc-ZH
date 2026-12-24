@@ -1,0 +1,247 @@
+{
+  "slug": "PopupManager",
+  "name": "Laya.PopupManager",
+  "shortName": "PopupManager",
+  "kind": "类",
+  "signature": "class PopupManager",
+  "signatures": [
+    "class PopupManager"
+  ],
+  "summary": "",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(owner: GRoot);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-showPopup",
+          "name": "showPopup",
+          "signature": "showPopup(popup: GWidget, target?: GWidget, dir?: PopupDirection): void;",
+          "summary": "Shows a widget that automatically hides when clicking outside the widget on the stage.",
+          "summary-en": "显示一个界面，并且点击舞台其他区域时自动隐藏该组件。",
+          "meta": [
+            {
+              "label": "popup",
+              "value": "The widget to be displayed as a popup.",
+              "value-en": "要显示的弹出界面。"
+            },
+            {
+              "label": "target",
+              "value": "The target widget relative to which the popup will be positioned.",
+              "value-en": "弹出界面相对于此目标组件定位。"
+            },
+            {
+              "label": "dir",
+              "value": "The direction in which the popup should appear relative to the target.",
+              "value-en": "弹出界面相对于目标组件出现的方向。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-validatePopupPosition",
+          "name": "validatePopupPosition",
+          "signature": "validatePopupPosition(popup: GWidget, target: GWidget, dir: PopupDirection, offsetX?: number, offsetY?: number): void;",
+          "summary": "验证并调整弹出组件的位置。\n弹出组件将相对于目标组件定位，考虑指定的方向和偏移量。弹出组件不会超出舞台边界。",
+          "summary-en": "Validates and adjusts the position of the popup widget.\nThe popup will be positioned relative to the target widget, considering the specified direction and offsets. The popup won’t overflow the stage boundaries.",
+          "meta": [
+            {
+              "label": "popup",
+              "value": "要定位的弹出组件。",
+              "value-en": "The popup widget to be positioned."
+            },
+            {
+              "label": "target",
+              "value": "弹出组件相对于此目标组件定位。",
+              "value-en": "The target widget relative to which the popup will be positioned."
+            },
+            {
+              "label": "dir",
+              "value": "弹出组件相对于目标组件出现的方向。",
+              "value-en": "The direction in which the popup should appear relative to the target."
+            },
+            {
+              "label": "offsetX",
+              "value": "额外的水平偏移量，用于调整弹出组件的位置。",
+              "value-en": "Additional horizontal offset for the popup position."
+            },
+            {
+              "label": "offsetY",
+              "value": "额外的垂直偏移量，用于调整弹出组件的位置。",
+              "value-en": "Additional vertical offset for the popup position."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-togglePopup",
+          "name": "togglePopup",
+          "signature": "togglePopup(popup: GWidget, target?: GWidget, dir?: PopupDirection): boolean;",
+          "summary": "切换弹出组件的可见性。\n如果弹出组件已经打开，则将其关闭；如果它是关闭的，则将其显示。",
+          "summary-en": "Toggles the visibility of a popup widget.\nIf the popup is already open, it will be closed. If it is closed, it will be shown.",
+          "meta": [
+            {
+              "label": "popup",
+              "value": "要切换的弹出组件。",
+              "value-en": "The popup widget to be toggled."
+            },
+            {
+              "label": "target",
+              "value": "弹出组件相对于此目标组件定位。",
+              "value-en": "The target widget relative to which the popup will be positioned."
+            },
+            {
+              "label": "dir",
+              "value": "弹出组件相对于目标组件出现的方向。",
+              "value-en": "The direction in which the popup should appear relative to the target."
+            },
+            {
+              "label": "返回值",
+              "value": "如果弹出组件被显示则返回 true，如果被关闭则返回 false。",
+              "value-en": "Returns true if the popup was shown, false if it was closed."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-hidePopup",
+          "name": "hidePopup",
+          "signature": "hidePopup(popup?: GWidget): void;",
+          "summary": "隐藏特定的弹出组件，或者如果未指定组件则隐藏所有弹出组件。",
+          "summary-en": "Hides a specific popup widget or all popups if no widget is specified.",
+          "meta": [
+            {
+              "label": "popup",
+              "value": "要隐藏的弹出组件。如果未提供，则隐藏所有弹出组件。",
+              "value-en": "The popup widget to be hidden. If not provided, all popups will be hidden."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isPopupJustClosed",
+          "name": "isPopupJustClosed",
+          "signature": "isPopupJustClosed(popup: GWidget): boolean;",
+          "summary": "检查特定的弹出组件是否刚刚被关闭。",
+          "summary-en": "Checks if a specific popup widget was just closed.",
+          "meta": [
+            {
+              "label": "popup",
+              "value": "要检查的弹出组件。",
+              "value-en": "The popup widget to check."
+            },
+            {
+              "label": "返回值",
+              "value": "如果弹出组件刚刚被关闭则返回 true，否则返回 false。",
+              "value-en": "Returns true if the popup was just closed, false otherwise."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-showTooltips",
+          "name": "showTooltips",
+          "signature": "showTooltips(msg: string, delay?: number): void;",
+          "summary": "显示一个工具提示，显示指定的消息，并可选择延迟显示。",
+          "summary-en": "Shows a tooltip with the specified message after an optional delay.",
+          "meta": [
+            {
+              "label": "msg",
+              "value": "要在工具提示中显示的消息。",
+              "value-en": "The message to be displayed in the tooltip."
+            },
+            {
+              "label": "delay",
+              "value": "显示工具提示前的延迟时间（毫秒）。",
+              "value-en": "The delay in milliseconds before showing the tooltip."
+            },
+            {
+              "label": "返回值",
+              "value": "返回用于显示消息的默认工具提示组件。",
+              "value-en": "Returns the default tooltip widget used for displaying the message."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-showTooltipsWin",
+          "name": "showTooltipsWin",
+          "signature": "showTooltipsWin(tooltipWin: GWidget, delay?: number): void;",
+          "summary": "显示一个指定的工具提示组件，并可选择延迟显示。",
+          "summary-en": "Shows a specified tooltip widget after an optional delay.",
+          "meta": [
+            {
+              "label": "tooltipWin",
+              "value": "要显示的工具提示组件。",
+              "value-en": "The tooltip widget to be displayed."
+            },
+            {
+              "label": "delay",
+              "value": "显示工具提示前的延迟时间（毫秒）。",
+              "value-en": "The delay in milliseconds before showing the tooltip."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-hideTooltips",
+          "name": "hideTooltips",
+          "signature": "hideTooltips(): void;",
+          "summary": "隐藏当前显示的工具提示（如果有的话）。",
+          "summary-en": "Hides the currently displayed tooltip, if any.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-hasAnyPopup",
+          "name": "get hasAnyPopup",
+          "signature": "get hasAnyPopup(): boolean;",
+          "summary": "指示当前是否有任何弹出组件被显示。",
+          "summary-en": "Indicates whether there are any popups currently displayed.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "",
+    "letter": "P",
+    "keywords": "constructor showPopup validatePopupPosition togglePopup hidePopup hasAnyPopup isPopupJustClosed showTooltips showTooltipsWin hideTooltips"
+  }
+}

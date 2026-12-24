@@ -1,0 +1,508 @@
+{
+  "slug": "BlinnPhongMaterial",
+  "name": "Laya.BlinnPhongMaterial",
+  "shortName": "BlinnPhongMaterial",
+  "kind": "类",
+  "signature": "class BlinnPhongMaterial extends BaseMaterial",
+  "signatures": [
+    "class BlinnPhongMaterial extends BaseMaterial"
+  ],
+  "summary": "BlinnPhongMaterial 类用于实现Blinn-Phong材质。",
+  "summary-en": "The BlinnPhongMaterial class is used to implement Blinn-Phong materials.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.BaseMaterial",
+      "slug": "BaseMaterial"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-SPECULARSOURCE_DIFFUSEMAPALPHA",
+          "name": "SPECULARSOURCE_DIFFUSEMAPALPHA",
+          "signature": "static SPECULARSOURCE_DIFFUSEMAPALPHA: number;",
+          "summary": "高光强度数据源_漫反射贴图的Alpha通道。",
+          "summary-en": "Alpha channel with high-light intensity data source_plug-reflection sticker.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SPECULARSOURCE_SPECULARMAP",
+          "name": "SPECULARSOURCE_SPECULARMAP",
+          "signature": "static SPECULARSOURCE_SPECULARMAP: number;",
+          "summary": "高光强度数据源_高光贴图的RGB通道。",
+          "summary-en": "High light intensity data source_high light-posted RGB channel",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-RENDERMODE_OPAQUE",
+          "name": "RENDERMODE_OPAQUE",
+          "signature": "static RENDERMODE_OPAQUE: number;",
+          "summary": "渲染状态_不透明。",
+          "summary-en": "Rendering status is not transparent.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-RENDERMODE_CUTOUT",
+          "name": "RENDERMODE_CUTOUT",
+          "signature": "static RENDERMODE_CUTOUT: number;",
+          "summary": "渲染状态_透明测试。",
+          "summary-en": "Rendering status_transparent test.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-RENDERMODE_TRANSPARENT",
+          "name": "RENDERMODE_TRANSPARENT",
+          "signature": "static RENDERMODE_TRANSPARENT: number;",
+          "summary": "渲染状态__透明混合。",
+          "summary-en": "Rendering state - Transparency mix.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-RENDERMODE_ADDTIVE",
+          "name": "RENDERMODE_ADDTIVE",
+          "signature": "static RENDERMODE_ADDTIVE: number;",
+          "summary": "渲染状态__加色法混合。",
+          "summary-en": "Rendering state_colour method mix.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADERDEFINE_DIFFUSEMAP",
+          "name": "SHADERDEFINE_DIFFUSEMAP",
+          "signature": "static SHADERDEFINE_DIFFUSEMAP: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADERDEFINE_NORMALMAP",
+          "name": "SHADERDEFINE_NORMALMAP",
+          "signature": "static SHADERDEFINE_NORMALMAP: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADERDEFINE_SPECULARMAP",
+          "name": "SHADERDEFINE_SPECULARMAP",
+          "signature": "static SHADERDEFINE_SPECULARMAP: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADERDEFINE_REFLECTMAP",
+          "name": "SHADERDEFINE_REFLECTMAP",
+          "signature": "static SHADERDEFINE_REFLECTMAP: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADERDEFINE_TILINGOFFSET",
+          "name": "SHADERDEFINE_TILINGOFFSET",
+          "signature": "static SHADERDEFINE_TILINGOFFSET: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADERDEFINE_ADDTIVEFOG",
+          "name": "SHADERDEFINE_ADDTIVEFOG",
+          "signature": "static SHADERDEFINE_ADDTIVEFOG: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ALBEDOTEXTURE",
+          "name": "ALBEDOTEXTURE",
+          "signature": "static ALBEDOTEXTURE: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-NORMALTEXTURE",
+          "name": "NORMALTEXTURE",
+          "signature": "static NORMALTEXTURE: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SPECULARTEXTURE",
+          "name": "SPECULARTEXTURE",
+          "signature": "static SPECULARTEXTURE: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-EMISSIVETEXTURE",
+          "name": "EMISSIVETEXTURE",
+          "signature": "static EMISSIVETEXTURE: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-REFLECTTEXTURE",
+          "name": "REFLECTTEXTURE",
+          "signature": "static REFLECTTEXTURE: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ALBEDOCOLOR",
+          "name": "ALBEDOCOLOR",
+          "signature": "static ALBEDOCOLOR: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-MATERIALSPECULAR",
+          "name": "MATERIALSPECULAR",
+          "signature": "static MATERIALSPECULAR: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHININESS",
+          "name": "SHININESS",
+          "signature": "static SHININESS: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-MATERIALREFLECT",
+          "name": "MATERIALREFLECT",
+          "signature": "static MATERIALREFLECT: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TILINGOFFSET",
+          "name": "TILINGOFFSET",
+          "signature": "static TILINGOFFSET: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-defaultMaterial",
+          "name": "defaultMaterial",
+          "signature": "static defaultMaterial: BlinnPhongMaterial;",
+          "summary": "默认材质，禁止修改",
+          "summary-en": "Default material, no modification allowed",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-shaderDefines",
+          "name": "shaderDefines",
+          "signature": "static shaderDefines: ShaderDefines;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-renderMode",
+          "name": "renderMode",
+          "signature": "renderMode: number;",
+          "summary": "设置渲染模式。",
+          "summary-en": "Sets the rendering mode.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "渲染模式。",
+              "value-en": "Render mode."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-tilingOffset",
+          "name": "tilingOffset",
+          "signature": "tilingOffset: Vector4;",
+          "summary": "获取纹理平铺和偏移。",
+          "summary-en": "Get texture flattens and offsets.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "纹理平铺和偏移。",
+              "value-en": "Texture flatten and deflection."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-albedoColor",
+          "name": "albedoColor",
+          "signature": "albedoColor: Vector4;",
+          "summary": "设置漫反射颜色。",
+          "summary-en": "Sets the color of the transient reflection.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "漫反射颜色。",
+              "value-en": "The color of the transient reflection."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-albedoIntensity",
+          "name": "albedoIntensity",
+          "signature": "albedoIntensity: number;",
+          "summary": "设置漫反射颜色。",
+          "summary-en": "Sets the color of the transient reflection.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "漫反射颜色。",
+              "value-en": "The color of the transient reflection."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-specularColor",
+          "name": "specularColor",
+          "signature": "specularColor: Vector3;",
+          "summary": "设置高光颜色。",
+          "summary-en": "Sets the high light color.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "高光颜色。",
+              "value-en": "Specular color."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-shininess",
+          "name": "shininess",
+          "signature": "shininess: number;",
+          "summary": "设置高光强度,范围为0到1。",
+          "summary-en": "Sets a high light intensity in a range of 0 to 1.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "高光强度。",
+              "value-en": "High light intensity."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-reflectColor",
+          "name": "reflectColor",
+          "signature": "reflectColor: Vector3;",
+          "summary": "设置反射颜色。",
+          "summary-en": "Sets the reflection color.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "反射颜色。",
+              "value-en": "Reflect color."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-albedoTexture",
+          "name": "albedoTexture",
+          "signature": "albedoTexture: BaseTexture;",
+          "summary": "设置漫反射贴图。",
+          "summary-en": "Sets a wide reflective patch.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "漫反射贴图。",
+              "value-en": "Sphere reflection patch."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-normalTexture",
+          "name": "normalTexture",
+          "signature": "normalTexture: BaseTexture;",
+          "summary": "设置法线贴图。",
+          "summary-en": "Sets the chart of the line.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "法线贴图。",
+              "value-en": "(c) A chart of the French line."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-specularTexture",
+          "name": "specularTexture",
+          "signature": "specularTexture: BaseTexture;",
+          "summary": "设置高光贴图，高光强度则从该贴图RGB值中获取,如果该值为空则从漫反射贴图的Alpha通道获取。",
+          "summary-en": "Sets the high light tab, which is obtained from the high light strength of the plate RGB value or, if it is empty, from the Alpha channel of the wide reflection tab.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "高光贴图。",
+              "value-en": "Specular texture."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-reflectTexture",
+          "name": "reflectTexture",
+          "signature": "reflectTexture: BaseTexture;",
+          "summary": "设置反射贴图。",
+          "summary-en": "Sets the reflection tab.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "反射贴图。",
+              "value-en": "Reflection patch."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-enableLighting",
+          "name": "enableLighting",
+          "signature": "enableLighting: boolean;",
+          "summary": "设置是否启用光照。",
+          "summary-en": "Sets whether light is enabled.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "是否启用光照。",
+              "value-en": "Whether to enable light."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-load",
+          "name": "load",
+          "signature": "static load(url: string): BlinnPhongMaterial;",
+          "summary": "加载标准材质。",
+          "summary-en": "Loads the standard material.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "标准材质地址。",
+              "value-en": "Standard material address."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-disableLight",
+          "name": "disableLight",
+          "signature": "disableLight(): void;",
+          "summary": "禁用灯光。",
+          "summary-en": "Disable lights.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-disableFog",
+          "name": "disableFog",
+          "signature": "disableFog(): void;",
+          "summary": "禁用雾化。",
+          "summary-en": "Disable fogging.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "BlinnPhongMaterial 类用于实现Blinn-Phong材质。",
+    "summary-en": "The BlinnPhongMaterial class is used to implement Blinn-Phong materials.",
+    "letter": "B",
+    "keywords": "SPECULARSOURCE_DIFFUSEMAPALPHA SPECULARSOURCE_SPECULARMAP RENDERMODE_OPAQUE RENDERMODE_CUTOUT RENDERMODE_TRANSPARENT RENDERMODE_ADDTIVE SHADERDEFINE_DIFFUSEMAP SHADERDEFINE_NORMALMAP SHADERDEFINE_SPECULARMAP SHADERDEFINE_REFLECTMAP SHADERDEFINE_TILINGOFFSET SHADERDEFINE_ADDTIVEFOG ALBEDOTEXTURE NORMALTEXTURE SPECULARTEXTURE EMISSIVETEXTURE REFLECTTEXTURE ALBEDOCOLOR MATERIALSPECULAR SHININESS MATERIALREFLECT TILINGOFFSET defaultMaterial shaderDefines load renderMode tilingOffset albedoColor albedoIntensity specularColor shininess reflectColor albedoTexture normalTexture specularTexture reflectTexture enableLighting constructor disableLight disableFog"
+  }
+}

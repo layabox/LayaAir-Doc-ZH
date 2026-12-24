@@ -1,0 +1,94 @@
+{
+  "slug": "MergeMeshUtil",
+  "name": "Laya.MergeMeshUtil",
+  "shortName": "MergeMeshUtil",
+  "kind": "类",
+  "signature": "class MergeMeshUtil",
+  "signatures": [
+    "class MergeMeshUtil"
+  ],
+  "summary": "合并 Mesh 缓冲的工具类，主要用于 MeshRender 的顶点/索引合并。",
+  "summary-en": "Utility class for merging Mesh buffers, primarily used for MeshRender vertex/index merging.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-vertexStateMap",
+          "name": "vertexStateMap",
+          "signature": "static vertexStateMap: Map<number, BatchMergeVertexInfo>;",
+          "summary": "key: state cache ID，value: BatchMergeVertexInfo。",
+          "summary-en": "key: state cache ID, value: BatchMergeVertexInfo.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getMergeInfo",
+          "name": "getMergeInfo",
+          "signature": "static getMergeInfo(mergeGeometry: WebGPURenderGeometry, newGeoemtty: WebGPURenderGeometry, outIndexOffsetCount: Vector2): BatchMergeVertexInfo;",
+          "summary": "获取（或创建）用于合并的 BatchMergeVertexInfo，并附加到当前 Mesh 的缓存状态。",
+          "summary-en": "Get (or create) a BatchMergeVertexInfo for merging, and attach it to the mesh state cache.",
+          "meta": [
+            {
+              "label": "mergeGeometry",
+              "value": "需要合并的源几何体。",
+              "value-en": "Source geometry to merge."
+            },
+            {
+              "label": "newGeoemtty",
+              "value": "目标几何体，会被修改为使用 Uint32 索引格式。",
+              "value-en": "The target geometry, will be modified to use Uint32 index format."
+            },
+            {
+              "label": "outIndexOffsetCount",
+              "value": "输出索引偏移，用于更新索引偏移量。",
+              "value-en": "Output index offset for updating offsets."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getMergeInfoNoIns",
+          "name": "getMergeInfoNoIns",
+          "signature": "static getMergeInfoNoIns(mergeGeometry: WebGPURenderGeometry, outIndexOffsetCount: Vector2): BatchMergeVertexInfo;",
+          "summary": "获取（或创建）用于合并的 BatchMergeVertexInfo（无实例化），并附加到当前 Mesh 的缓存状态。",
+          "summary-en": "Get (or create) a BatchMergeVertexInfo for merging (no instancing), and attach it to the mesh state cache.",
+          "meta": [
+            {
+              "label": "mergeGeometry",
+              "value": "需要合并的源几何体。",
+              "value-en": "Source geometry to merge."
+            },
+            {
+              "label": "outIndexOffsetCount",
+              "value": "输出索引偏移，用于更新索引偏移量。",
+              "value-en": "Output index offset for updating offsets."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "合并 Mesh 缓冲的工具类，主要用于 MeshRender 的顶点/索引合并。",
+    "summary-en": "Utility class for merging Mesh buffers, primarily used for MeshRender vertex/index merging.",
+    "letter": "M",
+    "keywords": "vertexStateMap getMergeInfo getMergeInfoNoIns"
+  }
+}

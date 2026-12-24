@@ -1,0 +1,168 @@
+{
+  "slug": "TileTexSet",
+  "name": "Laya.TileTexSet",
+  "shortName": "TileTexSet",
+  "kind": "类",
+  "signature": "class TileTexSet",
+  "signatures": [
+    "class TileTexSet"
+  ],
+  "summary": "此类是子纹理类，也包括同类动画的管理\r\nTiledMap会把纹理分割成无数子纹理，也可以把其中的某块子纹理替换成一个动画序列\r\n本类的实现就是如果发现子纹理被替换成一个动画序列，animationKey会被设为true\r\n即animationKey为true,就使用TileAniSprite来做显示，把动画序列根据时间画到TileAniSprite上",
+  "summary-en": "These are sub-textures, and they also include the management of the same animation.\nTiledMap will divide the texture into numerous sub-textures and can replace one of the pieces with an animated sequence.\nThe realization of this category is that if a sub-texture is found to be replaced with animated sequence, animationKey will be set to true\nThe animation Key is true, and it uses TileAniSprite to show it, and the animated sequences are drawn on TileAniSprite according to time.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-gid",
+          "name": "gid",
+          "signature": "gid: number;",
+          "summary": "唯一标识",
+          "summary-en": "Unique ID",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-texture",
+          "name": "texture",
+          "signature": "texture: Texture;",
+          "summary": "子纹理的引用",
+          "summary-en": "Reference to subtextures",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-offX",
+          "name": "offX",
+          "signature": "offX: number;",
+          "summary": "纹理显示时的坐标偏移X",
+          "summary-en": "Cross-X for coordinates when texture is displayed",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-offY",
+          "name": "offY",
+          "signature": "offY: number;",
+          "summary": "纹理显示时的坐标偏移Y",
+          "summary-en": "The coordinates of the texture display are deflected from Y",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-textureArray",
+          "name": "textureArray",
+          "signature": "textureArray: any[];",
+          "summary": "当前要播放动画的纹理序列",
+          "summary-en": "Texture sequence to play the animation at the moment",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-durationTimeArray",
+          "name": "durationTimeArray",
+          "signature": "durationTimeArray: any[];",
+          "summary": "当前动画每帧的时间间隔",
+          "summary-en": "Time interval for each frame of the current animation",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-animationTotalTime",
+          "name": "animationTotalTime",
+          "signature": "animationTotalTime: number;",
+          "summary": "动画播放的总时间",
+          "summary-en": "The total duration of the animation playback.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isAnimation",
+          "name": "isAnimation",
+          "signature": "isAnimation: boolean;",
+          "summary": "true表示当前纹理，是一组动画，false表示当前只有一个纹理",
+          "summary-en": "True represents the current texture, an animation, and false means there's only one texture at present.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-addAniSprite",
+          "name": "addAniSprite",
+          "signature": "addAniSprite(aniName: string, sprite: TileAniSprite): void;",
+          "summary": "加入一个动画显示对象到此动画中",
+          "summary-en": "Add an animation object to this animation",
+          "meta": [
+            {
+              "label": "aniName",
+              "value": "//显示对象的名字",
+              "value-en": "// Show object name"
+            },
+            {
+              "label": "sprite",
+              "value": "//显示对象",
+              "value-en": "// Show objects"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeAniSprite",
+          "name": "removeAniSprite",
+          "signature": "removeAniSprite(_name: string): void;",
+          "summary": "移除不需要更新的SPRITE",
+          "summary-en": "Remove STRITE without updating",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-showDebugInfo",
+          "name": "showDebugInfo",
+          "signature": "showDebugInfo(): string;",
+          "summary": "显示当前动画的使用情况",
+          "summary-en": "Show the use of the current animation",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearAll",
+          "name": "clearAll",
+          "signature": "clearAll(): void;",
+          "summary": "清理",
+          "summary-en": "Clean",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "此类是子纹理类，也包括同类动画的管理 TiledMap会把纹理分割成无数子纹理，也可以把其中的某块子纹理替换成一个动画序列 本类的实现就是如果发现子纹理被替换成一个动画序列，animationKey会被设为true 即animationKey为true,就使用TileAniSprite来做显示，把动画序列根据时间画到T",
+    "summary-en": "These are sub-textures, and they also include the management of the same animation. TiledMap will divide the texture into numerous sub-textures and can replace ",
+    "letter": "T",
+    "keywords": "gid texture offX offY textureArray durationTimeArray animationTotalTime isAnimation addAniSprite removeAniSprite showDebugInfo clearAll"
+  }
+}

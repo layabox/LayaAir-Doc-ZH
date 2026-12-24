@@ -1,0 +1,24 @@
+---
+title: "Bug fixed"
+description: "LayaAir 1.x documentation for Bug fixed."
+slug: "log/layanative/0-9-9"
+draft: true
+---
+
+1. solved the OpenGL error warning due to texSubImage, causing some Android phones problems.
+
+2. Solved the fan-shaped and circular dynamic diffusion mask display bug.
+
+3. Solve in iOS device, a callback function run after the application, resulting wrong stopped bug if BGM playing.
+
+4. Solve drawPie direction confusion of the bug. 
+
+5. Solve colorFilter which show wrong.
+
+6. in the LayaAir call texture.destroy () function, Engine will be immediately notified and let accelerate the graphics resources release. Do not wait until js garbage collection is recycled. 
+
+7. optimize the text underline efficiency. 
+
+8. remove the LayaNative command line, create only the URL project, but also need to force the input directory restrictions.
+
+9. Resolved the LayaPlayer tester problem issues, which can not be installed on iOS devices.

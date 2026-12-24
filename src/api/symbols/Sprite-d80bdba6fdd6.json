@@ -1,0 +1,1498 @@
+{
+  "slug": "Sprite",
+  "name": "Laya.Sprite",
+  "shortName": "Sprite",
+  "kind": "类",
+  "signature": "class Sprite extends Node",
+  "signatures": [
+    "class Sprite extends Node"
+  ],
+  "summary": "Sprite 是基本的显示图形的显示列表节点。 Sprite 默认没有宽高，默认不接受鼠标事件。通过 graphics 可以绘制图片或者矢量图，支持旋转，缩放，位移等操作。Sprite同时也是容器类，可用来添加多个子节点。\n\n\n注意： Sprite 默认没有宽高，可以通过getBounds函数获取；也可手动设置宽高；还可以设置autoSize=true，然后再获取宽高。Sprite的宽高一般用于进行碰撞检测和排版，并不影响显示图像大小，如果需要更改显示图像大小，请使用 scaleX ， scaleY ， scale。\n\n\n Sprite 默认不接受鼠标事件，即mouseEnabled=false，但是只要对其监听任意鼠标事件，会自动打开自己以及所有父对象的mouseEnabled=true。所以一般也无需手动设置mouseEnabled。\n\n\nLayaAir引擎API设计精简巧妙。核心显示类只有一个Sprite。Sprite针对不同的情况做了渲染优化，所以保证一个类实现丰富功能的同时，又达到高性能。",
+  "meta": [
+    {
+      "label": "事件 Event.MOUSE_DOWN",
+      "value": "在显示对象上按下后调度。"
+    },
+    {
+      "label": "事件 Event.MOUSE_UP",
+      "value": "在显示对象抬起后调度。"
+    },
+    {
+      "label": "事件 Event.MOUSE_MOVE",
+      "value": "鼠标在对象身上进行移动后调度"
+    },
+    {
+      "label": "事件 Event.MOUSE_OVER",
+      "value": "鼠标经过对象后调度。"
+    },
+    {
+      "label": "事件 Event.MOUSE_OUT",
+      "value": "鼠标离开对象后调度。"
+    },
+    {
+      "label": "事件 Event.CLICK",
+      "value": "鼠标点击对象后调度。"
+    },
+    {
+      "label": "事件 Event.DRAG_START",
+      "value": "开始拖动后调度。"
+    },
+    {
+      "label": "事件 Event.DRAG_MOVE",
+      "value": "拖动中调度。"
+    },
+    {
+      "label": "事件 Event.DRAG_END",
+      "value": "拖动结束后调度。"
+    },
+    {
+      "label": "示例",
+      "value": "import Sprite = laya.display.Sprite;\nclass Sprite_Example {\n    private sprite: Sprite;\n    private shape: Sprite\n    public Sprite_Example() {\n        Laya.init(640, 800);//设置游戏画布宽高、渲染模式。\n        Laya.stage.bgColor = \"#efefef\";//设置画布的背景颜色。\n        this.onInit();\n    }\n    private onInit(): void {\n        this.sprite = new Sprite();//创建一个 Sprite 类的实例对象 sprite 。\n        this.sprite.loadImage(\"resource/ui/bg.png\");//加载并显示图片。\n        this.sprite.x = 200;//设置 sprite 对象相对于父容器的水平方向坐标值。\n        this.sprite.y = 200;//设置 sprite 对象相对于父容器的垂直方向坐标值。\n        this.sprite.pivotX = 0;//设置 sprite 对象的水平方法轴心点坐标。\n        this.sprite.pivotY = 0;//设置 sprite 对象的垂直方法轴心点坐标。\n        Laya.stage.addChild(this.sprite);//将此 sprite 对象添加到显示列表。\n        this.sprite.on(laya.events.Event.CLICK, this, this.onClickSprite);//给 sprite 对象添加点击事件侦听。\n \n        this.shape = new Sprite();//创建一个 Sprite 类的实例对象 sprite 。\n        this.shape.graphics.drawRect(0, 0, 100, 100, \"#ccff00\", \"#ff0000\", 2);//绘制一个有边框的填充矩形。\n        this.shape.x = 400;//设置 shape 对象相对于父容器的水平方向坐标值。\n        this.shape.y = 200;//设置 shape 对象相对于父容器的垂直方向坐标值。\n        this.shape.width = 100;//设置 shape 对象的宽度。\n        this.shape.height = 100;//设置 shape 对象的高度。\n        this.shape.pivotX = 50;//设置 shape 对象的水平方法轴心点坐标。\n        this.shape.pivotY = 50;//设置 shape 对象的垂直方法轴心点坐标。\n        Laya.stage.addChild(this.shape);//将此 shape 对象添加到显示列表。\n        this.shape.on(laya.events.Event.CLICK, this, this.onClickShape);//给 shape 对象添加点击事件侦听。\n    }\n    private onClickSprite(): void {\n        console.log(\"点击 sprite 对象。\");\n        this.sprite.rotation += 5;//旋转 sprite 对象。\n    }\n    private onClickShape(): void {\n        console.log(\"点击 shape 对象。\");\n        this.shape.rotation += 5;//旋转 shape 对象。\n    }\n}"
+    }
+  ],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Node",
+      "slug": "Node"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-mouseThrough",
+          "name": "mouseThrough",
+          "signature": "mouseThrough: boolean;",
+          "summary": "鼠标事件与此对象的碰撞检测是否可穿透。碰撞检测发生在鼠标事件的捕获阶段，此阶段引擎会从stage开始递归检测stage及其子对象，直到找到命中的目标对象或者未命中任何对象。\n\n\n穿透表示鼠标事件发生的位置处于本对象绘图区域内时，才算命中，而与对象宽高和值为Rectangle对象的hitArea属性无关。如果sprite.hitArea值是HitArea对象，表示显式声明了此对象的鼠标事件响应区域，而忽略对象的宽高、mouseThrough属性。\n\n\n影响对象鼠标事件响应区域的属性为：width、height、hitArea，优先级顺序为：hitArea(type:HitArea)>hitArea(type:Rectangle)>width/height。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-autoSize",
+          "name": "autoSize",
+          "signature": "autoSize: boolean;",
+          "summary": "指定是否自动计算宽高数据。默认值为 false 。\n\n\nSprite宽高默认为0，并且不会随着绘制内容的变化而变化，如果想根据绘制内容获取宽高，可以设置本属性为true，或者通过getBounds方法获取。设置为true，对性能有一定影响。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-hitTestPrior",
+          "name": "hitTestPrior",
+          "signature": "hitTestPrior: boolean;",
+          "summary": "指定鼠标事件检测是优先检测自身，还是优先检测其子对象。鼠标事件检测发生在鼠标事件的捕获阶段，此阶段引擎会从stage开始递归检测stage及其子对象，直到找到命中的目标对象或者未命中任何对象。\n\n\n如果为false，优先检测子对象，当有子对象被命中时，中断检测，获得命中目标。如果未命中任何子对象，最后再检测此对象；如果为true，则优先检测本对象，如果本对象没有被命中，直接中断检测，表示没有命中目标；如果本对象被命中，则进一步递归检测其子对象，以确认最终的命中目标。\n\n\n合理使用本属性，能减少鼠标事件检测的节点，提高性能。可以设置为true的情况：开发者并不关心此节点的子节点的鼠标事件检测结果，也就是以此节点作为其子节点的鼠标事件检测依据。\n\n\nStage对象和UI的View组件默认为true。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-scene",
+          "name": "get scene",
+          "signature": "get scene(): Scene;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-customRenderEnable",
+          "name": "set customRenderEnable",
+          "signature": "set customRenderEnable(b: boolean);",
+          "summary": "设置是否开启自定义渲染，只有开启自定义渲染，才能使用customRender函数渲染。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-cacheAs",
+          "name": "get cacheAs",
+          "signature": "get cacheAs(): string;",
+          "summary": "指定显示对象是否缓存为静态图像，cacheAs时，子对象发生变化，会自动重新缓存，同时也可以手动调用reCache方法更新缓存。\n建议把不经常变化的“复杂内容”缓存为静态图像，能极大提高渲染性能。cacheAs有\"none\"，\"normal\"和\"bitmap\"三个值可选。\n默认为\"none\"，不做任何缓存。\n当值为\"normal\"时，canvas模式下进行画布缓存，webgl模式下进行命令缓存。\n当值为\"bitmap\"时，canvas模式下进行依然是画布缓存，webgl模式下使用renderTarget缓存。\nwebgl下renderTarget缓存模式缺点：会额外创建renderTarget对象，增加内存开销，缓存面积有最大2048限制，不断重绘时会增加CPU开销。优点：大幅减少drawcall，渲染性能最高。\nwebgl下命令缓存模式缺点：只会减少节点遍历及命令组织，不会减少drawcall数，性能中等。优点：没有额外内存开销，无需renderTarget支持。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-cacheAs",
+          "name": "set cacheAs",
+          "signature": "set cacheAs(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-staticCache",
+          "name": "get staticCache",
+          "signature": "get staticCache(): boolean;",
+          "summary": "设置cacheAs为非空时此值才有效，staticCache=true时，子对象变化时不会自动更新缓存，只能通过调用reCache方法手动刷新。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-staticCache",
+          "name": "set staticCache",
+          "signature": "set staticCache(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-x",
+          "name": "get x",
+          "signature": "get x(): number;",
+          "summary": "表示显示对象相对于父容器的水平方向坐标值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-x",
+          "name": "set x",
+          "signature": "set x(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-y",
+          "name": "get y",
+          "signature": "get y(): number;",
+          "summary": "表示显示对象相对于父容器的垂直方向坐标值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-y",
+          "name": "set y",
+          "signature": "set y(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-width",
+          "name": "get width",
+          "signature": "get width(): number;",
+          "summary": "显示对象的宽度，单位为像素，默认为0。\n\n\n此宽度用于鼠标碰撞检测，并不影响显示对象图像大小。需要对显示对象的图像进行缩放，请使用scale、scaleX、scaleY。\n\n\n可以通过getbounds获取显示对象图像的实际宽度。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-width",
+          "name": "set width",
+          "signature": "set width(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-height",
+          "name": "get height",
+          "signature": "get height(): number;",
+          "summary": "显示对象的高度，单位为像素，默认为0。\n\n\n此高度用于鼠标碰撞检测，并不影响显示对象图像大小。需要对显示对象的图像进行缩放，请使用scale、scaleX、scaleY。\n\n\n可以通过getbounds获取显示对象图像的实际高度。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-height",
+          "name": "set height",
+          "signature": "set height(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-displayWidth",
+          "name": "get displayWidth",
+          "signature": "get displayWidth(): number;",
+          "summary": "对象的显示宽度（以像素为单位）。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-displayHeight",
+          "name": "get displayHeight",
+          "signature": "get displayHeight(): number;",
+          "summary": "对象的显示高度（以像素为单位）。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-scaleX",
+          "name": "get scaleX",
+          "signature": "get scaleX(): number;",
+          "summary": "X轴缩放值，默认值为1。设置为负数，可以实现水平反转效果，比如scaleX=-1。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-scaleX",
+          "name": "set scaleX",
+          "signature": "set scaleX(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-scaleY",
+          "name": "get scaleY",
+          "signature": "get scaleY(): number;",
+          "summary": "Y轴缩放值，默认值为1。设置为负数，可以实现垂直反转效果，比如scaleX=-1。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-scaleY",
+          "name": "set scaleY",
+          "signature": "set scaleY(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-rotation",
+          "name": "get rotation",
+          "signature": "get rotation(): number;",
+          "summary": "旋转角度，默认值为0。以角度为单位。",
+          "summary-en": "The rotation angle, in degrees, with a default value of 0.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-rotation",
+          "name": "set rotation",
+          "signature": "set rotation(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-skewX",
+          "name": "get skewX",
+          "signature": "get skewX(): number;",
+          "summary": "水平倾斜角度，默认值为0。以角度为单位。",
+          "summary-en": "The horizontal skew angle, in degrees, with a default value of 0.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-skewX",
+          "name": "set skewX",
+          "signature": "set skewX(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-skewY",
+          "name": "get skewY",
+          "signature": "get skewY(): number;",
+          "summary": "垂直倾斜角度，默认值为0。以角度为单位。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-skewY",
+          "name": "set skewY",
+          "signature": "set skewY(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-transform",
+          "name": "get transform",
+          "signature": "get transform(): Matrix;",
+          "summary": "对象的矩阵信息。通过设置矩阵可以实现节点旋转，缩放，位移效果。\n\n\n矩阵更多信息请参考 Matrix",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-transform",
+          "name": "set transform",
+          "signature": "set transform(value: Matrix);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-pivotX",
+          "name": "get pivotX",
+          "signature": "get pivotX(): number;",
+          "summary": "X轴 轴心点的位置，单位为像素，默认为0。轴心点会影响对象位置，缩放中心，旋转中心。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-pivotX",
+          "name": "set pivotX",
+          "signature": "set pivotX(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-pivotY",
+          "name": "get pivotY",
+          "signature": "get pivotY(): number;",
+          "summary": "Y轴 轴心点的位置，单位为像素，默认为0。轴心点会影响对象位置，缩放中心，旋转中心。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-pivotY",
+          "name": "set pivotY",
+          "signature": "set pivotY(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-anchorX",
+          "name": "get anchorX",
+          "signature": "get anchorX(): number;",
+          "summary": "X锚点，值为0-1，设置anchorX值最终通过pivotX值来改变节点轴心点。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-anchorX",
+          "name": "set anchorX",
+          "signature": "set anchorX(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-anchorY",
+          "name": "get anchorY",
+          "signature": "get anchorY(): number;",
+          "summary": "Y锚点，值为0-1，设置anchorY值最终通过pivotY值来改变节点轴心点。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-anchorY",
+          "name": "set anchorY",
+          "signature": "set anchorY(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-alpha",
+          "name": "get alpha",
+          "signature": "get alpha(): number;",
+          "summary": "透明度，值为0-1，默认值为1，表示不透明。更改alpha值会影响drawcall。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-alpha",
+          "name": "set alpha",
+          "signature": "set alpha(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-visible",
+          "name": "get visible",
+          "signature": "get visible(): boolean;",
+          "summary": "表示是否可见，默认为true。如果设置不可见，节点将不被渲染。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-visible",
+          "name": "set visible",
+          "signature": "set visible(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-blendMode",
+          "name": "get blendMode",
+          "signature": "get blendMode(): string;",
+          "summary": "指定要使用的混合模式。目前只支持\"lighter\"。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-blendMode",
+          "name": "set blendMode",
+          "signature": "set blendMode(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-graphics",
+          "name": "get graphics",
+          "signature": "get graphics(): Graphics;",
+          "summary": "绘图对象。封装了绘制位图和矢量图的接口，Sprite所有的绘图操作都通过Graphics来实现的。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-graphics",
+          "name": "set graphics",
+          "signature": "set graphics(value: Graphics);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-scrollRect",
+          "name": "get scrollRect",
+          "signature": "get scrollRect(): Rectangle;",
+          "summary": "显示对象的滚动矩形范围，具有裁剪效果(如果只想限制子对象渲染区域，请使用viewport)\n\n\n srollRect和viewport的区别：\n\n1.srollRect自带裁剪效果，viewport只影响子对象渲染是否渲染，不具有裁剪效果（性能更高）。\n\n2.设置rect的x,y属性均能实现区域滚动效果，但scrollRect会保持0,0点位置不变。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-scrollRect",
+          "name": "set scrollRect",
+          "signature": "set scrollRect(value: Rectangle);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-drawtocanvCtx",
+          "name": "drawtocanvCtx",
+          "signature": "static drawtocanvCtx: Context;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-filters",
+          "name": "get filters",
+          "signature": "get filters(): any[];",
+          "summary": "滤镜集合。可以设置多个滤镜组合。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-filters",
+          "name": "set filters",
+          "signature": "set filters(value: any[]);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-stage",
+          "name": "get stage",
+          "signature": "get stage(): Stage;",
+          "summary": "对舞台 stage 的引用。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-hitArea",
+          "name": "get hitArea",
+          "signature": "get hitArea(): IHitArea;",
+          "summary": "可以设置一个Rectangle区域作为点击区域，或者设置一个HitArea实例作为点击区域，HitArea内可以设置可点击和不可点击区域。\n\n\n如果不设置hitArea，则根据宽高形成的区域进行碰撞。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-hitArea",
+          "name": "set hitArea",
+          "signature": "set hitArea(value: IHitArea);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-mask",
+          "name": "get mask",
+          "signature": "get mask(): Sprite;",
+          "summary": "遮罩，可以设置一个对象(支持位图和矢量图)，根据对象形状进行遮罩显示。\n\n\n【注意】遮罩对象坐标系是相对遮罩对象本身的，和Flash机制不同",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-mask",
+          "name": "set mask",
+          "signature": "set mask(value: Sprite);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-mouseEnabled",
+          "name": "get mouseEnabled",
+          "signature": "get mouseEnabled(): boolean;",
+          "summary": "是否接受鼠标事件。\n默认为false，如果监听鼠标事件，则会自动设置本对象及父节点的属性 mouseEnable 的值都为 true（如果父节点手动设置为false，则不会更改）。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-mouseEnabled",
+          "name": "set mouseEnabled",
+          "signature": "set mouseEnabled(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-globalScaleX",
+          "name": "get globalScaleX",
+          "signature": "get globalScaleX(): number;",
+          "summary": "获得相对于stage的全局X轴缩放值（会叠加父亲节点的缩放值）。",
+          "summary-en": "Gets the global X-axis scale relative to the stage (this value includes the scaling of parent nodes).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-globalRotation",
+          "name": "get globalRotation",
+          "signature": "get globalRotation(): number;",
+          "summary": "获得相对于stage的全局旋转值（会叠加父亲节点的旋转值）。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-globalScaleY",
+          "name": "get globalScaleY",
+          "signature": "get globalScaleY(): number;",
+          "summary": "获得相对于stage的全局Y轴缩放值（会叠加父亲节点的缩放值）。",
+          "summary-en": "Gets the global Y-axis scale relative to the stage (this value includes the scaling of parent nodes).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-mouseX",
+          "name": "get mouseX",
+          "signature": "get mouseX(): number;",
+          "summary": "返回鼠标在此对象坐标系上的 X 轴坐标信息。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-mouseY",
+          "name": "get mouseY",
+          "signature": "get mouseY(): number;",
+          "summary": "返回鼠标在此对象坐标系上的 Y 轴坐标信息。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-zOrder",
+          "name": "get zOrder",
+          "signature": "get zOrder(): number;",
+          "summary": "z排序，更改此值，则会按照值的大小对同一容器的所有对象重新排序。值越大，越靠上。默认为0，则根据添加顺序排序。",
+          "summary-en": "The z-order. If this value is changed, all objects of the same container will be re-sorted according to the value. The larger the value, the higher it is. The default is 0, which is sorted according to the order of addition.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-zOrder",
+          "name": "set zOrder",
+          "signature": "set zOrder(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-texture",
+          "name": "get texture",
+          "signature": "get texture(): Texture;",
+          "summary": "设置一个Texture实例，并显示此图片（如果之前有其他绘制，则会被清除掉）。\n等同于graphics.clear();graphics.drawImage()，但性能更高\n还可以赋值一个图片地址，则会自动加载图片，然后显示",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-texture",
+          "name": "set texture",
+          "signature": "set texture(value: Texture);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-viewport",
+          "name": "get viewport",
+          "signature": "get viewport(): Rectangle;",
+          "summary": "视口大小，视口外的子对象，将不被渲染(如果想实现裁剪效果，请使用srollRect)，合理使用能提高渲染性能。比如由一个个小图片拼成的地图块，viewport外面的小图片将不渲染\n\n\nsrollRect和viewport的区别：\n\n1. srollRect自带裁剪效果，viewport只影响子对象渲染是否渲染，不具有裁剪效果（性能更高）。\n\n2. 设置rect的x,y属性均能实现区域滚动效果，但scrollRect会保持0,0点位置不变。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-viewport",
+          "name": "set viewport",
+          "signature": "set viewport(value: Rectangle);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-drawCallOptimize",
+          "name": "set drawCallOptimize",
+          "signature": "set drawCallOptimize(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-drawCallOptimize",
+          "name": "get drawCallOptimize",
+          "signature": "get drawCallOptimize(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(destroyChild?: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateZOrder",
+          "name": "updateZOrder",
+          "signature": "updateZOrder(): void;",
+          "summary": "根据zOrder进行重新排序。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-reCache",
+          "name": "reCache",
+          "signature": "reCache(): void;",
+          "summary": "在设置cacheAs的情况下，调用此方法会重新刷新缓存。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getRepaint",
+          "name": "getRepaint",
+          "signature": "getRepaint(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_width",
+          "name": "set_width",
+          "signature": "set_width(value: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_width",
+          "name": "get_width",
+          "signature": "get_width(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_height",
+          "name": "set_height",
+          "signature": "set_height(value: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_height",
+          "name": "get_height",
+          "signature": "get_height(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setSelfBounds",
+          "name": "setSelfBounds",
+          "signature": "setSelfBounds(bound: Rectangle): void;",
+          "summary": "设置对象bounds大小，如果有设置，则不再通过getBounds计算，合理使用能提高性能。",
+          "meta": [
+            {
+              "label": "bound",
+              "value": "bounds矩形区域"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getBounds",
+          "name": "getBounds",
+          "signature": "getBounds(): Rectangle;",
+          "summary": "获取本对象在父容器坐标系的矩形显示区域。\n\n\n注意：计算量较大，尽量少用。",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "矩形区域。",
+              "value-en": "The rectangle area."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getSelfBounds",
+          "name": "getSelfBounds",
+          "signature": "getSelfBounds(): Rectangle;",
+          "summary": "获取本对象在自己坐标系的矩形显示区域。\n\n注意：计算量较大，尽量少用。",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "矩形区域。",
+              "value-en": "The rectangle area."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getGraphicBounds",
+          "name": "getGraphicBounds",
+          "signature": "getGraphicBounds(realSize?: boolean): Rectangle;",
+          "summary": "返回此实例中的绘图对象（ Graphics ）的显示区域，不包括子对象。",
+          "meta": [
+            {
+              "label": "realSize",
+              "value": "（可选）使用图片的真实大小，默认为false"
+            },
+            {
+              "label": "返回值",
+              "value": "一个 Rectangle 对象，表示获取到的显示区域。",
+              "value-en": "A Rectangle object representing the obtained display area."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_scaleX",
+          "name": "set_scaleX",
+          "signature": "set_scaleX(value: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_scaleX",
+          "name": "get_scaleX",
+          "signature": "get_scaleX(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_scaleY",
+          "name": "set_scaleY",
+          "signature": "set_scaleY(value: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_scaleY",
+          "name": "get_scaleY",
+          "signature": "get_scaleY(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_transform",
+          "name": "get_transform",
+          "signature": "get_transform(): Matrix;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_transform",
+          "name": "set_transform",
+          "signature": "set_transform(value: Matrix): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_anchorX",
+          "name": "get_anchorX",
+          "signature": "get_anchorX(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_anchorX",
+          "name": "set_anchorX",
+          "signature": "set_anchorX(value: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_anchorY",
+          "name": "get_anchorY",
+          "signature": "get_anchorY(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_anchorY",
+          "name": "set_anchorY",
+          "signature": "set_anchorY(value: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_visible",
+          "name": "get_visible",
+          "signature": "get_visible(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_visible",
+          "name": "set_visible",
+          "signature": "set_visible(value: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setGraphics",
+          "name": "setGraphics",
+          "signature": "setGraphics(value: Graphics, transferOwnership: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-pos",
+          "name": "pos",
+          "signature": "pos(x: number, y: number, speedMode?: boolean): Sprite;",
+          "summary": "设置坐标位置。相当于分别设置x和y属性。\n\n\n因为返回值为Sprite对象本身，所以可以使用如下语法：spr.pos(...).scale(...);",
+          "meta": [
+            {
+              "label": "x",
+              "value": "X轴坐标。",
+              "value-en": "X-axis coordinate."
+            },
+            {
+              "label": "y",
+              "value": "Y轴坐标。",
+              "value-en": "Y-axis coordinate."
+            },
+            {
+              "label": "speedMode",
+              "value": "（可选）是否极速模式，正常是调用this.x=value进行赋值，极速模式直接调用内部函数处理，如果未重写x,y属性，建议设置为急速模式性能更高。"
+            },
+            {
+              "label": "返回值",
+              "value": "返回对象本身。",
+              "value-en": "The object itself."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-pivot",
+          "name": "pivot",
+          "signature": "pivot(x: number, y: number): Sprite;",
+          "summary": "设置轴心点。相当于分别设置pivotX和pivotY属性。\n\n\n因为返回值为Sprite对象本身，所以可以使用如下语法：spr.pivot(...).pos(50, 100);",
+          "meta": [
+            {
+              "label": "x",
+              "value": "X轴心点。",
+              "value-en": "X-axis pivot point."
+            },
+            {
+              "label": "y",
+              "value": "Y轴心点。",
+              "value-en": "Y-axis pivot point."
+            },
+            {
+              "label": "返回值",
+              "value": "返回对象本身。",
+              "value-en": "The object itself."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-size",
+          "name": "size",
+          "signature": "size(width: number, height: number): Sprite;",
+          "summary": "设置宽高。相当于分别设置width和height属性。\n\n\n因为返回值为Sprite对象本身，所以可以使用如下语法：spr.size(...).pos(50, 100);",
+          "meta": [
+            {
+              "label": "width",
+              "value": "宽度值。",
+              "value-en": "Width value."
+            },
+            {
+              "label": "hegiht",
+              "value": "高度值。"
+            },
+            {
+              "label": "返回值",
+              "value": "返回对象本身。",
+              "value-en": "The object itself."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-scale",
+          "name": "scale",
+          "signature": "scale(scaleX: number, scaleY: number, speedMode?: boolean): Sprite;",
+          "summary": "设置缩放。相当于分别设置scaleX和scaleY属性。\n\n\n因为返回值为Sprite对象本身，所以可以使用如下语法：spr.scale(...).pos(50, 100);",
+          "meta": [
+            {
+              "label": "scaleX",
+              "value": "X轴缩放比例。",
+              "value-en": "X-axis scale ratio."
+            },
+            {
+              "label": "scaleY",
+              "value": "Y轴缩放比例。",
+              "value-en": "Y-axis scale ratio."
+            },
+            {
+              "label": "speedMode",
+              "value": "（可选）是否极速模式，正常是调用this.scaleX=value进行赋值，极速模式直接调用内部函数处理，如果未重写scaleX,scaleY属性，建议设置为急速模式性能更高。"
+            },
+            {
+              "label": "返回值",
+              "value": "返回对象本身。",
+              "value-en": "The object itself."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-skew",
+          "name": "skew",
+          "signature": "skew(skewX: number, skewY: number): Sprite;",
+          "summary": "设置倾斜角度。相当于分别设置skewX和skewY属性。\n\n\n因为返回值为Sprite对象本身，所以可以使用如下语法：spr.skew(...).pos(50, 100);",
+          "meta": [
+            {
+              "label": "skewX",
+              "value": "水平倾斜角度。",
+              "value-en": "Horizontal skew angle."
+            },
+            {
+              "label": "skewY",
+              "value": "垂直倾斜角度。",
+              "value-en": "Vertical skew angle."
+            },
+            {
+              "label": "返回值",
+              "value": "返回对象本身"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-render",
+          "name": "render",
+          "signature": "render(ctx: Context, x: number, y: number): void;",
+          "summary": "更新、呈现显示对象。由系统调用。",
+          "summary-en": "Update and render the display object. Called by the system.",
+          "meta": [
+            {
+              "label": "context",
+              "value": "渲染的上下文引用。"
+            },
+            {
+              "label": "x",
+              "value": "X轴坐标。",
+              "value-en": "The X-axis coordinate."
+            },
+            {
+              "label": "y",
+              "value": "Y轴坐标。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-drawToCanvas",
+          "name": "drawToCanvas",
+          "signature": "drawToCanvas(canvasWidth: number, canvasHeight: number, offsetX: number, offsetY: number): HTMLCanvas;",
+          "summary": "绘制 当前Sprite 到 Canvas 上，并返回一个HtmlCanvas。\n\n\n绘制的结果可以当作图片源，再次绘制到其他Sprite里面，示例：\n\n\nvar htmlCanvas:HTMLCanvas = sprite.drawToCanvas(100, 100, 0, 0);//把精灵绘制到canvas上面\nvar sp:Sprite = new Sprite();//创建精灵\nsp.graphics.drawTexture(htmlCanvas.getTexture());//把截图绘制到精灵上\nLaya.stage.addChild(sp);//把精灵显示到舞台\n\n\n也可以获取原始图片数据，分享到网上，从而实现截图效果，示例：\n\n\nvar htmlCanvas:HTMLCanvas = sprite.drawToCanvas(100, 100, 0, 0);//把精灵绘制到canvas上面\nhtmlCanvas.toBase64(\"image/png\",0.9);//打印图片base64信息，可以发给服务器或者保存为图片",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "此接口已标记为弃用。",
+              "value-en": "This API is deprecated."
+            },
+            {
+              "label": "canvasWidth",
+              "value": "画布宽度。",
+              "value-en": "The width of the canvas."
+            },
+            {
+              "label": "canvasHeight",
+              "value": "画布高度。",
+              "value-en": "The height of the canvas."
+            },
+            {
+              "label": "x",
+              "value": "绘制的 X 轴偏移量。"
+            },
+            {
+              "label": "y",
+              "value": "绘制的 Y 轴偏移量。"
+            },
+            {
+              "label": "返回值",
+              "value": "HTMLCanvas 对象。",
+              "value-en": "The HTMLCanvas object."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "此接口已标记为弃用。",
+          "deprecatedReason-en": "This API is deprecated."
+        },
+        {
+          "id": "m-drawToTexture",
+          "name": "drawToTexture",
+          "signature": "drawToTexture(canvasWidth: number, canvasHeight: number, offsetX: number, offsetY: number, rt?: RenderTexture2D | null): Texture | RenderTexture2D;",
+          "summary": "绘制到一个Texture对象",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-drawToTexture3D",
+          "name": "drawToTexture3D",
+          "signature": "drawToTexture3D(offx: number, offy: number, tex: Texture2D): void;",
+          "summary": "把当前对象渲染到指定的贴图上。贴图由外部指定，避免每次都创建。",
+          "meta": [
+            {
+              "label": "tex",
+              "value": "输出渲染结果"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-customRender",
+          "name": "customRender",
+          "signature": "customRender(context: Context, x: number, y: number): void;",
+          "summary": "自定义更新、呈现显示对象。一般用来扩展渲染模式，请合理使用，可能会导致在加速器上无法渲染。\n\n\n注意不要在此函数内增加或删除树节点，否则会对树节点遍历造成影响。",
+          "meta": [
+            {
+              "label": "context",
+              "value": "渲染的上下文引用。",
+              "value-en": "The rendering context reference."
+            },
+            {
+              "label": "x",
+              "value": "X轴坐标。",
+              "value-en": "The X-axis coordinate."
+            },
+            {
+              "label": "y",
+              "value": "Y轴坐标。",
+              "value-en": "The Y-axis coordinate."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-localToGlobal",
+          "name": "localToGlobal",
+          "signature": "localToGlobal(point: Point, createNewPoint?: boolean, globalNode?: Sprite | null): Point;",
+          "summary": "把本地坐标转换为相对stage的全局坐标。",
+          "summary-en": "Converts the local coordinates to the global coordinates relative to the stage.",
+          "meta": [
+            {
+              "label": "point",
+              "value": "本地坐标点。",
+              "value-en": "The local coordinate point."
+            },
+            {
+              "label": "createNewPoint",
+              "value": "（可选）是否创建一个新的Point对象作为返回值，默认为false，使用输入的point对象返回，减少对象创建开销。",
+              "value-en": "(Optional) Whether to create a new Point object as the return value. The default is false, which uses the input point object as the return value to reduce object creation overhead."
+            },
+            {
+              "label": "globalNode",
+              "value": "global节点，默认为Laya.stage",
+              "value-en": "The global node, default is Laya.stage"
+            },
+            {
+              "label": "返回值",
+              "value": "转换后的坐标的点。",
+              "value-en": "The converted global coordinate point."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-globalToLocal",
+          "name": "globalToLocal",
+          "signature": "globalToLocal(point: Point, createNewPoint?: boolean, globalNode?: Sprite | null): Point;",
+          "summary": "把stage的全局坐标转换为本地坐标。",
+          "summary-en": "Converts the global coordinates relative to the stage to the local coordinates.",
+          "meta": [
+            {
+              "label": "point",
+              "value": "全局坐标点。",
+              "value-en": "The global coordinate point."
+            },
+            {
+              "label": "createNewPoint",
+              "value": "（可选）是否创建一个新的Point对象作为返回值，默认为false，使用输入的point对象返回，减少对象创建开销。",
+              "value-en": "(Optional) Whether to create a new Point object as the return value. The default is false, which uses the input point object as the return value to reduce object creation overhead."
+            },
+            {
+              "label": "globalNode",
+              "value": "global节点，默认为Laya.stage"
+            },
+            {
+              "label": "返回值",
+              "value": "转换后的坐标的点。",
+              "value-en": "The converted local coordinate point."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-toParentPoint",
+          "name": "toParentPoint",
+          "signature": "toParentPoint(point: Point): Point;",
+          "summary": "将本地坐标系坐标转转换到父容器坐标系。",
+          "meta": [
+            {
+              "label": "point",
+              "value": "本地坐标点。",
+              "value-en": "The local coordinate point."
+            },
+            {
+              "label": "返回值",
+              "value": "转换后的点。",
+              "value-en": "The converted point in the parent container coordinate system."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-fromParentPoint",
+          "name": "fromParentPoint",
+          "signature": "fromParentPoint(point: Point): Point;",
+          "summary": "将父容器坐标系坐标转换到本地坐标系。",
+          "summary-en": "Converts the coordinates in the parent container coordinate system to the coordinates in the local coordinate system.",
+          "meta": [
+            {
+              "label": "point",
+              "value": "父容器坐标点。",
+              "value-en": "The point in the parent container coordinate system."
+            },
+            {
+              "label": "返回值",
+              "value": "转换后的点。",
+              "value-en": "The converted point in the local coordinate system."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-loadImage",
+          "name": "loadImage",
+          "signature": "loadImage(url: string, complete?: Handler): Sprite;",
+          "summary": "加载并显示一个图片。相当于加载图片后，设置texture属性\n\n\n注意：2.0改动：多次调用，只会显示一个图片（1.0会显示多个图片）,x,y,width,height参数取消。",
+          "meta": [
+            {
+              "label": "url",
+              "value": "图片地址。",
+              "value-en": "The image URL."
+            },
+            {
+              "label": "complete",
+              "value": "（可选）加载完成回调。",
+              "value-en": "(Optional) The callback function when loading is complete."
+            },
+            {
+              "label": "返回值",
+              "value": "返回精灵对象本身。",
+              "value-en": "Returns the Sprite object itself."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-fromImage",
+          "name": "fromImage",
+          "signature": "static fromImage(url: string): Sprite;",
+          "summary": "根据图片地址创建一个新的 Sprite 对象用于加载并显示此图片。",
+          "meta": [
+            {
+              "label": "url",
+              "value": "图片地址。",
+              "value-en": "The image URL."
+            },
+            {
+              "label": "返回值",
+              "value": "返回新的 Sprite 对象。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-repaint",
+          "name": "repaint",
+          "signature": "repaint(type?: number): void;",
+          "summary": "cacheAs后，设置自己和父对象缓存失效。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-parentRepaint",
+          "name": "parentRepaint",
+          "signature": "parentRepaint(type?: number): void;",
+          "summary": "cacheAs时，设置所有父对象缓存失效。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-startDrag",
+          "name": "startDrag",
+          "signature": "startDrag(area?: Rectangle, hasInertia?: boolean, elasticDistance?: number, elasticBackTime?: number, data?: any, ratio?: number): void;",
+          "summary": "开始拖动此对象。",
+          "summary-en": "Starts dragging this object.",
+          "meta": [
+            {
+              "label": "area",
+              "value": "（可选）拖动区域，此区域为当前对象注册点活动区域（不包括对象宽高），可选。"
+            },
+            {
+              "label": "hasInertia",
+              "value": "（可选）鼠标松开后，是否还惯性滑动，默认为false，可选。"
+            },
+            {
+              "label": "elasticDistance",
+              "value": "（可选）橡皮筋效果的距离值，0为无橡皮筋效果，默认为0，可选。"
+            },
+            {
+              "label": "elasticBackTime",
+              "value": "（可选）橡皮筋回弹时间，单位为毫秒，默认为300毫秒，可选。"
+            },
+            {
+              "label": "data",
+              "value": "（可选）拖动事件携带的数据，可选。"
+            },
+            {
+              "label": "ratio",
+              "value": "（可选）惯性阻尼系数，影响惯性力度和时长。",
+              "value-en": "(Optional) The inertia damping coefficient, which affects the strength and duration of inertia."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-stopDrag",
+          "name": "stopDrag",
+          "signature": "stopDrag(): void;",
+          "summary": "停止拖动此对象。",
+          "summary-en": "Stops dragging this object.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-hitTestPoint",
+          "name": "hitTestPoint",
+          "signature": "hitTestPoint(x: number, y: number): boolean;",
+          "summary": "检测某个点是否在此对象内。",
+          "summary-en": "Checks whether a point is within this object.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "全局x坐标。",
+              "value-en": "Global x-coordinate."
+            },
+            {
+              "label": "y",
+              "value": "全局y坐标。",
+              "value-en": "Global y-coordinate."
+            },
+            {
+              "label": "返回值",
+              "value": "表示是否在对象内。",
+              "value-en": "Indicates whether the point is inside the object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getMousePoint",
+          "name": "getMousePoint",
+          "signature": "getMousePoint(): Point;",
+          "summary": "获得相对于本对象上的鼠标坐标信息。",
+          "summary-en": "Get the mouse coordinates relative to this object.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onAfterDeserialize",
+          "name": "onAfterDeserialize",
+          "signature": "onAfterDeserialize(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Sprite 是基本的显示图形的显示列表节点。 Sprite 默认没有宽高，默认不接受鼠标事件。通过 graphics 可以绘制图片或者矢量图，支持旋转，缩放，位移等操作。Sprite同时也是容器类，可用来添加多个子节点。 注意： Sprite 默认没有宽高，可以通过getBounds函数获取；也可手动设置宽高；还可以",
+    "letter": "S",
+    "keywords": "mouseThrough autoSize hitTestPrior destroy constructor scene updateZOrder customRenderEnable cacheAs staticCache reCache getRepaint x y width set_width get_width height set_height get_height displayWidth displayHeight setSelfBounds getBounds getSelfBounds getGraphicBounds scaleX scaleY set_scaleX get_scaleX set_scaleY get_scaleY rotation skewX skewY transform get_transform set_transform pivotX pivotY anchorX get_anchorX set_anchorX anchorY get_anchorY set_anchorY alpha visible get_visible set_visible blendMode graphics setGraphics scrollRect pos pivot size scale skew render drawToCanvas drawToTexture drawToTexture3D drawtocanvCtx customRender filters localToGlobal globalToLocal toParentPoint fromParentPoint loadImage fromImage repaint parentRepaint stage hitArea mask mouseEnabled startDrag stopDrag hitTestPoint getMousePoint globalScaleX globalRotation globalScaleY mouseX mouseY zOrder texture viewport drawCallOptimize onAfterDeserialize"
+  }
+}

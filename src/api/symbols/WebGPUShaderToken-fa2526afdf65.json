@@ -1,0 +1,320 @@
+{
+  "slug": "WebGPUShaderToken",
+  "name": "Laya.WebGPUShaderToken",
+  "shortName": "WebGPUShaderToken",
+  "kind": "类",
+  "signature": "class WebGPUShaderToken",
+  "signatures": [
+    "class WebGPUShaderToken"
+  ],
+  "summary": "",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-uniform",
+          "name": "uniform",
+          "signature": "uniform: Record<string, TypeOut>;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-variable",
+          "name": "variable",
+          "signature": "variable: Set<string>;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-structs",
+          "name": "structs",
+          "signature": "structs: Record<string, WebGPUShaderToken>;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-varying",
+          "name": "varying",
+          "signature": "varying: Record<string, TypeOut>;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-attribute",
+          "name": "attribute",
+          "signature": "attribute: Record<string, TypeOut>;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-assign",
+          "name": "assign",
+          "signature": "assign: boolean;",
+          "summary": "是否是赋值状态",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-assignLeft",
+          "name": "assignLeft",
+          "signature": "assignLeft: enumOperator;",
+          "summary": "类似于+=、-=、/=、*=、>>=、<<=这种逻辑",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-includefiles",
+          "name": "includefiles",
+          "signature": "includefiles: any[];",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-describe",
+          "name": "describe",
+          "signature": "describe: enumDescribe;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-childs",
+          "name": "childs",
+          "signature": "childs: WebGPUShaderToken[];",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-parent",
+          "name": "parent",
+          "signature": "parent: WebGPUShaderToken;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-inOrOut",
+          "name": "inOrOut",
+          "signature": "inOrOut: enumInOut;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-name",
+          "name": "name",
+          "signature": "name: string;",
+          "summary": "如果是函数，这里就是函数名，否则是变量名,或者是精度定义",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-code",
+          "name": "code",
+          "signature": "code: string;",
+          "summary": "原始未解析的代码",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-root",
+          "name": "root",
+          "signature": "root: WebGPUShaderToken;",
+          "summary": "用原始code分析出来的语法树",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-type",
+          "name": "type",
+          "signature": "type: string;",
+          "summary": "节点的类型，例如vec4，float...如果是函数，则是函数的返回值,还有可能是参数的分隔符,或者?或者:",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-operator",
+          "name": "operator",
+          "signature": "operator: enumOperator;",
+          "summary": "操作符，例如=、+、-、*、/",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-operatorRight",
+          "name": "operatorRight",
+          "signature": "operatorRight: boolean;",
+          "summary": "操作符是在name的左侧还是右侧，通常是用于++和--，但是有时也会用于=",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-parameter",
+          "name": "parameter",
+          "signature": "parameter: WebGPUShaderToken;",
+          "summary": "函数类型的话会有这些参数数据",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-parameterArr",
+          "name": "parameterArr",
+          "signature": "parameterArr: WebGPUShaderToken[];",
+          "summary": "这里是数组参数a[][]这种，支持多维数组",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-owner",
+          "name": "owner",
+          "signature": "owner: WebGPUShaderToken;",
+          "summary": "参数数据的数据源",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-defParam",
+          "name": "defParam",
+          "signature": "defParam: string[] | WebGPUShaderToken;",
+          "summary": "ifdef的参数",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-varNames",
+          "name": "varNames",
+          "signature": "varNames: string[];",
+          "summary": "这里是uniform或者struct后面默认追加变量定义的地方",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-z",
+          "name": "z",
+          "signature": "z: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(includefiles?: any[]);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-condition",
+          "name": "condition",
+          "signature": "condition(def: Record<string, boolean>): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addParameterArr",
+          "name": "addParameterArr",
+          "signature": "addParameterArr(param: WebGPUShaderToken, parent?: WebGPUShaderToken): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setParameter",
+          "name": "setParameter",
+          "signature": "setParameter(param: WebGPUShaderToken, parent?: WebGPUShaderToken): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addBody",
+          "name": "addBody",
+          "signature": "addBody(body: WebGPUShaderToken): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setParent",
+          "name": "setParent",
+          "signature": "setParent(parent: WebGPUShaderToken): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-toscript",
+          "name": "toscript",
+          "signature": "toscript(def?: Record<string, boolean>, out?: string[]): string[];",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "",
+    "letter": "W",
+    "keywords": "uniform variable structs varying attribute assign assignLeft includefiles describe childs parent inOrOut name code root type operator operatorRight parameter parameterArr owner defParam varNames z constructor condition addParameterArr setParameter addBody setParent toscript"
+  }
+}

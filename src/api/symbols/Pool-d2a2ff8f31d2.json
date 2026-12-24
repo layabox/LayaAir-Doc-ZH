@@ -1,0 +1,199 @@
+{
+  "slug": "Pool",
+  "name": "Laya.Pool",
+  "shortName": "Pool",
+  "kind": "类",
+  "signature": "class Pool",
+  "signatures": [
+    "class Pool"
+  ],
+  "summary": "Pool 是对象池类，用于对象的存储、重复使用。\n\r\n\n合理使用对象池，可以有效减少对象创建的开销，避免频繁的垃圾回收，从而优化游戏流畅度。",
+  "summary-en": "Pool is an object pool for storing and reusing objects. Effective pooling reduces object allocation overhead and avoids frequent garbage collection, improving gameplay smoothness.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getPoolBySign",
+          "name": "getPoolBySign",
+          "signature": "static getPoolBySign(sign: string): any[];",
+          "summary": "根据对象类型标识字符，获取对象池。",
+          "summary-en": "Get the object pool according to the object type identification character.",
+          "meta": [
+            {
+              "label": "sign",
+              "value": "对象类型标识字符。",
+              "value-en": "The object type signature."
+            },
+            {
+              "label": "返回值",
+              "value": "对象池。",
+              "value-en": "The object pool."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearBySign",
+          "name": "clearBySign",
+          "signature": "static clearBySign(sign: string): void;",
+          "summary": "清除对象池的对象。",
+          "summary-en": "Clears the object of the object pool.",
+          "meta": [
+            {
+              "label": "sign",
+              "value": "对象类型标识字符。",
+              "value-en": "The object type signature."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-recover",
+          "name": "recover",
+          "signature": "static recover(sign: string, item: any): void;",
+          "summary": "将对象放到对应类型标识的对象池中。",
+          "summary-en": "Put the object into the object pool of the corresponding type signature.",
+          "meta": [
+            {
+              "label": "sign",
+              "value": "对象类型标识字符。",
+              "value-en": "The object type signature."
+            },
+            {
+              "label": "item",
+              "value": "对象。",
+              "value-en": "The object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-recoverByClass",
+          "name": "recoverByClass",
+          "signature": "static recoverByClass(instance: any): void;",
+          "summary": "根据类名进行回收，如果类有类名才进行回收，没有则不回收",
+          "summary-en": "Recovery according to class name and, if class name is used for recovery, no recovery",
+          "meta": [
+            {
+              "label": "instance",
+              "value": "类的具体实例",
+              "value-en": "Specific examples of categories"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createByClass",
+          "name": "createByClass",
+          "signature": "static createByClass<T>(cls: new () => T): T;",
+          "summary": "根据类名回收类的实例",
+          "summary-en": "Examples by type of recovery",
+          "meta": [
+            {
+              "label": "instance",
+              "value": "类的具体实例",
+              "value-en": "Specific examples of categories"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getItemByClass",
+          "name": "getItemByClass",
+          "signature": "static getItemByClass<T>(sign: string, cls: new () => T): T;",
+          "summary": "根据传入的对象类型标识字符，获取对象池中此类型标识的一个对象实例。\n\r\n\n当对象池中无此类型标识的对象时，则根据传入的类型，创建一个新的对象返回。",
+          "summary-en": "An example of an object in which an object type identification is obtained from the object pool is given according to the object type identifier character that is transferred.\n\r\n\nWhen objects are not marked for this type in the object pool, a new object returns according to the type of input.",
+          "meta": [
+            {
+              "label": "sign",
+              "value": "对象类型标识字符。",
+              "value-en": "The object type signature."
+            },
+            {
+              "label": "cls",
+              "value": "用于创建该类型对象的类。",
+              "value-en": "The class used to create the object of this type."
+            },
+            {
+              "label": "返回值",
+              "value": "此类型标识的一个对象。",
+              "value-en": "An object of the specified type."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getItemByCreateFun",
+          "name": "getItemByCreateFun",
+          "signature": "static getItemByCreateFun(sign: string, createFun: Function, caller?: any): any;",
+          "summary": "根据传入的对象类型标识字符，获取对象池中此类型标识的一个对象实例。\n\r\n\n当对象池中无此类型标识的对象时，则使用传入的创建此类型对象的函数，新建一个对象返回。",
+          "summary-en": "An example of an object in which an object type identification is obtained from the object pool is given according to the object type identifier character that is transferred.\n\r\n\nWhen objects are not marked as such in the object pool, a new object returns using the incoming function that creates such objects.",
+          "meta": [
+            {
+              "label": "sign",
+              "value": "对象类型标识字符。",
+              "value-en": "The object type signature."
+            },
+            {
+              "label": "createFun",
+              "value": "用于创建该类型对象的方法。",
+              "value-en": "The function used to create the object of this type."
+            },
+            {
+              "label": "caller",
+              "value": "this对象",
+              "value-en": "This object"
+            },
+            {
+              "label": "返回值",
+              "value": "此类型标识的一个对象。",
+              "value-en": "An object of the specified type."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getItem",
+          "name": "getItem",
+          "signature": "static getItem(sign: string): any;",
+          "summary": "根据传入的对象类型标识字符，获取对象池中已存储的此类型的一个对象，如果对象池中无此类型的对象，则返回 null 。",
+          "summary-en": "Retrieve a stored object of this type in the object pool according to the object type identifier character, and return null if no object of this type is in the object pool.",
+          "meta": [
+            {
+              "label": "sign",
+              "value": "对象类型标识字符。",
+              "value-en": "The object type signature."
+            },
+            {
+              "label": "返回值",
+              "value": "对象池中此类型的一个对象，如果对象池中无此类型的对象，则返回 null 。",
+              "value-en": "An object of this type in the object pool returns null if there is no object of this type in the object pool."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Pool 是对象池类，用于对象的存储、重复使用。 合理使用对象池，可以有效减少对象创建的开销，避免频繁的垃圾回收，从而优化游戏流畅度。",
+    "summary-en": "Pool is an object pool for storing and reusing objects. Effective pooling reduces object allocation overhead and avoids frequent garbage collection, improving g",
+    "letter": "P",
+    "keywords": "getPoolBySign clearBySign recover recoverByClass createByClass getItemByClass getItemByCreateFun getItem"
+  }
+}

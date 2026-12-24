@@ -1,0 +1,647 @@
+{
+  "slug": "TiledMap",
+  "name": "Laya.TiledMap",
+  "shortName": "TiledMap",
+  "kind": "类",
+  "signature": "class TiledMap",
+  "signatures": [
+    "class TiledMap"
+  ],
+  "summary": "tiledMap是整个地图的核心\n地图以层级来划分地图（例如：地表层，植被层，建筑层）\n每层又以分块（GridSprite)来处理显示对象，只显示在视口区域的区\n每块又包括N*N个格子（tile)\n格子类型又分为动画格子跟图片格子两种",
+  "summary-en": "TiledMap is the core of the map.\nMaps are hierarchically divided (e.g. surface, vegetation, construction)\nThe display objects are treated by a segment (GridSprite) on each layer, only in the area of the visual area\nEach one includes N*N grids (tile)\nThe grid type is divided into animated and graphic cells.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-ORIENTATION_ORTHOGONAL",
+          "name": "ORIENTATION_ORTHOGONAL",
+          "signature": "static ORIENTATION_ORTHOGONAL: string;",
+          "summary": "四边形地图",
+          "summary-en": "Quadrilateral map",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ORIENTATION_ISOMETRIC",
+          "name": "ORIENTATION_ISOMETRIC",
+          "signature": "static ORIENTATION_ISOMETRIC: string;",
+          "summary": "菱形地图",
+          "summary-en": "Map of the diamond",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ORIENTATION_STAGGERED",
+          "name": "ORIENTATION_STAGGERED",
+          "signature": "static ORIENTATION_STAGGERED: string;",
+          "summary": "45度交错地图",
+          "summary-en": "45 degree staggered map",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ORIENTATION_HEXAGONAL",
+          "name": "ORIENTATION_HEXAGONAL",
+          "signature": "static ORIENTATION_HEXAGONAL: string;",
+          "summary": "六边形地图",
+          "summary-en": "Hexagonal map",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-RENDERORDER_RIGHTDOWN",
+          "name": "RENDERORDER_RIGHTDOWN",
+          "signature": "static RENDERORDER_RIGHTDOWN: string;",
+          "summary": "地图格子从左上角开始渲染",
+          "summary-en": "Map grids are rendered from the top left corner.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-RENDERORDER_RIGHTUP",
+          "name": "RENDERORDER_RIGHTUP",
+          "signature": "static RENDERORDER_RIGHTUP: string;",
+          "summary": "地图格子从左下角开始渲染",
+          "summary-en": "Map grids are rendered from the bottom left corner.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-RENDERORDER_LEFTDOWN",
+          "name": "RENDERORDER_LEFTDOWN",
+          "signature": "static RENDERORDER_LEFTDOWN: string;",
+          "summary": "地图格子从右上角开始渲染",
+          "summary-en": "Map grids are rendered from the top right corner.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-RENDERORDER_LEFTUP",
+          "name": "RENDERORDER_LEFTUP",
+          "signature": "static RENDERORDER_LEFTUP: string;",
+          "summary": "地图格子右下角开始渲染",
+          "summary-en": "The lower right corner of the map grid begins to rewrite.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-autoCache",
+          "name": "autoCache",
+          "signature": "autoCache: boolean;",
+          "summary": "是否自动缓存没有动画的地块",
+          "summary-en": "Whether to automatically cache plots without animations",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-autoCacheType",
+          "name": "autoCacheType",
+          "signature": "autoCacheType: string;",
+          "summary": "自动缓存类型,地图较大时建议使用normal",
+          "summary-en": "Automatic cache type, recommend using nooral when a map is larger",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-enableMergeLayer",
+          "name": "enableMergeLayer",
+          "signature": "enableMergeLayer: boolean;",
+          "summary": "是否合并图层,开启合并图层时，图层属性内可添加layer属性，运行时将会将相邻的layer属性相同的图层进行合并以提高性能",
+          "summary-en": "Whether to merge the layer and when to start the layer, the layer properties add the player properties and the adjacent layer with the same layer properties will be combined to enhance performance at the running time",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeCoveredTile",
+          "name": "removeCoveredTile",
+          "signature": "removeCoveredTile: boolean;",
+          "summary": "是否移除被覆盖的格子,地块可添加type属性，type不为0时表示不透明，被不透明地块遮挡的地块将会被剔除以提高性能",
+          "summary-en": "Whether or not to remove the covered grid, the plot adds type properties, type is not transparent at 0, and the block that is blocked by the opaque block will be removed to enhance performance",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-showGridTextureCount",
+          "name": "showGridTextureCount",
+          "signature": "showGridTextureCount: boolean;",
+          "summary": "是否显示大格子里显示的贴图数量",
+          "summary-en": "Whether to show the number of tabs shown in the big grid",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-antiCrack",
+          "name": "antiCrack",
+          "signature": "antiCrack: boolean;",
+          "summary": "是否调整地块边缘消除缩放导致的缝隙",
+          "summary-en": "Whether to adjust the edges of the plot to remove the gaps caused by the scaling",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cacheAllAfterInit",
+          "name": "cacheAllAfterInit",
+          "signature": "cacheAllAfterInit: boolean;",
+          "summary": "是否在加载完成之后cache所有大格子",
+          "summary-en": "Whether to load all big cells after loading",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-scale",
+          "name": "scale",
+          "signature": "scale: number;",
+          "summary": "设置地图缩放",
+          "summary-en": "Set Map Scale",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-tileWidth",
+          "name": "tileWidth",
+          "signature": "readonly tileWidth: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-tileHeight",
+          "name": "tileHeight",
+          "signature": "readonly tileHeight: number;",
+          "summary": "格子的高度",
+          "summary-en": "Height of the grid",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-width",
+          "name": "width",
+          "signature": "readonly width: number;",
+          "summary": "地图的宽度",
+          "summary-en": "Width of the map",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-height",
+          "name": "height",
+          "signature": "readonly height: number;",
+          "summary": "地图的高度",
+          "summary-en": "The height of the map",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-numColumnsTile",
+          "name": "numColumnsTile",
+          "signature": "readonly numColumnsTile: number;",
+          "summary": "地图横向的格子数",
+          "summary-en": "Number of grids horizontal to the map",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-numRowsTile",
+          "name": "numRowsTile",
+          "signature": "readonly numRowsTile: number;",
+          "summary": "地图竖向的格子数",
+          "summary-en": "Number of grids to which the map is drawn",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-x",
+          "name": "x",
+          "signature": "readonly x: number;",
+          "summary": "地图的x坐标",
+          "summary-en": "x coordinates of the map",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-y",
+          "name": "y",
+          "signature": "readonly y: number;",
+          "summary": "地图的y坐标",
+          "summary-en": "Y coordinates of the map",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-gridWidth",
+          "name": "gridWidth",
+          "signature": "readonly gridWidth: number;",
+          "summary": "块的宽度",
+          "summary-en": "Width of a block",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-gridHeight",
+          "name": "gridHeight",
+          "signature": "readonly gridHeight: number;",
+          "summary": "块的高度",
+          "summary-en": "Height of a block",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-numColumnsGrid",
+          "name": "numColumnsGrid",
+          "signature": "readonly numColumnsGrid: number;",
+          "summary": "地图的横向块数",
+          "summary-en": "Number of lateral blocks of the map",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-numRowsGrid",
+          "name": "numRowsGrid",
+          "signature": "readonly numRowsGrid: number;",
+          "summary": "地图的坚向块数",
+          "summary-en": "Number of solid blocks of the map",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-orientation",
+          "name": "orientation",
+          "signature": "readonly orientation: string;",
+          "summary": "当前地图类型",
+          "summary-en": "Current map type",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-renderOrder",
+          "name": "renderOrder",
+          "signature": "readonly renderOrder: string;",
+          "summary": "tile渲染顺序",
+          "summary-en": "Tile Rendering Order",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-createMap",
+          "name": "createMap",
+          "signature": "createMap(mapName: string, viewRect: Rectangle, completeHandler: Handler, viewRectPadding?: Rectangle, gridSize?: Point, enableLinear?: boolean, limitRange?: boolean): void;",
+          "summary": "创建地图",
+          "summary-en": "Create Map",
+          "meta": [
+            {
+              "label": "mapName",
+              "value": "JSON文件名字",
+              "value-en": "The name of the JSON file."
+            },
+            {
+              "label": "viewRect",
+              "value": "视口区域",
+              "value-en": "The viewport area."
+            },
+            {
+              "label": "completeHandler",
+              "value": "地图创建完成的回调函数",
+              "value-en": "The callback function when the map is created."
+            },
+            {
+              "label": "viewRectPadding",
+              "value": "视口扩充区域，把视口区域上、下、左、右扩充一下，防止视口移动时的穿帮",
+              "value-en": "The expanded viewport area to prevent exposure when the viewport moves."
+            },
+            {
+              "label": "gridSize",
+              "value": "grid大小",
+              "value-en": "The size of the grid."
+            },
+            {
+              "label": "enableLinear",
+              "value": "是否开启线性取样（为false时，可以解决地图黑线的问题，但画质会锐化）",
+              "value-en": "Whether to enable linear sampling to improve texture quality."
+            },
+            {
+              "label": "limitRange",
+              "value": "把地图限制在显示区域",
+              "value-en": "Whether to restrict the map to the display area."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getTileUserData",
+          "name": "getTileUserData",
+          "signature": "getTileUserData(id: number, sign: string, defaultV?: any): any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getTexture",
+          "name": "getTexture",
+          "signature": "getTexture(index: number): TileTexSet;",
+          "summary": "得到一块指定的地图纹理",
+          "summary-en": "Get a map texture.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "纹理的索引值，默认从1开始",
+              "value-en": "Index value of texture, default starting from 1"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getMapProperties",
+          "name": "getMapProperties",
+          "signature": "getMapProperties(name: string): any;",
+          "summary": "得到地图的自定义属性",
+          "summary-en": "Get a custom attribute for the map",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称",
+              "value-en": "The name of the property to retrieve."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getTileProperties",
+          "name": "getTileProperties",
+          "signature": "getTileProperties(index: number, id: number, name: string): any;",
+          "summary": "得到tile自定义属性",
+          "summary-en": "Get tile custom properties",
+          "meta": [
+            {
+              "label": "index",
+              "value": "地图块索引",
+              "value-en": "The index of the tile data."
+            },
+            {
+              "label": "id",
+              "value": "具体的TileSetID",
+              "value-en": "The specific TileSetID of the tile."
+            },
+            {
+              "label": "name",
+              "value": "属性名称",
+              "value-en": "The name of the property to retrieve."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getSprite",
+          "name": "getSprite",
+          "signature": "getSprite(index: number, width: number, height: number): GridSprite;",
+          "summary": "通过纹理索引，生成一个可控制物件",
+          "summary-en": "Generate a controlable object by texture index",
+          "meta": [
+            {
+              "label": "index",
+              "value": "纹理的索引值，默认从1开始",
+              "value-en": "Index value of texture, default starting from 1"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setViewPortPivotByScale",
+          "name": "setViewPortPivotByScale",
+          "signature": "setViewPortPivotByScale(scaleX: number, scaleY: number): void;",
+          "summary": "设置视口的缩放中心点（例如：scaleX= scaleY= 0.5,就是以视口中心缩放）",
+          "summary-en": "Set the zoom centre of the view (e. g. scaleX=scaleY=0.5, in the centre of view)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-moveViewPort",
+          "name": "moveViewPort",
+          "signature": "moveViewPort(moveX: number, moveY: number): void;",
+          "summary": "移动视口",
+          "summary-en": "Move View",
+          "meta": [
+            {
+              "label": "moveX",
+              "value": "视口的坐标x",
+              "value-en": "The new x-coordinate for the viewport."
+            },
+            {
+              "label": "moveY",
+              "value": "视口的坐标y",
+              "value-en": "The new y-coordinate for the viewport."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-changeViewPort",
+          "name": "changeViewPort",
+          "signature": "changeViewPort(moveX: number, moveY: number, width: number, height: number): void;",
+          "summary": "改变视口大小",
+          "summary-en": "Resize View",
+          "meta": [
+            {
+              "label": "moveX",
+              "value": "视口的坐标x",
+              "value-en": "The new x-coordinate for the viewport."
+            },
+            {
+              "label": "moveY",
+              "value": "视口的坐标y",
+              "value-en": "The new y-coordinate for the viewport."
+            },
+            {
+              "label": "width",
+              "value": "视口的宽",
+              "value-en": "The new width of the viewport."
+            },
+            {
+              "label": "height",
+              "value": "视口的高",
+              "value-en": "The new height of the viewport."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-changeViewPortBySize",
+          "name": "changeViewPortBySize",
+          "signature": "changeViewPortBySize(width: number, height: number, rect?: Rectangle): Rectangle;",
+          "summary": "在锚点的基础上计算，通过宽和高，重新计算视口",
+          "summary-en": "Calculate on anchor basis, recalculate view by width and height",
+          "meta": [
+            {
+              "label": "width",
+              "value": "新视口宽",
+              "value-en": "The new width for the viewport."
+            },
+            {
+              "label": "height",
+              "value": "新视口高",
+              "value-en": "The new height for the viewport."
+            },
+            {
+              "label": "rect",
+              "value": "返回的结果",
+              "value-en": "The Rectangle object to store the result (optional)."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getLayerObject",
+          "name": "getLayerObject",
+          "signature": "getLayerObject(layerName: string, objectName: string): GridSprite;",
+          "summary": "得到对象层上的某一个物品",
+          "summary-en": "Get an object on the object layer",
+          "meta": [
+            {
+              "label": "layerName",
+              "value": "层的名称",
+              "value-en": "Layer Name"
+            },
+            {
+              "label": "objectName",
+              "value": "所找物品的名称",
+              "value-en": "Name of object sought"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "销毁地图",
+          "summary-en": "Destruction of maps",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-mapSprite",
+          "name": "mapSprite",
+          "signature": "mapSprite(): Sprite;",
+          "summary": "整个地图的显示容器",
+          "summary-en": "Display container for the entire map",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "地图的显示容器",
+              "value-en": "Display container for the map"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getLayerByName",
+          "name": "getLayerByName",
+          "signature": "getLayerByName(layerName: string): MapLayer;",
+          "summary": "得到指定的MapLayer",
+          "summary-en": "Get specified MapLayer",
+          "meta": [
+            {
+              "label": "layerName",
+              "value": "要找的层名称",
+              "value-en": "The name of the layer to be found"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getLayerByIndex",
+          "name": "getLayerByIndex",
+          "signature": "getLayerByIndex(index: number): MapLayer;",
+          "summary": "通过索引得MapLayer",
+          "summary-en": "MapLayer via index",
+          "meta": [
+            {
+              "label": "index",
+              "value": "要找的层索引",
+              "value-en": "Level index to be found"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "tiledMap是整个地图的核心 地图以层级来划分地图（例如：地表层，植被层，建筑层） 每层又以分块（GridSprite)来处理显示对象，只显示在视口区域的区 每块又包括N*N个格子（tile) 格子类型又分为动画格子跟图片格子两种",
+    "summary-en": "TiledMap is the core of the map. Maps are hierarchically divided (e.g. surface, vegetation, construction) The display objects are treated by a segment (GridSpri",
+    "letter": "T",
+    "keywords": "ORIENTATION_ORTHOGONAL ORIENTATION_ISOMETRIC ORIENTATION_STAGGERED ORIENTATION_HEXAGONAL RENDERORDER_RIGHTDOWN RENDERORDER_RIGHTUP RENDERORDER_LEFTDOWN RENDERORDER_LEFTUP autoCache autoCacheType enableMergeLayer removeCoveredTile showGridTextureCount antiCrack cacheAllAfterInit constructor createMap getTileUserData getTexture getMapProperties getTileProperties getSprite setViewPortPivotByScale scale moveViewPort changeViewPort changeViewPortBySize getLayerObject destroy tileWidth tileHeight width height numColumnsTile numRowsTile x y gridWidth gridHeight numColumnsGrid numRowsGrid orientation renderOrder mapSprite getLayerByName getLayerByIndex"
+  }
+}

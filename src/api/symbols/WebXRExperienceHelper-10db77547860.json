@@ -1,0 +1,181 @@
+{
+  "slug": "WebXRExperienceHelper",
+  "name": "Laya.WebXRExperienceHelper",
+  "shortName": "WebXRExperienceHelper",
+  "kind": "类",
+  "signature": "class WebXRExperienceHelper",
+  "signatures": [
+    "class WebXRExperienceHelper"
+  ],
+  "summary": "用来管理WebXR",
+  "summary-en": "Used to manage WebXR",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-glInstance",
+          "name": "glInstance",
+          "signature": "static glInstance: any;",
+          "summary": "WebGL 实例。",
+          "summary-en": "The WebGL instance.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-xr_Manager",
+          "name": "xr_Manager",
+          "signature": "static xr_Manager: WebXRSessionManager;",
+          "summary": "XR 会话管理器的单例实例。",
+          "summary-en": "The singleton instance of the XR session manager.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-supported",
+          "name": "supported",
+          "signature": "static supported: boolean;",
+          "summary": "表示当前环境是否支持 WebXR。",
+          "summary-en": "Indicates whether WebXR is supported in the current environment.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-canvasOptions",
+          "name": "canvasOptions",
+          "signature": "static canvasOptions: {\n    antialias: boolean;\n    depth: boolean;\n    stencil: boolean;\n    alpha: boolean;\n    multiview: boolean;\n    framebufferScaleFactor: number;\n};",
+          "summary": "XRWebGLLayer 的默认选项。",
+          "summary-en": "Default options for the XRWebGLLayer.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-supportXR",
+          "name": "supportXR",
+          "signature": "static supportXR(sessionMode: string): Promise<boolean>;",
+          "summary": "检查是否支持特定的 XRSession 模式。",
+          "summary-en": "Checks if a specific XRSession mode is supported.",
+          "meta": [
+            {
+              "label": "sessionMode",
+              "value": "要检查的会话模式，例如：\"inline\"、\"immersive-vr\"、\"immersive-ar\"。",
+              "value-en": "The session mode to check, e.g., \"inline\", \"immersive-vr\", \"immersive-ar\"."
+            },
+            {
+              "label": "返回值",
+              "value": "一个 Promise，该 Promise 将解析为一个布尔值，表示是否支持。",
+              "value-en": "A promise that resolves to a boolean indicating whether the mode is supported."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-enterXRAsync",
+          "name": "enterXRAsync",
+          "signature": "static enterXRAsync(sessionMode: string, referenceSpaceType: string, cameraInfo: WebXRCameraInfo): Promise<WebXRSessionManager>;",
+          "summary": "进入指定的 XR 会话模式，并设置引用空间和 WebGL 层。",
+          "summary-en": "Enters the specified XR session mode and sets up the reference space and WebGL layer.",
+          "meta": [
+            {
+              "label": "sessionMode",
+              "value": "要进入的会话模式，例如：\"inline\"、\"immersive-vr\"、\"immersive-ar\"。",
+              "value-en": "The session mode, e.g., \"inline\", \"immersive-vr\", \"immersive-ar\"."
+            },
+            {
+              "label": "referenceSpaceType",
+              "value": "要使用的参考空间类型，例如：\"viewer\"、\"local\"、\"local-floor\"、\"unbounded\"。",
+              "value-en": "The reference space type, e.g., \"viewer\", \"local\", \"local-floor\", \"unbounded\"."
+            },
+            {
+              "label": "cameraInfo",
+              "value": "WebXR相机设置。",
+              "value-en": "The WebXR camera settings."
+            },
+            {
+              "label": "返回值",
+              "value": "一个 Promise，该 Promise 将解析为 WebXRSessionManager。",
+              "value-en": "A promise that resolves to the WebXRSessionManager."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setWebXRCamera",
+          "name": "setWebXRCamera",
+          "signature": "static setWebXRCamera(camera: Camera, manager: WebXRSessionManager): WebXRCameraManager;",
+          "summary": "使用给定的摄像机和会话管理器配置 WebXRCameraManager。",
+          "summary-en": "Configures a WebXRCameraManager with the given camera and session manager.",
+          "meta": [
+            {
+              "label": "camera",
+              "value": "要配置的摄像机。",
+              "value-en": "The camera to configure."
+            },
+            {
+              "label": "manager",
+              "value": "WebXR 会话管理器。",
+              "value-en": "The WebXR session manager."
+            },
+            {
+              "label": "返回值",
+              "value": "一个新的 WebXRCameraManager 实例。",
+              "value-en": "A new WebXRCameraManager instance."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setWebXRInput",
+          "name": "setWebXRInput",
+          "signature": "static setWebXRInput(sessionManager: WebXRSessionManager, cameraManager: WebXRCameraManager): WebXRInputManager;",
+          "summary": "使用给定的会话和摄像机管理器配置 WebXRInputManager。",
+          "summary-en": "Configures a WebXRInputManager with the given session and camera managers.",
+          "meta": [
+            {
+              "label": "sessionManager",
+              "value": "WebXR 会话管理器。",
+              "value-en": "The WebXR session manager."
+            },
+            {
+              "label": "cameraManager",
+              "value": "WebXR 摄像机管理器。",
+              "value-en": "The WebXR camera manager."
+            },
+            {
+              "label": "返回值",
+              "value": "一个新的 WebXRInputManager 实例。",
+              "value-en": "A new WebXRInputManager instance."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "用来管理WebXR",
+    "summary-en": "Used to manage WebXR",
+    "letter": "W",
+    "keywords": "glInstance xr_Manager supported canvasOptions supportXR enterXRAsync setWebXRCamera setWebXRInput"
+  }
+}

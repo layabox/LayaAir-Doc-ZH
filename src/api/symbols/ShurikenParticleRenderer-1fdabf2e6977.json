@@ -1,0 +1,191 @@
+{
+  "slug": "ShurikenParticleRenderer",
+  "name": "Laya.ShurikenParticleRenderer",
+  "shortName": "ShurikenParticleRenderer",
+  "kind": "类",
+  "signature": "class ShurikenParticleRenderer extends BaseRender",
+  "signatures": [
+    "class ShurikenParticleRenderer extends BaseRender"
+  ],
+  "summary": "`ShurikenParticleRenderer` 类用于创建3D粒子渲染器。",
+  "summary-en": "The `ShurikenParticleRenderer` class is used to create 3D particle renderers.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.BaseRender",
+      "slug": "BaseRender"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-gravity",
+          "name": "gravity",
+          "signature": "static gravity: Vector3;",
+          "summary": "重力值。",
+          "summary-en": "Gravity value.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-stretchedBillboardCameraSpeedScale",
+          "name": "stretchedBillboardCameraSpeedScale",
+          "signature": "stretchedBillboardCameraSpeedScale: number;",
+          "summary": "拉伸广告牌模式摄像机速度缩放（暂不支持）。",
+          "summary-en": "Scale of camera speed in stretched billboard mode (currently not supported).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-stretchedBillboardSpeedScale",
+          "name": "get stretchedBillboardSpeedScale",
+          "signature": "get stretchedBillboardSpeedScale(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-stretchedBillboardSpeedScale",
+          "name": "set stretchedBillboardSpeedScale",
+          "signature": "set stretchedBillboardSpeedScale(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-stretchedBillboardLengthScale",
+          "name": "get stretchedBillboardLengthScale",
+          "signature": "get stretchedBillboardLengthScale(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-stretchedBillboardLengthScale",
+          "name": "set stretchedBillboardLengthScale",
+          "signature": "set stretchedBillboardLengthScale(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-particleSystem",
+          "name": "get particleSystem",
+          "signature": "get particleSystem(): ShurikenParticleSystem;",
+          "summary": "粒子管理系统。",
+          "summary-en": "The particle management system.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-renderMode",
+          "name": "get renderMode",
+          "signature": "get renderMode(): number;",
+          "summary": "渲染模式。0：粒子始终面向摄像机。、1：粒子面向摄像机，但会应用各种缩放、2：粒子平面与 XZ“地板”平面平行、3：粒子在世界 Y 轴上直立，但转向面向摄像机、4：从 3D 网格而非从纹理渲染粒子。。",
+          "summary-en": "The render mode. 0: BILLBOARD, 1: STRETCHEDBILLBOARD, 2: HORIZONTALBILLBOARD, 3: VERTICALBILLBOARD, 4: MESH.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-renderMode",
+          "name": "set renderMode",
+          "signature": "set renderMode(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-mesh",
+          "name": "get mesh",
+          "signature": "get mesh(): Mesh;",
+          "summary": "网格渲染模式所使用的Mesh。renderMode为4时生效。",
+          "summary-en": "The Mesh used in mesh render mode. Effective when renderMode is 4.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-mesh",
+          "name": "set mesh",
+          "signature": "set mesh(value: Mesh);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-pivot",
+          "name": "get pivot",
+          "signature": "get pivot(): Vector3;",
+          "summary": "粒子旋转中心偏移，值是粒子size的乘数。对所有渲染模式有效。",
+          "summary-en": "Pivot offset for the particle rotation center. The value is a multiplier of the particle size. Effective for all render modes.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-pivot",
+          "name": "set pivot",
+          "signature": "set pivot(value: Vector3);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-bounds",
+          "name": "get bounds",
+          "signature": "get bounds(): Bounds;",
+          "summary": "包围盒。只读，不允许修改其值。",
+          "summary-en": "The bounding box. Read-only, not allowed to modify its value.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-renderUpdate",
+          "name": "renderUpdate",
+          "signature": "renderUpdate(context: RenderContext3D): void;",
+          "summary": "更新渲染状态。",
+          "summary-en": "Update the render state.",
+          "meta": [
+            {
+              "label": "context",
+              "value": "渲染上下文。",
+              "value-en": "The render context."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "`ShurikenParticleRenderer` 类用于创建3D粒子渲染器。",
+    "summary-en": "The `ShurikenParticleRenderer` class is used to create 3D particle renderers.",
+    "letter": "S",
+    "keywords": "gravity stretchedBillboardCameraSpeedScale stretchedBillboardSpeedScale stretchedBillboardLengthScale particleSystem renderMode mesh pivot renderUpdate bounds"
+  }
+}

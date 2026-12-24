@@ -1,0 +1,394 @@
+{
+  "slug": "AnimationPlayer",
+  "name": "Laya.AnimationPlayer",
+  "shortName": "AnimationPlayer",
+  "kind": "类",
+  "signature": "class AnimationPlayer extends EventDispatcher",
+  "signatures": [
+    "class AnimationPlayer extends EventDispatcher"
+  ],
+  "summary": "AnimationPlayer类用于动画播放器。",
+  "summary-en": "The AnimationPlayer class is used for animation players.",
+  "meta": [
+    {
+      "label": "事件 Event.PLAYED",
+      "value": ""
+    },
+    {
+      "label": "事件 Event.PAUSED",
+      "value": ""
+    },
+    {
+      "label": "事件 Event.COMPLETE",
+      "value": ""
+    },
+    {
+      "label": "事件 Event.STOPPED",
+      "value": ""
+    }
+  ],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.EventDispatcher",
+      "slug": "EventDispatcher"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-isCache",
+          "name": "isCache",
+          "signature": "isCache: boolean;",
+          "summary": "是否缓存。",
+          "summary-en": "Whether to cache.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-playbackRate",
+          "name": "playbackRate",
+          "signature": "playbackRate: number;",
+          "summary": "播放速率。",
+          "summary-en": "The playback rate of the animation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-returnToZeroStopped",
+          "name": "returnToZeroStopped",
+          "signature": "returnToZeroStopped: boolean;",
+          "summary": "停止时是否归零。",
+          "summary-en": "Whether to return to zero when stopped.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-templet",
+          "name": "get templet",
+          "signature": "get templet(): AnimationTemplet;",
+          "summary": "动画数据模板。注意：修改此值会有计算开销。",
+          "summary-en": "The animation data template.  Note: Modifying this value incurs computational overhead.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-templet",
+          "name": "set templet",
+          "signature": "set templet(value: AnimationTemplet);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-playStart",
+          "name": "get playStart",
+          "signature": "get playStart(): number;",
+          "summary": "动画播放的起始时间位置。",
+          "summary-en": "The start time position of the animation playback.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-playEnd",
+          "name": "get playEnd",
+          "signature": "get playEnd(): number;",
+          "summary": "动画播放的结束时间位置。",
+          "summary-en": "The end time position of the animation playback.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-playDuration",
+          "name": "get playDuration",
+          "signature": "get playDuration(): number;",
+          "summary": "动画播放一次的总时间。",
+          "summary-en": "The total duration of one playback of the animation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-overallDuration",
+          "name": "get overallDuration",
+          "signature": "get overallDuration(): number;",
+          "summary": "动画播放的总时间",
+          "summary-en": "The total duration of the animation playback.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-currentAnimationClipIndex",
+          "name": "get currentAnimationClipIndex",
+          "signature": "get currentAnimationClipIndex(): number;",
+          "summary": "当前动画索引。",
+          "summary-en": "The current animation clip index.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-currentKeyframeIndex",
+          "name": "get currentKeyframeIndex",
+          "signature": "get currentKeyframeIndex(): number;",
+          "summary": "当前帧数。",
+          "summary-en": "The current keyframe index.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-currentPlayTime",
+          "name": "get currentPlayTime",
+          "signature": "get currentPlayTime(): number;",
+          "summary": "当前精确时间，不包括重播时间。",
+          "summary-en": "The current precise time, excluding replay time.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-currentFrameTime",
+          "name": "get currentFrameTime",
+          "signature": "get currentFrameTime(): number;",
+          "summary": "当前帧时间，不包括重播时间。",
+          "summary-en": "The current frame time, excluding replay time.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-cachePlayRate",
+          "name": "get cachePlayRate",
+          "signature": "get cachePlayRate(): number;",
+          "summary": "缓存播放速率。默认值为1.0,注意：修改此值会有计算开销。",
+          "summary-en": "The cached playback rate. The default value is 1.0, note: Modifying this value incurs computational overhead.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-cachePlayRate",
+          "name": "set cachePlayRate",
+          "signature": "set cachePlayRate(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-cacheFrameRate",
+          "name": "get cacheFrameRate",
+          "signature": "get cacheFrameRate(): number;",
+          "summary": "默认帧率。默认为每秒60帧，注意：修改此值会有计算开销。",
+          "summary-en": "The default frame rate. The default is 60 frames per second, note: Modifying this value incurs computational overhead.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-cacheFrameRate",
+          "name": "set cacheFrameRate",
+          "signature": "set cacheFrameRate(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-currentTime",
+          "name": "set currentTime",
+          "signature": "set currentTime(value: number);",
+          "summary": "当前播放位置。",
+          "summary-en": "The current playback position.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-paused",
+          "name": "get paused",
+          "signature": "get paused(): boolean;",
+          "summary": "当前是否暂停。",
+          "summary-en": "Whether the animation is currently paused.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-paused",
+          "name": "set paused",
+          "signature": "set paused(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-cacheFrameRateInterval",
+          "name": "get cacheFrameRateInterval",
+          "signature": "get cacheFrameRateInterval(): number;",
+          "summary": "缓存帧率间隔时间。",
+          "summary-en": "The cached frame rate interval time.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-state",
+          "name": "get state",
+          "signature": "get state(): number;",
+          "summary": "当前动画的播放状态。",
+          "summary-en": "The current playback state of the animation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-destroyed",
+          "name": "get destroyed",
+          "signature": "get destroyed(): boolean;",
+          "summary": "动画实例是否已被销毁。",
+          "summary-en": "If the animation instance has been destroyed.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "动画播放器的构造方法。",
+          "summary-en": "Constructor method of AnimationPlayer.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-play",
+          "name": "play",
+          "signature": "play(index?: number, playbackRate?: number, overallDuration?: number, playStart?: number, playEnd?: number): void;",
+          "summary": "基于时间来播放动画。",
+          "summary-en": "Play animation based on time.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "动画索引。",
+              "value-en": "The index of the animation to play."
+            },
+            {
+              "label": "playbackRate",
+              "value": "播放速率。",
+              "value-en": "The rate at which to play the animation."
+            },
+            {
+              "label": "overallDuration",
+              "value": "播放时长（0为1次,Number.MAX_VALUE为循环播放）。",
+              "value-en": "The duration to play the animation (0 for once, Number.MAX_VALUE for loop play)."
+            },
+            {
+              "label": "playStart",
+              "value": "播放的起始时间位置。",
+              "value-en": "The start time position of the playback."
+            },
+            {
+              "label": "playEnd",
+              "value": "播放的结束时间位置。（0为动画一次循环的最长结束时间位置）。",
+              "value-en": "The end time position of the playback (0 for the longest end time position of one loop of the animation)."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-playByFrame",
+          "name": "playByFrame",
+          "signature": "playByFrame(index?: number, playbackRate?: number, overallDuration?: number, playStartFrame?: number, playEndFrame?: number, fpsIn3DBuilder?: number): void;",
+          "summary": "基于帧的参数来播放动画。",
+          "summary-en": "Play animation based on frame parameters.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "动画索引。",
+              "value-en": "The index of the animation to play."
+            },
+            {
+              "label": "playbackRate",
+              "value": "播放速率。",
+              "value-en": "The rate at which to play the animation."
+            },
+            {
+              "label": "overallDuration",
+              "value": "播放时长（0为1次,Number.MAX_VALUE为循环播放）。",
+              "value-en": "The duration to play the animation (0 for once, Number.MAX_VALUE for loop play)."
+            },
+            {
+              "label": "playStartFrame",
+              "value": "播放的原始起始帧率位置。",
+              "value-en": "The original start frame rate position for playback."
+            },
+            {
+              "label": "playEndFrame",
+              "value": "播放的原始结束帧率位置。（0为动画一次循环的最长结束时间位置）。",
+              "value-en": "The original end frame rate position for playback (0 for the longest end time position of one loop of the animation)."
+            },
+            {
+              "label": "fpsIn3DBuilder",
+              "value": "3D构建器中的帧率。",
+              "value-en": "The frames per second in the 3D builder."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-stop",
+          "name": "stop",
+          "signature": "stop(immediate?: boolean): void;",
+          "summary": "停止播放当前动画。\n如果不是立即停止，则会等待动画播放完成后再停止。",
+          "summary-en": "Stop playing the current animation.\nIf you don't stop immediately, wait for the animation to finish playing before stopping",
+          "meta": [
+            {
+              "label": "immediate",
+              "value": "是否立即停止，默认为true。",
+              "value-en": "Whether to stop immediately. The default value is true."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "AnimationPlayer类用于动画播放器。",
+    "summary-en": "The AnimationPlayer class is used for animation players.",
+    "letter": "A",
+    "keywords": "isCache playbackRate returnToZeroStopped templet playStart playEnd playDuration overallDuration currentAnimationClipIndex currentKeyframeIndex currentPlayTime currentFrameTime cachePlayRate cacheFrameRate currentTime paused cacheFrameRateInterval state destroyed constructor play playByFrame stop"
+  }
+}

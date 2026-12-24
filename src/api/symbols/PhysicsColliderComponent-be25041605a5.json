@@ -1,0 +1,245 @@
+{
+  "slug": "PhysicsColliderComponent",
+  "name": "Laya.PhysicsColliderComponent",
+  "shortName": "PhysicsColliderComponent",
+  "kind": "类",
+  "signature": "class PhysicsColliderComponent extends Component",
+  "signatures": [
+    "class PhysicsColliderComponent extends Component"
+  ],
+  "summary": "PhysicsColliderComponent 类用于创建物理组件的父类。",
+  "summary-en": "PhysicsColliderComponent is the base class for creating physics components.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Component",
+      "slug": "Component"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-owner",
+          "name": "owner",
+          "signature": "readonly owner: Sprite3D;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-collider",
+          "name": "get collider",
+          "signature": "get collider(): ICollider;",
+          "summary": "碰撞器对象。",
+          "summary-en": "The collider object.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-restitution",
+          "name": "get restitution",
+          "signature": "get restitution(): number;",
+          "summary": "碰撞器的弹力（也叫Bounciness）。",
+          "summary-en": "The restitution of the collider (also known as bounciness).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-restitution",
+          "name": "set restitution",
+          "signature": "set restitution(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-friction",
+          "name": "get friction",
+          "signature": "get friction(): number;",
+          "summary": "碰撞器的摩擦力。PhysX 将其用于未单独设置的静摩擦和动摩擦。",
+          "summary-en": "The friction of the collider. PhysX uses this for static and dynamic friction unless individually overridden.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-friction",
+          "name": "set friction",
+          "signature": "set friction(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-rollingFriction",
+          "name": "get rollingFriction",
+          "signature": "get rollingFriction(): number;",
+          "summary": "碰撞器的滚动摩擦力。",
+          "summary-en": "The rolling friction of the collider.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-rollingFriction",
+          "name": "set rollingFriction",
+          "signature": "set rollingFriction(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-dynamicFriction",
+          "name": "get dynamicFriction",
+          "signature": "get dynamicFriction(): number;",
+          "summary": "碰撞器的动态摩擦力。",
+          "summary-en": "The dynamic friction of the collider.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-dynamicFriction",
+          "name": "set dynamicFriction",
+          "signature": "set dynamicFriction(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-staticFriction",
+          "name": "get staticFriction",
+          "signature": "get staticFriction(): number;",
+          "summary": "碰撞器的静态摩擦力。",
+          "summary-en": "The static friction of the collider.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-staticFriction",
+          "name": "set staticFriction",
+          "signature": "set staticFriction(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-frictionCombine",
+          "name": "get frictionCombine",
+          "signature": "get frictionCombine(): PhysicsCombineMode;",
+          "summary": "摩擦力组合模式，用于定义在两个物体发生碰撞时，如何组合它们的摩擦系数，以确定最终的摩擦力。\n值包括：\n- Average（平均值）：两个物体的摩擦系数取平均值。\n- Minimum（最小值）：使用两个物体摩擦系数中的最小值。\n- Maximum（最大值）：使用两个物体摩擦系数中的最大值。\n- Multiply（乘积）：将两个物体的摩擦系数相乘，得到最终的摩擦系数。",
+          "summary-en": "Friction combination mode, used to define how the friction coefficients of two objects are combined during a collision to determine the final friction force.\nThe values include:\n- Average: The friction coefficients of the two objects are averaged.\n- Minimum: The minimum friction coefficient of the two objects is used.\n- Maximum: The maximum friction coefficient of the two objects is used.\n- Multiply: The friction coefficients of the two objects are multiplied to get the final friction coefficient.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-frictionCombine",
+          "name": "set frictionCombine",
+          "signature": "set frictionCombine(value: PhysicsCombineMode);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-restitutionCombine",
+          "name": "get restitutionCombine",
+          "signature": "get restitutionCombine(): PhysicsCombineMode;",
+          "summary": "弹力组合模式，用于定义在两个物体发生碰撞时，如何组合它们的弹力系数，以确定最终的弹力。\n值为：\n- Average（平均值）：两个物体的摩擦系数取平均值。\n- Minimum（最小值）：使用两个物体摩擦系数中的最小值。\n- Maximum（最大值）：使用两个物体摩擦系数中的最大值。\n- Multiply（乘积）：将两个物体的摩擦系数相乘，得到最终的摩擦系数。",
+          "summary-en": "The restitution mode of the collider.\nThe values include:\n- Average: The friction coefficients of the two objects are averaged.\n- Minimum: The minimum friction coefficient of the two objects is used.\n- Maximum: The maximum friction coefficient of the two objects is used.\n- Multiply: The friction coefficients of the two objects are multiplied to get the final friction coefficient.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-restitutionCombine",
+          "name": "set restitutionCombine",
+          "signature": "set restitutionCombine(value: PhysicsCombineMode);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-colliderShape",
+          "name": "get colliderShape",
+          "signature": "get colliderShape(): Physics3DColliderShape;",
+          "summary": "物理碰撞器的碰撞形状。",
+          "summary-en": "The collider shape of the physics collider.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-colliderShape",
+          "name": "set colliderShape",
+          "signature": "set colliderShape(value: Physics3DColliderShape);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-collisionGroup",
+          "name": "get collisionGroup",
+          "signature": "get collisionGroup(): number;",
+          "summary": "此碰撞器所属的碰撞组。",
+          "summary-en": "The collision group this collider belongs to.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-collisionGroup",
+          "name": "set collisionGroup",
+          "signature": "set collisionGroup(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-canCollideWith",
+          "name": "get canCollideWith",
+          "signature": "get canCollideWith(): number;",
+          "summary": "此碰撞器可以与之碰撞的碰撞组，基于位运算。",
+          "summary-en": "The collision groups this collider can collide with, based on bitwise operations.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-canCollideWith",
+          "name": "set canCollideWith",
+          "signature": "set canCollideWith(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "PhysicsColliderComponent 类用于创建物理组件的父类。",
+    "summary-en": "PhysicsColliderComponent is the base class for creating physics components.",
+    "letter": "P",
+    "keywords": "owner collider restitution friction rollingFriction dynamicFriction staticFriction frictionCombine restitutionCombine colliderShape collisionGroup canCollideWith"
+  }
+}

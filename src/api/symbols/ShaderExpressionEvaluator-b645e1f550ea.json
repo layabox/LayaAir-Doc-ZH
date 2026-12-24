@@ -1,0 +1,71 @@
+{
+  "slug": "ShaderExpressionEvaluator",
+  "name": "Laya.ShaderExpressionEvaluator",
+  "shortName": "ShaderExpressionEvaluator",
+  "kind": "类",
+  "signature": "class ShaderExpressionEvaluator",
+  "signatures": [
+    "class ShaderExpressionEvaluator"
+  ],
+  "summary": "",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-AGE_MEDIAN_SLOT_NAME",
+          "name": "AGE_MEDIAN_SLOT_NAME",
+          "signature": "static readonly AGE_MEDIAN_SLOT_NAME = \"ageMedian\";",
+          "summary": "/**\n         * 转换器 unity-shader-to-laya.js 注入的“年龄中位数”全局常量 slot 名。\n         * SampleCurve(time = 该常量) 表示按 age 驱动 → 无法在全局表达式里 per-particle 采样，\n         * 走 {@link _sampleCurveAverage}的时间平均近似。两端约定共用，改名需同步转换器。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-CURVE_AVERAGE_SAMPLE_COUNT",
+          "name": "CURVE_AVERAGE_SAMPLE_COUNT",
+          "signature": "static readonly CURVE_AVERAGE_SAMPLE_COUNT = 32;",
+          "summary": "/** {@link _sampleCurveAverage}在 [0,1] 区间的中点采样点数，越大越精确、开销越高。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-evaluate",
+          "name": "evaluate",
+          "signature": "static evaluate(graph: ExprGraph, ctx: ExprEvalContext): any;",
+          "summary": "evaluate 单个 expression graph，返回 root 节点的求值结果",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-toVector4",
+          "name": "toVector4",
+          "signature": "static toVector4(v: any, out?: Vector4): Vector4;",
+          "summary": "把求值结果转 Vector4（用于 setVector 到 ShaderData）",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "",
+    "letter": "S",
+    "keywords": "AGE_MEDIAN_SLOT_NAME CURVE_AVERAGE_SAMPLE_COUNT evaluate toVector4"
+  }
+}

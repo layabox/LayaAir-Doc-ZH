@@ -1,0 +1,307 @@
+{
+  "slug": "LayaXRenderContext3D",
+  "name": "Laya.LayaXRenderContext3D",
+  "shortName": "LayaXRenderContext3D",
+  "kind": "类",
+  "signature": "class LayaXRenderContext3D implements IRenderContext3D",
+  "signatures": [
+    "class LayaXRenderContext3D implements IRenderContext3D"
+  ],
+  "summary": "LayaX render context for 3D.\n\n将 ShaderData、ModuleData 和翻转状态绑定到 C++ 上下文。\n常规相机 pass 由 LayaXForwardAddClusterRP 配置；独立 draw 经 BlitRenderFeature\n录制，clearRenderTarget 经缓存的 SetRenderTarget 命令提交并消费清除状态。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IRenderContext3D",
+      "slug": "IRenderContext3D"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-globalShaderData",
+          "name": "get globalShaderData",
+          "signature": "get globalShaderData(): ShaderData;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-globalShaderData",
+          "name": "set globalShaderData",
+          "signature": "set globalShaderData(value: ShaderData);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sceneData",
+          "name": "get sceneData",
+          "signature": "get sceneData(): ShaderData;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-sceneData",
+          "name": "set sceneData",
+          "signature": "set sceneData(value: ShaderData);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-cameraData",
+          "name": "get cameraData",
+          "signature": "get cameraData(): ShaderData;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-cameraData",
+          "name": "set cameraData",
+          "signature": "set cameraData(value: ShaderData);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sceneModuleData",
+          "name": "get sceneModuleData",
+          "signature": "get sceneModuleData(): ISceneNodeData;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-sceneModuleData",
+          "name": "set sceneModuleData",
+          "signature": "set sceneModuleData(value: ISceneNodeData);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-cameraModuleData",
+          "name": "get cameraModuleData",
+          "signature": "get cameraModuleData(): ICameraNodeData;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-cameraModuleData",
+          "name": "set cameraModuleData",
+          "signature": "set cameraModuleData(value: ICameraNodeData);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sceneUpdateMask",
+          "name": "get sceneUpdateMask",
+          "signature": "get sceneUpdateMask(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-sceneUpdateMask",
+          "name": "set sceneUpdateMask",
+          "signature": "set sceneUpdateMask(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-cameraUpdateMask",
+          "name": "get cameraUpdateMask",
+          "signature": "get cameraUpdateMask(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-cameraUpdateMask",
+          "name": "set cameraUpdateMask",
+          "signature": "set cameraUpdateMask(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-pipelineMode",
+          "name": "get pipelineMode",
+          "signature": "get pipelineMode(): string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-pipelineMode",
+          "name": "set pipelineMode",
+          "signature": "set pipelineMode(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-invertY",
+          "name": "get invertY",
+          "signature": "get invertY(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-invertY",
+          "name": "set invertY",
+          "signature": "set invertY(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-preDrawUniformMaps",
+          "name": "preDrawUniformMaps",
+          "signature": "preDrawUniformMaps: Set<string>;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-setRenderTarget",
+          "name": "setRenderTarget",
+          "signature": "setRenderTarget(value: InternalRenderTarget, clearFlag: RenderClearFlag): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setViewPort",
+          "name": "setViewPort",
+          "signature": "setViewPort(value: Viewport): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setScissor",
+          "name": "setScissor",
+          "signature": "setScissor(value: Vector4): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setClearData",
+          "name": "setClearData",
+          "signature": "setClearData(clearFlag: number, color: Color, depth: number, stencil: number, colorValues?: readonly (Color | null)[]): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearRenderTarget",
+          "name": "clearRenderTarget",
+          "signature": "clearRenderTarget(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-drawRenderElementList",
+          "name": "drawRenderElementList",
+          "signature": "drawRenderElementList(list: FastSinglelist<IRenderElement3D>): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-drawRenderElementOne",
+          "name": "drawRenderElementOne",
+          "signature": "drawRenderElementOne(node: IRenderElement3D): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-runOneCMD",
+          "name": "runOneCMD",
+          "signature": "runOneCMD(cmd: IRenderCMD): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-runCMDList",
+          "name": "runCMDList",
+          "signature": "runCMDList(cmds: IRenderCMD[]): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "LayaX render context for 3D. 将 ShaderData、ModuleData 和翻转状态绑定到 C++ 上下文。 常规相机 pass 由 LayaXForwardAddClusterRP 配置；独立 draw 经 BlitRenderFeature 录制，clearRenderTarget ",
+    "letter": "L",
+    "keywords": "globalShaderData sceneData cameraData sceneModuleData cameraModuleData sceneUpdateMask cameraUpdateMask pipelineMode invertY preDrawUniformMaps constructor setRenderTarget setViewPort setScissor setClearData clearRenderTarget drawRenderElementList drawRenderElementOne runOneCMD runCMDList"
+  }
+}

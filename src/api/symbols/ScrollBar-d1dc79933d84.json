@@ -1,0 +1,347 @@
+{
+  "slug": "ScrollBar",
+  "name": "Laya.ScrollBar",
+  "shortName": "ScrollBar",
+  "kind": "类",
+  "signature": "class ScrollBar extends Component",
+  "signatures": [
+    "class ScrollBar extends Component"
+  ],
+  "summary": "ScrollBar 组件是一个滚动条组件。\n\n当数据太多以至于显示区域无法容纳时，最终用户可以使用 ScrollBar 组件控制所显示的数据部分。\n\n\n 滚动条由四部分组成：两个箭头按钮、一个轨道和一个滑块。 \n\t *",
+  "summary-en": "The ScrollBar component is a scrollbar component.\n\nWhen the data are too large to show that the area is uncontainable, the end user can use the ScrollBar component to control the data parts displayed.\n\n\nThe scrollbar consists of four parts: two arrow buttons, one track and one slider.\n\t *",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Component",
+      "slug": "Component"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-rollRatio",
+          "name": "rollRatio",
+          "signature": "rollRatio: number;",
+          "summary": "滚动衰减系数",
+          "summary-en": "The ratio of scroll decay.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-changeHandler",
+          "name": "changeHandler",
+          "signature": "changeHandler: Handler;",
+          "summary": "滚动变化时回调，回传value参数。",
+          "summary-en": "Callback when scrolling changes, return value parameter.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-scaleBar",
+          "name": "scaleBar",
+          "signature": "scaleBar: boolean;",
+          "summary": "是否缩放滑动条，默认值为true。",
+          "summary-en": "Whether to scale the slider, the default value is True.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-autoHide",
+          "name": "autoHide",
+          "signature": "autoHide: boolean;",
+          "summary": "一个布尔值，指定是否自动隐藏滚动条(无需滚动时)，默认值为false。",
+          "summary-en": "A boolean value, specifying whether to hide the scrollbar automatically (without having to scroll), the default value is false.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-elasticDistance",
+          "name": "elasticDistance",
+          "signature": "elasticDistance: number;",
+          "summary": "橡皮筋效果极限距离，0为没有橡皮筋效果。",
+          "summary-en": "The length of the rubber band effect limit.0 For no rubber band effect.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-elasticBackTime",
+          "name": "elasticBackTime",
+          "signature": "elasticBackTime: number;",
+          "summary": "橡皮筋回弹时间，单位为毫秒。",
+          "summary-en": "The time in milliseconds for the rubber band effect to rebound.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-upButton",
+          "name": "upButton",
+          "signature": "upButton: Button;",
+          "summary": "上按钮",
+          "summary-en": "Push the button.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-downButton",
+          "name": "downButton",
+          "signature": "downButton: Button;",
+          "summary": "下按钮",
+          "summary-en": "Put the button down.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-slider",
+          "name": "slider",
+          "signature": "slider: Slider;",
+          "summary": "滑条",
+          "summary-en": "Slider",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-skin",
+          "name": "skin",
+          "signature": "skin: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-max",
+          "name": "max",
+          "signature": "max: number;",
+          "summary": "获取或设置表示最高滚动位置的数字。",
+          "summary-en": "Gets or sets the number that represents the highest rolling position.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-min",
+          "name": "min",
+          "signature": "min: number;",
+          "summary": "获取或设置表示最低滚动位置的数字。",
+          "summary-en": "Gets or sets the number that represents the lowest rolling position.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-value",
+          "name": "value",
+          "signature": "value: number;",
+          "summary": "获取或设置表示当前滚动位置的数字。",
+          "summary-en": "Gets or sets the number that represents the current rolling location.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isVertical",
+          "name": "isVertical",
+          "signature": "isVertical: boolean;",
+          "summary": "一个布尔值，指示滚动条是否为垂直滚动。如果值为true，则为垂直滚动，否则为水平滚动。\n\n默认值为：true。",
+          "summary-en": "A boolean value indicates whether the scrollbar is a vertical scroll. If the value is True, the scroll is vertical, otherwise it is horizontal.\n\nThe default value is: True.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sizeGrid",
+          "name": "sizeGrid",
+          "signature": "sizeGrid: string;",
+          "summary": "当前实例的 Slider 实例的有效缩放网格数据。\n\n\n数据格式：\"上边距,右边距,下边距,左边距,是否重复填充(值为0：不重复填充，1：重复填充)\"，以逗号分隔。\n<ul><li>例如：\"4,4,4,4,1\"</li></ul>",
+          "summary-en": "Effectively zooms grid data for the Slider example of the current example.\n\n\nData format: \"Up margin, right margin, lower margin, left margin, whether to double fill (value 0: no repeat fill, 1: repeated fill)\", separated by comma.\nLike: \"4,4,4,1,\" </li> </ul>",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-scrollSize",
+          "name": "scrollSize",
+          "signature": "scrollSize: number;",
+          "summary": "获取或设置一个值，该值表示按下滚动条轨道时页面滚动的增量。",
+          "summary-en": "Gets or sets a value that represents the increment of the page that you scroll on the next scrollbar track.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-dataSource",
+          "name": "dataSource",
+          "signature": "dataSource: any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-thumbPercent",
+          "name": "thumbPercent",
+          "signature": "thumbPercent: number;",
+          "summary": "获取或设置一个值，该值表示滑条长度比例，值为：（0-1）。",
+          "summary-en": "Gets or sets a value that represents the length of the slider and values: (0-1).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-target",
+          "name": "target",
+          "signature": "target: Sprite;",
+          "summary": "设置滚动对象。",
+          "summary-en": "Sets the rolling object.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-hide",
+          "name": "hide",
+          "signature": "hide: boolean;",
+          "summary": "是否隐藏滚动条，不显示滚动条，但是可以正常滚动，默认为false。",
+          "summary-en": "Whether to hide the scrollbar, without displaying the scrollbar, but can be normally scrolled, defaulting as false.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-showButtons",
+          "name": "showButtons",
+          "signature": "showButtons: boolean;",
+          "summary": "一个布尔值，指定是否显示向上、向下按钮，默认值为true。",
+          "summary-en": "A boolean value, specifying whether to display the up and down buttons, the default value is True.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-touchScrollEnable",
+          "name": "touchScrollEnable",
+          "signature": "touchScrollEnable: boolean;",
+          "summary": "一个布尔值，指定是否开启触摸，默认值为true。",
+          "summary-en": "A boolean value, specifying whether to turn on the touch, the default value is True.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-mouseWheelEnable",
+          "name": "mouseWheelEnable",
+          "signature": "mouseWheelEnable: boolean;",
+          "summary": "一个布尔值，指定是否滑轮滚动，默认值为true。",
+          "summary-en": "A boolean value, specifying whether to roll a slider, the default value is True.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-tick",
+          "name": "tick",
+          "signature": "tick: number;",
+          "summary": "滚动的刻度值，滑动数值为tick的整数倍。默认值为1。",
+          "summary-en": "A rolling tic value, which slides to the integer number of tocks. The default value is 1.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(skin?: string);",
+          "summary": "创建一个新的 ScrollBar 实例。",
+          "summary-en": "Creates a ScrollBar instance.",
+          "meta": [
+            {
+              "label": "skin",
+              "value": "皮肤资源地址。",
+              "value-en": "The address of the skin resource."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(destroyChild?: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setScroll",
+          "name": "setScroll",
+          "signature": "setScroll(min: number, max: number, value: number): void;",
+          "summary": "设置滚动条信息。",
+          "summary-en": "Sets the information for the scrollbar.",
+          "meta": [
+            {
+              "label": "min",
+              "value": "滚动条最小位置值。",
+              "value-en": "The minimum position value of the scrollbar."
+            },
+            {
+              "label": "max",
+              "value": "滚动条最大位置值。",
+              "value-en": "The maximum position value of the scrollbar."
+            },
+            {
+              "label": "value",
+              "value": "滚动条当前位置值。",
+              "value-en": "The current position value of the scrollbar."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-stopScroll",
+          "name": "stopScroll",
+          "signature": "stopScroll(): void;",
+          "summary": "停止滑动。",
+          "summary-en": "Stops the scrolling action.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "ScrollBar 组件是一个滚动条组件。 当数据太多以至于显示区域无法容纳时，最终用户可以使用 ScrollBar 组件控制所显示的数据部分。 滚动条由四部分组成：两个箭头按钮、一个轨道和一个滑块。 *",
+    "summary-en": "The ScrollBar component is a scrollbar component. When the data are too large to show that the area is uncontainable, the end user can use the ScrollBar compone",
+    "letter": "S",
+    "keywords": "rollRatio changeHandler scaleBar autoHide elasticDistance elasticBackTime upButton downButton slider constructor destroy skin setScroll max min value isVertical sizeGrid scrollSize dataSource thumbPercent target hide showButtons touchScrollEnable mouseWheelEnable stopScroll tick"
+  }
+}

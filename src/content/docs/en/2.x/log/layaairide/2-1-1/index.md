@@ -1,0 +1,35 @@
+---
+title: "LayaAirIDE 2.1.1 release notes"
+description: "LayaAirIDE 2.1.1 release notes"
+slug: "log/layaairide/2-1-1"
+draft: true
+---
+
+-**Core library**
+
+Increase the adaptation of the release of vivo games.
+
+Spine animation adds support sound
+
+## IDE
+
+-**New function**
+
+
+  **Increase support for the release of vivo games**
+  
+  **Add Demo for 3D Physics Example**
+## **Function optimization**
+
+
+  **Relative Path for Release (Old), Some Channels**
+  
+  **Spine animation conversion support 3.7.89, support export sound**
+
+-**Repair bug**
+
+Fix bugs in class library management
+
+Repair millet channel release without deleting old project resource bugs
+Solve the problem that the stage of TS project cannot be centered
+Resolve the bug that the old class library of switching class library has not been deleted

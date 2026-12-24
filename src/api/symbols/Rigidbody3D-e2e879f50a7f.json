@@ -1,0 +1,535 @@
+{
+  "slug": "Rigidbody3D",
+  "name": "Laya.Rigidbody3D",
+  "shortName": "Rigidbody3D",
+  "kind": "类",
+  "signature": "class Rigidbody3D extends PhysicsTriggerComponent",
+  "signatures": [
+    "class Rigidbody3D extends PhysicsTriggerComponent"
+  ],
+  "summary": "Rigidbody3D 类用于创建刚体碰撞器。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.PhysicsTriggerComponent",
+      "slug": "PhysicsTriggerComponent"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-TYPE_STATIC",
+          "name": "TYPE_STATIC",
+          "signature": "static TYPE_STATIC: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TYPE_DYNAMIC",
+          "name": "TYPE_DYNAMIC",
+          "signature": "static TYPE_DYNAMIC: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TYPE_KINEMATIC",
+          "name": "TYPE_KINEMATIC",
+          "signature": "static TYPE_KINEMATIC: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-userData",
+          "name": "userData",
+          "signature": "userData: any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-mass",
+          "name": "get mass",
+          "signature": "get mass(): number;",
+          "summary": "质量。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-mass",
+          "name": "set mass",
+          "signature": "set mass(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-isKinematic",
+          "name": "get isKinematic",
+          "signature": "get isKinematic(): boolean;",
+          "summary": "是否为运动物体，如果为true仅可通过transform属性移动物体,而非其他力相关属性。\n\nTODO 这个现在是指static或者kinematic",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-isKinematic",
+          "name": "set isKinematic",
+          "signature": "set isKinematic(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-linearDamping",
+          "name": "get linearDamping",
+          "signature": "get linearDamping(): number;",
+          "summary": "刚体的线阻力。",
+          "summary-en": "The linear damping of the rigidbody.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-linearDamping",
+          "name": "set linearDamping",
+          "signature": "set linearDamping(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-angularDamping",
+          "name": "get angularDamping",
+          "signature": "get angularDamping(): number;",
+          "summary": "刚体的角阻力。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-angularDamping",
+          "name": "set angularDamping",
+          "signature": "set angularDamping(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-overrideGravity",
+          "name": "get overrideGravity",
+          "signature": "get overrideGravity(): boolean;",
+          "summary": "是否重载重力。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-overrideGravity",
+          "name": "set overrideGravity",
+          "signature": "set overrideGravity(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-gravity",
+          "name": "get gravity",
+          "signature": "get gravity(): Vector3;",
+          "summary": "重力。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-gravity",
+          "name": "set gravity",
+          "signature": "set gravity(value: Vector3);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-totalForce",
+          "name": "get totalForce",
+          "signature": "get totalForce(): Vector3;",
+          "summary": "总力。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-linearFactor",
+          "name": "get linearFactor",
+          "signature": "get linearFactor(): Vector3;",
+          "summary": "每个轴的线性运动缩放因子,如果某一轴的值为0表示冻结在该轴的线性运动。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-linearFactor",
+          "name": "set linearFactor",
+          "signature": "set linearFactor(value: Vector3);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-linearVelocity",
+          "name": "get linearVelocity",
+          "signature": "get linearVelocity(): Vector3;",
+          "summary": "线速度",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-linearVelocity",
+          "name": "set linearVelocity",
+          "signature": "set linearVelocity(value: Vector3);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-angularFactor",
+          "name": "get angularFactor",
+          "signature": "get angularFactor(): Vector3;",
+          "summary": "每个轴的角度运动缩放因子,如果某一轴的值为0表示冻结在该轴的角度运动。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-angularFactor",
+          "name": "set angularFactor",
+          "signature": "set angularFactor(value: Vector3);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-angularVelocity",
+          "name": "get angularVelocity",
+          "signature": "get angularVelocity(): Vector3;",
+          "summary": "角速度。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-angularVelocity",
+          "name": "set angularVelocity",
+          "signature": "set angularVelocity(value: Vector3);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-totalTorque",
+          "name": "get totalTorque",
+          "signature": "get totalTorque(): Vector3;",
+          "summary": "刚体所有扭力。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-detectCollisions",
+          "name": "get detectCollisions",
+          "signature": "get detectCollisions(): boolean;",
+          "summary": "是否进行碰撞检测。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-detectCollisions",
+          "name": "set detectCollisions",
+          "signature": "set detectCollisions(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-isSleeping",
+          "name": "get isSleeping",
+          "signature": "get isSleeping(): boolean;",
+          "summary": "是否处于睡眠状态。",
+          "summary-en": "Whether it is sleeping.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sleepLinearVelocity",
+          "name": "get sleepLinearVelocity",
+          "signature": "get sleepLinearVelocity(): number;",
+          "summary": "刚体睡眠的线速度阈值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-sleepLinearVelocity",
+          "name": "set sleepLinearVelocity",
+          "signature": "set sleepLinearVelocity(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sleepAngularVelocity",
+          "name": "get sleepAngularVelocity",
+          "signature": "get sleepAngularVelocity(): number;",
+          "summary": "刚体睡眠的角速度阈值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-sleepAngularVelocity",
+          "name": "set sleepAngularVelocity",
+          "signature": "set sleepAngularVelocity(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-btColliderObject",
+          "name": "get btColliderObject",
+          "signature": "get btColliderObject(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-position",
+          "name": "set position",
+          "signature": "set position(pos: Vector3);",
+          "summary": "直接设置物理位置",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-position",
+          "name": "get position",
+          "signature": "get position(): Vector3;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-orientation",
+          "name": "set orientation",
+          "signature": "set orientation(q: Quaternion);",
+          "summary": "设置物理旋转",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-orientation",
+          "name": "get orientation",
+          "signature": "get orientation(): Quaternion;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-colliderShape",
+          "name": "set colliderShape",
+          "signature": "set colliderShape(value: ColliderShape);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-colliderShape",
+          "name": "get colliderShape",
+          "signature": "get colliderShape(): ColliderShape;",
+          "summary": "碰撞形状。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getCollisionFlags",
+          "name": "getCollisionFlags",
+          "signature": "getCollisionFlags(): any;",
+          "summary": "获得碰撞标记",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-applyForce",
+          "name": "applyForce",
+          "signature": "applyForce(force: Vector3, localOffset?: Vector3): void;",
+          "summary": "应用作用力。",
+          "summary-en": "Applies a force to the rigidbody.",
+          "meta": [
+            {
+              "label": "force",
+              "value": "作用力。",
+              "value-en": "The force to apply."
+            },
+            {
+              "label": "localOffset",
+              "value": "偏移,如果为null则为中心点",
+              "value-en": "The offset, if it is null, it is the center point."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-applyForceXYZ",
+          "name": "applyForceXYZ",
+          "signature": "applyForceXYZ(fx: number, fy: number, fz: number, localOffset?: Vector3): void;",
+          "summary": "应用作用力",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setCollisionFlags",
+          "name": "setCollisionFlags",
+          "signature": "setCollisionFlags(flags: number): void;",
+          "summary": "设置物理标签",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-applyTorque",
+          "name": "applyTorque",
+          "signature": "applyTorque(torque: Vector3): void;",
+          "summary": "应用扭转力。",
+          "meta": [
+            {
+              "label": "torque",
+              "value": "扭转力。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-applyImpulse",
+          "name": "applyImpulse",
+          "signature": "applyImpulse(impulse: Vector3, localOffset?: Vector3): void;",
+          "summary": "应用冲量。",
+          "meta": [
+            {
+              "label": "impulse",
+              "value": "冲量。",
+              "value-en": "The impulse vector to apply."
+            },
+            {
+              "label": "localOffset",
+              "value": "偏移,如果为null则为中心点。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-applyTorqueImpulse",
+          "name": "applyTorqueImpulse",
+          "signature": "applyTorqueImpulse(torqueImpulse: Vector3): void;",
+          "summary": "应用扭转冲量。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-wakeUp",
+          "name": "wakeUp",
+          "signature": "wakeUp(): void;",
+          "summary": "唤醒刚体。",
+          "summary-en": "Wakes up the rigidbody.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearForces",
+          "name": "clearForces",
+          "signature": "clearForces(): void;",
+          "summary": "清除应用到刚体上的所有力。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(collisionGroup?: number, canCollideWith?: number);",
+          "summary": "创建一个 RigidBody3D 实例。",
+          "meta": [
+            {
+              "label": "collisionGroup",
+              "value": "所属碰撞组。"
+            },
+            {
+              "label": "canCollideWith",
+              "value": "可产生碰撞的碰撞组。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Rigidbody3D 类用于创建刚体碰撞器。",
+    "letter": "R",
+    "keywords": "TYPE_STATIC TYPE_DYNAMIC TYPE_KINEMATIC userData mass getCollisionFlags isKinematic linearDamping angularDamping overrideGravity gravity totalForce linearFactor linearVelocity angularFactor angularVelocity totalTorque detectCollisions isSleeping sleepLinearVelocity sleepAngularVelocity btColliderObject position orientation constructor colliderShape applyForce applyForceXYZ setCollisionFlags applyTorque applyImpulse applyTorqueImpulse wakeUp clearForces"
+  }
+}

@@ -1,0 +1,667 @@
+{
+  "slug": "Matrix",
+  "name": "Laya.Matrix",
+  "shortName": "Matrix",
+  "kind": "类",
+  "signature": "class Matrix",
+  "signatures": [
+    "class Matrix"
+  ],
+  "summary": "Matrix 类表示一个转换矩阵，它确定如何将点从一个坐标空间映射到另一个坐标空间。\n\n\n您可以对一个显示对象执行不同的图形转换，方法是设置 Matrix 对象的属性，将该 Matrix 对象应用于 Transform 对象的 matrix 属性，然后应用该 Transform 对象作为显示对象的 transform 属性。这些转换函数包括平移（x 和 y 重新定位）、旋转、缩放和倾斜。",
+  "summary-en": "The Matrix class represents a conversion matrix that determines how a point is mapd from one coordinate space to another.\n\n\nYou can perform different graphic conversions for a display object by setting the properties of a Matrix object, applying the Matrix object to a Transform object, and then applying the Transform object as a transform attribute to the display object. These conversion functions include moving (x and y repositioning), rotation, scaling and tilt.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-EMPTY",
+          "name": "EMPTY",
+          "signature": "static EMPTY: Matrix;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TEMP",
+          "name": "TEMP",
+          "signature": "static TEMP: Matrix;",
+          "summary": "用于中转使用的 Matrix 对象。",
+          "summary-en": "A Matrix object used for temporary operations.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-a",
+          "name": "a",
+          "signature": "a: number;",
+          "summary": "缩放或旋转图像时影响像素沿 x 轴定位的值。",
+          "summary-en": "The value that affects the positioning of pixels along the x axis when scaling or rotating an image.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-b",
+          "name": "b",
+          "signature": "b: number;",
+          "summary": "旋转或倾斜图像时影响像素沿 y 轴定位的值。",
+          "summary-en": "The value that affects the positioning of pixels along the y axis when rotating or skewing an image.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-c",
+          "name": "c",
+          "signature": "c: number;",
+          "summary": "旋转或倾斜图像时影响像素沿 x 轴定位的值。",
+          "summary-en": "The value that affects the positioning of pixels along the x axis when rotating or skewing an image.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-d",
+          "name": "d",
+          "signature": "d: number;",
+          "summary": "缩放或旋转图像时影响像素沿 y 轴定位的值。",
+          "summary-en": "The value that affects the positioning of pixels along the y axis when scaling or rotating an image.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-tx",
+          "name": "tx",
+          "signature": "tx: number;",
+          "summary": "沿 x 轴平移每个点的距离。",
+          "summary-en": "The distance by which to translate each point along the x axis.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ty",
+          "name": "ty",
+          "signature": "ty: number;",
+          "summary": "沿 y 轴平移每个点的距离。",
+          "summary-en": "The distance by which to translate each point along the y axis.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-inPool",
+          "name": "inPool",
+          "signature": "inPool: boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-bTransform",
+          "name": "bTransform",
+          "signature": "bTransform: boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(a?: number, b?: number, c?: number, d?: number, tx?: number, ty?: number);",
+          "summary": "使用指定参数创建新的 Matrix 对象。",
+          "summary-en": "Creates a new Matrix object using a specified parameter.",
+          "meta": [
+            {
+              "label": "a",
+              "value": "（可选）缩放或旋转图像时影响像素沿 x 轴定位的值。",
+              "value-en": "(Optional) The value that affects the positioning of pixels along the x axis when scaling or rotating an image."
+            },
+            {
+              "label": "b",
+              "value": "（可选）旋转或倾斜图像时影响像素沿 y 轴定位的值。",
+              "value-en": "(Optional) The value that affects the positioning of pixels along the y axis when rotating or skewing an image."
+            },
+            {
+              "label": "c",
+              "value": "（可选）旋转或倾斜图像时影响像素沿 x 轴定位的值。",
+              "value-en": "(Optional) The value that affects the positioning of pixels along the x axis when rotating or skewing an image."
+            },
+            {
+              "label": "d",
+              "value": "（可选）缩放或旋转图像时影响像素沿 y 轴定位的值。",
+              "value-en": "(Optional) The value that affects the positioning of pixels along the y axis when scaling or rotating an image."
+            },
+            {
+              "label": "tx",
+              "value": "（可选）沿 x 轴平移每个点的距离。",
+              "value-en": "(Optional) The distance by which to translate each point along the x axis."
+            },
+            {
+              "label": "ty",
+              "value": "（可选）沿 y 轴平移每个点的距离。",
+              "value-en": "(Optional) The distance by which to translate each point along the y axis."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-identity",
+          "name": "identity",
+          "signature": "identity(): Matrix;",
+          "summary": "将本矩阵设置为单位矩阵。",
+          "summary-en": "Sets this matrix to an identity matrix.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "返回当前矩形。",
+              "value-en": "The current matrix."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setTranslate",
+          "name": "setTranslate",
+          "signature": "setTranslate(x: number, y: number): Matrix;",
+          "summary": "设置沿 x 、y 轴平移每个点的距离。",
+          "summary-en": "Sets the translation along the x and y axes.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "沿 x 轴平移每个点的距离。",
+              "value-en": "The distance to translate along the x axis."
+            },
+            {
+              "label": "y",
+              "value": "沿 y 轴平移每个点的距离。",
+              "value-en": "The distance to translate along the y axis."
+            },
+            {
+              "label": "返回值",
+              "value": "返回对象本身",
+              "value-en": "The current matrix object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-translate",
+          "name": "translate",
+          "signature": "translate(x: number, y: number): Matrix;",
+          "summary": "沿 x 和 y 轴平移矩阵，平移的变化量由 x 和 y 参数指定。",
+          "summary-en": "Translates the matrix along the x and y axes, as specified by the x and y parameters.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "沿 x 轴向右移动的量（以像素为单位）。",
+              "value-en": "The amount to move along the x axis (in pixels)."
+            },
+            {
+              "label": "y",
+              "value": "沿 y 轴向下移动的量（以像素为单位）。",
+              "value-en": "The amount to move along the y axis (in pixels)."
+            },
+            {
+              "label": "返回值",
+              "value": "返回此矩形对象。",
+              "value-en": "The current matrix object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-scale",
+          "name": "scale",
+          "signature": "scale(x: number, y: number): void;",
+          "summary": "对矩阵应用缩放转换。",
+          "summary-en": "Applies a scaling transformation to the matrix.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "用于沿 x 轴缩放对象的乘数。",
+              "value-en": "The multiplier used to scale the object along the x axis."
+            },
+            {
+              "label": "y",
+              "value": "用于沿 y 轴缩放对象的乘数。",
+              "value-en": "The multiplier used to scale the object along the y axis."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-rotate",
+          "name": "rotate",
+          "signature": "rotate(angle: number): void;",
+          "summary": "对 Matrix 对象应用旋转转换。",
+          "summary-en": "Applies a rotation transformation to the Matrix object.",
+          "meta": [
+            {
+              "label": "angle",
+              "value": "以弧度为单位的旋转角度。",
+              "value-en": "The rotation angle in radians."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-skew",
+          "name": "skew",
+          "signature": "skew(x: number, y: number): Matrix;",
+          "summary": "对 Matrix 对象应用倾斜转换。",
+          "summary-en": "Applies a skew transformation to the Matrix object.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "沿着 X 轴的 2D 倾斜弧度。",
+              "value-en": "The 2D skew angle along the X axis in radians."
+            },
+            {
+              "label": "y",
+              "value": "沿着 Y 轴的 2D 倾斜弧度。",
+              "value-en": "The 2D skew angle along the Y axis in radians."
+            },
+            {
+              "label": "返回值",
+              "value": "当前 Matrix 对象。",
+              "value-en": "The current Matrix object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-invertTransformPoint",
+          "name": "invertTransformPoint",
+          "signature": "invertTransformPoint(out: Point): Point;",
+          "summary": "对指定的点应用当前矩阵的逆转化并返回此点。",
+          "summary-en": "Applies the inverse transformation of the current matrix to the specified point and returns this point.",
+          "meta": [
+            {
+              "label": "out",
+              "value": "待转化的点 Point 对象。",
+              "value-en": "The Point object to be transformed."
+            },
+            {
+              "label": "返回值",
+              "value": "返回out",
+              "value-en": "The transformed out Point object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-transformPoint",
+          "name": "transformPoint",
+          "signature": "transformPoint(out: Point): Point;",
+          "summary": "将 Matrix 对象表示的几何转换应用于指定点。",
+          "summary-en": "Applies the geometric transformation represented by the Matrix object to the specified point.",
+          "meta": [
+            {
+              "label": "out",
+              "value": "用来设定输出结果的点。",
+              "value-en": "The point used to set the output result."
+            },
+            {
+              "label": "返回值",
+              "value": "返回out",
+              "value-en": "The transformed out Point object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-transformPointN",
+          "name": "transformPointN",
+          "signature": "transformPointN(out: Point): Point;",
+          "summary": "将 Matrix 对象表示的几何转换应用于指定点，忽略tx、ty。",
+          "summary-en": "Applies the geometric transformation represented by the Matrix object to the specified point, ignoring tx and ty.",
+          "meta": [
+            {
+              "label": "out",
+              "value": "用来设定输出结果的点。",
+              "value-en": "The point used to set the output result."
+            },
+            {
+              "label": "返回值",
+              "value": "返回out",
+              "value-en": "The transformed out Point object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getScaleX",
+          "name": "getScaleX",
+          "signature": "getScaleX(): number;",
+          "summary": "获取 X 轴缩放值。",
+          "summary-en": "Gets the X-axis scaling value.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "X 轴缩放值。",
+              "value-en": "X Axis scale value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getScaleY",
+          "name": "getScaleY",
+          "signature": "getScaleY(): number;",
+          "summary": "获取 Y 轴缩放值。",
+          "summary-en": "Gets the Y-axis scaling value.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "Y 轴缩放值。",
+              "value-en": "Y Axis scale value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-invert",
+          "name": "invert",
+          "signature": "invert(): Matrix;",
+          "summary": "执行原始矩阵的逆转换。",
+          "summary-en": "Perform the inverse transformation of the original matrix.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "当前矩阵对象。",
+              "value-en": "The current matrix object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setTo",
+          "name": "setTo",
+          "signature": "setTo(a: number, b: number, c: number, d: number, tx: number, ty: number): Matrix;",
+          "summary": "将 Matrix 的成员设置为指定值。",
+          "summary-en": "Sets the members of Matrix to the specified values.",
+          "meta": [
+            {
+              "label": "a",
+              "value": "缩放或旋转图像时影响像素沿 x 轴定位的值。",
+              "value-en": "The value that affects the positioning of pixels along the x axis when scaling or rotating an image."
+            },
+            {
+              "label": "b",
+              "value": "旋转或倾斜图像时影响像素沿 y 轴定位的值。",
+              "value-en": "The value that affects the positioning of pixels along the y axis when rotating or skewing an image."
+            },
+            {
+              "label": "c",
+              "value": "旋转或倾斜图像时影响像素沿 x 轴定位的值。",
+              "value-en": "The value that affects the positioning of pixels along the x axis when rotating or skewing an image."
+            },
+            {
+              "label": "d",
+              "value": "缩放或旋转图像时影响像素沿 y 轴定位的值。",
+              "value-en": "The value that affects the positioning of pixels along the y axis when scaling or rotating an image."
+            },
+            {
+              "label": "tx",
+              "value": "沿 x 轴平移每个点的距离。",
+              "value-en": "The distance by which to translate each point along the x axis."
+            },
+            {
+              "label": "ty",
+              "value": "沿 y 轴平移每个点的距离。",
+              "value-en": "The distance by which to translate each point along the y axis."
+            },
+            {
+              "label": "返回值",
+              "value": "当前矩阵对象。",
+              "value-en": "The current matrix object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-concat",
+          "name": "concat",
+          "signature": "concat(matrix: Matrix): Matrix;",
+          "summary": "将指定矩阵与当前矩阵连接，从而将这两个矩阵的几何效果有效地结合在一起。",
+          "summary-en": "Concatenates the specified matrix with the current matrix, effectively combining the geometric effects of the two.",
+          "meta": [
+            {
+              "label": "matrix",
+              "value": "要连接到源矩阵的矩阵。",
+              "value-en": "The matrix to be concatenated to the source matrix."
+            },
+            {
+              "label": "返回值",
+              "value": "当前矩阵。",
+              "value-en": "The current matrix."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-mul",
+          "name": "mul",
+          "signature": "static mul(m1: Matrix, m2: Matrix, out: Matrix): Matrix;",
+          "summary": "将指定的两个矩阵相乘后的结果赋值给指定的输出对象。",
+          "summary-en": "Multiplies the specified two matrices and assigns the result to the specified output object.",
+          "meta": [
+            {
+              "label": "m1",
+              "value": "矩阵一。",
+              "value-en": "The first matrix."
+            },
+            {
+              "label": "m2",
+              "value": "矩阵二。",
+              "value-en": "The second matrix."
+            },
+            {
+              "label": "out",
+              "value": "输出对象。",
+              "value-en": "The output object."
+            },
+            {
+              "label": "返回值",
+              "value": "结果输出对象 out。",
+              "value-en": "The result output object out."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-mul16",
+          "name": "mul16",
+          "signature": "static mul16(m1: Matrix, m2: Matrix, out: Array<any>): Array<any>;",
+          "summary": "将指定的两个矩阵相乘，结果赋值给指定的输出数组，长度为16。",
+          "summary-en": "Multiplies the specified two matrices and assigns the result to the specified output array of length 16.",
+          "meta": [
+            {
+              "label": "m1",
+              "value": "矩阵一。",
+              "value-en": "The first matrix."
+            },
+            {
+              "label": "m2",
+              "value": "矩阵二。",
+              "value-en": "The second matrix."
+            },
+            {
+              "label": "out",
+              "value": "输出对象Array。",
+              "value-en": "The output Array object."
+            },
+            {
+              "label": "返回值",
+              "value": "结果输出对象 out。",
+              "value-en": "The result output object out."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-mulPre",
+          "name": "mulPre",
+          "signature": "static mulPre(m1: Matrix, ba: number, bb: number, bc: number, bd: number, btx: number, bty: number, out: Matrix): Matrix;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-mulPos",
+          "name": "mulPos",
+          "signature": "static mulPos(m1: Matrix, aa: number, ab: number, ac: number, ad: number, atx: number, aty: number, out: Matrix): Matrix;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-preMul",
+          "name": "preMul",
+          "signature": "static preMul(parent: Matrix, self: Matrix, out: Matrix): Matrix;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-preMulXY",
+          "name": "preMulXY",
+          "signature": "static preMulXY(parent: Matrix, x: number, y: number, out: Matrix): Matrix;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clone",
+          "name": "clone",
+          "signature": "clone(): Matrix;",
+          "summary": "返回此 Matrix 对象的副本。",
+          "summary-en": "Returns a copy of this Matrix object.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "与原始实例具有完全相同的属性的新 Matrix 实例。",
+              "value-en": "A new Matrix instance with exactly the same properties as the original instance."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-copyTo",
+          "name": "copyTo",
+          "signature": "copyTo(dec: Matrix): Matrix;",
+          "summary": "将当前 Matrix 对象中的所有矩阵数据复制到指定的 Matrix 对象中。",
+          "summary-en": "Copy all matrix data from the current Matrix object to the specified Matrix object.",
+          "meta": [
+            {
+              "label": "dec",
+              "value": "要复制当前矩阵数据的 Matrix 对象。",
+              "value-en": "The Matrix object to copy the current matrix data to."
+            },
+            {
+              "label": "返回值",
+              "value": "已复制当前矩阵数据的 Matrix 对象。",
+              "value-en": "The Matrix object with the copied matrix data."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-toString",
+          "name": "toString",
+          "signature": "toString(): string;",
+          "summary": "返回列出该 Matrix 对象属性的文本值。",
+          "summary-en": "Return a string that lists the properties of this Matrix object.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "一个字符串，它包含 Matrix 对象的属性值：a、b、c、d、tx 和 ty。",
+              "value-en": "A string containing the property values of the Matrix object: a, b, c, d, tx, and ty."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "销毁此对象。",
+          "summary-en": "Destroy this object.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-create",
+          "name": "create",
+          "signature": "static create(): Matrix;",
+          "summary": "从对象池中创建一个 Matrix 对象。",
+          "summary-en": "Create a Matrix object from the object pool.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "Matrix 对象。",
+              "value-en": "Matrix objects."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Matrix 类表示一个转换矩阵，它确定如何将点从一个坐标空间映射到另一个坐标空间。 您可以对一个显示对象执行不同的图形转换，方法是设置 Matrix 对象的属性，将该 Matrix 对象应用于 Transform 对象的 matrix 属性，然后应用该 Transform 对象作为显示对象的 transform 属性",
+    "summary-en": "The Matrix class represents a conversion matrix that determines how a point is mapd from one coordinate space to another. You can perform different graphic conv",
+    "letter": "M",
+    "keywords": "EMPTY TEMP a b c d tx ty inPool bTransform constructor identity setTranslate translate scale rotate skew invertTransformPoint transformPoint transformPointN getScaleX getScaleY invert setTo concat mul mul16 mulPre mulPos preMul preMulXY clone copyTo toString destroy create"
+  }
+}

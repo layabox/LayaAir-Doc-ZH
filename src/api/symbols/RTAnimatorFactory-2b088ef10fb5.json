@@ -1,0 +1,166 @@
+{
+  "slug": "RTAnimatorFactory",
+  "name": "Laya.RTAnimatorFactory",
+  "shortName": "RTAnimatorFactory",
+  "kind": "类",
+  "signature": "class RTAnimatorFactory implements IAnimatorFactory",
+  "signatures": [
+    "class RTAnimatorFactory implements IAnimatorFactory"
+  ],
+  "summary": "IAnimatorFactory 的 Native 后端。每 Scene3D 一个实例。\nNative 启动时通过 `AnimatorManager.factoryCreator = () => new RTAnimatorFactory()` 接管默认工厂。\n\nPreparer / Evaluator / Applier 三个 conch 全局类按存在性独立嗅探，任一缺失对应职责降级到内嵌 WebAnimatorFactory。\n每帧热路径：flushEvaluate 把 active slot × layer 状态写入预分配 ArrayBuffer，单次 syncBatch 跨界。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IAnimatorFactory",
+      "slug": "IAnimatorFactory"
+    }
+  ],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "初始化 RT 工厂。\n步骤：\n  1) new 内嵌 WebAnimatorFactory 作为 non-transform 类的兜底；\n  2) 嗅探 conch 三件套（Preparer/Evaluator/Applier），任一存在则把 web 对应组件 scope\n     切到 'non-transform-only' 避免双写；缺失则保留 null；\n  3) 注册 IOwnerData creator（native proxy 优先，否则 PlainOwnerData）；\n  4) 嗅探 Transform backend（LayaX / JSRT）；\n  5) 注册 clip 销毁回调，释放 native ClipTable；\n  6) 若 evaluator 存在则创建 RTBatchSyncBuffer。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-bindAnimator",
+          "name": "bindAnimator",
+          "signature": "bindAnimator(ctx: AnimatorBindContext): ITaskSlot;",
+          "summary": "Animator 启用时分配 TaskSlot；如有 native preparer 则同步在 native 端 SlotTable 建条目。\n步骤：\n  1) Web 端 bindAnimator 拿到/复用 TaskSlot；\n  2) 若 preparer 存在且 ctx 还没分配 slotHandle：自增分配、记入 _ctxToSlotHandle、\n     通知 native uploadSlot + 首次 resizeSlot；\n  3) 注入 _onResize 钩子，让后续 layer 数量变化也同步 native。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-unbindAnimator",
+          "name": "unbindAnimator",
+          "signature": "unbindAnimator(ctx: AnimatorBindContext): void;",
+          "summary": "Animator 销毁时清理 native 资源 + Web slot。\n步骤：释放 (ctx, *) 下所有 binding/owner → release native slot → web 解绑 → 清 ctx 注册。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-prepareStateOwners",
+          "name": "prepareStateOwners",
+          "signature": "prepareStateOwners(ctx: AnimatorBindContext, state: AnimatorState): void;",
+          "summary": "为 state 解析 KeyframeNodeOwner + 同步 native 资源。\n步骤：\n  1) Web 端 prepareStateOwners 填好 state._nodeOwners；\n  2) 若 preparer 存在：上传 clip → 把 Transform 类 owner 补传 native → 建立 (ctx,state) 的 binding；\n  3) WebFactory 同步维护 Web/Native 共用的 Transform 事件 owner 缓存。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-handleSpriteOwnersBySprite",
+          "name": "handleSpriteOwnersBySprite",
+          "signature": "handleSpriteOwnersBySprite(ctx: AnimatorBindContext, isLink: boolean, path: string[], sprite: Sprite3D): void;",
+          "summary": "sprite link/unlink 后同步 native owner 列表。\nWebFactory 已统一重建事件 owner 缓存；这里只补传 Native owner。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addKeyframeNodeOwner",
+          "name": "addKeyframeNodeOwner",
+          "signature": "addKeyframeNodeOwner(ctx: AnimatorBindContext, clipOwners: KeyframeNodeOwner[], node: KeyframeNode, propertyOwner: any): void;",
+          "summary": "增量绑定一个 KeyframeNodeOwner 到 (ctx, node)。\n步骤：Web 端建 owner → 仅 Transform 类型才走 native → ownerHandles 按实例去重 →\n首见时分配 ownerHandle，调 _uploadOwner 推送 native（header + transform 绑定 + defaultValue）。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeKeyframeNodeOwner",
+          "name": "removeKeyframeNodeOwner",
+          "signature": "removeKeyframeNodeOwner(ctx: AnimatorBindContext, nodeOwners: (KeyframeNodeOwner | null)[], node: KeyframeNode): void;",
+          "summary": "移除 (ctx, node) 的 owner 绑定；refCount 归零时同步释放 native 资源。\n步骤：Web 端 decRef + 可能从 ownerMap 删除 → 仅 Transform 且 refCount==0 + 已分配 handle 才走\nnative 释放 → unbindOwnerTransform + releaseOwner + 清 _ownerHandles。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-flushEvaluate",
+          "name": "flushEvaluate",
+          "signature": "flushEvaluate(): void;",
+          "summary": "一帧求值入口。\n步骤：批量同步 active slot × layer 状态到 native → 调 native flush 跑 evaluate →\nWeb 端 flushEvaluate 处理 non-transform 类型（scope='non-transform-only' 限定）。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-flushApply",
+          "name": "flushApply",
+          "signature": "flushApply(): void;",
+          "summary": "一帧回写入口。\n步骤：native applier flush 写完 Transform（并在 C++ 侧设好 WORLD 脏标志）→\nWebFactory 公共通知器派发 JS 端 TRANSFORM_CHANGED 事件 →\nWeb 端 flushApply 处理 non-transform 类型，并清 dirtyList。\n\nWORLD 脏标志由 native applier 在 C++ 里设：_setTransformFlag 是虚函数，JSRTTransform\n会同时更新 m_transformFlag 和共享内存 CHANGEFLAG，C++→C++ 无跨界。JS 侧只剩派发\nTRANSFORM_CHANGED 这一步——SkinnedMeshRenderer / BaseRender 的 bounds 失效靠它，\nC++ 那边 Transform3D listener 为 null 发不出来，所以必须留在 JS。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-refreshLayerMask",
+          "name": "refreshLayerMask",
+          "signature": "refreshLayerMask(ctx: AnimatorBindContext, layer: AnimatorControllerLayer): void;",
+          "summary": "layer.avatarMask 运行时变更后，重算该 layer 各 binding 的 mask 并重传 native（冷路径）。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-saveCrossFixedValues",
+          "name": "saveCrossFixedValues",
+          "signature": "saveCrossFixedValues(owners: KeyframeNodeOwner[], count: number): void;",
+          "summary": "进入 FixedCross 时把前 count 个 owner 的 native value 快照为 crossFixedValue（FixedCross 的 src）。\nJS 的 saveCrossFixedValue 只写 JS 端 PlainOwnerData，native 看不到，故这里单独同步。\n冷路径，主线程、flush 并行区外调用 —— 与 mask 同写时序，多线程安全。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateDefaultValues",
+          "name": "updateDefaultValues",
+          "signature": "updateDefaultValues(owners: KeyframeNodeOwner[]): void;",
+          "summary": "把 owners 里已注册 native 的 handle 收成 Uint32Array 推给 native applier，再调 web 兜底。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-revertDefaultKeyframeNodes",
+          "name": "revertDefaultKeyframeNodes",
+          "signature": "revertDefaultKeyframeNodes(state: AnimatorState): void;",
+          "summary": "把 state 涉及的所有 binding 在 native 端回退到 default value，配合 web 兜底覆盖 non-transform 类型。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "IAnimatorFactory 的 Native 后端。每 Scene3D 一个实例。 Native 启动时通过 `AnimatorManager.factoryCreator = () => new RTAnimatorFactory()` 接管默认工厂。 Preparer / Evaluator / Applie",
+    "letter": "R",
+    "keywords": "constructor bindAnimator unbindAnimator prepareStateOwners handleSpriteOwnersBySprite addKeyframeNodeOwner removeKeyframeNodeOwner flushEvaluate flushApply refreshLayerMask saveCrossFixedValues updateDefaultValues revertDefaultKeyframeNodes destroy"
+  }
+}

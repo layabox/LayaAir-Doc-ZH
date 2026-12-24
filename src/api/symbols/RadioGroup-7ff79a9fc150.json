@@ -1,0 +1,36 @@
+{
+  "slug": "RadioGroup",
+  "name": "Laya.RadioGroup",
+  "shortName": "RadioGroup",
+  "kind": "类",
+  "signature": "class RadioGroup extends UIGroup",
+  "signatures": [
+    "class RadioGroup extends UIGroup"
+  ],
+  "summary": "RadioGroup 控件定义一组 Radio 控件，这些控件相互排斥；\n因此，用户每次只能选择一个 Radio 控件。",
+  "meta": [
+    {
+      "label": "事件 laya.events.Event",
+      "value": "当 Group 实例的 selectedIndex 属性发生变化时调度。"
+    },
+    {
+      "label": "示例",
+      "value": "import Radio = laya.ui.Radio;\nimport RadioGroup = laya.ui.RadioGroup;\nimport Handler = laya.utils.Handler;\nclass RadioGroup_Example {\n    constructor() {\n        Laya.init(640, 800);//设置游戏画布宽高。\n        Laya.stage.bgColor = \"#efefef\";//设置画布的背景颜色。\n        Laya.loader.load([\"resource/ui/radio.png\"], Handler.create(this, this.onLoadComplete));//加载资源。\n    }\n    private onLoadComplete(): void {\n        var radioGroup: RadioGroup = new RadioGroup();//创建一个 RadioGroup 类的实例对象 radioGroup 。\n        radioGroup.pos(100, 100);//设置 radioGroup 的位置信息。\n        radioGroup.labels = \"item0,item1,item2\";//设置 radioGroup 的标签集。\n        radioGroup.skin = \"resource/ui/radio.png\";//设置 radioGroup 的皮肤。\n        radioGroup.space = 10;//设置 radioGroup 的项间隔距离。\n        radioGroup.selectHandler = new Handler(this, this.onSelect);//设置 radioGroup 的选择项发生改变时执行的处理器。\n        Laya.stage.addChild(radioGroup);//将 radioGroup 添加到显示列表。\n    }\n    private onSelect(index: number): void {\n        console.log(\"当前选择的单选按钮索引: index= \", index);\n    }\n}"
+    }
+  ],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.UIGroup",
+      "slug": "UIGroup"
+    }
+  ],
+  "implements": [],
+  "sections": [],
+  "search": {
+    "summary": "RadioGroup 控件定义一组 Radio 控件，这些控件相互排斥； 因此，用户每次只能选择一个 Radio 控件。",
+    "letter": "R",
+    "keywords": ""
+  }
+}

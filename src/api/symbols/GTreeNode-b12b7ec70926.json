@@ -1,0 +1,528 @@
+{
+  "slug": "GTreeNode",
+  "name": "Laya.GTreeNode",
+  "shortName": "GTreeNode",
+  "kind": "类",
+  "signature": "class GTreeNode",
+  "signatures": [
+    "class GTreeNode"
+  ],
+  "summary": "表示树结构中的一个节点。",
+  "summary-en": "Represents a node in a tree structure.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-data",
+          "name": "data",
+          "signature": "data: any;",
+          "summary": "与此树节点关联的数据。",
+          "summary-en": "The data associated with this tree node.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onExpanded",
+          "name": "onExpanded",
+          "signature": "onExpanded?: (expand: boolean) => void;",
+          "summary": "当节点被展开或折叠时调用的函数。",
+          "summary-en": "The function called when the node is expanded or collapsed.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-expanded",
+          "name": "get expanded",
+          "signature": "get expanded(): boolean;",
+          "summary": "节点的展开状态。",
+          "summary-en": "The expanded state of the node.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-expanded",
+          "name": "set expanded",
+          "signature": "set expanded(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-isFolder",
+          "name": "get isFolder",
+          "signature": "get isFolder(): boolean;",
+          "summary": "指示此节点是否为文件夹。",
+          "summary-en": "Indicates whether this node is a folder.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-isFolder",
+          "name": "set isFolder",
+          "signature": "set isFolder(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-addIndent",
+          "name": "get addIndent",
+          "signature": "get addIndent(): number;",
+          "summary": "此节点的额外缩进级别。",
+          "summary-en": "Additional indentation level for this node.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-addIndent",
+          "name": "set addIndent",
+          "signature": "set addIndent(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-parent",
+          "name": "get parent",
+          "signature": "get parent(): GTreeNode;",
+          "summary": "此树节点的父节点。",
+          "summary-en": "The parent node of this tree node.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-text",
+          "name": "get text",
+          "signature": "get text(): string;",
+          "summary": "树节点的文本内容。",
+          "summary-en": "The text content of the tree node.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-text",
+          "name": "set text",
+          "signature": "set text(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-icon",
+          "name": "get icon",
+          "signature": "get icon(): string;",
+          "summary": "与树节点关联的图标。",
+          "summary-en": "The icon associated with the tree node.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-icon",
+          "name": "set icon",
+          "signature": "set icon(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-cell",
+          "name": "get cell",
+          "signature": "get cell(): GWidget;",
+          "summary": "此树节点的显示小部件。",
+          "summary-en": "The display widget for this tree node.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-cell",
+          "name": "set cell",
+          "signature": "set cell(value: GWidget);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-level",
+          "name": "get level",
+          "signature": "get level(): number;",
+          "summary": "此树节点在树层次结构中的级别。",
+          "summary-en": "The level of this tree node in the tree hierarchy.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-numChildren",
+          "name": "get numChildren",
+          "signature": "get numChildren(): number;",
+          "summary": "此树节点下的子节点数量。",
+          "summary-en": "The number of child nodes under this tree node.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-children",
+          "name": "get children",
+          "signature": "get children(): ReadonlyArray<GTreeNode>;",
+          "summary": "此树节点下的子节点列表。",
+          "summary-en": "The list of child nodes under this tree node.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "一个只读的子节点数组。",
+              "value-en": "A read-only array of child nodes."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-tree",
+          "name": "get tree",
+          "signature": "get tree(): GTree;",
+          "summary": "此节点所属的树。",
+          "summary-en": "The tree that this node belongs to.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(isFolder?: boolean, resURL?: string, addIndent?: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-createCell",
+          "name": "createCell",
+          "signature": "createCell(tree?: GTree): void;",
+          "summary": "为此树节点创建一个小部件。",
+          "summary-en": "Create a widget for this tree node.",
+          "meta": [
+            {
+              "label": "tree",
+              "value": "如果树节点尚未属于任何树，可以传递树实例来创建小部件。",
+              "value-en": "If the tree node is not yet part of a tree, you can pass the tree instance to create the widget."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addChild",
+          "name": "addChild",
+          "signature": "addChild(child: GTreeNode): GTreeNode;",
+          "summary": "向此树节点添加一个子节点。",
+          "summary-en": "Add a child node to this tree node.",
+          "meta": [
+            {
+              "label": "child",
+              "value": "要添加的子节点。",
+              "value-en": "The child node to add."
+            },
+            {
+              "label": "返回值",
+              "value": "添加的子节点。",
+              "value-en": "The added child node."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addChildAt",
+          "name": "addChildAt",
+          "signature": "addChildAt(child: GTreeNode, index: number): GTreeNode;",
+          "summary": "在特定索引处添加一个子节点。",
+          "summary-en": "Add a child node at a specific index.",
+          "meta": [
+            {
+              "label": "child",
+              "value": "要添加的子节点。",
+              "value-en": "The child node to add."
+            },
+            {
+              "label": "index",
+              "value": "要添加子节点的索引。如果索引等于子节点的数量，则子节点将被添加到末尾。",
+              "value-en": "The index at which to add the child node. If the index is equal to the number of children, the child will be added at the end."
+            },
+            {
+              "label": "返回值",
+              "value": "添加的子节点",
+              "value-en": "The added child node."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeChild",
+          "name": "removeChild",
+          "signature": "removeChild(child: GTreeNode): GTreeNode;",
+          "summary": "从此树节点中移除特定的子节点。",
+          "summary-en": "Remove a specific child node from this tree node.",
+          "meta": [
+            {
+              "label": "child",
+              "value": "要移除的子节点。",
+              "value-en": "The child node to remove."
+            },
+            {
+              "label": "返回值",
+              "value": "被移除的子节点。",
+              "value-en": "The removed child node."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeChildAt",
+          "name": "removeChildAt",
+          "signature": "removeChildAt(index: number): GTreeNode;",
+          "summary": "从此树节点中移除指定索引处的子节点。",
+          "summary-en": "Remove a child node at a specific index.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "要移除的子节点的索引。",
+              "value-en": "The index of the child node to remove."
+            },
+            {
+              "label": "返回值",
+              "value": "被移除的子节点。",
+              "value-en": "The removed child node."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeChildren",
+          "name": "removeChildren",
+          "signature": "removeChildren(beginIndex?: number, endIndex?: number): void;",
+          "summary": "从此树节点中移除一系列子节点。",
+          "summary-en": "Remove a range of children from this tree node.",
+          "meta": [
+            {
+              "label": "beginIndex",
+              "value": "要移除的范围的起始索引。默认为0。",
+              "value-en": "The starting index of the range to remove. Defaults to 0"
+            },
+            {
+              "label": "endIndex",
+              "value": "要移除的范围的结束索引。如果未提供，将从起始索引移除到列表末尾的所有子节点。",
+              "value-en": "The ending index of the range to remove. If not provided, it will remove all children from the beginning index to the end of the list."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getChildAt",
+          "name": "getChildAt",
+          "signature": "getChildAt(index: number): GTreeNode;",
+          "summary": "获取指定索引处的子节点。",
+          "summary-en": "Get the child node at a specific index.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "要检索的子节点的索引。",
+              "value-en": "The index of the child node to retrieve."
+            },
+            {
+              "label": "返回值",
+              "value": "指定索引处的子节点。",
+              "value-en": "The child node at the specified index."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getChildIndex",
+          "name": "getChildIndex",
+          "signature": "getChildIndex(child: GTreeNode): number;",
+          "summary": "Get the index of a specific child node.",
+          "meta": [
+            {
+              "label": "child",
+              "value": "要查找索引的子节点。"
+            },
+            {
+              "label": "返回值",
+              "value": "指定子节点的索引，如果未找到则返回-1。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getPrevSibling",
+          "name": "getPrevSibling",
+          "signature": "getPrevSibling(): GTreeNode | null;",
+          "summary": "获取此树节点的前一个兄弟节点。",
+          "summary-en": "Get the previous sibling node of this tree node.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "前一个兄弟节点，如果这是第一个子节点或没有父节点，则返回null。",
+              "value-en": "The previous sibling node, or null if this is the first child or has no parent."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getNextSibling",
+          "name": "getNextSibling",
+          "signature": "getNextSibling(): GTreeNode | null;",
+          "summary": "获取此树节点的下一个兄弟节点。",
+          "summary-en": "Get the next sibling node of this tree node.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "下一个兄弟节点，如果这是最后一个子节点或没有父节点，则返回null。",
+              "value-en": "The next sibling node, or null if this is the last child or has no parent."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getLastVisibleDecendant",
+          "name": "getLastVisibleDecendant",
+          "signature": "getLastVisibleDecendant(): GTreeNode | null;",
+          "summary": "获取此树节点的最后一个可见子孙节点。",
+          "summary-en": "Get the last visible descendant node of this tree node.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "最后一个可见子孙节点，如果没有可见子孙节点，则返回null。",
+              "value-en": "The last visible descendant node, or null if there are no visible descendants."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setChildIndex",
+          "name": "setChildIndex",
+          "signature": "setChildIndex(child: GTreeNode, index: number): void;",
+          "summary": "设置此树节点中子节点的索引。",
+          "summary-en": "Set the index of a child node within this tree node.",
+          "meta": [
+            {
+              "label": "child",
+              "value": "要设置索引的子节点。",
+              "value-en": "The child node whose index is to be set."
+            },
+            {
+              "label": "index",
+              "value": "子节点的新索引。如果索引小于0，则设置为0；如果大于子节点数量，则设置为子节点数量。",
+              "value-en": "The new index for the child node. If the index is less than 0, it will be set to 0; if greater than the number of children, it will be set to the number of children."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-swapChildren",
+          "name": "swapChildren",
+          "signature": "swapChildren(child1: GTreeNode, child2: GTreeNode): void;",
+          "summary": "在此树节点中交换两个子节点的位置。",
+          "summary-en": "Swap the positions of two child nodes within this tree node.",
+          "meta": [
+            {
+              "label": "child1",
+              "value": "第一个要交换的子节点。",
+              "value-en": "The first child node to swap."
+            },
+            {
+              "label": "child2",
+              "value": "第二个要交换的子节点。",
+              "value-en": "The second child node to swap."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-swapChildrenAt",
+          "name": "swapChildrenAt",
+          "signature": "swapChildrenAt(index1: number, index2: number): void;",
+          "summary": "在此树节点中交换两个子节点在特定索引处的位置。",
+          "summary-en": "Swap the positions of two child nodes at specific indices within this tree node.",
+          "meta": [
+            {
+              "label": "index1",
+              "value": "第一个要交换的子节点的索引。",
+              "value-en": "The index of the first child node to swap."
+            },
+            {
+              "label": "index2",
+              "value": "第二个要交换的子节点的索引。",
+              "value-en": "The index of the second child node to swap."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-expandToRoot",
+          "name": "expandToRoot",
+          "signature": "expandToRoot(): void;",
+          "summary": "展开此树节点及其所有父节点直到根节点。",
+          "summary-en": "Expand this tree node and all its parent nodes up to the root.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "表示树结构中的一个节点。",
+    "summary-en": "Represents a node in a tree structure.",
+    "letter": "G",
+    "keywords": "data onExpanded constructor expanded isFolder addIndent parent text icon cell createCell level addChild addChildAt removeChild removeChildAt removeChildren getChildAt getChildIndex getPrevSibling getNextSibling getLastVisibleDecendant setChildIndex swapChildren swapChildrenAt numChildren children expandToRoot tree"
+  }
+}

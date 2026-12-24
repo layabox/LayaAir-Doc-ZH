@@ -1,0 +1,259 @@
+{
+  "slug": "SpriteGlobalTransform",
+  "name": "Laya.SpriteGlobalTransform",
+  "shortName": "SpriteGlobalTransform",
+  "kind": "类",
+  "signature": "class SpriteGlobalTransform",
+  "signatures": [
+    "class SpriteGlobalTransform"
+  ],
+  "summary": "{@link Transform2DStore}的门面：对外保持原有全局变换 API 不变，世界矩阵的计算与传播\n     * 改由 SoA store 负责(写入只标脏、帧末统一 mark/sweep)。local 值仍存在 Sprite 上并写穿到 store。",
+  "summary-en": "Facade over {@link Transform2DStore}: exposes the legacy global-transform API while the\n     * actual world matrix is computed by the SoA store. local 值仍存在 Sprite 上(写穿到 store)。\n     *",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-CHANGED",
+          "name": "CHANGED",
+          "signature": "static readonly CHANGED = \"globalTransChanged\";",
+          "summary": "全局变换信息发生改变时的事件常量。",
+          "summary-en": "An event constant for when the global transformation information changes.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-cache",
+          "name": "get cache",
+          "signature": "get cache(): boolean;",
+          "summary": "是否缓存了全局变换信息。",
+          "summary-en": "Whether the global transformation information is cached.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-cache",
+          "name": "set cache",
+          "signature": "set cache(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-x",
+          "name": "get x",
+          "signature": "get x(): number;",
+          "summary": "全局坐标中的 X 轴位置。",
+          "summary-en": "The X-axis position in global coordinates.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-y",
+          "name": "get y",
+          "signature": "get y(): number;",
+          "summary": "全局坐标中的 Y 轴位置。",
+          "summary-en": "The Y-axis position in global coordinates.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-rotation",
+          "name": "get rotation",
+          "signature": "get rotation(): number;",
+          "summary": "相对于stage的全局旋转值（会叠加父亲节点的旋转值）。",
+          "summary-en": "global rotation value relative to the stage (this value includes the rotation of parent nodes).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-rotation",
+          "name": "set rotation",
+          "signature": "set rotation(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-scaleX",
+          "name": "get scaleX",
+          "signature": "get scaleX(): number;",
+          "summary": "获得相对于stage的全局X轴缩放值（会叠加父亲节点的缩放值）。",
+          "summary-en": "Gets the global X-axis scale relative to the stage.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-scaleY",
+          "name": "get scaleY",
+          "signature": "get scaleY(): number;",
+          "summary": "获得相对于stage的全局Y轴缩放值（会叠加父亲节点的缩放值）。",
+          "summary-en": "Gets the global Y-axis scale relative to the stage.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-globalAlpha",
+          "name": "get globalAlpha",
+          "signature": "get globalAlpha(): number;",
+          "summary": "全局(级联) alpha，按 slot 直读 Transform2DStore(不再经中间层)。本帧 alpha 未结账时走慢路径现算。",
+          "summary-en": "The global (cascaded) alpha, read directly from Transform2DStore by slot (no extra layer).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-invertGlobalAlpha",
+          "name": "get invertGlobalAlpha",
+          "signature": "get invertGlobalAlpha(): number;",
+          "summary": "globalAlpha 的倒数(1/globalAlpha)，与逆矩阵类比。用于缓存子树(cacheAs/RT)按 cache 根隔离 alpha：\n内容 alpha = 自身 globalAlpha × cache根.invertGlobalAlpha，合成时再施加 cache根 globalAlpha。",
+          "summary-en": "The reciprocal of globalAlpha (1/globalAlpha), analogous to the inverse matrix.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(sp: Sprite);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getMatrix",
+          "name": "getMatrix",
+          "signature": "getMatrix(): Matrix;",
+          "summary": "获取精灵的全局矩阵。",
+          "summary-en": "Get the global matrix of the sprite.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getMatrixInv",
+          "name": "getMatrixInv",
+          "signature": "getMatrixInv(out: Matrix): Matrix;",
+          "summary": "返回逆矩阵",
+          "summary-en": "return the invert Matrix of the sprite.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getSceneMatrix",
+          "name": "getSceneMatrix",
+          "signature": "getSceneMatrix(out: Matrix): Matrix;",
+          "summary": "获取基于Scene的变换矩阵",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getScenePos",
+          "name": "getScenePos",
+          "signature": "getScenePos(out: Point): Point;",
+          "summary": "获取节点对象在相应scene坐标系中的位置。",
+          "summary-en": "get the scene position of the node.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getSceneScale",
+          "name": "getSceneScale",
+          "signature": "getSceneScale(out: Point): Point;",
+          "summary": "获取节点对象在相应scene坐标系中的放缩值。",
+          "summary-en": "get the scene scale of the node.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getSceneRotation",
+          "name": "getSceneRotation",
+          "signature": "getSceneRotation(): number;",
+          "summary": "获取节点对象在相应scene坐标系中的旋转值。",
+          "summary-en": "get the scene rotation of the node.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getPos",
+          "name": "getPos",
+          "signature": "getPos(out: Point): Point;",
+          "summary": "获取节点对象在全局坐标系中的位置。",
+          "summary-en": "get the global position of the node.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setPos",
+          "name": "setPos",
+          "signature": "setPos(x: number, y: number): void;",
+          "summary": "设置节点对象在全局坐标系中的位置。",
+          "summary-en": "Sets the global position of the node.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-localToGlobal",
+          "name": "localToGlobal",
+          "signature": "localToGlobal(x: number, y: number): Readonly<Point>;",
+          "summary": "转换点坐标到全局坐标系。",
+          "summary-en": "Convert the point to the global coordinate system.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-globalToLocal",
+          "name": "globalToLocal",
+          "signature": "globalToLocal(x: number, y: number): Readonly<Point>;",
+          "summary": "转换点坐标到本地坐标系。",
+          "summary-en": "Convert the point to the local coordinate system.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "{@link Transform2DStore}的门面：对外保持原有全局变换 API 不变，世界矩阵的计算与传播 * 改由 SoA store 负责(写入只标脏、帧末统一 mark/sweep)。local 值仍存在 Sprite 上并写穿到 store。",
+    "summary-en": "Facade over {@link Transform2DStore}: exposes the legacy global-transform API while the * actual world matrix is computed by the SoA store. local 值仍存在 Sprite 上(",
+    "letter": "S",
+    "keywords": "CHANGED constructor cache getMatrix getMatrixInv x y getSceneMatrix getScenePos getSceneScale getSceneRotation getPos setPos rotation scaleX scaleY globalAlpha invertGlobalAlpha localToGlobal globalToLocal"
+  }
+}

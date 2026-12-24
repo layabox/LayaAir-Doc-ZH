@@ -1,0 +1,244 @@
+{
+  "slug": "EventDispatcher",
+  "name": "Laya.EventDispatcher",
+  "shortName": "EventDispatcher",
+  "kind": "类",
+  "signature": "class EventDispatcher",
+  "signatures": [
+    "class EventDispatcher"
+  ],
+  "summary": "EventDispatcher 类是可调度事件的所有类的基类。",
+  "summary-en": "EventDispatcher is the base class for all classes that can dispatch events.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-hasListener",
+          "name": "hasListener",
+          "signature": "hasListener(type: string): boolean;",
+          "summary": "检查 EventDispatcher 对象是否为特定事件类型注册了任何侦听器。",
+          "summary-en": "Check if the EventDispatcher object has any listeners registered for a specific type of event.",
+          "meta": [
+            {
+              "label": "type",
+              "value": "事件的类型。",
+              "value-en": "The type of event."
+            },
+            {
+              "label": "返回值",
+              "value": "如果指定类型的侦听器已注册，则值为 true；否则，值为 false。",
+              "value-en": "True if a listener of the specified type is registered, false otherwise."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-event",
+          "name": "event",
+          "signature": "event(type: string, data?: any): boolean;",
+          "summary": "派发事件。",
+          "summary-en": "Dispatch an event.",
+          "meta": [
+            {
+              "label": "type",
+              "value": "事件类型。",
+              "value-en": "The type of event."
+            },
+            {
+              "label": "data",
+              "value": "（可选）回调数据。注意：如果是需要传递多个参数 p1,p2,p3,...可以使用数组结构如：[p1,p2,p3,...] ；如果需要回调单个参数 p ，且 p 是一个数组，则需要使用结构如：[p]，其他的单个参数 p ，可以直接传入参数 p。",
+              "value-en": "(Optional) Data to pass to the callback. If multiple parameters p1, p2, p3, ... need to be passed, use an array structure such as [p1, p2, p3, ...]. If a single parameter p needs to be passed and p is an array, use a structure such as [p]. For other single parameters p, you can directly pass parameter p."
+            },
+            {
+              "label": "返回值",
+              "value": "此事件类型是否有侦听者，如果有侦听者则值为 true，否则值为 false。",
+              "value-en": "True if there are listeners for this event type, false otherwise."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-on",
+          "name": "on",
+          "signature": "on(type: string, caller: any, listener: Function, args?: any[]): EventDispatcher;",
+          "summary": "使用 EventDispatcher 对象注册指定类型的事件侦听器对象，以使侦听器能够接收事件通知。",
+          "summary-en": "Register an event listener object with the EventDispatcher object so that the listener receives event notifications.",
+          "meta": [
+            {
+              "label": "type",
+              "value": "事件的类型。",
+              "value-en": "The type of event."
+            },
+            {
+              "label": "caller",
+              "value": "事件侦听函数的执行域。",
+              "value-en": "The execution scope of the event listener function."
+            },
+            {
+              "label": "listener",
+              "value": "事件侦听函数。",
+              "value-en": "The listener function."
+            },
+            {
+              "label": "args",
+              "value": "（可选）事件侦听函数的回调参数。",
+              "value-en": "(Optional) The callback parameters of the event listener function."
+            },
+            {
+              "label": "返回值",
+              "value": "此 EventDispatcher 对象。",
+              "value-en": "This EventDispatcher object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-once",
+          "name": "once",
+          "signature": "once(type: string, caller: any, listener: Function, args?: any[]): EventDispatcher;",
+          "summary": "使用 EventDispatcher 对象注册指定类型的事件侦听器对象，以使侦听器能够接收事件通知，此侦听事件响应一次后自动移除。",
+          "summary-en": "Register an event listener object with the EventDispatcher object so that the listener receives event notifications. This event listener responds once and is automatically removed after the first call.",
+          "meta": [
+            {
+              "label": "type",
+              "value": "事件的类型。",
+              "value-en": "The type of event."
+            },
+            {
+              "label": "caller",
+              "value": "事件侦听函数的执行域。",
+              "value-en": "The execution scope of the event listener function."
+            },
+            {
+              "label": "listener",
+              "value": "事件侦听函数。",
+              "value-en": "The listener function."
+            },
+            {
+              "label": "args",
+              "value": "（可选）事件侦听函数的回调参数。",
+              "value-en": "(Optional) The callback parameters of the event listener function."
+            },
+            {
+              "label": "返回值",
+              "value": "此 EventDispatcher 对象。",
+              "value-en": "This EventDispatcher object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-off",
+          "name": "off",
+          "signature": "off(type: string, caller: any, listener: Function, onceOnly?: boolean): EventDispatcher;",
+          "summary": "从 EventDispatcher 对象中删除侦听器。",
+          "summary-en": "Remove a listener from the EventDispatcher object.",
+          "meta": [
+            {
+              "label": "type",
+              "value": "事件的类型。",
+              "value-en": "Type of event."
+            },
+            {
+              "label": "caller",
+              "value": "事件侦听函数的执行域。",
+              "value-en": "The execution scope of the event listener function."
+            },
+            {
+              "label": "listener",
+              "value": "事件侦听函数。",
+              "value-en": "Event listening function."
+            },
+            {
+              "label": "onceOnly",
+              "value": "（可选）如果值为 true ,则只移除通过 once 方法添加的侦听器。",
+              "value-en": "(optional) If the value is true, remove only the listening device added by the once method."
+            },
+            {
+              "label": "返回值",
+              "value": "此 EventDispatcher 对象。",
+              "value-en": "This EventDispatcher object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-offAll",
+          "name": "offAll",
+          "signature": "offAll(type?: string): EventDispatcher;",
+          "summary": "从 EventDispatcher 对象中删除指定事件类型的所有侦听器。",
+          "summary-en": "Remove all listeners of the specified event type from the EventDispatcher object.",
+          "meta": [
+            {
+              "label": "type",
+              "value": "（可选）事件类型，如果值为 null，则移除本对象所有类型的侦听器。",
+              "value-en": "(Optional) The type of event. If the value is null, all types of listeners on this object are removed."
+            },
+            {
+              "label": "返回值",
+              "value": "此 EventDispatcher 对象。",
+              "value-en": "This EventDispatcher object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-offAllCaller",
+          "name": "offAllCaller",
+          "signature": "offAllCaller(caller: any): EventDispatcher;",
+          "summary": "移除caller为target的所有事件监听",
+          "summary-en": "Remove all caller events listening to Target",
+          "meta": [
+            {
+              "label": "caller",
+              "value": "caller对象",
+              "value-en": "The target caller object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isMouseEvent",
+          "name": "isMouseEvent",
+          "signature": "isMouseEvent(type: string): boolean;",
+          "summary": "检测指定事件类型是否是鼠标事件。",
+          "summary-en": "Checks whether the specified event type is a mouse event.",
+          "meta": [
+            {
+              "label": "type",
+              "value": "事件的类型。",
+              "value-en": "Type of event."
+            },
+            {
+              "label": "返回值",
+              "value": "如果是鼠标事件，则值为 true;否则，值为 false。",
+              "value-en": "True if the specified event type is a mouse event; otherwise, false."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "EventDispatcher 类是可调度事件的所有类的基类。",
+    "summary-en": "EventDispatcher is the base class for all classes that can dispatch events.",
+    "letter": "E",
+    "keywords": "hasListener event on once off offAll offAllCaller isMouseEvent"
+  }
+}

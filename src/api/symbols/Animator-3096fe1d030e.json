@@ -1,0 +1,464 @@
+{
+  "slug": "Animator",
+  "name": "Laya.Animator",
+  "shortName": "Animator",
+  "kind": "类",
+  "signature": "class Animator extends Component3D implements IDestroy",
+  "signatures": [
+    "class Animator extends Component3D implements IDestroy"
+  ],
+  "summary": "Animations 类用于创建动画组件。",
+  "summary-en": "Animations class is used to create animation components.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Component3D",
+      "slug": "Component3D"
+    }
+  ],
+  "implements": [
+    {
+      "name": "Laya.IDestroy",
+      "slug": "IDestroy"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-deafaultMatrix",
+          "name": "deafaultMatrix",
+          "signature": "static deafaultMatrix: Float32Array;",
+          "summary": "无效矩阵,禁止修改",
+          "summary-en": "Invalid Matrix, Disable Changes",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isCache",
+          "name": "isCache",
+          "signature": "isCache: boolean;",
+          "summary": "是否为缓存模式",
+          "summary-en": "Cache Mode",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-playbackRate",
+          "name": "playbackRate",
+          "signature": "playbackRate: number;",
+          "summary": "播放速率",
+          "summary-en": "Playrate",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-playOnWake",
+          "name": "playOnWake",
+          "signature": "playOnWake: boolean;",
+          "summary": "激活时是否自动播放",
+          "summary-en": "Whether to play automatically when active",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-avatar",
+          "name": "avatar",
+          "signature": "avatar: Avatar;",
+          "summary": "设置avatar。",
+          "summary-en": "Set up the avatar.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "avatar。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clip",
+          "name": "clip",
+          "signature": "clip: AnimationClip;",
+          "summary": "设置默认动画片段,AnimationClip名称为默认playName。",
+          "summary-en": "Sets the default animated clip, and the name AnimationClip is the default playName.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "默认动画片段。",
+              "value-en": "Default animated footage."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cacheFrameRate",
+          "name": "cacheFrameRate",
+          "signature": "cacheFrameRate: number;",
+          "summary": "设置缓存播放帧率，缓存模式下生效。注意：修改此值会有计算开销。*",
+          "summary-en": "Sets the Cache Frame Rate, which is effective under the Cache mode. Note: Changing this value will have a calculated cost*.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "value 缓存播放帧率",
+              "value-en": "Value Cache Frame Rate"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cachePlayRate",
+          "name": "cachePlayRate",
+          "signature": "cachePlayRate: number;",
+          "summary": "设置缓存播放速率，缓存模式下生效。注意：修改此值会有计算开销。*",
+          "summary-en": "Sets the Cache Playrate, effective under the Cache mode. Note: there is a calculation expense to change this value.*",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "value 缓存播放速率。",
+              "value-en": "value cache speed."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-currentPlayClip",
+          "name": "currentPlayClip",
+          "signature": "readonly currentPlayClip: AnimationClip;",
+          "summary": "获取当前动画索引",
+          "summary-en": "Fetch Current Animation Index",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "value 当前动画索引",
+              "value-en": "Current Animation Index"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-currentFrameIndex",
+          "name": "currentFrameIndex",
+          "signature": "readonly currentFrameIndex: number;",
+          "summary": "获取当前帧数",
+          "summary-en": "Fetch the current frame number",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "当前帧数",
+              "value-en": "Current frame number"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-currentPlayTime",
+          "name": "currentPlayTime",
+          "signature": "readonly currentPlayTime: number;",
+          "summary": "获取当前精确时间，不包括重播时间",
+          "summary-en": "Get current exact time, not replay time",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "value 当前时间",
+              "value-en": "value Current Time"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-currentFrameTime",
+          "name": "currentFrameTime",
+          "signature": "readonly currentFrameTime: number;",
+          "summary": "获取当前帧时间，不包括重播时间",
+          "summary-en": "Get current frame time, not replay time",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "value 当前时间",
+              "value-en": "value Current Time"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-playState",
+          "name": "playState",
+          "signature": "readonly playState: number;",
+          "summary": "获取当前播放状态",
+          "summary-en": "Get the current play time.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "当前播放状态",
+              "value-en": "Current Play State"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-playbackTime",
+          "name": "playbackTime",
+          "signature": "playbackTime: number;",
+          "summary": "设置当前播放位置",
+          "summary-en": "Set the current play time.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "当前时间",
+              "value-en": "The current play time."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-paused",
+          "name": "paused",
+          "signature": "paused: boolean;",
+          "summary": "设置是否暂停",
+          "summary-en": "Set whether to pause",
+          "meta": [
+            {
+              "label": "value",
+              "value": "是否暂停",
+              "value-en": "Pause"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "创建一个 Animation 实例。",
+          "summary-en": "Creates a Animation instance.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-addClip",
+          "name": "addClip",
+          "signature": "addClip(clip: AnimationClip, playName?: string, startFrame?: number, endFrame?: number): void;",
+          "summary": "添加动画片段。",
+          "summary-en": "Adds animated footage.",
+          "meta": [
+            {
+              "label": "clip",
+              "value": "动画片段。",
+              "value-en": "The animation clip."
+            },
+            {
+              "label": "playName",
+              "value": "动画片段播放名称，如果为null,则使用clip.name作为播放名称。",
+              "value-en": "Animated video segment plays a name, and if it is null, the playname is used as a playname."
+            },
+            {
+              "label": "开始帧率",
+              "value": "。"
+            },
+            {
+              "label": "结束帧率",
+              "value": "。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeClip",
+          "name": "removeClip",
+          "signature": "removeClip(clip: AnimationClip): void;",
+          "summary": "移除动画片段。",
+          "summary-en": "Removes animated footage.",
+          "meta": [
+            {
+              "label": "clip",
+              "value": "动画片段。",
+              "value-en": "The animation clip."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeClipByName",
+          "name": "removeClipByName",
+          "signature": "removeClipByName(playName: string): void;",
+          "summary": "通过播放名字移除动画片段。",
+          "summary-en": "Removes animated footage by playing a name.",
+          "meta": [
+            {
+              "label": "playName",
+              "value": "播放名字。",
+              "value-en": "Play name."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getClip",
+          "name": "getClip",
+          "signature": "getClip(playName: string): AnimationClip;",
+          "summary": "通过播放名字获取动画片段。",
+          "summary-en": "Get animated footage by playing a name.",
+          "meta": [
+            {
+              "label": "playName",
+              "value": "播放名字。",
+              "value-en": "Play name."
+            },
+            {
+              "label": "返回值",
+              "value": "动画片段。",
+              "value-en": "The animation clip."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getClipCount",
+          "name": "getClipCount",
+          "signature": "getClipCount(): number;",
+          "summary": "获取动画片段个数。",
+          "summary-en": "Get the number of animated clips.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "动画个数。",
+              "value-en": "Animated number."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-play",
+          "name": "play",
+          "signature": "play(name?: string, playbackRate?: number): void;",
+          "summary": "播放动画。",
+          "summary-en": "Play animated.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "如果为null则播放默认动画，否则按名字播放动画片段。",
+              "value-en": "If null, plays the default animation; otherwise, plays the animation clip with the specified name."
+            },
+            {
+              "label": "playbackRate",
+              "value": "播放速率。",
+              "value-en": "Play speed."
+            },
+            {
+              "label": "startFrame",
+              "value": "开始帧率。",
+              "value-en": "The start frame rate."
+            },
+            {
+              "label": "endFrame",
+              "value": "结束帧率.-1表示为最大结束帧率。",
+              "value-en": "End frame rate.-1 is the maximum end frame rate."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-stop",
+          "name": "stop",
+          "signature": "stop(): void;",
+          "summary": "停止播放当前动画",
+          "summary-en": "Stop playing the current animation",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-linkSprite3DToAvatarNode",
+          "name": "linkSprite3DToAvatarNode",
+          "signature": "linkSprite3DToAvatarNode(nodeName: string, sprite3D: Sprite3D): boolean;",
+          "summary": "关联精灵节点到Avatar节点,此Animator必须有Avatar文件。",
+          "summary-en": "Link elf nodes to Avatar nodes where Animator must have Avatar files.",
+          "meta": [
+            {
+              "label": "nodeName",
+              "value": "关联节点的名字。",
+              "value-en": "The name of the connection node."
+            },
+            {
+              "label": "sprite3D",
+              "value": "精灵节点。",
+              "value-en": "The elf node."
+            },
+            {
+              "label": "返回值",
+              "value": "是否关联成功。",
+              "value-en": "Whether the connection has been successful."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-unLinkSprite3DToAvatarNode",
+          "name": "unLinkSprite3DToAvatarNode",
+          "signature": "unLinkSprite3DToAvatarNode(sprite3D: Sprite3D): boolean;",
+          "summary": "解除精灵节点到Avatar节点的关联,此Animator必须有Avatar文件。",
+          "summary-en": "Unconnect the elf node to Avatar node, which Animator must have Avatar file.",
+          "meta": [
+            {
+              "label": "sprite3D",
+              "value": "精灵节点。",
+              "value-en": "The elf node."
+            },
+            {
+              "label": "返回值",
+              "value": "是否解除关联成功。",
+              "value-en": "Success in unconnecting."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Animations 类用于创建动画组件。",
+    "summary-en": "Animations class is used to create animation components.",
+    "letter": "A",
+    "keywords": "deafaultMatrix isCache playbackRate playOnWake avatar clip cacheFrameRate cachePlayRate currentPlayClip currentFrameIndex currentPlayTime currentFrameTime playState playbackTime constructor addClip removeClip removeClipByName getClip getClipCount play stop linkSprite3DToAvatarNode unLinkSprite3DToAvatarNode paused"
+  }
+}

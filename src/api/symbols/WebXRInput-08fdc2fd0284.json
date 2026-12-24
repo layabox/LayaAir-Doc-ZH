@@ -1,0 +1,266 @@
+{
+  "slug": "WebXRInput",
+  "name": "Laya.WebXRInput",
+  "shortName": "WebXRInput",
+  "kind": "类",
+  "signature": "class WebXRInput extends EventDispatcher",
+  "signatures": [
+    "class WebXRInput extends EventDispatcher"
+  ],
+  "summary": "",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.EventDispatcher",
+      "slug": "EventDispatcher"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-HANDNESS_LEFT",
+          "name": "HANDNESS_LEFT",
+          "signature": "static HANDNESS_LEFT: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-HANDNESS_RIGHT",
+          "name": "HANDNESS_RIGHT",
+          "signature": "static HANDNESS_RIGHT: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-EVENT_FRAMEUPDATA_WEBXRINPUT",
+          "name": "EVENT_FRAMEUPDATA_WEBXRINPUT",
+          "signature": "static EVENT_FRAMEUPDATA_WEBXRINPUT: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-lastXRPose",
+          "name": "lastXRPose",
+          "signature": "lastXRPose: any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-handness",
+          "name": "handness",
+          "signature": "handness: string;",
+          "summary": "handMode",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ray",
+          "name": "ray",
+          "signature": "ray: Ray;",
+          "summary": "input Ray",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-position",
+          "name": "position",
+          "signature": "position: Vector3;",
+          "summary": "hand Pos",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-rotation",
+          "name": "rotation",
+          "signature": "rotation: Quaternion;",
+          "summary": "hand Rotate",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-gamepadButton",
+          "name": "gamepadButton",
+          "signature": "gamepadButton: Array<ButtonGamepad>;",
+          "summary": "gamepad Button info",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-gamepadAxis",
+          "name": "gamepadAxis",
+          "signature": "gamepadAxis: AxiGamepad;",
+          "summary": "gamepad axis Info",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(handness: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-addButtonEvent",
+          "name": "addButtonEvent",
+          "signature": "addButtonEvent(index: number, type: string, caller: any, listener: Function): void;",
+          "summary": "add button event",
+          "meta": [
+            {
+              "label": "index",
+              "value": "button索引"
+            },
+            {
+              "label": "type",
+              "value": "事件类型"
+            },
+            {
+              "label": "caller",
+              "value": "事件侦听函数的执行域。",
+              "value-en": "The execution scope of the event listener function."
+            },
+            {
+              "label": "listener",
+              "value": "事件侦听函数。",
+              "value-en": "The event listener function."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addAxisEvent",
+          "name": "addAxisEvent",
+          "signature": "addAxisEvent(index: number, type: string, caller: any, listener: Function): void;",
+          "summary": "add axis event",
+          "meta": [
+            {
+              "label": "index",
+              "value": "axis索引"
+            },
+            {
+              "label": "type",
+              "value": "事件类型"
+            },
+            {
+              "label": "caller",
+              "value": "事件侦听函数的执行域。",
+              "value-en": "The execution scope of the event listener function."
+            },
+            {
+              "label": "listener",
+              "value": "事件侦听函数。",
+              "value-en": "ener The event listener function."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-offAxisEvent",
+          "name": "offAxisEvent",
+          "signature": "offAxisEvent(index: number, type: string, caller: any, listener: Function): void;",
+          "summary": "remove axis event",
+          "meta": [
+            {
+              "label": "index",
+              "value": "axis索引"
+            },
+            {
+              "label": "type",
+              "value": "事件类型"
+            },
+            {
+              "label": "caller",
+              "value": "事件侦听函数的执行域。",
+              "value-en": "The execution scope of the event listener function."
+            },
+            {
+              "label": "listener",
+              "value": "事件侦听函数。",
+              "value-en": "The event listener function."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-offButtonEvent",
+          "name": "offButtonEvent",
+          "signature": "offButtonEvent(index: number, type: string, caller: any, listener: Function): void;",
+          "summary": "remove Button event",
+          "meta": [
+            {
+              "label": "index",
+              "value": "axis索引"
+            },
+            {
+              "label": "type",
+              "value": "事件类型"
+            },
+            {
+              "label": "caller",
+              "value": "事件侦听函数的执行域。",
+              "value-en": "The execution scope of the event listener function."
+            },
+            {
+              "label": "listener",
+              "value": "事件侦听函数。",
+              "value-en": "The event listener function."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "销毁",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "",
+    "letter": "W",
+    "keywords": "HANDNESS_LEFT HANDNESS_RIGHT EVENT_FRAMEUPDATA_WEBXRINPUT lastXRPose handness ray position rotation gamepadButton gamepadAxis constructor addButtonEvent addAxisEvent offAxisEvent offButtonEvent destroy"
+  }
+}

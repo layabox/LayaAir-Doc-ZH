@@ -1,0 +1,226 @@
+{
+  "slug": "NavMeshGrid",
+  "name": "Laya.NavMeshGrid",
+  "shortName": "NavMeshGrid",
+  "kind": "类",
+  "signature": "class NavMeshGrid",
+  "signatures": [
+    "class NavMeshGrid"
+  ],
+  "summary": "NavMeshGrid 类用于管理导航网格的网格划分。",
+  "summary-en": "The NavMeshGrid class manages the grid division of the navigation mesh.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-tileWidth",
+          "name": "get tileWidth",
+          "signature": "get tileWidth(): number;",
+          "summary": "单个瓦片的宽度。",
+          "summary-en": "The width of a single tile.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-boundMin",
+          "name": "get boundMin",
+          "signature": "get boundMin(): Vector3;",
+          "summary": "导航网格的边界框。",
+          "summary-en": "The bounding box of the navigation mesh.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-boundMax",
+          "name": "get boundMax",
+          "signature": "get boundMax(): Vector3;",
+          "summary": "导航网格的边界框。",
+          "summary-en": "The bounding box of the navigation mesh.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-config",
+          "name": "get config",
+          "signature": "get config(): RecastConfig;",
+          "summary": "导航网格的配置。",
+          "summary-en": "The configuration of the navigation mesh.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-maxXTileCount",
+          "name": "get maxXTileCount",
+          "signature": "get maxXTileCount(): number;",
+          "summary": "获取 x 轴方向的最大瓦片数量。",
+          "summary-en": "Get the maximum number of tiles along the x-axis.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-maxZTileCount",
+          "name": "get maxZTileCount",
+          "signature": "get maxZTileCount(): number;",
+          "summary": "获取 z 轴方向的最大瓦片数量。",
+          "summary-en": "Get the maximum number of tiles along the z-axis.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-maxXCellCount",
+          "name": "get maxXCellCount",
+          "signature": "get maxXCellCount(): number;",
+          "summary": "获取 x 轴方向的最大单元格数量。",
+          "summary-en": "Get the maximum number of cells along the x-axis.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-maxZCellCount",
+          "name": "get maxZCellCount",
+          "signature": "get maxZCellCount(): number;",
+          "summary": "获取 z 轴方向的最大单元格数量。",
+          "summary-en": "Get the maximum number of cells along the z-axis.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-refeachConfig",
+          "name": "refeachConfig",
+          "signature": "refeachConfig(tile: NavTileData): void;",
+          "summary": "根据给定的瓦片数据更新配置和边界框。",
+          "summary-en": "Update the configuration and bounding box based on the given tile data.",
+          "meta": [
+            {
+              "label": "tile",
+              "value": "导航瓦片数据。",
+              "value-en": "The navigation tile data."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getBoundTileIndex",
+          "name": "getBoundTileIndex",
+          "signature": "getBoundTileIndex(min: Vector3, max: Vector3, isbord?: boolean): number[];",
+          "summary": "获取与由最小和最大坐标定义的给定边界框相交的瓦片索引。",
+          "summary-en": "Get the tile indices that intersect with the given bounding box defined by minimum and maximum coordinates.",
+          "meta": [
+            {
+              "label": "min",
+              "value": "边界框的最小坐标。",
+              "value-en": "The minimum coordinates of the bounding box."
+            },
+            {
+              "label": "max",
+              "value": "边界框的最大坐标。",
+              "value-en": "The maximum coordinates of the bounding box."
+            },
+            {
+              "label": "isbord",
+              "value": "是否在边界框周围包含边界。",
+              "value-en": "Whether to include a border around the bounding box."
+            },
+            {
+              "label": "返回值",
+              "value": "瓦片索引数组。",
+              "value-en": "An array of tile indices."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getTileIndexByPos",
+          "name": "getTileIndexByPos",
+          "signature": "getTileIndexByPos(x: number, z: number): number;",
+          "summary": "根据世界坐标获取瓦片索引。",
+          "summary-en": "Get the tile index based on world position.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "世界坐标 x。",
+              "value-en": "The x-coordinate in world space."
+            },
+            {
+              "label": "z",
+              "value": "世界坐标 z。",
+              "value-en": "The z-coordinate in world space."
+            },
+            {
+              "label": "返回值",
+              "value": "瓦片索引。",
+              "value-en": "The tile index."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getTileIndex",
+          "name": "getTileIndex",
+          "signature": "getTileIndex(xIndex: number, zIndex: number): number;",
+          "summary": "根据瓦片坐标获取瓦片索引。",
+          "summary-en": "Get the tile index based on tile coordinates.",
+          "meta": [
+            {
+              "label": "xIndex",
+              "value": "瓦片的 x 索引。",
+              "value-en": "The x-index of the tile."
+            },
+            {
+              "label": "zIndex",
+              "value": "瓦片的 z 索引。",
+              "value-en": "The z-index of the tile."
+            },
+            {
+              "label": "返回值",
+              "value": "瓦片索引，如果超出边界则返回 -1。",
+              "value-en": "The tile index, or -1 if out of bounds."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getMaxtiles",
+          "name": "getMaxtiles",
+          "signature": "getMaxtiles(): number;",
+          "summary": "获取最大瓦片数量。",
+          "summary-en": "Get the maximum number of tiles.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "NavMeshGrid 类用于管理导航网格的网格划分。",
+    "summary-en": "The NavMeshGrid class manages the grid division of the navigation mesh.",
+    "letter": "N",
+    "keywords": "tileWidth refeachConfig getBoundTileIndex boundMin boundMax config getTileIndexByPos getTileIndex getMaxtiles maxXTileCount maxZTileCount maxXCellCount maxZCellCount"
+  }
+}

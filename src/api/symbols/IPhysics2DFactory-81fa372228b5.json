@@ -1,0 +1,697 @@
+{
+  "slug": "IPhysics2DFactory",
+  "name": "Laya.IPhysics2DFactory",
+  "shortName": "IPhysics2DFactory",
+  "kind": "接口",
+  "signature": "interface IPhysics2DFactory",
+  "signatures": [
+    "interface IPhysics2DFactory"
+  ],
+  "summary": "",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-worldCount",
+          "name": "worldCount",
+          "signature": "worldCount: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-worldMap",
+          "name": "worldMap",
+          "signature": "worldMap: Map<number, Physics2DWorldManager>;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-createWorld",
+          "name": "createWorld",
+          "signature": "createWorld(worldDef: box2DWorldDef): any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-allowWorldSleep",
+          "name": "allowWorldSleep",
+          "signature": "allowWorldSleep(world: any, allowSleep: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroyWorld",
+          "name": "destroyWorld",
+          "signature": "destroyWorld(world: any): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroyData",
+          "name": "destroyData",
+          "signature": "destroyData(data: any): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setDestructionListener",
+          "name": "setDestructionListener",
+          "signature": "setDestructionListener(world: any, destroyFun: Function): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setContactListener",
+          "name": "setContactListener",
+          "signature": "setContactListener(world: any, listener: Function): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-warpPoint",
+          "name": "warpPoint",
+          "signature": "warpPoint(ins: any, type: Ebox2DType): any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getContactShapeA",
+          "name": "getContactShapeA",
+          "signature": "getContactShapeA(contact: any): any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getContactShapeB",
+          "name": "getContactShapeB",
+          "signature": "getContactShapeB(contact: any): any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getContactWorldManifold",
+          "name": "getContactWorldManifold",
+          "signature": "getContactWorldManifold(contact: any, result: {\n    normal: {\n        x: number;\n        y: number;\n    };\n    points: {\n        x: number;\n        y: number;\n    }[];\n    separations: number[];\n}): number;",
+          "summary": "获取碰撞的世界流形信息，包括接触点、法线和分离距离。",
+          "summary-en": "Get the world manifold of a contact, including contact points, normal and separations.",
+          "meta": [
+            {
+              "label": "contact",
+              "value": "The b2Contact object."
+            },
+            {
+              "label": "result",
+              "value": "Output object to store the result."
+            },
+            {
+              "label": "返回值",
+              "value": "The number of contact points."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createContactListener",
+          "name": "createContactListener",
+          "signature": "createContactListener(): any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createJSQueryCallback",
+          "name": "createJSQueryCallback",
+          "signature": "createJSQueryCallback(): any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createJSRayCastCallback",
+          "name": "createJSRayCastCallback",
+          "signature": "createJSRayCastCallback(): any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearForces",
+          "name": "clearForces",
+          "signature": "clearForces(world: any): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-QueryAABB",
+          "name": "QueryAABB",
+          "signature": "QueryAABB(world: any, jsquerycallback: any, bounds: any): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-RayCast",
+          "name": "RayCast",
+          "signature": "RayCast(world: any, jsraycastcallback: any, startPoint: Vector2, endPoint: Vector2): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-shapeCast",
+          "name": "shapeCast",
+          "signature": "shapeCast(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getBodyList",
+          "name": "getBodyList",
+          "signature": "getBodyList(world: any): any[];",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getBodyCount",
+          "name": "getBodyCount",
+          "signature": "getBodyCount(world: any): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getJointList",
+          "name": "getJointList",
+          "signature": "getJointList(world: any): any[];",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getJointCount",
+          "name": "getJointCount",
+          "signature": "getJointCount(world: any): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getContactList",
+          "name": "getContactList",
+          "signature": "getContactList(world: any): any[];",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getContactCount",
+          "name": "getContactCount",
+          "signature": "getContactCount(world: any): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createPhyVec2",
+          "name": "createPhyVec2",
+          "signature": "createPhyVec2(x: number, y: number): any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createBox2DDraw",
+          "name": "createBox2DDraw",
+          "signature": "createBox2DDraw(world: any, flag: number): any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-shiftOrigin",
+          "name": "shiftOrigin",
+          "signature": "shiftOrigin(world: any, newOrigin: Vector2): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-appendFlags",
+          "name": "appendFlags",
+          "signature": "appendFlags(jsDraw: any, flags: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearFlags",
+          "name": "clearFlags",
+          "signature": "clearFlags(jsDraw: any, flags: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createJointDef",
+          "name": "createJointDef",
+          "signature": "createJointDef(world: any, type: EPhysics2DJoint, def: physics2D_BaseJointDef): any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_joint_recationForce",
+          "name": "get_joint_recationForce",
+          "signature": "get_joint_recationForce(joint: any): any;",
+          "summary": "当前约束的反作用力(也就是为了维持约束对刚体施加的力)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_joint_reactionTorque",
+          "name": "get_joint_reactionTorque",
+          "signature": "get_joint_reactionTorque(joint: any): number;",
+          "summary": "当前约束的反扭距(为了维持约束对刚体施加的扭矩)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isValidJoint",
+          "name": "isValidJoint",
+          "signature": "isValidJoint(joint: any): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setJoint_userData",
+          "name": "setJoint_userData",
+          "signature": "setJoint_userData(joint: any, data: any): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_DistanceJoint_length",
+          "name": "get_DistanceJoint_length",
+          "signature": "get_DistanceJoint_length(joint: any): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createShapeDef",
+          "name": "createShapeDef",
+          "signature": "createShapeDef(world: any, shapeDef: Box2DShapeDef, filter: any): any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getShapeByDef",
+          "name": "getShapeByDef",
+          "signature": "getShapeByDef(shapeDef: any, shapeType: EPhysics2DShape): any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createFilter",
+          "name": "createFilter",
+          "signature": "createFilter(): any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createShape",
+          "name": "createShape",
+          "signature": "createShape(world: any, body: any, shapeType: EPhysics2DShape, shapdeDef: any): any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroyShape",
+          "name": "destroyShape",
+          "signature": "destroyShape(world: any, body: any, shape: any): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_shape_isSensor",
+          "name": "set_shape_isSensor",
+          "signature": "set_shape_isSensor(shape: any, sensor: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_shape_isSensor",
+          "name": "get_shape_isSensor",
+          "signature": "get_shape_isSensor(shape: any): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getShape",
+          "name": "getShape",
+          "signature": "getShape(shape: any, type: EPhysics2DShape): any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setfilterData",
+          "name": "setfilterData",
+          "signature": "setfilterData(shape: any, filterData: any): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getfilterData",
+          "name": "getfilterData",
+          "signature": "getfilterData(shape: any): any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_shape_reFilter",
+          "name": "set_shape_reFilter",
+          "signature": "set_shape_reFilter(shape: any): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-shape_rayCast",
+          "name": "shape_rayCast",
+          "signature": "shape_rayCast(shape: any, output: any, input: any, childIndex: number): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_shape_massData",
+          "name": "get_shape_massData",
+          "signature": "get_shape_massData(shape: any, massData: any): any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_shape_density",
+          "name": "set_shape_density",
+          "signature": "set_shape_density(shape: any, density: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_shape_friction",
+          "name": "set_shape_friction",
+          "signature": "set_shape_friction(shape: any, friction: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_shape_restitution",
+          "name": "set_shape_restitution",
+          "signature": "set_shape_restitution(shape: any, restitution: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_shape_restitutionThreshold",
+          "name": "set_shape_restitutionThreshold",
+          "signature": "set_shape_restitutionThreshold(shape: any, restitutionThreshold: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_shape_AABB",
+          "name": "get_shape_AABB",
+          "signature": "get_shape_AABB(shape: any): any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createMassData",
+          "name": "createMassData",
+          "signature": "createMassData(): any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_rigidBody_isEnable",
+          "name": "get_rigidBody_isEnable",
+          "signature": "get_rigidBody_isEnable(body: any): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_rigidBody_fixedRotation",
+          "name": "get_rigidBody_fixedRotation",
+          "signature": "get_rigidBody_fixedRotation(body: any): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_rigidBody_next",
+          "name": "get_rigidBody_next",
+          "signature": "get_rigidBody_next(body: any): any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_rigidBody_userData",
+          "name": "set_rigidBody_userData",
+          "signature": "set_rigidBody_userData(body: any, data: any): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_rigidBody_userData",
+          "name": "get_rigidBody_userData",
+          "signature": "get_rigidBody_userData(body: any): any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_RigibBody_Transform",
+          "name": "get_RigibBody_Transform",
+          "signature": "get_RigibBody_Transform(body: any): any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_rigidBody_WorldVector",
+          "name": "get_rigidBody_WorldVector",
+          "signature": "get_rigidBody_WorldVector(body: any, value: Vector2): Vector2;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_rigidBody_LocalVector",
+          "name": "get_rigidBody_LocalVector",
+          "signature": "get_rigidBody_LocalVector(body: any, value: Vector2): Vector2;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-rigidbody_ApplyAngularImpulse",
+          "name": "rigidbody_ApplyAngularImpulse",
+          "signature": "rigidbody_ApplyAngularImpulse(body: any, impulse: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_rigidBody_type",
+          "name": "get_rigidBody_type",
+          "signature": "get_rigidBody_type(body: any): string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_rigidBody_gravityScale",
+          "name": "get_rigidBody_gravityScale",
+          "signature": "get_rigidBody_gravityScale(body: any): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_rigidBody_allowSleep",
+          "name": "get_rigidBody_allowSleep",
+          "signature": "get_rigidBody_allowSleep(body: any): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_rigidBody_angularDamping",
+          "name": "get_rigidBody_angularDamping",
+          "signature": "get_rigidBody_angularDamping(body: any): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_rigidBody_linearDamping",
+          "name": "get_rigidBody_linearDamping",
+          "signature": "get_rigidBody_linearDamping(body: any): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_rigidBody_linearVelocityFromWorldPoint",
+          "name": "get_rigidBody_linearVelocityFromWorldPoint",
+          "signature": "get_rigidBody_linearVelocityFromWorldPoint(body: any, worldPoint: Vector2): Vector2;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_rigidBody_linearVelocityFromLocalPoint",
+          "name": "get_rigidBody_linearVelocityFromLocalPoint",
+          "signature": "get_rigidBody_linearVelocityFromLocalPoint(body: any, localPoint: Vector2): Vector2;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_rigidBody_bullet",
+          "name": "get_rigidBody_bullet",
+          "signature": "get_rigidBody_bullet(body: any): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "",
+    "letter": "I",
+    "keywords": "worldCount worldMap createWorld allowWorldSleep destroyWorld destroyData setDestructionListener setContactListener warpPoint getContactShapeA getContactShapeB getContactWorldManifold createContactListener createJSQueryCallback createJSRayCastCallback clearForces QueryAABB RayCast shapeCast getBodyList getBodyCount getJointList getJointCount getContactList getContactCount createPhyVec2 createBox2DDraw shiftOrigin appendFlags clearFlags createJointDef get_joint_recationForce get_joint_reactionTorque isValidJoint setJoint_userData get_DistanceJoint_length createShapeDef getShapeByDef createFilter createShape destroyShape set_shape_isSensor get_shape_isSensor getShape setfilterData getfilterData set_shape_reFilter shape_rayCast get_shape_massData set_shape_density set_shape_friction set_shape_restitution set_shape_restitutionThreshold get_shape_AABB createMassData get_rigidBody_isEnable get_rigidBody_fixedRotation get_rigidBody_next set_rigidBody_userData get_rigidBody_userData get_RigibBody_Transform get_rigidBody_WorldVector get_rigidBody_LocalVector rigidbody_ApplyAngularImpulse get_rigidBody_type get_rigidBody_gravityScale get_rigidBody_allowSleep get_rigidBody_angularDamping get_rigidBody_linearDamping get_rigidBody_linearVelocityFromWorldPoint get_rigidBody_linearVelocityFromLocalPoint get_rigidBody_bullet"
+  }
+}

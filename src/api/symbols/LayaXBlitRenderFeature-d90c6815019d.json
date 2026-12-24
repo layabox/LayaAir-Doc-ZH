@@ -1,0 +1,80 @@
+{
+  "slug": "LayaXBlitRenderFeature",
+  "name": "Laya.LayaXBlitRenderFeature",
+  "shortName": "LayaXBlitRenderFeature",
+  "kind": "类",
+  "signature": "class LayaXBlitRenderFeature",
+  "signatures": [
+    "class LayaXBlitRenderFeature"
+  ],
+  "summary": "LayaX Blit RenderFeature — TS 层封装。\n\n当 destRT == null（渲染到 swapchain）时，由外部调用 dispatch()，\n传入 RenderElement3D + 上下文数据，C++ 端 BlitRenderFeature 直接录制渲染。\n\nconchLayaXBlitFeature 通过 LayaX C API 调用 C++ BlitRenderFeature。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-dispatch",
+          "name": "dispatch",
+          "signature": "dispatch(element: LayaXRenderElement3D, destRT: InternalRenderTarget | null, globalSD: ShaderData | null, sceneSD: ShaderData | null, cameraSD: ShaderData | null, viewport: Viewport, scissor: Vector4, offsetScale: Vector4): void;",
+          "summary": "配置并调度一次 Blit 渲染。",
+          "meta": [
+            {
+              "label": "element",
+              "value": "要渲染的 RenderElement3D（全屏 quad）"
+            },
+            {
+              "label": "destRT",
+              "value": "目标 RT，null 表示 swapchain"
+            },
+            {
+              "label": "globalSD",
+              "value": "全局 ShaderData"
+            },
+            {
+              "label": "sceneSD",
+              "value": "场景 ShaderData"
+            },
+            {
+              "label": "cameraSD",
+              "value": "相机 ShaderData"
+            },
+            {
+              "label": "viewport",
+              "value": "视口"
+            },
+            {
+              "label": "scissor",
+              "value": "裁剪矩形 (x, y, w, h)"
+            },
+            {
+              "label": "offsetScale",
+              "value": "UV offset + scale (ox, oy, sx, sy)"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "LayaX Blit RenderFeature — TS 层封装。 当 destRT == null（渲染到 swapchain）时，由外部调用 dispatch()， 传入 RenderElement3D + 上下文数据，C++ 端 BlitRenderFeature 直接录制渲染。 conchLayaXBlitF",
+    "letter": "L",
+    "keywords": "dispatch destroy"
+  }
+}

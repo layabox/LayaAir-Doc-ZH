@@ -1,0 +1,145 @@
+---
+title: "LayaAirIDE 2.8.0 更新日志"
+description: "LayaAirIDE 2.8.0 更新日志"
+slug: "log/layaairide/2-8-0"
+draft: true
+---
+
+本次版本更新对应的公众号文章详细说明：
+
+https://mp.weixin.qq.com/s/nIkOx3cvVSkr6zDxDnu0NA
+
+## 公共：
+
+   支持华为发布
+
+   支持淘宝创意互动发布
+
+## 3D：
+
+   新增 预烘焙骨骼动画模式
+
+   增加粒子裁剪系统
+
+   增加视频贴图的功能
+
+   修复反射贴图的reference引用bug
+   
+   修复全局光照贴图的销毁不生效的bug
+
+   修复不支持多光源模式的阴影bug
+
+   修复了物理加载trigger不生效的bug
+
+   修复了物理射线同时选中Meshcollider的正反面的bug
+
+   修复聚光灯阴影受灯光scale影响的bug
+
+   修复PBR聚光灯的光照模型错误
+
+   修复blinnphong材质不支持多光源的聚光灯阴影bug
+   
+   修复了支持浮点数纹理的bug
+
+   修复不支持Webgl2.0浮点数纹理的机型（oppoR9）等开启HDR黑屏bug
+
+   修复手机多点触碰后会触发相同ID触点的bug
+
+   修复旧版模型加载bug
+
+   修复透明队列 动态合批顶点错乱bug
+
+   修复聚光灯在PBR材质下的阴影bug
+
+   修复物理形状包围盒的检测第二次输出信息错误的bug
+
+   修复粒子包围盒重力影响的bug
+
+   修复粒子CPUGPU统计不准确的bug
+
+   修复动画事件调用播放动画函数导致事件错乱的bug
+
+   修复宏定义裁剪重复编译shader的bug
+
+
+## Unity插件： 
+
+   新增预烘焙骨骼动画的导出
+
+   修改反射信息文件.ltcb的后缀名为.ltcb.ls
+
+   增加环境反射文件的导出控制
+
+   新增一键转换PBR材质
+
+   一键切换shader时会跳过材质已经是Laya材质的对象
+
+   修复导出 camera/ light  旋转动画时的bug
+
+   修复 laya PBRStandardMaterial/PBRSpecularMaterial Rendering Mode 为 cutoff 时报错
+
+   修复 设置场景雾 pbr材质 报错的bug
+
+   修复 粒子shape 为 Circle 时 arc 值导出错误
+
+   修复 粒子动画起始帧设置不生效的bug
+
+   添加 导出 默认 Animator states
+
+   修复 ios 纹理压缩 bug
+
+
+
+## 2D:
+
+   HTMLDivElement 宽高设置不正确
+
+   2D图集加载pvr出错的bug
+
+   TTFLoader  兼容ttf后缀
+
+## IDE:
+
+   vivo引擎插件，支持源码项目
+
+   修复qq引擎插件bug
+
+   更新alipay adapter
+
+   开放域项目，默认使用内置d.ts，不再跟随引擎更新
+
+   开放域项目使用内置类库，为防止出错，禁止切换类库
+
+   菜单新增构建签名功能
+
+   IDE内置adb、openssl，方便开发者使用
+
+   UI编辑器，可以点击穿透父容器
+
+   修复UI编辑器文本渲染描边bug
+
+   修复IDE升级bug
+
+   修复mac版本UI编辑器打开后，cmd+q无法关闭IDE bug
+
+   纹理转换功能，使用新API接口，运行更稳定
+
+   发布功能，支持保留平台文件
+
+   发布功能，es6toes5 压缩js 使用min类库 兼容
+
+   发布功能，修复了windows上openssl调用失败的bug
+
+   发布功能，当发布文件夹被占用时，增加汉字提示
+
+   编译脚本更新，增加提示编译报错，便于开发者定位问题
+
+   修复.laya下脚本被错误更新bug
+
+   纹理转换，iOS pvr 增加重量控制和预乘alpha
+
+   修复HTMLDivElement宽高显示不准确的bug
+
+   View 显示全部缩放相关属性
+
+   纹理转换，兼容图集情况

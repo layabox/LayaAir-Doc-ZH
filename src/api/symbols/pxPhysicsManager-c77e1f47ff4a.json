@@ -1,0 +1,470 @@
+{
+  "slug": "pxPhysicsManager",
+  "name": "Laya.pxPhysicsManager",
+  "shortName": "pxPhysicsManager",
+  "kind": "类",
+  "signature": "class pxPhysicsManager implements IPhysicsManager",
+  "signatures": [
+    "class pxPhysicsManager implements IPhysicsManager"
+  ],
+  "summary": "`pxPhysicsManager` 类用于实现物理管理。",
+  "summary-en": "The `pxPhysicsManager` class is used to implement physics management.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IPhysicsManager",
+      "slug": "IPhysicsManager"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-fixedTime",
+          "name": "fixedTime",
+          "signature": "fixedTime: number;",
+          "summary": "物理模拟的固定时间步长。",
+          "summary-en": "Fixed time step for physics simulation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-maxSubSteps",
+          "name": "maxSubSteps",
+          "signature": "maxSubSteps: number;",
+          "summary": "单帧最多固定步数。",
+          "summary-en": "Max fixed steps per outer update.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-enableCCD",
+          "name": "enableCCD",
+          "signature": "enableCCD: boolean;",
+          "summary": "是否启用连续碰撞检测(CCD)。",
+          "summary-en": "Whether to enable Continuous Collision Detection (CCD).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(physicsSettings: PhysicsSettings);",
+          "summary": "创建`pxPhysicsManager`类的新实例。",
+          "summary-en": "Create a new instance of `pxPhysicsManager`.",
+          "meta": [
+            {
+              "label": "physicsSettings",
+              "value": "用于初始化管理器的物理设置。",
+              "value-en": "The physics settings to initialize the manager."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-setActiveCollider",
+          "name": "setActiveCollider",
+          "signature": "setActiveCollider(collider: pxCollider, value: boolean): void;",
+          "summary": "设置碰撞器的活动状态。",
+          "summary-en": "Set the active state of a collider.",
+          "meta": [
+            {
+              "label": "collider",
+              "value": "要设置的碰撞器。",
+              "value-en": "The collider to set."
+            },
+            {
+              "label": "value",
+              "value": "要设置的活动状态。",
+              "value-en": "The active state to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-enableDebugDrawer",
+          "name": "enableDebugDrawer",
+          "signature": "enableDebugDrawer?(value: boolean): void;",
+          "summary": "启用或禁用调试绘制器。",
+          "summary-en": "Enable or disable the debug drawer.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "是否启用调试绘制器。",
+              "value-en": "Whether to enable the debug drawer."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setDataToMap",
+          "name": "setDataToMap",
+          "signature": "setDataToMap(dataCallBack: any, eventType: string, isTrigger?: boolean): void;",
+          "summary": "根据事件类型将碰撞数据设置到适当的映射中。",
+          "summary-en": "Set collision data to the appropriate map based on the event type.",
+          "meta": [
+            {
+              "label": "dataCallBack",
+              "value": "碰撞数据回调。",
+              "value-en": "The collision data callback."
+            },
+            {
+              "label": "eventType",
+              "value": "碰撞事件的类型。",
+              "value-en": "The type of collision event."
+            },
+            {
+              "label": "isTrigger",
+              "value": "碰撞是否为触发器事件。",
+              "value-en": "Whether the collision is a trigger event."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setGravity",
+          "name": "setGravity",
+          "signature": "setGravity(gravity: Vector3): void;",
+          "summary": "设置物理世界的重力。",
+          "summary-en": "Set the gravity of the physics world.",
+          "meta": [
+            {
+              "label": "gravity",
+              "value": "要设置的重力向量。",
+              "value-en": "The gravity vector to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addCollider",
+          "name": "addCollider",
+          "signature": "addCollider(collider: ICollider): void;",
+          "summary": "将碰撞器添加到物理世界中。",
+          "summary-en": "Add a collider to the physics world.",
+          "meta": [
+            {
+              "label": "collider",
+              "value": "要添加的碰撞器。",
+              "value-en": "The collider to be added."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeCollider",
+          "name": "removeCollider",
+          "signature": "removeCollider(collider: ICollider): void;",
+          "summary": "从物理世界中移除碰撞器。",
+          "summary-en": "Remove a collider from the physics world.",
+          "meta": [
+            {
+              "label": "collider",
+              "value": "要移除的碰撞器。",
+              "value-en": "The collider to be removed."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-update",
+          "name": "update",
+          "signature": "update(elapsedTime: number): void;",
+          "summary": "更新物理模拟。",
+          "summary-en": "Update the physics simulation.",
+          "meta": [
+            {
+              "label": "elapsedTime",
+              "value": "自上次更新以来经过的时间。",
+              "value-en": "The elapsed time since the last update."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-rayCast",
+          "name": "rayCast",
+          "signature": "rayCast(ray: Ray, outHitResult: HitResult, distance?: number, collisonGroup?: number, collisionMask?: number): boolean;",
+          "summary": "执行一次射线检测，返回第一个与射线相交的碰撞体信息。",
+          "summary-en": "Performs a ray cast in the physics world.Returns the first hit object.",
+          "meta": [
+            {
+              "label": "ray",
+              "value": "要投射的射线。",
+              "value-en": "The ray to cast."
+            },
+            {
+              "label": "outHitResult",
+              "value": "射线检测的结果。",
+              "value-en": "The result of the raycast."
+            },
+            {
+              "label": "distance",
+              "value": "射线检测的最大距离。",
+              "value-en": "The maximum distance of the raycast."
+            },
+            {
+              "label": "collisonGroup",
+              "value": "射线的碰撞组。",
+              "value-en": "The collision group of the ray."
+            },
+            {
+              "label": "collisionMask",
+              "value": "射线的碰撞掩码。",
+              "value-en": "The collision mask of the ray."
+            },
+            {
+              "label": "返回值",
+              "value": "射线是否击中了任何物体。",
+              "value-en": "Whether the raycast hit anything."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-rayCastAll",
+          "name": "rayCastAll",
+          "signature": "rayCastAll?(ray: Ray, out: HitResult[], distance?: number, collisonGroup?: number, collisionMask?: number): boolean;",
+          "summary": "执行一次射线检测，返回所有与射线相交的碰撞体信息。",
+          "summary-en": "Performs a ray cast in the physics world.Returns all hit objects.",
+          "meta": [
+            {
+              "label": "ray",
+              "value": "要投射的射线。",
+              "value-en": "The ray to cast."
+            },
+            {
+              "label": "out",
+              "value": "用于存储所有击中结果的数组。",
+              "value-en": "An array to store all hit results."
+            },
+            {
+              "label": "distance",
+              "value": "射线检测的最大距离。",
+              "value-en": "The maximum distance of the raycast."
+            },
+            {
+              "label": "collisonGroup",
+              "value": "射线的碰撞组。",
+              "value-en": "The collision group of the ray."
+            },
+            {
+              "label": "collisionMask",
+              "value": "射线的碰撞掩码。",
+              "value-en": "The collision mask of the ray."
+            },
+            {
+              "label": "返回值",
+              "value": "射线是否击中了任何物体。",
+              "value-en": "Whether the raycast hit anything."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-shapeCast",
+          "name": "shapeCast",
+          "signature": "shapeCast(shape: pxColliderShape, fromPosition: Vector3, toPosition: Vector3, out: HitResult, fromRotation?: Quaternion, toRotation?: Quaternion, collisonGroup?: number, collisionMask?: number, allowedCcdPenetration?: number): boolean;",
+          "summary": "执行形状射线检测，返回第一个与射线相交的碰撞体信息。",
+          "summary-en": "Performs a shape cast. Returns the first hit object.",
+          "meta": [
+            {
+              "label": "shape",
+              "value": "要投射的形状。",
+              "value-en": "The shape to cast."
+            },
+            {
+              "label": "fromPosition",
+              "value": "形状的起始位置。",
+              "value-en": "The starting position of the shape."
+            },
+            {
+              "label": "toPosition",
+              "value": "形状的结束位置。",
+              "value-en": "The ending position of the shape."
+            },
+            {
+              "label": "out",
+              "value": "形状投射的结果。",
+              "value-en": "The result of the shape cast."
+            },
+            {
+              "label": "fromRotation",
+              "value": "形状的起始旋转。",
+              "value-en": "The starting rotation of the shape."
+            },
+            {
+              "label": "toRotation",
+              "value": "形状的结束旋转。",
+              "value-en": "The ending rotation of the shape."
+            },
+            {
+              "label": "collisonGroup",
+              "value": "形状的碰撞组。",
+              "value-en": "The collision group of the shape."
+            },
+            {
+              "label": "collisionMask",
+              "value": "形状的碰撞掩码。",
+              "value-en": "The collision mask of the shape."
+            },
+            {
+              "label": "allowedCcdPenetration",
+              "value": "允许的连续碰撞检测穿透。",
+              "value-en": "The allowed continuous collision detection penetration."
+            },
+            {
+              "label": "返回值",
+              "value": "形状投射是否击中了任何物体。",
+              "value-en": "Whether the shape cast hit anything."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-shapeCastAll",
+          "name": "shapeCastAll",
+          "signature": "shapeCastAll(shape: pxColliderShape, fromPosition: Vector3, toPosition: Vector3, out: HitResult[], fromRotation?: Quaternion, toRotation?: Quaternion, collisonGroup?: number, collisionMask?: number, allowedCcdPenetration?: number): boolean;",
+          "summary": "执行形状投射，返回所有与射线相交的碰撞体信息。",
+          "summary-en": "Performs a shape cast. Returns all hit objects.",
+          "meta": [
+            {
+              "label": "shape",
+              "value": "要投射的形状。",
+              "value-en": "The shape to cast."
+            },
+            {
+              "label": "fromPosition",
+              "value": "形状的起始位置。",
+              "value-en": "The starting position of the shape."
+            },
+            {
+              "label": "toPosition",
+              "value": "形状的结束位置。",
+              "value-en": "The ending position of the shape."
+            },
+            {
+              "label": "out",
+              "value": "用于存储所有击中结果的数组。",
+              "value-en": "An array to store all hit results."
+            },
+            {
+              "label": "fromRotation",
+              "value": "形状的起始旋转。",
+              "value-en": "The starting rotation of the shape."
+            },
+            {
+              "label": "toRotation",
+              "value": "形状的结束旋转。",
+              "value-en": "The ending rotation of the shape."
+            },
+            {
+              "label": "collisonGroup",
+              "value": "形状的碰撞组。",
+              "value-en": "The collision group of the shape."
+            },
+            {
+              "label": "collisionMask",
+              "value": "形状的碰撞掩码。",
+              "value-en": "The collision mask of the shape."
+            },
+            {
+              "label": "allowedCcdPenetration",
+              "value": "允许的连续碰撞检测穿透。",
+              "value-en": "The allowed continuous collision detection penetration."
+            },
+            {
+              "label": "返回值",
+              "value": "形状投射是否击中了任何物体。",
+              "value-en": "Whether the shape cast hit anything."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sphereQuery",
+          "name": "sphereQuery",
+          "signature": "sphereQuery?(pos: Vector3, radius: number, result: ICollider[], collisionmask: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addPhysicsStepListener",
+          "name": "addPhysicsStepListener",
+          "signature": "addPhysicsStepListener(listener: IPhysicsStepListener): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removePhysicsStepListener",
+          "name": "removePhysicsStepListener",
+          "signature": "removePhysicsStepListener(listener: IPhysicsStepListener): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-deferPhysicsOperation",
+          "name": "deferPhysicsOperation",
+          "signature": "deferPhysicsOperation(operation: () => void): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "`pxPhysicsManager` 类用于实现物理管理。",
+    "summary-en": "The `pxPhysicsManager` class is used to implement physics management.",
+    "letter": "P",
+    "keywords": "fixedTime maxSubSteps enableCCD constructor setActiveCollider enableDebugDrawer setDataToMap setGravity addCollider removeCollider update rayCast rayCastAll shapeCast shapeCastAll sphereQuery addPhysicsStepListener removePhysicsStepListener deferPhysicsOperation destroy"
+  }
+}

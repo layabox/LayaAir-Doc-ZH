@@ -1,0 +1,952 @@
+{
+  "slug": "Camera",
+  "name": "Laya.Camera",
+  "shortName": "Camera",
+  "kind": "类",
+  "signature": "class Camera extends BaseCamera",
+  "signatures": [
+    "class Camera extends BaseCamera"
+  ],
+  "summary": "Camera 类用于创建摄像机。",
+  "summary-en": "The Camera class is used to create cameras.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.BaseCamera",
+      "slug": "BaseCamera"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-drawRenderTextureByScene",
+          "name": "drawRenderTextureByScene",
+          "signature": "static drawRenderTextureByScene(camera: Camera, scene: Scene3D, renderTexture: RenderTexture): RenderTexture;",
+          "summary": "根据相机、场景信息获得场景中某一位置的渲染结果。",
+          "summary-en": "Get the rendering result of a certain position in the scene based on camera and scene information.",
+          "meta": [
+            {
+              "label": "camera",
+              "value": "相机",
+              "value-en": "The camera"
+            },
+            {
+              "label": "scene",
+              "value": "需要渲染的场景",
+              "value-en": "The scene to be rendered"
+            },
+            {
+              "label": "renderTexture",
+              "value": "要绘制到的渲染纹理",
+              "value-en": "The render texture to draw to"
+            },
+            {
+              "label": "返回值",
+              "value": "渲染后的纹理",
+              "value-en": "The rendered texture"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getTexturePixel",
+          "name": "getTexturePixel",
+          "signature": "static getTexturePixel(texture: Texture2D): ArrayBufferView;",
+          "summary": "",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "请使用getTexturePixelAsync函数代替\nget PixelTexture\n获得纹理的像素"
+            },
+            {
+              "label": "texture",
+              "value": "纹理"
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "请使用getTexturePixelAsync函数代替\nget PixelTexture\n获得纹理的像素"
+        },
+        {
+          "id": "m-getTexturePixelAsync",
+          "name": "getTexturePixelAsync",
+          "signature": "static getTexturePixelAsync(texture: Texture2D): Promise<ArrayBufferView>;",
+          "summary": "获得纹理的像素",
+          "summary-en": "Get the pixels of a texture asynchronously",
+          "meta": [
+            {
+              "label": "texture",
+              "value": "纹理",
+              "value-en": "The texture"
+            },
+            {
+              "label": "返回值",
+              "value": "解析为像素数据的 Promise",
+              "value-en": "A promise that resolves with the pixel data"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-drawTextureCubePixelByScene",
+          "name": "drawTextureCubePixelByScene",
+          "signature": "static drawTextureCubePixelByScene(camera: Camera, scene: Scene3D, renderCubeSize: number, format: TextureFormat, cullingMask: number): ArrayBufferView[];",
+          "summary": "根据场景中相机的位置绘制场景内容并返回",
+          "summary-en": "Draw scene content based on the camera's position in the scene and return it",
+          "meta": [
+            {
+              "label": "camera",
+              "value": "相机",
+              "value-en": "The camera"
+            },
+            {
+              "label": "scene",
+              "value": "场景",
+              "value-en": "The scene"
+            },
+            {
+              "label": "renderCubeSize",
+              "value": "立方体纹理像素大小",
+              "value-en": "The pixel size of the cube texture"
+            },
+            {
+              "label": "format",
+              "value": "颜色格式",
+              "value-en": "The color format"
+            },
+            {
+              "label": "cullingMask",
+              "value": "剔除遮罩",
+              "value-en": "The culling mask"
+            },
+            {
+              "label": "返回值",
+              "value": "输出纹理像素顺序：后、前、左、右、上、下",
+              "value-en": "Output texture pixels in order: back, front, left, right, up, down"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-drawTextureCubeByScene",
+          "name": "drawTextureCubeByScene",
+          "signature": "static drawTextureCubeByScene(camera: Camera, position: Vector3, scene: Scene3D, renderCubeSize: number, format: TextureFormat, cullingMask?: number): TextureCube;",
+          "summary": "绘制指定场景的内容到立方体贴图。",
+          "summary-en": "Draw the content of a specified scene to a cube map texture.",
+          "meta": [
+            {
+              "label": "camera",
+              "value": "用于渲染的相机。",
+              "value-en": "The camera used for rendering."
+            },
+            {
+              "label": "position",
+              "value": "相机的位置。",
+              "value-en": "The position of the camera."
+            },
+            {
+              "label": "scene",
+              "value": "要渲染的指定场景。",
+              "value-en": "The specified scene to render."
+            },
+            {
+              "label": "renderCubeSize",
+              "value": "立方体贴图的大小。",
+              "value-en": "The size of the cube map texture."
+            },
+            {
+              "label": "format",
+              "value": "立方体贴图的格式。",
+              "value-en": "The format of the cube map texture."
+            },
+            {
+              "label": "cullingMask",
+              "value": "相机的剔除遮罩。默认值为0。",
+              "value-en": "The culling mask for the camera. Default is 0."
+            },
+            {
+              "label": "返回值",
+              "value": "创建的立方体贴图。",
+              "value-en": "The created cube map texture."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getOpaqueAuxiliaryTexture",
+          "name": "getOpaqueAuxiliaryTexture",
+          "signature": "getOpaqueAuxiliaryTexture(index: number | string): BaseTexture | null;",
+          "summary": "按辅助索引或查询别名获取附件，未分配时为 null；数值索引 i 对应 Shader location i + 1。\n返回值借用相机整组资源，请勿销毁。布局、尺寸或深度缓存切换可能更换整组，须每帧重新获取。\n后处理录制阶段即可获取，内容由本帧不透明队列写入；撤回需求后旧借用不再有效。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clone",
+          "name": "clone",
+          "signature": "clone(): Camera;",
+          "summary": "克隆相机。",
+          "summary-en": "Clone the camera.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-render",
+          "name": "render",
+          "signature": "render(scene: Scene3D): void;",
+          "summary": "渲染场景。",
+          "summary-en": "Render the scene.",
+          "meta": [
+            {
+              "label": "scene",
+              "value": "要渲染的场景。",
+              "value-en": "The scene to render."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-viewportPointToRay",
+          "name": "viewportPointToRay",
+          "signature": "viewportPointToRay(point: Vector2, out: Ray): void;",
+          "summary": "计算从屏幕空间生成的射线。",
+          "summary-en": "Calculate a ray from screen space.",
+          "meta": [
+            {
+              "label": "point",
+              "value": "屏幕空间的位置位置。",
+              "value-en": "The position in screen space."
+            },
+            {
+              "label": "out",
+              "value": "输出射线。",
+              "value-en": "The output ray."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-normalizedViewportPointToRay",
+          "name": "normalizedViewportPointToRay",
+          "signature": "normalizedViewportPointToRay(point: Vector2, out: Ray): void;",
+          "summary": "计算从归一化视口空间生成的射线。",
+          "summary-en": "Calculate a ray from normalized viewport space.",
+          "meta": [
+            {
+              "label": "point",
+              "value": "裁切空间的位置。",
+              "value-en": "The position in normalized viewport space."
+            },
+            {
+              "label": "out",
+              "value": "输出射线。",
+              "value-en": "The output ray."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-worldToViewportPoint",
+          "name": "worldToViewportPoint",
+          "signature": "worldToViewportPoint(position: Vector3, out: Vector4): void;",
+          "summary": "将一个点从世界空间转换到视口空间。",
+          "summary-en": "Transform a point from world space to viewport space.",
+          "meta": [
+            {
+              "label": "position",
+              "value": "世界空间的坐标。",
+              "value-en": "The coordinate in world space."
+            },
+            {
+              "label": "out",
+              "value": "x、y、z为视口空间坐标,w为相对于摄像机的z轴坐标。",
+              "value-en": "x, y, z are viewport space coordinates, w is the z-axis coordinate relative to the camera."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-worldToNormalizedViewportPoint",
+          "name": "worldToNormalizedViewportPoint",
+          "signature": "worldToNormalizedViewportPoint(position: Vector3, out: Vector4): void;",
+          "summary": "将一个点从世界空间转换到归一化视口空间。",
+          "summary-en": "Transform a point from world space to normalized viewport space.",
+          "meta": [
+            {
+              "label": "position",
+              "value": "世界空间的坐标。",
+              "value-en": "The coordinate in world space."
+            },
+            {
+              "label": "out",
+              "value": "x、y、z为归一化视口空间坐标,w为相对于摄像机的z轴坐标。",
+              "value-en": "x, y, z are normalized viewport space coordinates, w is the z-axis coordinate relative to the camera."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-convertScreenCoordToOrthographicCoord",
+          "name": "convertScreenCoordToOrthographicCoord",
+          "signature": "convertScreenCoordToOrthographicCoord(source: Vector3, out: Vector3): boolean;",
+          "summary": "转换2D屏幕坐标系统到3D正交投影下的坐标系统，注：只有正交模型下有效。",
+          "summary-en": "Convert 2D screen coordinate system to 3D orthographic projection coordinate system. Note: Only valid under orthographic model.",
+          "meta": [
+            {
+              "label": "source",
+              "value": "源坐标。",
+              "value-en": "The source coordinate."
+            },
+            {
+              "label": "out",
+              "value": "输出坐标。",
+              "value-en": "The output coordinate."
+            },
+            {
+              "label": "返回值",
+              "value": "是否转换成功。",
+              "value-en": "Whether the conversion was successful."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(destroyChild?: boolean): void;",
+          "summary": "删除Camera节点。应在本相机的渲染回调之外调用，避免释放正在使用的目标。",
+          "summary-en": "Destroy the Camera node.",
+          "meta": [
+            {
+              "label": "destroyChild",
+              "value": "是否删除子节点",
+              "value-en": "Whether to destroy child nodes."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addCommandBuffer",
+          "name": "addCommandBuffer",
+          "signature": "addCommandBuffer(event: CameraEventFlags, commandBuffer: CommandBuffer): void;",
+          "summary": "增加camera渲染节点渲染缓存。",
+          "summary-en": "Add a command buffer to the camera's rendering pipeline.",
+          "meta": [
+            {
+              "label": "event",
+              "value": "相机事件标志",
+              "value-en": "The camera event flag."
+            },
+            {
+              "label": "commandBuffer",
+              "value": "渲染命令流",
+              "value-en": "The rendering command buffer."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeCommandBuffer",
+          "name": "removeCommandBuffer",
+          "signature": "removeCommandBuffer(event: CameraEventFlags, commandBuffer: CommandBuffer): void;",
+          "summary": "移除camera渲染节点渲染缓存。",
+          "summary-en": "Remove a command buffer from the camera's rendering pipeline.",
+          "meta": [
+            {
+              "label": "event",
+              "value": "相机事件标志",
+              "value-en": "The camera event flag."
+            },
+            {
+              "label": "commandBuffer",
+              "value": "渲染命令流",
+              "value-en": "The rendering command buffer to remove."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeCommandBuffers",
+          "name": "removeCommandBuffers",
+          "signature": "removeCommandBuffers(event: CameraEventFlags): void;",
+          "summary": "移除camera相机节点的所有渲染缓存。",
+          "summary-en": "Remove all command buffers for a specific camera event.",
+          "meta": [
+            {
+              "label": "event",
+              "value": "相机事件标志",
+              "value-en": "The camera event flag."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-enableRender",
+          "name": "enableRender",
+          "signature": "enableRender: boolean;",
+          "summary": "是否允许渲染。",
+          "summary-en": "Whether rendering is allowed.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearFlag",
+          "name": "clearFlag",
+          "signature": "clearFlag: CameraClearFlags;",
+          "summary": "清除标记。",
+          "summary-en": "Clear flag.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-nearPlane",
+          "name": "set nearPlane",
+          "signature": "set nearPlane(value: number);",
+          "summary": "相机的近裁剪平面。",
+          "summary-en": "The near clipping plane of the camera.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "近裁剪平面的距离。",
+              "value-en": "The distance to the near clipping plane."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-nearPlane",
+          "name": "get nearPlane",
+          "signature": "get nearPlane(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-farPlane",
+          "name": "set farPlane",
+          "signature": "set farPlane(value: number);",
+          "summary": "相机的远裁剪平面。",
+          "summary-en": "The far clipping plane of the camera.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "远裁剪平面的距离。",
+              "value-en": "The distance to the far clipping plane."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-farPlane",
+          "name": "get farPlane",
+          "signature": "get farPlane(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-fieldOfView",
+          "name": "set fieldOfView",
+          "signature": "set fieldOfView(value: number);",
+          "summary": "设置相机的视野。",
+          "summary-en": "Set the field of view of the camera.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "单位为度。",
+              "value-en": "The field of view in degrees."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-fieldOfView",
+          "name": "get fieldOfView",
+          "signature": "get fieldOfView(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-aspectRatio",
+          "name": "get aspectRatio",
+          "signature": "get aspectRatio(): number;",
+          "summary": "相机的横纵比。",
+          "summary-en": "The aspect ratio of the camera.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-aspectRatio",
+          "name": "set aspectRatio",
+          "signature": "set aspectRatio(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-viewport",
+          "name": "get viewport",
+          "signature": "get viewport(): Viewport;",
+          "summary": "屏幕像素坐标的视口。",
+          "summary-en": "The viewport in screen pixel coordinates.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-viewport",
+          "name": "set viewport",
+          "signature": "set viewport(value: Viewport);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-clientWidth",
+          "name": "get clientWidth",
+          "signature": "get clientWidth(): number;",
+          "summary": "相机显示宽度。",
+          "summary-en": "The display width of the camera.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-clientHeight",
+          "name": "get clientHeight",
+          "signature": "get clientHeight(): number;",
+          "summary": "相机显示高度。",
+          "summary-en": "The display height of the camera.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-msaa",
+          "name": "set msaa",
+          "signature": "set msaa(value: boolean);",
+          "summary": "多重采样抗锯齿。",
+          "summary-en": "Multi-sample anti-aliasing.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-msaa",
+          "name": "get msaa",
+          "signature": "get msaa(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-opaqueMRT",
+          "name": "get opaqueMRT",
+          "signature": "get opaqueMRT(): CameraOpaqueMRTOptions | null;",
+          "summary": "手动指定的不透明队列 MRT 配置。null 仅撤回手动配置，不覆盖启用效果的自动需求。\n配置按固定 location 保存，在下次 render 准备目标时生效，当前目标保持不变。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-opaqueMRT",
+          "name": "set opaqueMRT",
+          "signature": "set opaqueMRT(value: CameraOpaqueMRTOptions | null);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-effectiveOpaqueMRT",
+          "name": "get effectiveOpaqueMRT",
+          "signature": "get effectiveOpaqueMRT(): CameraOpaqueMRTOptions | null;",
+          "summary": "最近一次 render 准备的实际布局，包含该次的手动配置与后处理需求。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-fxaa",
+          "name": "set fxaa",
+          "signature": "set fxaa(value: boolean);",
+          "summary": "空间抗锯齿",
+          "summary-en": "Space anti-aliasing.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-fxaa",
+          "name": "get fxaa",
+          "signature": "get fxaa(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-taa",
+          "name": "set taa",
+          "signature": "set taa(value: boolean);",
+          "summary": "时域抗锯齿开关，默认关闭。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-taa",
+          "name": "get taa",
+          "signature": "get taa(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-taaSettings",
+          "name": "get taaSettings",
+          "signature": "get taaSettings(): CameraTAA;",
+          "summary": "TAA 质量、锐化与历史设置。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-normalizedViewport",
+          "name": "get normalizedViewport",
+          "signature": "get normalizedViewport(): Viewport;",
+          "summary": "裁剪空间的视口。",
+          "summary-en": "The viewport in clip space.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-normalizedViewport",
+          "name": "set normalizedViewport",
+          "signature": "set normalizedViewport(value: Viewport);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-viewMatrix",
+          "name": "get viewMatrix",
+          "signature": "get viewMatrix(): Matrix4x4;",
+          "summary": "视图矩阵。",
+          "summary-en": "Get the view matrix.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-projectionMatrix",
+          "name": "get projectionMatrix",
+          "signature": "get projectionMatrix(): Matrix4x4;",
+          "summary": "投影矩阵。",
+          "summary-en": "The projection matrix.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-projectionMatrix",
+          "name": "set projectionMatrix",
+          "signature": "set projectionMatrix(value: Matrix4x4);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-projectionViewMatrix",
+          "name": "get projectionViewMatrix",
+          "signature": "get projectionViewMatrix(): Matrix4x4;",
+          "summary": "视图投影矩阵。",
+          "summary-en": "The projection view matrix.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-boundFrustum",
+          "name": "get boundFrustum",
+          "signature": "get boundFrustum(): BoundFrustum;",
+          "summary": "摄像机视锥。",
+          "summary-en": "The bound frustum of the camera.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-renderTarget",
+          "name": "get renderTarget",
+          "signature": "get renderTarget(): RenderTexture;",
+          "summary": "自定义渲染场景的渲染目标。",
+          "summary-en": "Customize the rendering target for the scene.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-renderTarget",
+          "name": "set renderTarget",
+          "signature": "set renderTarget(value: RenderTexture);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-postProcess",
+          "name": "get postProcess",
+          "signature": "get postProcess(): PostProcess;",
+          "summary": "后期处理。",
+          "summary-en": "Post processing.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-postProcess",
+          "name": "set postProcess",
+          "signature": "set postProcess(value: PostProcess);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-enableHDR",
+          "name": "get enableHDR",
+          "signature": "get enableHDR(): boolean;",
+          "summary": "是否开启HDR。开启后对性能有一定影响。",
+          "summary-en": "Whether to enable HDR. Enabling it has a certain impact on performance.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-enableHDR",
+          "name": "set enableHDR",
+          "signature": "set enableHDR(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-enableBuiltInRenderTexture",
+          "name": "get enableBuiltInRenderTexture",
+          "signature": "get enableBuiltInRenderTexture(): boolean;",
+          "summary": "是否使用正在渲染的 RenderTexture 为 CommandBuffer 服务。通常与 CommandBuffer 一起使用时设置为 true。",
+          "summary-en": "Whether to use the RenderTexture being rendered for CommandBuffer service. Set to true when used with CommandBuffer.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-enableBuiltInRenderTexture",
+          "name": "set enableBuiltInRenderTexture",
+          "signature": "set enableBuiltInRenderTexture(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-depthTextureMode",
+          "name": "get depthTextureMode",
+          "signature": "get depthTextureMode(): DepthTextureMode;",
+          "summary": "相机的深度纹理模式。",
+          "summary-en": "The depth texture mode for the camera.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-depthTextureMode",
+          "name": "set depthTextureMode",
+          "signature": "set depthTextureMode(value: DepthTextureMode);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-opaquePass",
+          "name": "set opaquePass",
+          "signature": "set opaquePass(value: boolean);",
+          "summary": "相机的不透明通道模式。",
+          "summary-en": "Set the Opaque Pass mode for the camera.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-opaquePass",
+          "name": "get opaquePass",
+          "signature": "get opaquePass(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-opaqueTextureSize",
+          "name": "opaqueTextureSize",
+          "signature": "opaqueTextureSize: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-depthTextureFormat",
+          "name": "get depthTextureFormat",
+          "signature": "get depthTextureFormat(): RenderTargetFormat;",
+          "summary": "深度纹理的格式。",
+          "summary-en": "The format of the depth texture.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-depthTextureFormat",
+          "name": "set depthTextureFormat",
+          "signature": "set depthTextureFormat(value: RenderTargetFormat);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-enableBlitDepth",
+          "name": "set enableBlitDepth",
+          "signature": "set enableBlitDepth(value: boolean);",
+          "summary": "设置是否使用内置的深度纹理（TODO:如果开启，深度纹理只能在后期处理中使用，不能在渲染流程中使用）。",
+          "summary-en": "Enable or disable the use of built-in depth texture (TODO: If enabled, the depth texture can only be used in post-processing, not in the rendering process).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-enableBlitDepth",
+          "name": "get enableBlitDepth",
+          "signature": "get enableBlitDepth(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-canblitDepth",
+          "name": "get canblitDepth",
+          "signature": "get canblitDepth(): boolean;",
+          "summary": "相机是否可以绘制深度纹理。",
+          "summary-en": "Whether the camera can blit (draw) the depth texture.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-depthTexture",
+          "name": "set depthTexture",
+          "signature": "set depthTexture(value: BaseTexture);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-depthNormalTexture",
+          "name": "set depthNormalTexture",
+          "signature": "set depthNormalTexture(value: RenderTexture);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(aspectRatio?: number, nearPlane?: number, farPlane?: number);",
+          "summary": "创建一个Camera实例。",
+          "summary-en": "Creates an instance of the Camera.",
+          "meta": [
+            {
+              "label": "aspectRatio",
+              "value": "横纵比。",
+              "value-en": "The aspect ratio of the camera view."
+            },
+            {
+              "label": "nearPlane",
+              "value": "近裁面。",
+              "value-en": "The near clipping plane distance."
+            },
+            {
+              "label": "farPlane",
+              "value": "远裁面。",
+              "value-en": "The far clipping plane distance."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Camera 类用于创建摄像机。",
+    "summary-en": "The Camera class is used to create cameras.",
+    "letter": "C",
+    "keywords": "drawRenderTextureByScene getTexturePixel getTexturePixelAsync drawTextureCubePixelByScene drawTextureCubeByScene enableRender clearFlag nearPlane farPlane fieldOfView aspectRatio viewport clientWidth clientHeight msaa opaqueMRT effectiveOpaqueMRT getOpaqueAuxiliaryTexture fxaa taa taaSettings normalizedViewport viewMatrix projectionMatrix projectionViewMatrix boundFrustum renderTarget postProcess enableHDR enableBuiltInRenderTexture depthTextureMode opaquePass opaqueTextureSize depthTextureFormat enableBlitDepth canblitDepth constructor clone depthTexture depthNormalTexture render viewportPointToRay normalizedViewportPointToRay worldToViewportPoint worldToNormalizedViewportPoint convertScreenCoordToOrthographicCoord destroy addCommandBuffer removeCommandBuffer removeCommandBuffers"
+  }
+}

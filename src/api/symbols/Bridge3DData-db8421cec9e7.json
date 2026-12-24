@@ -1,0 +1,106 @@
+{
+  "slug": "Bridge3DData",
+  "name": "Laya.Bridge3DData",
+  "shortName": "Bridge3DData",
+  "kind": "类",
+  "signature": "class Bridge3DData",
+  "signatures": [
+    "class Bridge3DData"
+  ],
+  "summary": "Bridge3DData is the data object for Bridge3D configuration.\nIt holds only serializable properties exposed to IDE and .ls files.\n\nThe runtime manager (Bridge3DSceneInternal) is held separately by Scene.\nThis class has NO runtime references or methods.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-cameraZDistance",
+          "name": "get cameraZDistance",
+          "signature": "get cameraZDistance(): number;",
+          "summary": "相机 Z 距离。",
+          "summary-en": "Camera Z distance.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-cameraZDistance",
+          "name": "set cameraZDistance",
+          "signature": "set cameraZDistance(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-cameraFarPlane",
+          "name": "get cameraFarPlane",
+          "signature": "get cameraFarPlane(): number;",
+          "summary": "相机远裁面距离。",
+          "summary-en": "Camera far clipping plane distance.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-cameraFarPlane",
+          "name": "set cameraFarPlane",
+          "signature": "set cameraFarPlane(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-orthographicCamera",
+          "name": "get orthographicCamera",
+          "signature": "get orthographicCamera(): boolean;",
+          "summary": "Bridge3D 是否使用正交相机。为 false 时使用透视相机，并根据 cameraZDistance 反推 fieldOfView，使 Z=0 平面继续与 2D 像素对齐。过小的距离会被运行时最大视角限制保护。",
+          "summary-en": "Whether Bridge3D uses an orthographic camera. When false, Bridge3D uses a perspective camera and derives fieldOfView from cameraZDistance to keep the Z=0 plane aligned with 2D pixels. Very small distances are clamped by the runtime maximum FOV.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-orthographicCamera",
+          "name": "set orthographicCamera",
+          "signature": "set orthographicCamera(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-scene3dSettings",
+          "name": "get scene3dSettings",
+          "signature": "get scene3dSettings(): Record<string, any>;",
+          "summary": "Scene3D 配置数据。运行时反序列化时 ObjDecoder 将数据 merge 进此对象，\n初始化时 apply 到 scene3d。",
+          "summary-en": "Scene3D settings data. Used by runtime deserialization (ObjDecoder merges data into this object).\nApplied to scene3d during finalization.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-cameraSettings",
+          "name": "get cameraSettings",
+          "signature": "get cameraSettings(): Record<string, any>;",
+          "summary": "Camera 配置数据。运行时反序列化时 ObjDecoder 将数据 merge 进此对象，\n初始化时 apply 到 sharedCamera。",
+          "summary-en": "Camera settings data. Used by runtime deserialization (ObjDecoder merges data into this object).\nApplied to sharedCamera during finalization.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Bridge3DData is the data object for Bridge3D configuration. It holds only serializable properties exposed to IDE and .ls files. The runtime manager (Bridge3DSce",
+    "letter": "B",
+    "keywords": "cameraZDistance cameraFarPlane orthographicCamera scene3dSettings cameraSettings"
+  }
+}

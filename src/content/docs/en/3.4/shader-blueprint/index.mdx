@@ -1,0 +1,130 @@
+---
+title: "Shader Blueprint Tutorials"
+description: "The complete LayaAir 3.x Shader Blueprint reference, including concepts, IDE workflow, terminals, rendering settings, built-in nodes, and a node-by-node Unity Shader Graph comparison."
+slug: "shader-blueprint"
+---
+
+import FeatureTable from '../../../../../components/FeatureTable.astro';
+
+Shader Blueprint lets developers build shaders using connected nodes, creating complete PBR, Unlit, and BlinnPhong material effects without writing GLSL. This guide covers concepts, each step of the IDE workflow, every node's inputs, outputs, and modes, and node mappings for migration from Unity Shader Graph.
+
+<span id="阅读顺序"></span>
+<span id="read-order"></span>
+
+## Reading order
+
+| Document | Contents | Intended use |
+|---|---|---|
+| [Concepts](/shader-blueprint/concepts/) | What blueprints are, two resource types, compilation pipeline, type system and connection rules, port colors | Start here for an overview |
+| [IDE workflow](/shader-blueprint/ide-workflow/) | Create `.bps`, editor areas, add and connect nodes, Params variables, shortcuts, material usage, blueprint functions | Build a shader immediately |
+| [Material types and terminals](/shader-blueprint/terminals/) | Every input slot of PBR / BlinnPhong / Unlit / Particle terminals, render states, extra Passes, and switches | Configure output and rendering |
+| [Node reference · Inputs and coordinates](/shader-blueprint/nodes-input/) | Constants, vertex and geometry data, cameras, scenes, lighting, objects, UV, textures, procedural graphics | Find input-data nodes |
+| [Node reference · Math and logic](/shader-blueprint/nodes-math/) | Arithmetic, common functions, exponential, trigonometric, geometry, waves, matrices, channels, logic, derivatives | Build expression networks |
+| [Node reference · Color and artistic effects](/shader-blueprint/nodes-color/) | Color spaces, hue and saturation, blend modes, normal processing, noise, dithering, custom functions | Adjust color and effects |
+| [Unity Shader Graph comparison](/shader-blueprint/unity-shadergraph/) | 162 Unity-to-Laya node mappings, unsupported nodes, and known semantic differences | Migrate Unity assets |
+
+<span id="能力概览"></span>
+<span id="overview-of-capacity"></span>
+
+## Feature overview
+
+The blueprint context menu currently offers **186 nodes** in 12 top-level categories. There are also hidden implementation nodes used internally by other nodes, and color and texture asset nodes available only from Params. The table below lists coverage by category.
+
+<FeatureTable cols={["Node category", "Menu path", "Coverage", "Description"]} rows={[
+  {
+    "feat": "Constants and vectors",
+    "target": "basic/",
+    "level": "full",
+    "note": "Boolean / Int / Float / Vector2~4 / mat2~4: 12 items (Vector2~4 also have overloads with an in input). <b>Add Color constants from the Params panel.</b>"
+  },
+  {
+    "feat": "Vertex and geometry data",
+    "target": "inputdata/vertex, inputdata/geometry",
+    "level": "full",
+    "note": "Object space: positionOS / normalOS / tangentOS / uv / uv1 / VertexColor; world space: positionWS / normalWS / tangentWS / biNormalWS / TBNMatrix."
+  },
+  {
+    "feat": "Camera and screen",
+    "target": "inputdata/camera",
+    "level": "full",
+    "note": "Position, orientation, Up, near/far clipping planes, viewport (including width and height), viewVector."
+  },
+  {
+    "feat": "Scene data",
+    "target": "inputdata/scene",
+    "level": "conf",
+    "note": "Time / fog are directly available. <b>sceneDepth and sceneColor require the camera depth texture and opaque texture respectively</b>; otherwise they sample default values."
+  },
+  {
+    "feat": "Lighting and objects",
+    "target": "inputdata/light, inputdata/object",
+    "level": "part",
+    "note": "mainLightDirection / mainLightColor use actual values for PBR with a directional light; Unlit uses fallback values. objectPosition / objectScale are inaccurate with GPU instancing (instance matrices are vertex attributes)."
+  },
+  {
+    "feat": "Math",
+    "target": "math/",
+    "level": "full",
+    "note": "76 nodes: arithmetic, common functions, exponential, trigonometric and hyperbolic functions, geometry, waves, rounding, remapping, vector projection, matrices, and derivatives DDX/DDY/DDXY."
+  },
+  {
+    "feat": "Logic and branching",
+    "target": "logic/, math/if, math/forLoop",
+    "level": "full",
+    "note": "and / or / nand / not / branch / comparison (6 comparison modes) / all / any / isNaN / isInfinite / isFrontFace."
+  },
+  {
+    "feat": "Channel operations",
+    "target": "channel/, math/expression",
+    "level": "full",
+    "note": "flip / swizzle (arbitrary rearrangement) / channelMask / mask / append for combining components."
+  },
+  {
+    "feat": "UV transforms",
+    "target": "uv/",
+    "level": "full",
+    "note": "Tiling And Offset / panner / rotate / twirl / spherize / radialShear / polarCoordinates / flipbook / parallax / screen UV."
+  },
+  {
+    "feat": "Texture sampling",
+    "target": "texture/",
+    "level": "full",
+    "note": "Five types of sample nodes: 2D, normal (DX and OpenGL), Cubemap, Texture2DArray, and Texture3D. <b>Declare texture assets in the Params panel.</b>"
+  },
+  {
+    "feat": "Procedural graphics",
+    "target": "procedural/",
+    "level": "full",
+    "note": "ellipse / rectangle / roundedRectangle / polygon / roundedPolygon / checkerboard; edges use fwidth for antialiasing."
+  },
+  {
+    "feat": "Color and artistic effects",
+    "target": "color/, utility/",
+    "level": "full",
+    "note": "Color-space conversion, hue / saturation / contrast / white balance, 22 blend modes, five normal-processing nodes, channel blending, dither."
+  },
+  {
+    "feat": "Noise",
+    "target": "function/",
+    "level": "part",
+    "note": "GradientNoise / SimpleNoise / Voronoi are available. <b>Unity’s Hash Type option has no counterpart</b>; a fixed hash is used."
+  },
+  {
+    "feat": "Custom and extensions",
+    "target": "function/custom, .bpsf",
+    "level": "full",
+    "note": "Inline GLSL nodes; blueprint functions (<code>.bpsf</code>) encapsulate subgraphs and can be reused across blueprints."
+  }
+]} />
+
+:::tip[Find a node quickly]
+Node references follow the menu paths, matching the editor context menu hierarchy. If you know the node name, use Ctrl+F in the corresponding reference. If you know its Unity name, consult the [Unity comparison](/shader-blueprint/unity-shadergraph/) first.
+:::
+
+<span id="相关文档"></span>
+
+## Related documentation
+
+- [Program Blueprint](/ide/shaderblueprint/blueprint/) — Connect nodes to build script components. Program Blueprint and Shader Blueprint are separate features.
+- [VFX Graph guides](/vfx-graph/) — GPU particle effects. ShaderGraph output can directly use shaders produced by Shader Blueprint.
+- [Unity asset export plugin](/3d/advanced/unity/) — Batch-convert Unity `.shadergraph` files into `.bps`.

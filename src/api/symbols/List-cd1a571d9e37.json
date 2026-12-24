@@ -1,0 +1,764 @@
+{
+  "slug": "List",
+  "name": "Laya.List",
+  "shortName": "List",
+  "kind": "类",
+  "signature": "class List extends Box implements IRender,IItem",
+  "signatures": [
+    "class List extends Box implements IRender,IItem"
+  ],
+  "summary": "List 控件可显示项目列表。默认为垂直方向列表。可通过UI编辑器自定义列表。",
+  "summary-en": "List displays a list of items. Its default orientation is vertical. Customize the list in the UI editor.",
+  "meta": [
+    {
+      "label": "事件 laya.events.Event",
+      "value": "当对象的 selectedIndex 属性发生变化时调度。",
+      "value-en": "Schedule when the object 's selectedIndex properties change."
+    },
+    {
+      "label": "事件 Event.RENDER",
+      "value": "渲染列表的单元项对象时调度。",
+      "value-en": "Schedules when you render the item objects of the cell in the list."
+    },
+    {
+      "label": "示例",
+      "value": "import List = laya.ui.List;\rimport Handler = laya.utils.Handler;\rpublic class List_Example {\rpublic List_Example() {\rLaya.init(640, 800);//设置游戏画布宽高。\rLaya.stage.bgColor = \"#efefef\";//设置画布的背景颜色。\rLaya.loader.load([\"resource/ui/vscroll.png\", \"resource/ui/vscroll$bar.png\", \"resource/ui/vscroll$down.png\", \"resource/ui/vscroll$up.png\"], Handler.create(this, this.onLoadComplete));\r}\rprivate onLoadComplete(): void {\rvar arr= [];//创建一个数组，用于存贮列表的数据信息。\rfor (var i: number = 0; i &lt; 20; i++)\r{\rarr.push({ label: \"item\" + i });\r}\rvar list: List = new List();//创建一个 List 类的实例对象 list 。\rlist.itemRender = Item;//设置 list 的单元格渲染器。\rlist.repeatX = 1;//设置 list 的水平方向单元格数量。\rlist.repeatY = 10;//设置 list 的垂直方向单元格数量。\rlist.vScrollBarSkin = \"resource/ui/vscroll.png\";//设置 list 的垂直方向滚动条皮肤。\rlist.array = arr;//设置 list 的列表数据源。\rlist.pos(100, 100);//设置 list 的位置。\rlist.selectEnable = true;//设置 list 可选。\rlist.selectHandler = new Handler(this, this.onSelect);//设置 list 改变选择项执行的处理器。\rLaya.stage.addChild(list);//将 list 添加到显示列表。\r}\rprivate onSelect(index: number): void {\rconsole.log(\"当前选择的项目索引： index= \", index);\r}\r}\rimport Box = laya.ui.Box;\rimport Label = laya.ui.Label;\rclass Item extends Box {\rconstructor() {\rthis.graphics.drawRect(0, 0, 100, 20, null, \"#ff0000\");\rvar label: Label = new Label();\rlabel.text = \"100000\";\rlabel.name = \"label\";//设置 label 的name属性值。\rlabel.size(100, 20);\rthis.addChild(label);\r}\r}",
+      "value-en": "import List = laya.ui.List;\nimport Handler = laya.utils.Handler;\npublic class List_Example {\npublic List_Example() {\nLaya.init(640, 800);// Sets the layout width of the game.\nLaya.stage.bgColor = \"#efefef\";// Sets the background colour for the canvas.\nLaya.loader.load([\"resource/ui/vscroll.png\", \"resource/ui/vscroll$bar.png\", \"resource/ui/vscroll$down.png\", \"resource/ui/vscroll$up.png\"], Handler.create(this, this.onLoadComplete));\n}\nprivate onLoadComplete(): void {\nvar arr= [];// Creates a array to store data information for the list.\nfor (var i: number = 0; i &lt; 20; i++)\n{\narr.push({ label: \"item\" + i });\n}\nvar list: List = new List();// Create List Type of example object list 。\nlist.itemRender = Item;// Settings list.\nlist.repeatX = 1;// Settings list is the number of cells in a horizontal direction.\nlist.repeatY = 10;// Settings list number of cells in a vertical direction.\nlist.vScrollBarSkin = \"resource/ui/vscroll.png\";// Settings list The vertically-directed scroll strip skin.\nlist.array = arr;// Settings list list data source.\nlist.pos(100, 100);// Settings list Position.\nlist.selectEnable = true;// Settings list Optional.\nlist.selectHandler = new Handler(this, this.onSelect);// Settings list Change the processor for the selection execution.\nLaya.stage.addChild(list);// Will list Adds to the display list.\n}\nprivate onSelect(index: number): void {\nconsole.log(\" _Other Organiser index= \", index);\n}\n}\nimport Box = laya.ui.Box;\nimport Label = laya.ui.Label;\nclass Item extends Box {\nconstructor() {\nthis.graphics.drawRect(0, 0, 100, 20, null, \"#ff0000\");\nvar label: Label = new Label();\nlabel.text = \"100000\";\nlabel.name = \"label\";// Settings label It's... name attribute value.\nlabel.size(100, 20);\nthis.addChild(label);\n}\n}"
+    }
+  ],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Box",
+      "slug": "Box"
+    }
+  ],
+  "implements": [
+    {
+      "name": "Laya.IRender",
+      "slug": "IRender"
+    },
+    {
+      "name": "Laya.IItem",
+      "slug": "IItem"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-selectHandler",
+          "name": "selectHandler",
+          "signature": "selectHandler: Handler | null;",
+          "summary": "改变 List 的选择项时执行的处理器，(默认返回参数： 项索引（index:int）)。",
+          "summary-en": "Processor to perform when changing the list entry (default returns parameter: entry index (index:int)).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-renderHandler",
+          "name": "renderHandler",
+          "signature": "renderHandler: Handler | null;",
+          "summary": "单元格渲染处理器(默认返回参数cell:Box,index:int)。",
+          "summary-en": "Cell Rendering Processor (default returns parameter cell: Box, index:int).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-mouseHandler",
+          "name": "mouseHandler",
+          "signature": "mouseHandler: Handler | null;",
+          "summary": "单元格鼠标事件处理器(默认返回参数e:Event,index:int)。",
+          "summary-en": "Cell Mouse Event Processor(Default return parameters  e:Event,index:int)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-selectEnable",
+          "name": "selectEnable",
+          "signature": "selectEnable: boolean;",
+          "summary": "指定是否可以选择，若值为true则可以选择，否则不可以选择。 @default false",
+          "summary-en": "Specifies whether you can choose, if the value is True, otherwise you cannot choose.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-totalPage",
+          "name": "totalPage",
+          "signature": "totalPage: number;",
+          "summary": "最大分页数。",
+          "summary-en": "The maximum number of pages for pagination.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-disableStopScroll",
+          "name": "disableStopScroll",
+          "signature": "disableStopScroll: boolean;",
+          "summary": "禁用滚动条停止",
+          "summary-en": "Disable Scrollbar Stop",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cacheContent",
+          "name": "cacheContent",
+          "signature": "cacheContent: boolean;",
+          "summary": "是否缓存内容，如果数据源较少，并且list内无动画，设置此属性为true能大大提高性能",
+          "summary-en": "Whether to cache content, if there are fewer data sources and no animations in the list, set this attribute to True to significantly enhance performance",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-cacheAs",
+          "name": "set cacheAs",
+          "signature": "set cacheAs(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-cacheAs",
+          "name": "get cacheAs",
+          "signature": "get cacheAs(): string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-content",
+          "name": "get content",
+          "signature": "get content(): Box;",
+          "summary": "获取对 List 组件所包含的内容容器 Box 组件的引用。",
+          "summary-en": "Gets references to the content packaging Box component contained in the List component.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-vScrollBarSkin",
+          "name": "get vScrollBarSkin",
+          "signature": "get vScrollBarSkin(): string;",
+          "summary": "垂直方向滚动条皮肤。",
+          "summary-en": "The skin of the vertical scroll bar.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-vScrollBarSkin",
+          "name": "set vScrollBarSkin",
+          "signature": "set vScrollBarSkin(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-hScrollBarSkin",
+          "name": "get hScrollBarSkin",
+          "signature": "get hScrollBarSkin(): string;",
+          "summary": "水平方向滚动条皮肤。",
+          "summary-en": "The skin of the horizontal scroll bar.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-hScrollBarSkin",
+          "name": "set hScrollBarSkin",
+          "signature": "set hScrollBarSkin(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-scrollBar",
+          "name": "get scrollBar",
+          "signature": "get scrollBar(): ScrollBar | null;",
+          "summary": "获取对 List 组件所包含的滚动条 ScrollBar 组件的引用。",
+          "summary-en": "Gets references to the scrollbar component of the List component.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-scrollBar",
+          "name": "set scrollBar",
+          "signature": "set scrollBar(value: ScrollBar | null);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-itemRender",
+          "name": "get itemRender",
+          "signature": "get itemRender(): any;",
+          "summary": "单元格渲染器。\r\n\n取值：\r\n<ol>\r\n<li>单元格类对象。</li>\r\n<li> UI 的 JSON 描述。</li>\r\n</ol>",
+          "summary-en": "Cell Renderer.\n\nValue taken:\n<ol>\r\n<li> Cell class objects. </li>\nJPON description for <li>UI. </li>\n</ol>",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-itemRender",
+          "name": "set itemRender",
+          "signature": "set itemRender(value: any);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-width",
+          "name": "set width",
+          "signature": "set width(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-width",
+          "name": "get width",
+          "signature": "get width(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-height",
+          "name": "set height",
+          "signature": "set height(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-height",
+          "name": "get height",
+          "signature": "get height(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-repeatX",
+          "name": "get repeatX",
+          "signature": "get repeatX(): number;",
+          "summary": "水平方向显示的单元格数量。",
+          "summary-en": "The number of cells displayed horizontally.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-repeatX",
+          "name": "set repeatX",
+          "signature": "set repeatX(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-repeatY",
+          "name": "get repeatY",
+          "signature": "get repeatY(): number;",
+          "summary": "垂直方向显示的单元格数量。",
+          "summary-en": "The number of cells displayed vertically.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-repeatY",
+          "name": "set repeatY",
+          "signature": "set repeatY(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-spaceX",
+          "name": "get spaceX",
+          "signature": "get spaceX(): number;",
+          "summary": "水平方向显示的单元格之间的间距（以像素为单位）。",
+          "summary-en": "The horizontal spacing between cells in pixels.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-spaceX",
+          "name": "set spaceX",
+          "signature": "set spaceX(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-spaceY",
+          "name": "get spaceY",
+          "signature": "get spaceY(): number;",
+          "summary": "垂直方向显示的单元格之间的间距（以像素为单位）。",
+          "summary-en": "The vertical spacing between cells in pixels.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-spaceY",
+          "name": "set spaceY",
+          "signature": "set spaceY(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-selectedIndex",
+          "name": "get selectedIndex",
+          "signature": "get selectedIndex(): number;",
+          "summary": "表示当前选择的项索引。selectedIndex值更改会引起list重新渲染",
+          "summary-en": "Displays the index of the currently selected item. The change in the selected Index value will cause the list to rewrite",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-selectedIndex",
+          "name": "set selectedIndex",
+          "signature": "set selectedIndex(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-selectedItem",
+          "name": "get selectedItem",
+          "signature": "get selectedItem(): any;",
+          "summary": "当前选中的单元格数据源。",
+          "summary-en": "The data source of the currently selected cell.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-selectedItem",
+          "name": "set selectedItem",
+          "signature": "set selectedItem(value: any);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-selection",
+          "name": "get selection",
+          "signature": "get selection(): Box;",
+          "summary": "获取或设置当前选择的单元格对象。",
+          "summary-en": "Gets or sets the currently selected cell object.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-selection",
+          "name": "set selection",
+          "signature": "set selection(value: Box);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-startIndex",
+          "name": "get startIndex",
+          "signature": "get startIndex(): number;",
+          "summary": "当前显示的单元格列表的开始索引。",
+          "summary-en": "The start index of the currently displayed list of cells.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-startIndex",
+          "name": "set startIndex",
+          "signature": "set startIndex(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-array",
+          "name": "get array",
+          "signature": "get array(): any[];",
+          "summary": "列表数据源。",
+          "summary-en": "List data source",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-array",
+          "name": "set array",
+          "signature": "set array(value: any[]);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-page",
+          "name": "get page",
+          "signature": "get page(): number;",
+          "summary": "列表的当前页码。",
+          "summary-en": "The current page number of the list.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-page",
+          "name": "set page",
+          "signature": "set page(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-length",
+          "name": "get length",
+          "signature": "get length(): number;",
+          "summary": "列表的数据总个数。",
+          "summary-en": "The total number of items in the list.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-dataSource",
+          "name": "set dataSource",
+          "signature": "set dataSource(value: any);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-dataSource",
+          "name": "get dataSource",
+          "signature": "get dataSource(): any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-cells",
+          "name": "get cells",
+          "signature": "get cells(): Box[];",
+          "summary": "单元格集合。",
+          "summary-en": "The collection of cells in the list.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-elasticEnabled",
+          "name": "get elasticEnabled",
+          "signature": "get elasticEnabled(): boolean;",
+          "summary": "是否开启橡皮筋效果",
+          "summary-en": "Whether to turn on the rubber band effect",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-elasticEnabled",
+          "name": "set elasticEnabled",
+          "signature": "set elasticEnabled(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(destroyChild?: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-initItems",
+          "name": "initItems",
+          "signature": "initItems(): void;",
+          "summary": "初始化单元格信息。",
+          "summary-en": "Initializes cell information.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setContentSize",
+          "name": "setContentSize",
+          "signature": "setContentSize(width: number, height: number): void;",
+          "summary": "设置可视区域大小。\r\n\n以（0，0，width参数，height参数）组成的矩形区域为可视区域。",
+          "summary-en": "Sets the size of the area to be considered.\n\nA rectangular area consisting of (0, 0, width, height) is visible.",
+          "meta": [
+            {
+              "label": "width",
+              "value": "可视区域宽度。",
+              "value-en": "The width of the viewable area."
+            },
+            {
+              "label": "height",
+              "value": "可视区域高度。",
+              "value-en": "The height of the viewable area."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateArray",
+          "name": "updateArray",
+          "signature": "updateArray(array: any[]): void;",
+          "summary": "更新数据源，不刷新list，只增加滚动长度",
+          "summary-en": "Update data source, do not refresh list, only increase scroll length",
+          "meta": [
+            {
+              "label": "array",
+              "value": "数据源",
+              "value-en": "Data Sources"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-refresh",
+          "name": "refresh",
+          "signature": "refresh(): void;",
+          "summary": "刷新列表数据源。",
+          "summary-en": "Refreshes the list data source.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getItem",
+          "name": "getItem",
+          "signature": "getItem(index: number): any;",
+          "summary": "获取单元格数据源。",
+          "summary-en": "Get the cell data source.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "单元格索引。",
+              "value-en": "The index of the cell."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-changeItem",
+          "name": "changeItem",
+          "signature": "changeItem(index: number, source: any): void;",
+          "summary": "修改单元格数据源。",
+          "summary-en": "Changes the data source of a cell at a specified index.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "单元格索引。",
+              "value-en": "The index of the cell."
+            },
+            {
+              "label": "source",
+              "value": "单元格数据源。",
+              "value-en": "The data source for the cell."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setItem",
+          "name": "setItem",
+          "signature": "setItem(index: number, source: any): void;",
+          "summary": "设置单元格数据源。",
+          "summary-en": "Sets the data source for a cell at a specified index.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "单元格索引。",
+              "value-en": "The cell index."
+            },
+            {
+              "label": "source",
+              "value": "单元格数据源。",
+              "value-en": "The data source for the cell."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addItem",
+          "name": "addItem",
+          "signature": "addItem(source: any): void;",
+          "summary": "添加单元格数据源。",
+          "summary-en": "Adds a new data source to the cell list.",
+          "meta": [
+            {
+              "label": "source",
+              "value": "数据源。",
+              "value-en": "The data source to add."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addItemAt",
+          "name": "addItemAt",
+          "signature": "addItemAt(souce: any, index: number): void;",
+          "summary": "添加单元格数据源到对应的数据索引处。",
+          "summary-en": "Adds a new data source to the cell list at a specified index.",
+          "meta": [
+            {
+              "label": "souce",
+              "value": "单元格数据源。",
+              "value-en": "cell data source."
+            },
+            {
+              "label": "index",
+              "value": "索引。",
+              "value-en": "Index."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-deleteItem",
+          "name": "deleteItem",
+          "signature": "deleteItem(index: number): void;",
+          "summary": "通过数据源索引删除单元格数据源。",
+          "summary-en": "Deletes a data source from the cell list by its index.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "需要删除的数据源索引值。",
+              "value-en": "The index of the data source to delete."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getCell",
+          "name": "getCell",
+          "signature": "getCell(index: number): Box | null;",
+          "summary": "通过可视单元格索引，获取单元格。",
+          "summary-en": "Gets the cell object by its visible index.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "可视单元格索引。",
+              "value-en": "The visible index of the cell."
+            },
+            {
+              "label": "返回值",
+              "value": "单元格对象。",
+              "value-en": "The cell object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-scrollTo",
+          "name": "scrollTo",
+          "signature": "scrollTo(index: number): void;",
+          "summary": "滚动列表，以设定的数据索引对应的单元格为当前可视列表的第一项。",
+          "summary-en": "Scrolls the list so that the cell corresponding to the specified data index becomes the first visible item in the list.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "单元格在数据列表中的索引。",
+              "value-en": "The index of the cell in the data list."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-tweenTo",
+          "name": "tweenTo",
+          "signature": "tweenTo(index: number, time?: number, complete?: Handler | null): void;",
+          "summary": "缓动滚动列表，以设定的数据索引对应的单元格为当前可视列表的第一项。",
+          "summary-en": "Scrolls the list with tweening to make the cell corresponding to the specified data index the first visible item in the list.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "单元格在数据列表中的索引。",
+              "value-en": "The index of the cell in the data list."
+            },
+            {
+              "label": "time",
+              "value": "缓动时间。",
+              "value-en": "The duration of the tweening effect in milliseconds."
+            },
+            {
+              "label": "complete",
+              "value": "缓动结束回掉",
+              "value-en": "The slowness ends and returns."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "List 控件可显示项目列表。默认为垂直方向列表。可通过UI编辑器自定义列表。",
+    "summary-en": "List displays a list of items. Its default orientation is vertical. Customize the list in the UI editor.",
+    "letter": "L",
+    "keywords": "selectHandler renderHandler mouseHandler selectEnable totalPage disableStopScroll cacheContent destroy cacheAs content vScrollBarSkin hScrollBarSkin scrollBar itemRender width height repeatX repeatY spaceX spaceY initItems setContentSize selectedIndex selectedItem selection startIndex array updateArray page length dataSource cells elasticEnabled refresh getItem changeItem setItem addItem addItemAt deleteItem getCell scrollTo tweenTo"
+  }
+}

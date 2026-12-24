@@ -1,0 +1,391 @@
+{
+  "slug": "Sprite3D",
+  "name": "Laya.Sprite3D",
+  "shortName": "Sprite3D",
+  "kind": "类",
+  "signature": "class Sprite3D extends ComponentNode implements IUpdate, ICreateResource, IClone",
+  "signatures": [
+    "class Sprite3D extends ComponentNode implements IUpdate, ICreateResource, IClone"
+  ],
+  "summary": "Sprite3D 类用于实现3D精灵。",
+  "summary-en": "The Sprite3D class represents a 3D sprite.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IUpdate",
+      "slug": "IUpdate-95060d07"
+    },
+    {
+      "name": "Laya.ICreateResource",
+      "slug": "ICreateResource"
+    },
+    {
+      "name": "Laya.IClone",
+      "slug": "IClone"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-WORLDMATRIX",
+          "name": "WORLDMATRIX",
+          "signature": "static WORLDMATRIX: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-MVPMATRIX",
+          "name": "MVPMATRIX",
+          "signature": "static MVPMATRIX: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isStatic",
+          "name": "isStatic",
+          "signature": "isStatic: boolean;",
+          "summary": "是否静态,静态包含一系列的静态处理。",
+          "summary-en": "Whether or not to be static, static contains a series of static treatments.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-id",
+          "name": "id",
+          "signature": "readonly id: number;",
+          "summary": "获取唯一标识ID。",
+          "summary-en": "Get a unique ID.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "唯一标识ID。",
+              "value-en": "Unique identifier ID."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-loaded",
+          "name": "loaded",
+          "signature": "readonly loaded: boolean;",
+          "summary": "获取是否已加载完成。",
+          "summary-en": "Whether the acquisition has been loaded or completed.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-active",
+          "name": "active",
+          "signature": "active: boolean;",
+          "summary": "设置是否激活。",
+          "summary-en": "Sets whether to activate.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "是否激活。",
+              "value-en": "Whether or not to activate."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-activeInHierarchy",
+          "name": "activeInHierarchy",
+          "signature": "readonly activeInHierarchy: boolean;",
+          "summary": "获取在场景中是否激活。",
+          "summary-en": "Get whether to activate in the scene.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "在场景中是否激活。",
+              "value-en": "Whether or not to activate the scene."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-layer",
+          "name": "layer",
+          "signature": "layer: Layer;",
+          "summary": "设置蒙版。",
+          "summary-en": "Set the mask.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "蒙版。",
+              "value-en": "The masked version."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-scene",
+          "name": "scene",
+          "signature": "readonly scene: Scene;",
+          "summary": "获得所属场景。",
+          "summary-en": "Get the scene.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "场景。",
+              "value-en": "Scene."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-componentsCount",
+          "name": "componentsCount",
+          "signature": "readonly componentsCount: number;",
+          "summary": "获得组件的数量。",
+          "summary-en": "Number of components acquired.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "组件数量。",
+              "value-en": "Number of components."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-url",
+          "name": "url",
+          "signature": "readonly url: string;",
+          "summary": "获取资源的URL地址。",
+          "summary-en": "The URL of the resource.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "URL地址。",
+              "value-en": "URL address."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-transform",
+          "name": "transform",
+          "signature": "readonly transform: Transform3D;",
+          "summary": "获取精灵变换。",
+          "summary-en": "Get the elf switch.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-instantiate",
+          "name": "instantiate",
+          "signature": "static instantiate(original: Sprite3D, parent?: Node, worldPositionStays?: boolean, position?: Vector3, rotation?: Quaternion): Sprite3D;",
+          "summary": "创建精灵的克隆实例。",
+          "summary-en": "Create a clone instance of the sprite.",
+          "meta": [
+            {
+              "label": "original",
+              "value": "原始精灵。",
+              "value-en": "The original sprite."
+            },
+            {
+              "label": "parent",
+              "value": "父节点。",
+              "value-en": "The parent node."
+            },
+            {
+              "label": "worldPositionStays",
+              "value": "是否保持自身世界变换。",
+              "value-en": "Whether to keep the world changing."
+            },
+            {
+              "label": "position",
+              "value": "世界位置,worldPositionStays为false时生效。",
+              "value-en": "World Position, effective when worldPositionStais is false."
+            },
+            {
+              "label": "rotation",
+              "value": "世界旋转,worldPositionStays为false时生效。",
+              "value-en": "The world rotation takes effect when the worldPositionStais are false."
+            },
+            {
+              "label": "返回值",
+              "value": "克隆实例。",
+              "value-en": "The cloned instance."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-load",
+          "name": "load",
+          "signature": "static load(url: string): Sprite3D;",
+          "summary": "加载网格模板。",
+          "summary-en": "Load mesh template.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "模板地址。",
+              "value-en": "Template address."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getProjectionViewWorldMatrix",
+          "name": "getProjectionViewWorldMatrix",
+          "signature": "getProjectionViewWorldMatrix(projectionViewMatrix: Matrix4x4): Matrix4x4;",
+          "summary": "获取投影视图世界矩阵。",
+          "summary-en": "Get the projection view world matrix.",
+          "meta": [
+            {
+              "label": "projectionViewMatrix",
+              "value": "投影视图矩阵。",
+              "value-en": "Projection View Matrix."
+            },
+            {
+              "label": "返回值",
+              "value": "投影视图世界矩阵。",
+              "value-en": "Projection View World Matrix."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-loadHierarchy",
+          "name": "loadHierarchy",
+          "signature": "loadHierarchy(url: string): void;",
+          "summary": "加载层级文件，并作为该节点的子节点。",
+          "summary-en": "Loads a hierarchical file and serves as a sub-node for the node.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addChildAt",
+          "name": "addChildAt",
+          "signature": "addChildAt(node: Node, index: number): Node;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addChild",
+          "name": "addChild",
+          "signature": "addChild(node: Node): Node;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeChildAt",
+          "name": "removeChildAt",
+          "signature": "removeChildAt(index: number): Node;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeChildren",
+          "name": "removeChildren",
+          "signature": "removeChildren(beginIndex?: number, endIndex?: number): Node;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cloneTo",
+          "name": "cloneTo",
+          "signature": "cloneTo(destObject: any): void;",
+          "summary": "克隆。",
+          "summary-en": "Cloning.",
+          "meta": [
+            {
+              "label": "destObject",
+              "value": "克隆源。",
+              "value-en": "Cloning source."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clone",
+          "name": "clone",
+          "signature": "clone(): any;",
+          "summary": "克隆。",
+          "summary-en": "Cloning.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "克隆副本。",
+              "value-en": "Copy of clone."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(destroyChild?: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(name?: string);",
+          "summary": "创建一个 Sprite3D 实例。",
+          "summary-en": "Creates a Sprite3D instance.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Sprite3D 类用于实现3D精灵。",
+    "summary-en": "The Sprite3D class represents a 3D sprite.",
+    "letter": "S",
+    "keywords": "WORLDMATRIX MVPMATRIX instantiate load isStatic id loaded active activeInHierarchy layer scene componentsCount url transform constructor getProjectionViewWorldMatrix loadHierarchy addChildAt addChild removeChildAt removeChildren cloneTo clone destroy"
+  }
+}

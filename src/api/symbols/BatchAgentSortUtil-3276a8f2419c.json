@@ -1,0 +1,83 @@
+{
+  "slug": "BatchAgentSortUtil",
+  "name": "Laya.BatchAgentSortUtil",
+  "shortName": "BatchAgentSortUtil",
+  "kind": "类",
+  "signature": "class BatchAgentSortUtil",
+  "signatures": [
+    "class BatchAgentSortUtil"
+  ],
+  "summary": "批次渲染元素排序工具，提供内存友好的原地快速排序。",
+  "summary-en": "Sorting utilities for batch render elements, providing in-place quicksort.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-quickSortInPlace",
+          "name": "quickSortInPlace",
+          "signature": "static quickSortInPlace(arr: WebGPURenderElement3D[], low?: number, high?: number): void;",
+          "summary": "按 `materialRenderQueue` 原地排序 - 更节省内存，时间复杂度 O(n log n)。",
+          "summary-en": "Sorts in place by `materialRenderQueue` - memory efficient, O(n log n) complexity.",
+          "meta": [
+            {
+              "label": "arr",
+              "value": "要排序的元素数组。",
+              "value-en": "Array of elements to sort."
+            },
+            {
+              "label": "low",
+              "value": "排序起始索引。",
+              "value-en": "Starting index for sort."
+            },
+            {
+              "label": "high",
+              "value": "排序结束索引。",
+              "value-en": "Ending index for sort."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-quickSortInPlace2",
+          "name": "quickSortInPlace2",
+          "signature": "static quickSortInPlace2(arr: WebGPURenderElement3D[], low?: number, high?: number): void;",
+          "summary": "按 `getPivot2` 原地排序，在渲染队列之外进一步按几何与材质分组 - 时间复杂度 O(n log n)。",
+          "summary-en": "Sorts in place by `getPivot2`, grouping by geometry and material beyond the render queue - O(n log n) complexity.",
+          "meta": [
+            {
+              "label": "arr",
+              "value": "要排序的元素数组。",
+              "value-en": "Array of elements to sort."
+            },
+            {
+              "label": "low",
+              "value": "排序起始索引。",
+              "value-en": "Starting index for sort."
+            },
+            {
+              "label": "high",
+              "value": "排序结束索引。",
+              "value-en": "Ending index for sort."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "批次渲染元素排序工具，提供内存友好的原地快速排序。",
+    "summary-en": "Sorting utilities for batch render elements, providing in-place quicksort.",
+    "letter": "B",
+    "keywords": "quickSortInPlace quickSortInPlace2"
+  }
+}

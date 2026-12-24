@@ -1,0 +1,65 @@
+{
+  "slug": "AnimatorBindContext",
+  "name": "Laya.AnimatorBindContext",
+  "shortName": "AnimatorBindContext",
+  "kind": "接口",
+  "signature": "interface AnimatorBindContext",
+  "signatures": [
+    "interface AnimatorBindContext"
+  ],
+  "summary": "Preparer 接口的窄上下文：聚合 Animator 内部 worker 需要的字段，让工厂层不再 import Animator。\n\n字段全部为引用而非拷贝；Animator 持有同一个 ctx 实例长期复用。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-sprite",
+          "name": "sprite",
+          "signature": "sprite: Sprite3D;",
+          "summary": "Animator 所属的 Sprite3D。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ownerMap",
+          "name": "ownerMap",
+          "signature": "ownerMap: Record<string, KeyframeNodeOwner>;",
+          "summary": "fullPath → KeyframeNodeOwner，去重表。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-owners",
+          "name": "owners",
+          "signature": "owners: KeyframeNodeOwner[];",
+          "summary": "所有去重后的 KeyframeNodeOwner 平铺列表。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-layers",
+          "name": "layers",
+          "signature": "layers: ReadonlyArray<AnimatorControllerLayer>;",
+          "summary": "该 Animator 所有 ControllerLayer。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Preparer 接口的窄上下文：聚合 Animator 内部 worker 需要的字段，让工厂层不再 import Animator。 字段全部为引用而非拷贝；Animator 持有同一个 ctx 实例长期复用。",
+    "letter": "A",
+    "keywords": "sprite ownerMap owners layers"
+  }
+}

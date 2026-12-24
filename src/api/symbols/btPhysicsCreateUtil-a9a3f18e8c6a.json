@@ -1,0 +1,394 @@
+{
+  "slug": "btPhysicsCreateUtil",
+  "name": "Laya.btPhysicsCreateUtil",
+  "shortName": "btPhysicsCreateUtil",
+  "kind": "类",
+  "signature": "class btPhysicsCreateUtil implements IPhysicsCreateUtil",
+  "signatures": [
+    "class btPhysicsCreateUtil implements IPhysicsCreateUtil"
+  ],
+  "summary": "`btPhysicsCreateUtil` 类负责在 Bullet 物理引擎中创建和管理各种物理对象和功能。",
+  "summary-en": "The `btPhysicsCreateUtil` class is responsible for creating and managing various physics objects and capabilities within the Bullet physics engine.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IPhysicsCreateUtil",
+      "slug": "IPhysicsCreateUtil"
+    }
+  ],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-initPhysicsCapable",
+          "name": "initPhysicsCapable",
+          "signature": "initPhysicsCapable(): void;",
+          "summary": "初始化物理引擎的功能，设置支持的功能项。",
+          "summary-en": "Initializes the physics engine's capabilities, setting up which features are supported.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getPhysicsCapable",
+          "name": "getPhysicsCapable",
+          "signature": "getPhysicsCapable(value: EPhysicsCapable): boolean;",
+          "summary": "获取特定物理能力的状态。",
+          "summary-en": "Get the status of a specific physics capability.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "要查询的物理能力。",
+              "value-en": "The physics capability to query."
+            },
+            {
+              "label": "返回值",
+              "value": "该能力是否可用。",
+              "value-en": "Whether the capability is available."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-initialize",
+          "name": "initialize",
+          "signature": "initialize(): Promise<void>;",
+          "summary": "初始化 Bullet 物理引擎。这包括设置物理内存、创建 Bullet 物理引擎实例以及初始化各种物理组件。",
+          "summary-en": "Initializes the Bullet physics engine. This includes setting up the physics memory, creating an instance of the Bullet physics engine, and initializing various physics components.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "当初始化完成时解析的 Promise。",
+              "value-en": "A promise that resolves when initialization is complete."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createPhysicsManger",
+          "name": "createPhysicsManger",
+          "signature": "createPhysicsManger(physicsSettings: PhysicsSettings): btPhysicsManager;",
+          "summary": "使用指定的设置创建一个新的物理管理器实例。",
+          "summary-en": "Creates a new instance of the physics manager with the specified settings.",
+          "meta": [
+            {
+              "label": "physicsSettings",
+              "value": "物理设置。",
+              "value-en": "The physics settings."
+            },
+            {
+              "label": "返回值",
+              "value": "btPhysicsManager 实例。",
+              "value-en": "A btPhysicsManager instance."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createDynamicCollider",
+          "name": "createDynamicCollider",
+          "signature": "createDynamicCollider(manager: btPhysicsManager): btRigidBodyCollider;",
+          "summary": "创建动态碰撞器。",
+          "summary-en": "Create a dynamic collider.",
+          "meta": [
+            {
+              "label": "manager",
+              "value": "物理管理器。",
+              "value-en": "The physics manager."
+            },
+            {
+              "label": "返回值",
+              "value": "btRigidBodyCollider 实例。",
+              "value-en": "A btRigidBodyCollider instance."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createStaticCollider",
+          "name": "createStaticCollider",
+          "signature": "createStaticCollider(manager: btPhysicsManager): btStaticCollider;",
+          "summary": "创建静态碰撞器。",
+          "summary-en": "Create a static collider.",
+          "meta": [
+            {
+              "label": "manager",
+              "value": "物理管理器。",
+              "value-en": "The physics manager."
+            },
+            {
+              "label": "返回值",
+              "value": "btStaticCollider 实例。",
+              "value-en": "A btStaticCollider instance."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createCharacterController",
+          "name": "createCharacterController",
+          "signature": "createCharacterController(manager: btPhysicsManager): btCharacterCollider;",
+          "summary": "创建角色控制器。",
+          "summary-en": "Create a character controller.",
+          "meta": [
+            {
+              "label": "manager",
+              "value": "物理管理器。",
+              "value-en": "The physics manager."
+            },
+            {
+              "label": "返回值",
+              "value": "btCharacterCollider 实例。",
+              "value-en": "A btCharacterCollider instance."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createFixedJoint",
+          "name": "createFixedJoint",
+          "signature": "createFixedJoint(manager: btPhysicsManager): btFixedJoint;",
+          "summary": "创建固定关节。",
+          "summary-en": "Create a fixed joint.",
+          "meta": [
+            {
+              "label": "manager",
+              "value": "物理管理器。",
+              "value-en": "The physics manager."
+            },
+            {
+              "label": "返回值",
+              "value": "btFixedJoint 实例。",
+              "value-en": "A btFixedJoint instance."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createHingeJoint",
+          "name": "createHingeJoint",
+          "signature": "createHingeJoint(manager: btPhysicsManager): IHingeJoint;",
+          "summary": "创建铰链关节。",
+          "summary-en": "Create a hinge joint.",
+          "meta": [
+            {
+              "label": "manager",
+              "value": "物理管理器。",
+              "value-en": "The physics manager."
+            },
+            {
+              "label": "返回值",
+              "value": "btHingeJoint 实例。",
+              "value-en": "A btHingeJoint instance."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createSpringJoint",
+          "name": "createSpringJoint",
+          "signature": "createSpringJoint(manager: btPhysicsManager): btSpringJoint;",
+          "summary": "创建弹簧关节。",
+          "summary-en": "Create a spring joint.",
+          "meta": [
+            {
+              "label": "manager",
+              "value": "物理管理器。",
+              "value-en": "The physics manager."
+            },
+            {
+              "label": "返回值",
+              "value": "btSpringJoint 实例。",
+              "value-en": "A btSpringJoint instance."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createD6Joint",
+          "name": "createD6Joint",
+          "signature": "createD6Joint(manager: btPhysicsManager): ID6Joint;",
+          "summary": "创建 D6（6 自由度） 关节。",
+          "summary-en": "Create a D6 (6 degrees of freedom) joint.",
+          "meta": [
+            {
+              "label": "manager",
+              "value": "物理管理器。",
+              "value-en": "The physics manager."
+            },
+            {
+              "label": "返回值",
+              "value": "btCustomJoint 实例。",
+              "value-en": "A btCustomJoint instance."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createBoxColliderShape",
+          "name": "createBoxColliderShape",
+          "signature": "createBoxColliderShape(): btBoxColliderShape;",
+          "summary": "创建盒型碰撞器形状。",
+          "summary-en": "Create a box collider shape.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "btBoxColliderShape 实例。",
+              "value-en": "A btBoxColliderShape instance."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createSphereColliderShape",
+          "name": "createSphereColliderShape",
+          "signature": "createSphereColliderShape(): btSphereColliderShape;",
+          "summary": "创建球形碰撞器形状。",
+          "summary-en": "Create a sphere collider shape.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "btSphereColliderShape 实例。",
+              "value-en": "A btSphereColliderShape instance."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createCapsuleColliderShape",
+          "name": "createCapsuleColliderShape",
+          "signature": "createCapsuleColliderShape(): btCapsuleColliderShape;",
+          "summary": "创建胶囊碰撞器形状。",
+          "summary-en": "Create a capsule collider shape.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "btCapsuleColliderShape 实例。",
+              "value-en": "A btCapsuleColliderShape instance."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createMeshColliderShape",
+          "name": "createMeshColliderShape",
+          "signature": "createMeshColliderShape(): btMeshColliderShape;",
+          "summary": "创建网格碰撞器形状。",
+          "summary-en": "Create a mesh collider shape.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "btMeshColliderShape 实例。",
+              "value-en": "A btMeshColliderShape instance."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createPlaneColliderShape",
+          "name": "createPlaneColliderShape",
+          "signature": "createPlaneColliderShape(): IPlaneColliderShape;",
+          "summary": "创建平面碰撞器形状。",
+          "summary-en": "Create a plane collider shape.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createCylinderColliderShape",
+          "name": "createCylinderColliderShape",
+          "signature": "createCylinderColliderShape(): btCylinderColliderShape;",
+          "summary": "创建圆柱碰撞器形状。",
+          "summary-en": "Create a cylinder collider shape.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "btCylinderColliderShape 实例。",
+              "value-en": "A btCylinderColliderShape instance."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createConeColliderShape",
+          "name": "createConeColliderShape",
+          "signature": "createConeColliderShape(): btConeColliderShape;",
+          "summary": "创建圆锥碰撞器形状。",
+          "summary-en": "Create a cone collider shape.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "btConeColliderShape 实例。",
+              "value-en": "A btConeColliderShape instance."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createCompoundShape",
+          "name": "createCompoundShape",
+          "signature": "createCompoundShape(): ICompoundColliderShape;",
+          "summary": "创建组合碰撞器形状。",
+          "summary-en": "Create a compound collider shape.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "btCompoundColliderShape 实例。",
+              "value-en": "A btCompoundColliderShape instance."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createCorveMesh",
+          "name": "createCorveMesh",
+          "signature": "createCorveMesh(mesh: Mesh): Mesh;",
+          "summary": "从给定的网格创建凸包网格。",
+          "summary-en": "Create a convex mesh from a given mesh.",
+          "meta": [
+            {
+              "label": "mesh",
+              "value": "源网格。",
+              "value-en": "The source mesh."
+            },
+            {
+              "label": "返回值",
+              "value": "创建的凸包网格，如果创建失败则返回 null。",
+              "value-en": "The created convex mesh, or null if creation fails."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "`btPhysicsCreateUtil` 类负责在 Bullet 物理引擎中创建和管理各种物理对象和功能。",
+    "summary-en": "The `btPhysicsCreateUtil` class is responsible for creating and managing various physics objects and capabilities within the Bullet physics engine.",
+    "letter": "B",
+    "keywords": "initPhysicsCapable getPhysicsCapable initialize createPhysicsManger createDynamicCollider createStaticCollider createCharacterController createFixedJoint createHingeJoint createSpringJoint createD6Joint createBoxColliderShape createSphereColliderShape createCapsuleColliderShape createMeshColliderShape createPlaneColliderShape createCylinderColliderShape createConeColliderShape createCompoundShape createCorveMesh"
+  }
+}

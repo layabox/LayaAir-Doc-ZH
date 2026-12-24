@@ -1,0 +1,669 @@
+{
+  "slug": "RigidBody",
+  "name": "Laya.RigidBody",
+  "shortName": "RigidBody",
+  "kind": "类",
+  "signature": "class RigidBody extends ColliderBase",
+  "signatures": [
+    "class RigidBody extends ColliderBase"
+  ],
+  "summary": "2D刚体，显示对象通过RigidBody和物理世界进行绑定，保持物理和显示对象之间的位置同步。\n物理世界的位置变化会自动同步到显示对象，显示对象本身的位移，旋转（父对象位移无效）也会自动同步到物理世界。\n如果想整体位移物理世界，可以设置 Physics2D.I.worldRoot = 场景，然后移动场景即可。",
+  "summary-en": "2D rigidbody, display objects are bound to the physics world through RigidBody to keep the positions of physics and display objects synchronized.\nChanges in the position of the physics world will be automatically synchronized to the display object, and the displacement and rotation of the display object itself (displacement of the parent object is invalid) will also be automatically synchronized to the physics world.\nIf you want to move the physics world as a whole, you can set Physics2D.I.worldRoot = scene, and then move the scene.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.ColliderBase",
+      "slug": "ColliderBase"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-group",
+          "name": "group",
+          "signature": "group: number;",
+          "summary": "[只读] 指定了该主体所属的碰撞组，默认为0，碰撞规则如下：\n1. 如果两个对象 group 相等：\n- group 值大于零，它们将始终发生碰撞。\n- group 值小于零，它们将永远不会发生碰撞。\n- group 值等于0，则使用规则3。\n2. 如果 group 值不相等，则使用规则3。\n3. 每个刚体都有一个 category 类别，此属性接收位字段，范围为 [1,2^31] 范围内的2的幂。\n每个刚体也都有一个 mask 类别，指定与其碰撞的类别值之和（值是所有 category 按位 AND 的值）。",
+          "summary-en": "[Read-only] Specifies the collision group to which the body belongs, default is 0, the collision rules are as follows:\n1. If the group values of two objects are equal:\n- If the group value is greater than zero, they will always collide.\n- If the group value is less than zero, they will never collide.\n- If the group value is equal to 0, then rule 3 is used.\n2. If the group values are not equal, then rule 3 is used.\n3. Each rigidbody has a category, this property receives a bit field, the range is the power of 2 in the range of [1,2^31].\nEach rigidbody also has a mask category, which specifies the sum of the category values it collides with (the value is the result of bitwise AND of all categories).",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "is deprecated, use shape's filter instead.",
+              "value-en": "已废弃，通过设置刚体shape的filter来设置这个参数."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "is deprecated, use shape's filter instead.",
+          "deprecatedReason-en": "已废弃，通过设置刚体shape的filter来设置这个参数."
+        },
+        {
+          "id": "m-category",
+          "name": "category",
+          "signature": "category: number;",
+          "summary": "[只读] 碰撞类别，使用2的幂次方值指定，有32种不同的碰撞类别可用。",
+          "summary-en": "[Read-only] Collision category, specified using powers of 2, with 32 different collision categories available.",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "is deprecated, please use shape's catalogy instead.",
+              "value-en": "已废弃，通过设置刚体shape的filter来设置"
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "is deprecated, please use shape's catalogy instead.",
+          "deprecatedReason-en": "已废弃，通过设置刚体shape的filter来设置"
+        },
+        {
+          "id": "m-mask",
+          "name": "mask",
+          "signature": "mask: number;",
+          "summary": "[只读] 指定冲突位掩码碰撞的类别，category 位操作的结果。\n每个刚体也都有一个 mask 类别，指定与其碰撞的类别值之和（值是所有 category 按位 AND 的值）。",
+          "summary-en": "[Read-only] Specifies the category of collision bit mask, the result of category bitwise operation.\nEach rigidbody also has a mask category, which specifies the sum of the category values it collides with (the value is the result of bitwise AND of all categories).",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "is deprecated, use shape's filter instead.",
+              "value-en": "已废弃，通过设置刚体shape的filter来设置"
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "is deprecated, use shape's filter instead.",
+          "deprecatedReason-en": "已废弃，通过设置刚体shape的filter来设置"
+        },
+        {
+          "id": "m-label",
+          "name": "label",
+          "signature": "label: string;",
+          "summary": "[只读] 自定义标签。",
+          "summary-en": "[Read-only] Custom label.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-owner",
+          "name": "owner",
+          "signature": "readonly owner: Sprite;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-body",
+          "name": "get body",
+          "signature": "get body(): any;",
+          "summary": "原始body对象。",
+          "summary-en": "The original body object.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-type",
+          "name": "get type",
+          "signature": "get type(): RigidBody2DType;",
+          "summary": "刚体类型，支持两种类型：dynamic 和 kinematic。\n- dynamic：动态类型，受重力影响。\n- kinematic：运动类型，不受重力影响，可以通过施加速度或者力的方式使其运动。",
+          "summary-en": "The type of the rigid body. Supports two types: dynamic, and kinematic.\n- dynamic: Dynamic type, affected by gravity.\n- kinematic: Kinematic type, not affected by gravity, can be moved by applying velocity or force.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-type",
+          "name": "set type",
+          "signature": "set type(value: RigidBody2DType);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-gravityScale",
+          "name": "get gravityScale",
+          "signature": "get gravityScale(): number;",
+          "summary": "重力缩放系数，设置为 0 表示没有重力。",
+          "summary-en": "The gravity scale factor. Set it to 0 for no gravity.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-gravityScale",
+          "name": "set gravityScale",
+          "signature": "set gravityScale(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-allowRotation",
+          "name": "get allowRotation",
+          "signature": "get allowRotation(): boolean;",
+          "summary": "允许旋转是指当力或者冲击作用于该刚体时，它会按照物理规则进行自然旋转，如果不希望刚体旋转，请设置为 false。",
+          "summary-en": "Allowing rotation means that when a force or impact is applied to the rigid body, it will naturally rotate according to physical rules. If you do not want the rigid body to rotate, set this to false.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-allowRotation",
+          "name": "set allowRotation",
+          "signature": "set allowRotation(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-allowSleep",
+          "name": "get allowSleep",
+          "signature": "get allowSleep(): boolean;",
+          "summary": "是否允许休眠，允许休眠能提高性能，但会导致无法即时响应。",
+          "summary-en": "Whether to allow sleeping. Allowing sleeping can improve performance but may result in the inability to respond immediately.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-allowSleep",
+          "name": "set allowSleep",
+          "signature": "set allowSleep(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-angularDamping",
+          "name": "get angularDamping",
+          "signature": "get angularDamping(): number;",
+          "summary": "旋转速度阻尼系数，范围可以在 0 到无穷大之间，0 表示没有阻尼，无穷大表示满阻尼，通常阻尼的值应该在 0 到 0.1 之间。",
+          "summary-en": "The angular damping coefficient. It can range from 0 to infinity, where 0 means no damping and infinity means full damping. Normally, the damping value should be between 0 and 0.1.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-angularDamping",
+          "name": "set angularDamping",
+          "signature": "set angularDamping(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-angularVelocity",
+          "name": "get angularVelocity",
+          "signature": "get angularVelocity(): number;",
+          "summary": "角速度，设置会导致旋转。",
+          "summary-en": "The angular velocity. Setting it will cause rotation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-angularVelocity",
+          "name": "set angularVelocity",
+          "signature": "set angularVelocity(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-linearDamping",
+          "name": "get linearDamping",
+          "signature": "get linearDamping(): number;",
+          "summary": "线性速度阻尼系数，范围可以在 0 到无穷大之间，0 表示没有阻尼，无穷大表示满阻尼，通常阻尼的值应该在 0 到 0.1 之间。",
+          "summary-en": "The linear damping coefficient. It can range from 0 to infinity, where 0 means no damping and infinity means full damping. Normally, the damping value should be between 0 and 0.1.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-linearDamping",
+          "name": "set linearDamping",
+          "signature": "set linearDamping(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-linearVelocity",
+          "name": "get linearVelocity",
+          "signature": "get linearVelocity(): IV2;",
+          "summary": "线性运动速度，例如 {x: 5, y: 5}。",
+          "summary-en": "The linear velocity, such as {x: 5, y: 5}.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-linearVelocity",
+          "name": "set linearVelocity",
+          "signature": "set linearVelocity(value: IV2);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-bullet",
+          "name": "get bullet",
+          "signature": "get bullet(): boolean;",
+          "summary": "是否为高速移动的物体，设置为 true 可以防止高速穿透。",
+          "summary-en": "Whether it is a high-speed moving object. Setting it to true can prevent high-speed penetration.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-bullet",
+          "name": "set bullet",
+          "signature": "set bullet(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-shapes",
+          "name": "get shapes",
+          "signature": "get shapes(): Physics2DShapeBase[];",
+          "summary": "刚体的碰撞形状",
+          "summary-en": "Collision shape of the rigid body",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-shapes",
+          "name": "set shapes",
+          "signature": "set shapes(shapes: Physics2DShapeBase[]);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-applyOwnerColliderComponent",
+          "name": "get applyOwnerColliderComponent",
+          "signature": "get applyOwnerColliderComponent(): boolean;",
+          "summary": "是否应用旧版的Collider组件的兼容方式",
+          "summary-en": "Whether to use the old version of the Collider component compatibility method",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-applyOwnerColliderComponent",
+          "name": "set applyOwnerColliderComponent",
+          "signature": "set applyOwnerColliderComponent(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-position",
+          "name": "set position",
+          "signature": "set position(pos: Point);",
+          "summary": "强制设置刚体的位置",
+          "summary-en": "Enforce the position of a rigid body",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-position",
+          "name": "get position",
+          "signature": "get position(): Point;",
+          "summary": "获取当前刚体的位置",
+          "summary-en": "Get the position of the current rigid body",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-rotation",
+          "name": "set rotation",
+          "signature": "set rotation(number: number);",
+          "summary": "强制设置刚体的旋转（角度）",
+          "summary-en": "Force the rotation of the rigidbody (in degrees)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-rotation",
+          "name": "get rotation",
+          "signature": "get rotation(): number;",
+          "summary": "获取当前刚体的角度",
+          "summary-en": "Get the angle of the current rigid body",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getBody",
+          "name": "getBody",
+          "signature": "getBody(): any;",
+          "summary": "获取刚体的box2DBody",
+          "summary-en": "Get the box2DBody of the rigid body",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "box2DBody"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getUserData",
+          "name": "getUserData",
+          "signature": "getUserData(): any;",
+          "summary": "获取刚体的自定义数据",
+          "summary-en": "Get custom data of rigid body",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "自定义数据",
+              "value-en": "custom data"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getLinearVelocityFromWorldPoint",
+          "name": "getLinearVelocityFromWorldPoint",
+          "signature": "getLinearVelocityFromWorldPoint(worldPoint: Vector2): Vector2;",
+          "summary": "获取刚体在世界坐标下某一点的线速度，比如刚体边缘的线速度(考虑旋转的影响)",
+          "summary-en": "Get the linear velocity of a rigid body at a certain point in the world coordinate system, such as the linear velocity of the edge of the rigid body (considering the influence of rotation)",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "线速度",
+              "value-en": "linearVelocity"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getLinearVelocityFromLocalPoint",
+          "name": "getLinearVelocityFromLocalPoint",
+          "signature": "getLinearVelocityFromLocalPoint(localPoint: Vector2): Vector2;",
+          "summary": "获取刚体在局部坐标下某一点的线速度，比如刚体边缘的线速度(考虑旋转的影响)",
+          "summary-en": "Get the linear velocity of a point on a rigid body in local coordinates, such as the linear velocity of the edge of the rigid body (considering the influence of rotation)",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "线速度",
+              "value-en": "linearVelocity"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-applyForce",
+          "name": "applyForce",
+          "signature": "applyForce(position: IV2, force: IV2): void;",
+          "summary": "对刚体施加力。",
+          "summary-en": "Apply force to the rigid body.",
+          "meta": [
+            {
+              "label": "position",
+              "value": "施加力的点，如 {x: 100, y: 100}，全局坐标。",
+              "value-en": "The point where the force is applied, such as {x: 100, y: 100}, in global coordinates."
+            },
+            {
+              "label": "force",
+              "value": "施加的力，如 {x: 0.1, y: 0.1}。",
+              "value-en": "The force to be applied, such as {x: 0.1, y: 0.1}."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-applyForceToCenter",
+          "name": "applyForceToCenter",
+          "signature": "applyForceToCenter(force: IV2): void;",
+          "summary": "从中心点对刚体施加力，防止对象旋转。",
+          "summary-en": "Apply force to the center of the rigid body to prevent object rotation.",
+          "meta": [
+            {
+              "label": "force",
+              "value": "施加的力，如 {x: 0.1, y: 0.1}。",
+              "value-en": "The force to be applied, such as {x: 0.1, y: 0.1}."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-applyLinearImpulse",
+          "name": "applyLinearImpulse",
+          "signature": "applyLinearImpulse(position: IV2, impulse: IV2): void;",
+          "summary": "施加速度冲量，添加的速度冲量会与刚体原有的速度叠加，产生新的速度。",
+          "summary-en": "Apply linear impulse. The added velocity impulse will be combined with the rigid body's original velocity to produce a new velocity.",
+          "meta": [
+            {
+              "label": "position",
+              "value": "施加力的点，如 {x: 100, y: 100}，全局坐标。",
+              "value-en": "The point where the impulse is applied, such as {x: 100, y: 100}, in global coordinates."
+            },
+            {
+              "label": "impulse",
+              "value": "施加的速度冲量，如 {x: 0.1, y: 0.1}。",
+              "value-en": "The velocity impulse to be applied, such as {x: 0.1, y: 0.1}."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-applyLinearImpulseToCenter",
+          "name": "applyLinearImpulseToCenter",
+          "signature": "applyLinearImpulseToCenter(impulse: IV2): void;",
+          "summary": "施加速度冲量，添加的速度冲量会与刚体原有的速度叠加，产生新的速度。",
+          "summary-en": "Apply linear impulse to the center. The added velocity impulse will be combined with the rigid body's original velocity to produce a new velocity.",
+          "meta": [
+            {
+              "label": "impulse",
+              "value": "施加的速度冲量，如 {x: 0.1, y: 0.1}。",
+              "value-en": "The velocity impulse to be applied, such as {x: 0.1, y: 0.1}."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-applyAngularImpulse",
+          "name": "applyAngularImpulse",
+          "signature": "applyAngularImpulse(impulse: number): void;",
+          "summary": "施加角速度冲量",
+          "summary-en": "Apply angular velocity impulse",
+          "meta": [
+            {
+              "label": "impulse",
+              "value": "角速度冲量",
+              "value-en": "angular impulse"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-applyTorque",
+          "name": "applyTorque",
+          "signature": "applyTorque(torque: number): void;",
+          "summary": "对刚体施加扭矩，使其旋转。",
+          "summary-en": "Apply torque to the rigid body to make it rotate.",
+          "meta": [
+            {
+              "label": "torque",
+              "value": "施加的扭矩。",
+              "value-en": "The torque to be applied."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setVelocity",
+          "name": "setVelocity",
+          "signature": "setVelocity(velocity: IV2): void;",
+          "summary": "设置速度，例如 {x: 10, y: 10}。",
+          "summary-en": "Set the velocity, such as {x: 10, y: 10}.",
+          "meta": [
+            {
+              "label": "velocity",
+              "value": "要设置的速度。",
+              "value-en": "The velocity to be set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setAngle",
+          "name": "setAngle",
+          "signature": "setAngle(value: number): void;",
+          "summary": "设置角度。",
+          "summary-en": "Set the angle.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "角度值，单位为度。",
+              "value-en": "The angle value in degrees."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getMass",
+          "name": "getMass",
+          "signature": "getMass(): number;",
+          "summary": "获得刚体质量。",
+          "summary-en": "Get the mass of the rigid body.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getCenter",
+          "name": "getCenter",
+          "signature": "getCenter(): IV2;",
+          "summary": "获得质心相对于节点 (0, 0) 点的位置偏移。",
+          "summary-en": "Get the offset of the center of mass relative to the node's (0, 0) point.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getInertia",
+          "name": "getInertia",
+          "signature": "getInertia(): number;",
+          "summary": "获得刚体的惯性张量。",
+          "summary-en": "Get the inertia of the rigid body.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getWorldCenter",
+          "name": "getWorldCenter",
+          "signature": "getWorldCenter(): IV2;",
+          "summary": "获得质心的世界坐标，相对于 Physics2D.I.worldRoot 节点。",
+          "summary-en": "Get the world coordinates of the center of mass, relative to the Physics2D.I.worldRoot node.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getWorldPoint",
+          "name": "getWorldPoint",
+          "signature": "getWorldPoint(x: number, y: number): Readonly<Point>;",
+          "summary": "获得相对于 body 的世界坐标。",
+          "summary-en": "Get the world coordinates relative to the body.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "像素坐标的 x 值。",
+              "value-en": "The x-coordinate in pixels."
+            },
+            {
+              "label": "y",
+              "value": "像素坐标的 y 值。",
+              "value-en": "The y-coordinate in pixels."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getLocalPoint",
+          "name": "getLocalPoint",
+          "signature": "getLocalPoint(x: number, y: number): Readonly<Point>;",
+          "summary": "获得相对于 body 的本地坐标。",
+          "summary-en": "Get the local coordinates relative to the body.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "像素坐标的 x 值。",
+              "value-en": "The x-coordinate in pixels."
+            },
+            {
+              "label": "y",
+              "value": "像素坐标的 y 值。",
+              "value-en": "The y-coordinate in pixels."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "2D刚体，显示对象通过RigidBody和物理世界进行绑定，保持物理和显示对象之间的位置同步。 物理世界的位置变化会自动同步到显示对象，显示对象本身的位移，旋转（父对象位移无效）也会自动同步到物理世界。 如果想整体位移物理世界，可以设置 Physics2D.I.worldRoot = 场景，然后移动场景即可。",
+    "summary-en": "2D rigidbody, display objects are bound to the physics world through RigidBody to keep the positions of physics and display objects synchronized. Changes in the",
+    "letter": "R",
+    "keywords": "group category mask label owner body type gravityScale allowRotation allowSleep angularDamping angularVelocity linearDamping linearVelocity bullet shapes applyOwnerColliderComponent position rotation constructor getBody getUserData getLinearVelocityFromWorldPoint getLinearVelocityFromLocalPoint applyForce applyForceToCenter applyLinearImpulse applyLinearImpulseToCenter applyAngularImpulse applyTorque setVelocity setAngle getMass getCenter getInertia getWorldCenter getWorldPoint getLocalPoint"
+  }
+}

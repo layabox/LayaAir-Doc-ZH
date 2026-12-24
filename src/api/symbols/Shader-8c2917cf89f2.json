@@ -1,0 +1,187 @@
+{
+  "slug": "Shader",
+  "name": "Laya.Shader",
+  "shortName": "Shader",
+  "kind": "类",
+  "signature": "class Shader extends BaseShader",
+  "signatures": [
+    "class Shader extends BaseShader"
+  ],
+  "summary": "",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.BaseShader",
+      "slug": "BaseShader"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-SHADERNAME2ID",
+          "name": "SHADERNAME2ID",
+          "signature": "static SHADERNAME2ID: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-nameKey",
+          "name": "nameKey",
+          "signature": "static nameKey: StringKey;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sharders",
+          "name": "sharders",
+          "signature": "static sharders: any[];",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-tag",
+          "name": "tag",
+          "signature": "tag: any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-create",
+          "name": "create",
+          "signature": "static create(vs: string, ps: string, saveName?: any, nameMap?: any, bindAttrib?: any[]): Shader;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-withCompile2D",
+          "name": "withCompile2D",
+          "signature": "static withCompile2D(nameID: number, mainID: number, define: any, shaderName: any, createShader: Function, bindAttrib?: any[]): Shader;",
+          "summary": "根据宏动态生成shader文件，支持#include?COLOR_FILTER \"parts/ColorFilter_ps_logic.glsl\";条件嵌入文件",
+          "meta": [
+            {
+              "label": "define",
+              "value": "宏定义，格式:{name:value...}"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addInclude",
+          "name": "addInclude",
+          "signature": "static addInclude(fileName: string, txt: string): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-preCompile",
+          "name": "preCompile",
+          "signature": "static preCompile(nameID: number, vs: string, ps: string, nameMap: any): void;",
+          "summary": "预编译shader文件，主要是处理宏定义",
+          "meta": [
+            {
+              "label": "nameID",
+              "value": ",一般是特殊宏+shaderNameID*0.0002组成的一个浮点数当做唯一标识"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-preCompile2D",
+          "name": "preCompile2D",
+          "signature": "static preCompile2D(nameID: number, mainID: number, vs: string, ps: string, nameMap: any): void;",
+          "summary": "预编译shader文件，主要是处理宏定义",
+          "meta": [
+            {
+              "label": "nameID",
+              "value": ",一般是特殊宏+shaderNameID*0.0002组成的一个浮点数当做唯一标识"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getUniform",
+          "name": "getUniform",
+          "signature": "getUniform(name: string): any;",
+          "summary": "根据变量名字获得",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-uploadTexture2D",
+          "name": "uploadTexture2D",
+          "signature": "uploadTexture2D(value: any): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-upload",
+          "name": "upload",
+          "signature": "upload(shaderValue: ShaderValue, params?: any[]): void;",
+          "summary": "提交shader到GPU",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(vs: string, ps: string, saveName?: any, nameMap?: any, bindAttrib?: any[] | null);",
+          "summary": "根据vs和ps信息生成shader对象\n把自己存储在 sharders 数组中",
+          "meta": [
+            {
+              "label": "name",
+              "value": ":"
+            },
+            {
+              "label": "nameMap",
+              "value": "帮助里要详细解释为什么需要nameMap"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "",
+    "letter": "S",
+    "keywords": "SHADERNAME2ID nameKey sharders create withCompile2D addInclude preCompile preCompile2D tag constructor getUniform uploadTexture2D upload"
+  }
+}

@@ -1,0 +1,900 @@
+{
+  "slug": "CollisionUtils",
+  "name": "Laya.CollisionUtils",
+  "shortName": "CollisionUtils",
+  "kind": "类",
+  "signature": "class CollisionUtils",
+  "signatures": [
+    "class CollisionUtils"
+  ],
+  "summary": "Collision 类用于检测碰撞。",
+  "summary-en": "Collision class is used to detect collisions",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "创建一个 Collision 实例。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-distancePlaneToPoint",
+          "name": "distancePlaneToPoint",
+          "signature": "static distancePlaneToPoint(plane: Plane, point: Vector3): number;",
+          "summary": "空间中点到平面的距离",
+          "meta": [
+            {
+              "label": "plane",
+              "value": "平面"
+            },
+            {
+              "label": "point",
+              "value": "点"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-distanceBoxToPoint",
+          "name": "distanceBoxToPoint",
+          "signature": "static distanceBoxToPoint(box: BoundBox, point: Vector3): number;",
+          "summary": "空间中点到包围盒的距离",
+          "meta": [
+            {
+              "label": "box",
+              "value": "包围盒"
+            },
+            {
+              "label": "point",
+              "value": "点"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-distanceBoxToBox",
+          "name": "distanceBoxToBox",
+          "signature": "static distanceBoxToBox(box1: BoundBox, box2: BoundBox): number;",
+          "summary": "空间中包围盒到包围盒的距离",
+          "meta": [
+            {
+              "label": "box1",
+              "value": "包围盒1"
+            },
+            {
+              "label": "box2",
+              "value": "包围盒2"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-distanceSphereToPoint",
+          "name": "distanceSphereToPoint",
+          "signature": "static distanceSphereToPoint(sphere: BoundSphere, point: Vector3): number;",
+          "summary": "空间中点到包围球的距离",
+          "meta": [
+            {
+              "label": "sphere",
+              "value": "包围球"
+            },
+            {
+              "label": "point",
+              "value": "点"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-distanceSphereToSphere",
+          "name": "distanceSphereToSphere",
+          "signature": "static distanceSphereToSphere(sphere1: BoundSphere, sphere2: BoundSphere): number;",
+          "summary": "空间中包围球到包围球的距离",
+          "meta": [
+            {
+              "label": "sphere1",
+              "value": "包围球1"
+            },
+            {
+              "label": "sphere2",
+              "value": "包围球2"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsRayAndTriangleRD",
+          "name": "intersectsRayAndTriangleRD",
+          "signature": "static intersectsRayAndTriangleRD(ray: Ray, vertex1: Vector3, vertex2: Vector3, vertex3: Vector3, out: number): boolean;",
+          "summary": "空间中射线和三角面是否相交,输出距离",
+          "meta": [
+            {
+              "label": "ray",
+              "value": "射线"
+            },
+            {
+              "label": "vertex1",
+              "value": "三角面顶点1"
+            },
+            {
+              "label": "vertex2",
+              "value": "三角面顶点2"
+            },
+            {
+              "label": "vertex3",
+              "value": "三角面顶点3"
+            },
+            {
+              "label": "out",
+              "value": "点和三角面的距离"
+            },
+            {
+              "label": "返回值",
+              "value": "是否相交"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsRayAndTriangleRP",
+          "name": "intersectsRayAndTriangleRP",
+          "signature": "static intersectsRayAndTriangleRP(ray: Ray, vertex1: Vector3, vertex2: Vector3, vertex3: Vector3, out: Vector3): boolean;",
+          "summary": "空间中射线和三角面是否相交,输出相交点",
+          "meta": [
+            {
+              "label": "ray",
+              "value": "射线"
+            },
+            {
+              "label": "vertex1",
+              "value": "三角面顶点1"
+            },
+            {
+              "label": "vertex2",
+              "value": "三角面顶点2"
+            },
+            {
+              "label": "vertex3",
+              "value": "三角面顶点3"
+            },
+            {
+              "label": "out",
+              "value": "相交点"
+            },
+            {
+              "label": "返回值",
+              "value": "是否相交"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsRayAndPoint",
+          "name": "intersectsRayAndPoint",
+          "signature": "static intersectsRayAndPoint(ray: Ray, point: Vector3): boolean;",
+          "summary": "空间中射线和点是否相交",
+          "meta": [
+            {
+              "label": "sphere1",
+              "value": "包围球1"
+            },
+            {
+              "label": "sphere2",
+              "value": "包围球2"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsRayAndRay",
+          "name": "intersectsRayAndRay",
+          "signature": "static intersectsRayAndRay(ray1: Ray, ray2: Ray, out: Vector3): boolean;",
+          "summary": "空间中射线和射线是否相交",
+          "meta": [
+            {
+              "label": "ray1",
+              "value": "射线1"
+            },
+            {
+              "label": "ray2",
+              "value": "射线2"
+            },
+            {
+              "label": "out",
+              "value": "相交点"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsPlaneAndTriangle",
+          "name": "intersectsPlaneAndTriangle",
+          "signature": "static intersectsPlaneAndTriangle(plane: Plane, vertex1: Vector3, vertex2: Vector3, vertex3: Vector3): number;",
+          "summary": "空间中平面和三角面是否相交",
+          "meta": [
+            {
+              "label": "plane",
+              "value": "平面"
+            },
+            {
+              "label": "vertex1",
+              "value": "三角面顶点1"
+            },
+            {
+              "label": "vertex2",
+              "value": "三角面顶点2"
+            },
+            {
+              "label": "vertex3",
+              "value": "三角面顶点3"
+            },
+            {
+              "label": "返回值",
+              "value": "返回空间位置关系"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsRayAndPlaneRD",
+          "name": "intersectsRayAndPlaneRD",
+          "signature": "static intersectsRayAndPlaneRD(ray: Ray, plane: Plane): number;",
+          "summary": "射线和平面是否相交,并返回相交距离。",
+          "meta": [
+            {
+              "label": "ray",
+              "value": "射线。",
+              "value-en": "The ray."
+            },
+            {
+              "label": "plane",
+              "value": "平面。",
+              "value-en": "The plane."
+            },
+            {
+              "label": "返回值",
+              "value": "相交距离,-1为不相交。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsRayAndPlaneRP",
+          "name": "intersectsRayAndPlaneRP",
+          "signature": "static intersectsRayAndPlaneRP(ray: Ray, plane: Plane, out: Vector3): boolean;",
+          "summary": "空间中射线和平面是否相交，并返回相交点。",
+          "meta": [
+            {
+              "label": "ray",
+              "value": "射线。",
+              "value-en": "The ray."
+            },
+            {
+              "label": "plane",
+              "value": "平面。",
+              "value-en": "The plane."
+            },
+            {
+              "label": "out",
+              "value": "相交点。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsRayAndBoxRD",
+          "name": "intersectsRayAndBoxRD",
+          "signature": "static intersectsRayAndBoxRD(ray: Ray, box: BoundBox): number;",
+          "summary": "空间中射线和包围盒是否相交",
+          "meta": [
+            {
+              "label": "ray",
+              "value": "射线"
+            },
+            {
+              "label": "box",
+              "value": "包围盒"
+            },
+            {
+              "label": "out",
+              "value": "相交距离,如果为0,不相交"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsRayAndBoxRP",
+          "name": "intersectsRayAndBoxRP",
+          "signature": "static intersectsRayAndBoxRP(ray: Ray, box: BoundBox, out: Vector3): number;",
+          "summary": "空间中射线和包围盒是否相交",
+          "meta": [
+            {
+              "label": "ray",
+              "value": "射线"
+            },
+            {
+              "label": "box",
+              "value": "包围盒"
+            },
+            {
+              "label": "out",
+              "value": "相交点"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsRayAndSphereRD",
+          "name": "intersectsRayAndSphereRD",
+          "signature": "static intersectsRayAndSphereRD(ray: Ray, sphere: BoundSphere): number;",
+          "summary": "空间中射线和包围球是否相交",
+          "meta": [
+            {
+              "label": "ray",
+              "value": "射线"
+            },
+            {
+              "label": "sphere",
+              "value": "包围球"
+            },
+            {
+              "label": "返回值",
+              "value": "相交距离,-1表示不相交"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsRayAndSphereRP",
+          "name": "intersectsRayAndSphereRP",
+          "signature": "static intersectsRayAndSphereRP(ray: Ray, sphere: BoundSphere, out: Vector3): number;",
+          "summary": "空间中射线和包围球是否相交",
+          "meta": [
+            {
+              "label": "ray",
+              "value": "射线"
+            },
+            {
+              "label": "sphere",
+              "value": "包围球"
+            },
+            {
+              "label": "out",
+              "value": "相交点"
+            },
+            {
+              "label": "返回值",
+              "value": "相交距离,-1表示不相交"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsSphereAndTriangle",
+          "name": "intersectsSphereAndTriangle",
+          "signature": "static intersectsSphereAndTriangle(sphere: BoundSphere, vertex1: Vector3, vertex2: Vector3, vertex3: Vector3): boolean;",
+          "summary": "空间中包围球和三角面是否相交",
+          "meta": [
+            {
+              "label": "sphere",
+              "value": "包围球"
+            },
+            {
+              "label": "vertex1",
+              "value": "三角面顶点1"
+            },
+            {
+              "label": "vertex2",
+              "value": "三角面顶点2"
+            },
+            {
+              "label": "vertex3",
+              "value": "三角面顶点3"
+            },
+            {
+              "label": "返回值",
+              "value": "返回是否相交"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsPlaneAndPoint",
+          "name": "intersectsPlaneAndPoint",
+          "signature": "static intersectsPlaneAndPoint(plane: Plane, point: Vector3): number;",
+          "summary": "空间中点和平面是否相交",
+          "meta": [
+            {
+              "label": "plane",
+              "value": "平面"
+            },
+            {
+              "label": "point",
+              "value": "点"
+            },
+            {
+              "label": "返回值",
+              "value": "碰撞状态"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsPlaneAndPlane",
+          "name": "intersectsPlaneAndPlane",
+          "signature": "static intersectsPlaneAndPlane(plane1: Plane, plane2: Plane): boolean;",
+          "summary": "空间中平面和平面是否相交",
+          "meta": [
+            {
+              "label": "plane1",
+              "value": "平面1"
+            },
+            {
+              "label": "plane2",
+              "value": "平面2"
+            },
+            {
+              "label": "返回值",
+              "value": "是否相交"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsPlaneAndPlaneRL",
+          "name": "intersectsPlaneAndPlaneRL",
+          "signature": "static intersectsPlaneAndPlaneRL(plane1: Plane, plane2: Plane, line: Ray): boolean;",
+          "summary": "空间中平面和平面是否相交",
+          "meta": [
+            {
+              "label": "plane1",
+              "value": "平面1"
+            },
+            {
+              "label": "plane2",
+              "value": "平面2"
+            },
+            {
+              "label": "line",
+              "value": "相交线"
+            },
+            {
+              "label": "返回值",
+              "value": "是否相交"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsPlaneAndBox",
+          "name": "intersectsPlaneAndBox",
+          "signature": "static intersectsPlaneAndBox(plane: Plane, box: BoundBox): number;",
+          "summary": "空间中平面和包围盒是否相交",
+          "meta": [
+            {
+              "label": "plane",
+              "value": "平面"
+            },
+            {
+              "label": "box",
+              "value": "包围盒"
+            },
+            {
+              "label": "返回值",
+              "value": "碰撞状态"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsPlaneAndSphere",
+          "name": "intersectsPlaneAndSphere",
+          "signature": "static intersectsPlaneAndSphere(plane: Plane, sphere: BoundSphere): number;",
+          "summary": "空间中平面和包围球是否相交",
+          "meta": [
+            {
+              "label": "plane",
+              "value": "平面"
+            },
+            {
+              "label": "sphere",
+              "value": "包围球"
+            },
+            {
+              "label": "返回值",
+              "value": "碰撞状态"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsBoxAndBox",
+          "name": "intersectsBoxAndBox",
+          "signature": "static intersectsBoxAndBox(box1: BoundBox, box2: BoundBox): boolean;",
+          "summary": "空间中包围盒和包围盒是否相交",
+          "meta": [
+            {
+              "label": "box1",
+              "value": "包围盒1"
+            },
+            {
+              "label": "box2",
+              "value": "包围盒2"
+            },
+            {
+              "label": "返回值",
+              "value": "是否相交"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsBoxAndSphere",
+          "name": "intersectsBoxAndSphere",
+          "signature": "static intersectsBoxAndSphere(box: BoundBox, sphere: BoundSphere): boolean;",
+          "summary": "空间中包围盒和包围球是否相交",
+          "meta": [
+            {
+              "label": "box",
+              "value": "包围盒"
+            },
+            {
+              "label": "sphere",
+              "value": "包围球"
+            },
+            {
+              "label": "返回值",
+              "value": "是否相交"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsSphereAndSphere",
+          "name": "intersectsSphereAndSphere",
+          "signature": "static intersectsSphereAndSphere(sphere1: BoundSphere, sphere2: BoundSphere): boolean;",
+          "summary": "空间中包围球和包围球是否相交",
+          "meta": [
+            {
+              "label": "sphere1",
+              "value": "包围球1"
+            },
+            {
+              "label": "sphere2",
+              "value": "包围球2"
+            },
+            {
+              "label": "返回值",
+              "value": "是否相交"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-boxContainsPoint",
+          "name": "boxContainsPoint",
+          "signature": "static boxContainsPoint(box: BoundBox, point: Vector3): number;",
+          "summary": "空间中包围盒是否包含另一个点",
+          "meta": [
+            {
+              "label": "box",
+              "value": "包围盒"
+            },
+            {
+              "label": "point",
+              "value": "点"
+            },
+            {
+              "label": "返回值",
+              "value": "位置关系:0 不想交,1 包含, 2 相交"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-boxContainsBox",
+          "name": "boxContainsBox",
+          "signature": "static boxContainsBox(box1: BoundBox, box2: BoundBox): number;",
+          "summary": "空间中包围盒是否包含另一个包围盒",
+          "meta": [
+            {
+              "label": "box1",
+              "value": "包围盒1"
+            },
+            {
+              "label": "box2",
+              "value": "包围盒2"
+            },
+            {
+              "label": "返回值",
+              "value": "位置关系:0 不想交,1 包含, 2 相交"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-boxContainsSphere",
+          "name": "boxContainsSphere",
+          "signature": "static boxContainsSphere(box: BoundBox, sphere: BoundSphere): number;",
+          "summary": "空间中包围盒是否包含另一个包围球",
+          "meta": [
+            {
+              "label": "box",
+              "value": "包围盒"
+            },
+            {
+              "label": "sphere",
+              "value": "包围球"
+            },
+            {
+              "label": "返回值",
+              "value": "位置关系:0 不想交,1 包含, 2 相交"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sphereContainsPoint",
+          "name": "sphereContainsPoint",
+          "signature": "static sphereContainsPoint(sphere: BoundSphere, point: Vector3): number;",
+          "summary": "空间中包围球是否包含另一个点",
+          "meta": [
+            {
+              "label": "sphere",
+              "value": "包围球"
+            },
+            {
+              "label": "point",
+              "value": "点"
+            },
+            {
+              "label": "返回值",
+              "value": "位置关系:0 不想交,1 包含, 2 相交"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sphereContainsTriangle",
+          "name": "sphereContainsTriangle",
+          "signature": "static sphereContainsTriangle(sphere: BoundSphere, vertex1: Vector3, vertex2: Vector3, vertex3: Vector3): number;",
+          "summary": "空间中包围球是否包含另一个三角面",
+          "meta": [
+            {
+              "label": "vertex1",
+              "value": "三角面顶点1"
+            },
+            {
+              "label": "vertex2",
+              "value": "三角面顶点2"
+            },
+            {
+              "label": "vertex3",
+              "value": "三角面顶点3"
+            },
+            {
+              "label": "返回值",
+              "value": "返回空间位置关系"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sphereContainsBox",
+          "name": "sphereContainsBox",
+          "signature": "static sphereContainsBox(sphere: BoundSphere, box: BoundBox): number;",
+          "summary": "空间中包围球是否包含另一包围盒",
+          "meta": [
+            {
+              "label": "sphere",
+              "value": "包围球"
+            },
+            {
+              "label": "box",
+              "value": "包围盒"
+            },
+            {
+              "label": "返回值",
+              "value": "位置关系:0 不想交,1 包含, 2 相交"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sphereContainsSphere",
+          "name": "sphereContainsSphere",
+          "signature": "static sphereContainsSphere(sphere1: BoundSphere, sphere2: BoundSphere): number;",
+          "summary": "空间中包围球是否包含另一包围球",
+          "meta": [
+            {
+              "label": "sphere1",
+              "value": "包围球"
+            },
+            {
+              "label": "sphere2",
+              "value": "包围球"
+            },
+            {
+              "label": "返回值",
+              "value": "位置关系:0 不想交,1 包含, 2 相交"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-closestPointPointTriangle",
+          "name": "closestPointPointTriangle",
+          "signature": "static closestPointPointTriangle(point: Vector3, vertex1: Vector3, vertex2: Vector3, vertex3: Vector3, out: Vector3): void;",
+          "summary": "空间中点与三角面的最近点",
+          "meta": [
+            {
+              "label": "point",
+              "value": "点"
+            },
+            {
+              "label": "vertex1",
+              "value": "三角面顶点1"
+            },
+            {
+              "label": "vertex2",
+              "value": "三角面顶点2"
+            },
+            {
+              "label": "vertex3",
+              "value": "三角面顶点3"
+            },
+            {
+              "label": "out",
+              "value": "最近点"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-closestPointPlanePoint",
+          "name": "closestPointPlanePoint",
+          "signature": "static closestPointPlanePoint(plane: Plane, point: Vector3, out: Vector3): void;",
+          "summary": "空间中平面与一点的最近点",
+          "meta": [
+            {
+              "label": "plane",
+              "value": "平面"
+            },
+            {
+              "label": "point",
+              "value": "点"
+            },
+            {
+              "label": "out",
+              "value": "最近点"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-closestPointBoxPoint",
+          "name": "closestPointBoxPoint",
+          "signature": "static closestPointBoxPoint(box: BoundBox, point: Vector3, out: Vector3): void;",
+          "summary": "空间中包围盒与一点的最近点",
+          "meta": [
+            {
+              "label": "box",
+              "value": "包围盒"
+            },
+            {
+              "label": "point",
+              "value": "点"
+            },
+            {
+              "label": "out",
+              "value": "最近点"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-closestPointSpherePoint",
+          "name": "closestPointSpherePoint",
+          "signature": "static closestPointSpherePoint(sphere: BoundSphere, point: Vector3, out: Vector3): void;",
+          "summary": "空间中包围球与一点的最近点",
+          "meta": [
+            {
+              "label": "sphere",
+              "value": "包围球"
+            },
+            {
+              "label": "point",
+              "value": "点"
+            },
+            {
+              "label": "out",
+              "value": "最近点"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-closestPointSphereSphere",
+          "name": "closestPointSphereSphere",
+          "signature": "static closestPointSphereSphere(sphere1: BoundSphere, sphere2: BoundSphere, out: Vector3): void;",
+          "summary": "空间中包围球与包围球的最近点",
+          "meta": [
+            {
+              "label": "sphere1",
+              "value": "包围球1"
+            },
+            {
+              "label": "sphere2",
+              "value": "包围球2"
+            },
+            {
+              "label": "out",
+              "value": "最近点"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Collision 类用于检测碰撞。",
+    "summary-en": "Collision class is used to detect collisions",
+    "letter": "C",
+    "keywords": "constructor distancePlaneToPoint distanceBoxToPoint distanceBoxToBox distanceSphereToPoint distanceSphereToSphere intersectsRayAndTriangleRD intersectsRayAndTriangleRP intersectsRayAndPoint intersectsRayAndRay intersectsPlaneAndTriangle intersectsRayAndPlaneRD intersectsRayAndPlaneRP intersectsRayAndBoxRD intersectsRayAndBoxRP intersectsRayAndSphereRD intersectsRayAndSphereRP intersectsSphereAndTriangle intersectsPlaneAndPoint intersectsPlaneAndPlane intersectsPlaneAndPlaneRL intersectsPlaneAndBox intersectsPlaneAndSphere intersectsBoxAndBox intersectsBoxAndSphere intersectsSphereAndSphere boxContainsPoint boxContainsBox boxContainsSphere sphereContainsPoint sphereContainsTriangle sphereContainsBox sphereContainsSphere closestPointPointTriangle closestPointPlanePoint closestPointBoxPoint closestPointSpherePoint closestPointSphereSphere"
+  }
+}

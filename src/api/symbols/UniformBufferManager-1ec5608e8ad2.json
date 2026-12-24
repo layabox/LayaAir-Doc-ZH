@@ -1,0 +1,234 @@
+{
+  "slug": "UniformBufferManager",
+  "name": "Laya.UniformBufferManager",
+  "shortName": "UniformBufferManager",
+  "kind": "类",
+  "signature": "class UniformBufferManager",
+  "signatures": [
+    "class UniformBufferManager"
+  ],
+  "summary": "Uniform内存块管理",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-byteAlign",
+          "name": "byteAlign",
+          "signature": "byteAlign: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clusterMaxBlock",
+          "name": "clusterMaxBlock",
+          "signature": "clusterMaxBlock: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-uploadThreshold",
+          "name": "uploadThreshold",
+          "signature": "uploadThreshold: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeHoleThreshold",
+          "name": "removeHoleThreshold",
+          "signature": "removeHoleThreshold: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-aloneBuffers",
+          "name": "aloneBuffers",
+          "signature": "aloneBuffers: UniformBufferAlone[];",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(useBigBuffer: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-startFrame",
+          "name": "startFrame",
+          "signature": "startFrame(): void;",
+          "summary": "开始一帧",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-endFrame",
+          "name": "endFrame",
+          "signature": "endFrame(): void;",
+          "summary": "结束一帧",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getBufferAlone",
+          "name": "getBufferAlone",
+          "signature": "getBufferAlone(size: number, name?: string): any;",
+          "summary": "获取单独的UniformBuffer",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeCluster",
+          "name": "removeCluster",
+          "signature": "removeCluster(size: number, sn: number): void;",
+          "summary": "删除大内存块",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getBlock",
+          "name": "getBlock",
+          "signature": "getBlock(size: number, user: IUniformBufferUser): UniformBufferBlock;",
+          "summary": "获取小内存块",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-freeBlock",
+          "name": "freeBlock",
+          "signature": "freeBlock(bb: UniformBufferBlock): boolean;",
+          "summary": "释放小内存块",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-upload",
+          "name": "upload",
+          "signature": "upload(): void;",
+          "summary": "上传数据",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clear",
+          "name": "clear",
+          "signature": "clear(): void;",
+          "summary": "清理所有内存",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): boolean;",
+          "summary": "销毁",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createGPUBuffer",
+          "name": "createGPUBuffer",
+          "signature": "createGPUBuffer(size: number, name?: string, data?: ArrayBuffer): any;",
+          "summary": "创建GPU内存对象",
+          "meta": [
+            {
+              "label": "size",
+              "value": "字节长度"
+            },
+            {
+              "label": "name",
+              "value": "名称"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-writeBuffer",
+          "name": "writeBuffer",
+          "signature": "writeBuffer(buffer: any, data: ArrayBuffer, offset: number, size: number): void;",
+          "summary": "将数据写入GPU内存",
+          "meta": [
+            {
+              "label": "buffer",
+              "value": "GPU内存对象"
+            },
+            {
+              "label": "data",
+              "value": "CPU数据对象"
+            },
+            {
+              "label": "offset",
+              "value": "数据在大内存中的偏移量（字节）"
+            },
+            {
+              "label": "size",
+              "value": "写入的数据长度（字节）"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-statisGPUMemory",
+          "name": "statisGPUMemory",
+          "signature": "statisGPUMemory(bytes: number): void;",
+          "summary": "统计GPU内存使用量",
+          "meta": [
+            {
+              "label": "bytes",
+              "value": "字节"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Uniform内存块管理",
+    "letter": "U",
+    "keywords": "byteAlign clusterMaxBlock uploadThreshold removeHoleThreshold aloneBuffers constructor startFrame endFrame getBufferAlone removeCluster getBlock freeBlock upload clear destroy createGPUBuffer writeBuffer statisGPUMemory"
+  }
+}

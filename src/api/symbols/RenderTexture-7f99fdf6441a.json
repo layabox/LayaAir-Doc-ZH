@@ -1,0 +1,424 @@
+{
+  "slug": "RenderTexture",
+  "name": "Laya.RenderTexture",
+  "shortName": "RenderTexture",
+  "kind": "类",
+  "signature": "class RenderTexture extends BaseTexture implements IRenderTarget",
+  "signatures": [
+    "class RenderTexture extends BaseTexture implements IRenderTarget"
+  ],
+  "summary": "RenderTexture 类用于创建渲染纹理。",
+  "summary-en": "RenderTexture class used to create render texture.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.BaseTexture",
+      "slug": "BaseTexture"
+    }
+  ],
+  "implements": [
+    {
+      "name": "Laya.IRenderTarget",
+      "slug": "IRenderTarget"
+    }
+  ],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-createFromPool",
+          "name": "createFromPool",
+          "signature": "static createFromPool(width: number, height: number, colorFormat: RenderTargetFormat, depthFormat: RenderTargetFormat, mipmap?: boolean, multiSamples?: number, depthTexture?: boolean, sRGB?: boolean): RenderTexture;",
+          "summary": "从对象池中创建一个RenderTexture实例。",
+          "summary-en": "Creates a RenderTexture instance from the pool.",
+          "meta": [
+            {
+              "label": "width",
+              "value": "宽度。",
+              "value-en": "Width of the RenderTexture."
+            },
+            {
+              "label": "height",
+              "value": "高度。",
+              "value-en": "Height of the RenderTexture."
+            },
+            {
+              "label": "colorFormat",
+              "value": "颜色格式。",
+              "value-en": "Color format of the RenderTexture."
+            },
+            {
+              "label": "depthFormat",
+              "value": "深度格式。",
+              "value-en": "Depth format of the RenderTexture."
+            },
+            {
+              "label": "mipmap",
+              "value": "是否生成多级纹理。",
+              "value-en": "Whether to generate mipmaps for the RenderTexture."
+            },
+            {
+              "label": "multiSamples",
+              "value": "多采样次数。",
+              "value-en": "Number of multisamples for the RenderTexture."
+            },
+            {
+              "label": "depthTexture",
+              "value": "是否生成深度纹理。",
+              "value-en": "Whether to generate a depth texture."
+            },
+            {
+              "label": "sRGB",
+              "value": "是否sRGB空间。",
+              "value-en": "Whether the RenderTexture is in sRGB space."
+            },
+            {
+              "label": "返回值",
+              "value": "RenderTexture实例。",
+              "value-en": "A RenderTexture instance."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-recoverToPool",
+          "name": "recoverToPool",
+          "signature": "static recoverToPool(rt: RenderTexture): void;",
+          "summary": "回收渲染纹理到对象池以便重用。",
+          "summary-en": "Recovers the RenderTexture to the pool for reuse.",
+          "meta": [
+            {
+              "label": "rt",
+              "value": "要回收的渲染纹理。",
+              "value-en": "The RenderTexture to recover."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearPool",
+          "name": "clearPool",
+          "signature": "static clearPool(): void;",
+          "summary": "清空渲染纹理对象池。",
+          "summary-en": "Clears the RenderTexture pool.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-recreate",
+          "name": "recreate",
+          "signature": "recreate(width: number, height: number, colorFormat: RenderTargetFormat, depthFormat: RenderTargetFormat, generateMipmap?: boolean, multiSamples?: number, generateDepthTexture?: boolean, sRGB?: boolean): void;",
+          "summary": "使用指定参数重新创建RenderTexture。",
+          "summary-en": "Recreates the RenderTexture with the specified parameters.",
+          "meta": [
+            {
+              "label": "width",
+              "value": "新宽度。",
+              "value-en": "New width of the RenderTexture."
+            },
+            {
+              "label": "height",
+              "value": "新高度。",
+              "value-en": "New height of the RenderTexture."
+            },
+            {
+              "label": "colorFormat",
+              "value": "新颜色格式。",
+              "value-en": "New color format for the RenderTexture."
+            },
+            {
+              "label": "depthFormat",
+              "value": "新深度格式。",
+              "value-en": "New depth format for the RenderTexture."
+            },
+            {
+              "label": "generateMipmap",
+              "value": "是否重新生成多级纹理。",
+              "value-en": "Whether to regenerate mipmaps for the RenderTexture."
+            },
+            {
+              "label": "multiSamples",
+              "value": "新多采样次数。",
+              "value-en": "New number of multisamples for the RenderTexture."
+            },
+            {
+              "label": "generateDepthTexture",
+              "value": "是否生成新的深度纹理。",
+              "value-en": "Whether to generate a new depth texture for the RenderTexture."
+            },
+            {
+              "label": "sRGB",
+              "value": "是否sRGB空间。",
+              "value-en": "Whether the RenderTexture uses sRGB color space."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getData",
+          "name": "getData",
+          "signature": "getData(xOffset: number, yOffset: number, width: number, height: number, out: Uint8Array | Float32Array): Uint8Array | Float32Array;",
+          "summary": "",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "请使用getDataAsync函数代替\n获取渲染纹理的像素数据"
+            },
+            {
+              "label": "xOffset",
+              "value": "x偏移值"
+            },
+            {
+              "label": "yOffset",
+              "value": "y偏移值"
+            },
+            {
+              "label": "width",
+              "value": "宽度"
+            },
+            {
+              "label": "height",
+              "value": "高度"
+            },
+            {
+              "label": "out",
+              "value": "输出"
+            },
+            {
+              "label": "返回值",
+              "value": "二进制数据"
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "请使用getDataAsync函数代替\n获取渲染纹理的像素数据"
+        },
+        {
+          "id": "m-getDataAsync",
+          "name": "getDataAsync",
+          "signature": "getDataAsync(xOffset: number, yOffset: number, width: number, height: number, out: Uint8Array | Float32Array): Promise<ArrayBufferView>;",
+          "summary": "异步获取渲染纹理的像素数据。",
+          "summary-en": "Asynchronously retrieves pixel data from the RenderTexture.",
+          "meta": [
+            {
+              "label": "xOffset",
+              "value": "x偏移值",
+              "value-en": "The x-offset value."
+            },
+            {
+              "label": "yOffset",
+              "value": "y偏移值",
+              "value-en": "The y-offset value."
+            },
+            {
+              "label": "width",
+              "value": "要检索的区域的宽度。",
+              "value-en": "The width of the area to retrieve."
+            },
+            {
+              "label": "height",
+              "value": "要检索的区域的高度。",
+              "value-en": "The height of the area to retrieve."
+            },
+            {
+              "label": "out",
+              "value": "用于保存输出数据的数组。",
+              "value-en": "The array to hold the output data."
+            },
+            {
+              "label": "返回值",
+              "value": "二进制数据",
+              "value-en": "binary data"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-bindCanvasRender",
+          "name": "get bindCanvasRender",
+          "signature": "static get bindCanvasRender(): RenderTexture;",
+          "summary": "绑定到主画布上的渲染纹理。",
+          "summary-en": "The RenderTexture bound to the main canvas.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-bindCanvasRender",
+          "name": "set bindCanvasRender",
+          "signature": "static set bindCanvasRender(value: RenderTexture);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-generateDepthTexture",
+          "name": "get generateDepthTexture",
+          "signature": "get generateDepthTexture(): boolean;",
+          "summary": "是否生成深度纹理贴图。",
+          "summary-en": "Whether to generate depth texture maps.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-generateDepthTexture",
+          "name": "set generateDepthTexture",
+          "signature": "set generateDepthTexture(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-depthStencilTexture",
+          "name": "get depthStencilTexture",
+          "signature": "get depthStencilTexture(): BaseTexture;",
+          "summary": "深度与模板剔除纹理贴图",
+          "summary-en": "Depth and stencil removal texture mapping",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-colorFormat",
+          "name": "get colorFormat",
+          "signature": "get colorFormat(): RenderTargetFormat;",
+          "summary": "颜色格式",
+          "summary-en": "Color format",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-depthStencilFormat",
+          "name": "get depthStencilFormat",
+          "signature": "get depthStencilFormat(): RenderTargetFormat;",
+          "summary": "深度与模板剔除的格式",
+          "summary-en": "Depth and stencil removal format",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-multiSamples",
+          "name": "get multiSamples",
+          "signature": "get multiSamples(): number;",
+          "summary": "多采样次数",
+          "summary-en": "Number of multisamples.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-isCube",
+          "name": "get isCube",
+          "signature": "get isCube(): boolean;",
+          "summary": "是否是立方体贴图",
+          "summary-en": "Whether the RenderTexture is a cube texture.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-samples",
+          "name": "get samples",
+          "signature": "get samples(): number;",
+          "summary": "采样次数",
+          "summary-en": "Sampling times",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-generateMipmap",
+          "name": "get generateMipmap",
+          "signature": "get generateMipmap(): boolean;",
+          "summary": "是否生成多级纹理。",
+          "summary-en": "Whether to generate multi-level textures.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(width: number, height: number, colorFormat: RenderTargetFormat, depthFormat: RenderTargetFormat, generateMipmap?: boolean, multiSamples?: number, generateDepthTexture?: boolean, sRGB?: boolean);",
+          "summary": "创建 RenderTexture 类的实例。",
+          "summary-en": "Create an instance of the RenderTexture class.",
+          "meta": [
+            {
+              "label": "width",
+              "value": "宽度。",
+              "value-en": "Width of the RenderTexture."
+            },
+            {
+              "label": "height",
+              "value": "高度。",
+              "value-en": "Height of the RenderTexture."
+            },
+            {
+              "label": "colorFormat",
+              "value": "颜色格式。",
+              "value-en": "Color format for the RenderTexture."
+            },
+            {
+              "label": "depthFormat",
+              "value": "深度格式。",
+              "value-en": "Depth format for the RenderTexture."
+            },
+            {
+              "label": "generateMipmap",
+              "value": "是否生成多级纹理。",
+              "value-en": "Whether to generate mipmaps for the RenderTexture."
+            },
+            {
+              "label": "multiSamples",
+              "value": "多采样次数。",
+              "value-en": "Number of multisamples for the RenderTexture."
+            },
+            {
+              "label": "generateDepthTexture",
+              "value": "是否生成深度纹理。",
+              "value-en": "Whether to generate a depth texture for the RenderTexture."
+            },
+            {
+              "label": "sRGB",
+              "value": "是否sRGB空间。",
+              "value-en": "Whether the RenderTexture uses sRGB color space."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "RenderTexture 类用于创建渲染纹理。",
+    "summary-en": "RenderTexture class used to create render texture.",
+    "letter": "R",
+    "keywords": "createFromPool recoverToPool clearPool bindCanvasRender generateDepthTexture depthStencilTexture colorFormat depthStencilFormat multiSamples isCube samples generateMipmap constructor recreate getData getDataAsync"
+  }
+}

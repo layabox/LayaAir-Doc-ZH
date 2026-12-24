@@ -1,0 +1,390 @@
+{
+  "slug": "btCollider",
+  "name": "Laya.btCollider",
+  "shortName": "btCollider",
+  "kind": "类",
+  "signature": "class btCollider implements ICollider",
+  "signatures": [
+    "class btCollider implements ICollider"
+  ],
+  "summary": "btCollider 类用于处理3D物理碰撞。",
+  "summary-en": "btCollider class is used to handle 3D physics collisions.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.ICollider",
+      "slug": "ICollider"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-component",
+          "name": "component",
+          "signature": "component: PhysicsColliderComponent;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TYPE_STATIC",
+          "name": "TYPE_STATIC",
+          "signature": "static TYPE_STATIC: number;",
+          "summary": "刚体类型_静态。\n设定为永远不会移动刚体,引擎也不会自动更新。\n如果你打算移动物理,建议使用TYPE_KINEMATIC。",
+          "summary-en": "Static rigid body type.\nSet to a rigid body that will never move, and the engine will not automatically update it.\nIf you intend to move physics objects, it is recommended to use TYPE_KINEMATIC.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TYPE_DYNAMIC",
+          "name": "TYPE_DYNAMIC",
+          "signature": "static TYPE_DYNAMIC: number;",
+          "summary": "刚体类型_动态。\n可以通过力和冲量移动刚体，并且不需要修改移动变换。",
+          "summary-en": "Dynamic rigid body type.\nThe rigid body can be moved through forces and impulses, and there's no need to modify the movement transformation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TYPE_KINEMATIC",
+          "name": "TYPE_KINEMATIC",
+          "signature": "static TYPE_KINEMATIC: number;",
+          "summary": "刚体类型_运动。\n可以移动刚体，物理引擎会自动处理动态交互。\n注意：和静态或其他类型刚体不会产生动态交互。",
+          "summary-en": "Kinematic rigid body type.\nThe rigid body can be moved, and the physics engine will automatically handle dynamic interactions.\nNote: It will not produce dynamic interactions with static or other types of rigid bodies.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-inPhysicUpdateListIndex",
+          "name": "inPhysicUpdateListIndex",
+          "signature": "inPhysicUpdateListIndex: number;",
+          "summary": "更新列表中的索引。",
+          "summary-en": "update list index.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-owner",
+          "name": "owner",
+          "signature": "owner: Sprite3D;",
+          "summary": "拥有此碰撞器的Sprite3D对象。",
+          "summary-en": "The Sprite3D object that owns this collider.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-active",
+          "name": "active",
+          "signature": "active: boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-setDynamicFriction",
+          "name": "setDynamicFriction",
+          "signature": "setDynamicFriction?(value: number): void;",
+          "summary": "设置碰撞器的动态摩擦力。",
+          "summary-en": "Sets the dynamic friction of the collider.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "动态摩擦力值。",
+              "value-en": "The dynamic friction value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setStaticFriction",
+          "name": "setStaticFriction",
+          "signature": "setStaticFriction?(value: number): void;",
+          "summary": "设置碰撞器的静态摩擦力。",
+          "summary-en": "Sets the static friction of the collider.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "静态摩擦力值。",
+              "value-en": "The static friction value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setFrictionCombine",
+          "name": "setFrictionCombine",
+          "signature": "setFrictionCombine?(value: PhysicsCombineMode): void;",
+          "summary": "设置摩擦力组合模式。",
+          "summary-en": "Sets the friction combine mode.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "摩擦力组合模式。",
+              "value-en": "The friction combine mode."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setBounceCombine",
+          "name": "setBounceCombine",
+          "signature": "setBounceCombine?(value: PhysicsCombineMode): void;",
+          "summary": "设置弹力组合模式。",
+          "summary-en": "Sets the bounce combine mode.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "弹力组合模式。",
+              "value-en": "The bounce combine mode."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setEventFilter",
+          "name": "setEventFilter",
+          "signature": "setEventFilter?(events: string[]): void;",
+          "summary": "设置碰撞器的事件过滤器。",
+          "summary-en": "Sets the event filter for the collider.",
+          "meta": [
+            {
+              "label": "events",
+              "value": "要过滤的事件名称。",
+              "value-en": "Array of event names to filter."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-allowSleep",
+          "name": "allowSleep",
+          "signature": "allowSleep(value: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getCapable",
+          "name": "getCapable",
+          "signature": "getCapable(value: number): boolean;",
+          "summary": "检查碰撞器是否具有某种能力。",
+          "summary-en": "Checks if the collider is capable of a certain feature.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "要检查的能力。",
+              "value-en": "The capability to check."
+            },
+            {
+              "label": "返回值",
+              "value": "碰撞器是否具有该能力。",
+              "value-en": "Whether the collider has the capability."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setOwner",
+          "name": "setOwner",
+          "signature": "setOwner(node: Sprite3D): void;",
+          "summary": "设置碰撞器的所有者。",
+          "summary-en": "Sets the owner of the collider.",
+          "meta": [
+            {
+              "label": "node",
+              "value": "所有者节点。",
+              "value-en": "The Sprite3D node to set as owner."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setCollisionGroup",
+          "name": "setCollisionGroup",
+          "signature": "setCollisionGroup(value: number): void;",
+          "summary": "设置碰撞器的碰撞组。",
+          "summary-en": "Sets the collision group of the collider.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "碰撞组的值。",
+              "value-en": "The collision group value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setCanCollideWith",
+          "name": "setCanCollideWith",
+          "signature": "setCanCollideWith(value: number): void;",
+          "summary": "设置此碰撞器可以与哪些组碰撞。",
+          "summary-en": "Sets which groups this collider can collide with.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "碰撞掩码的值。",
+              "value-en": "The collision mask value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setColliderShape",
+          "name": "setColliderShape",
+          "signature": "setColliderShape(shape: btColliderShape): void;",
+          "summary": "设置碰撞器形状。",
+          "summary-en": "Sets the collider shape.",
+          "meta": [
+            {
+              "label": "shape",
+              "value": "新的碰撞器形状。",
+              "value-en": "The new collider shape."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "销毁碰撞器。",
+          "summary-en": "Destroys the collider.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-transformChanged",
+          "name": "transformChanged",
+          "signature": "transformChanged(flag: number): void;",
+          "summary": "处理变换改变。",
+          "summary-en": "Handles transform changes.",
+          "meta": [
+            {
+              "label": "flag",
+              "value": "变换标志。",
+              "value-en": "The transform flag."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setBounciness",
+          "name": "setBounciness",
+          "signature": "setBounciness(value: number): void;",
+          "summary": "设置碰撞器的弹性（恢复系数）。",
+          "summary-en": "Sets the bounciness (restitution) of the collider.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "弹性值。",
+              "value-en": "The bounciness value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setfriction",
+          "name": "setfriction",
+          "signature": "setfriction(value: number): void;",
+          "summary": "设置碰撞器的摩擦力。",
+          "summary-en": "Sets the friction of the collider.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "摩擦力值。",
+              "value-en": "The friction value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setRollingFriction",
+          "name": "setRollingFriction",
+          "signature": "setRollingFriction(value: number): void;",
+          "summary": "设置碰撞器的滚动摩擦力。",
+          "summary-en": "Sets the rolling friction of the collider.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "滚动摩擦力值。",
+              "value-en": "The rolling friction value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setCcdMotionThreshold",
+          "name": "setCcdMotionThreshold",
+          "signature": "setCcdMotionThreshold(value: number): void;",
+          "summary": "设置 CCD（连续碰撞检测）运动阈值。",
+          "summary-en": "Sets the CCD (Continuous Collision Detection) motion threshold.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "CCD 运动阈值。",
+              "value-en": "The CCD motion threshold value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setCcdSweptSphereRadius",
+          "name": "setCcdSweptSphereRadius",
+          "signature": "setCcdSweptSphereRadius(value: number): void;",
+          "summary": "设置 CCD（连续碰撞检测）扫描球半径。",
+          "summary-en": "Sets the CCD (Continuous Collision Detection) swept sphere radius.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "CCD 扫描球半径。",
+              "value-en": "The CCD swept sphere radius value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "btCollider 类用于处理3D物理碰撞。",
+    "summary-en": "btCollider class is used to handle 3D physics collisions.",
+    "letter": "B",
+    "keywords": "component TYPE_STATIC TYPE_DYNAMIC TYPE_KINEMATIC inPhysicUpdateListIndex owner active setDynamicFriction setStaticFriction setFrictionCombine setBounceCombine setEventFilter allowSleep getCapable setOwner setCollisionGroup setCanCollideWith setColliderShape destroy transformChanged setBounciness setfriction setRollingFriction setCcdMotionThreshold setCcdSweptSphereRadius"
+  }
+}

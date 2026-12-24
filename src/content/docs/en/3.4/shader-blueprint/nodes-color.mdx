@@ -1,0 +1,211 @@
+---
+title: "Node Reference · Color and Artistic Effects"
+description: "Full reference for Shader Blueprint colour processing class node: colour space conversion, contrast of color saturation and white balance, 22 layers of blue mode, six sets of French lines, blending, noise and shaking, and custom-defined GLSL Code node."
+slug: "shader-blueprint/nodes-color"
+---
+
+This page is included.**Process colours and make visual effects**Node:`color` 19,`function` 8 `utility` 1,
+`debug` 1 one.
+
+<span id="色彩空间转换"></span>
+
+## Colour Space Conversion
+
+Menu: `color`
+
+| node | Input | Output | illustrate |
+|---|---|---|---|
+| `GammaToLinear` | gamma (vec3/vec4) | Same | Gamma space linear space |
+| `LinearToGamma` | linear (vec3/vec4) | Same | Linear space for gamma transfer |
+| `colorspaceConversion` | In (vec3) | vec3 | Convert between RGB / Linear / HSV |
+
+`colorspaceConversion` There are **From** and **To** drops, each desirable `RGB`, `Linear`, `HSV`, for a total of 9.
+
+:::tip[If you want to change your color, go to HSV]
+Go to HSV, x is color, y is saturation, z is clarity. Change back to RGB, which is more manageable than hard tone in RGB space.
+If it's just an overall rotation color, use directly the `hue` node below to make it easier.
+:::
+
+<span id="颜色调整"></span>
+
+## Colour Adjustments
+
+Menu: `color`
+
+| node | Input | Output | illustrate |
+|---|---|---|---|
+| `saturation` | In (vec3), Saturation (default 1) | vec3 | Saturation. 0 = Greyscale, 1 = original, > 1 = enhanced |
+| `hue` | In (vec3), Offset (default 0) | vec3 | Colour rotation. **Range Mode**: `Degrees` (0~360/ `Normalized` (0~1) |
+| `contrast` | In (vec3), Contractor (default 1) | vec3 | Contrast, rounding sRGB Medium Ash `pow(0.5, 2.2)` scale |
+| `whiteBalance` | In (vec3)、Temperature (0)、Tint (0) | vec3 | White balance: Tempperature cold, Tint green offset |
+| `replaceColor` | In、From、To、Range (0)、Fuzziness (0) | vec3 | Replace the color close to From with To, Range is tolerance, Fuzziness is transition softness |
+| `colorMask` | In、MaskColor、Range (0)、Fuzziness (0) | float | Generates mask for "What pixels are close to MaskColor |
+| `invertColors` | In (dynamic) | Dynamic | The opposite. **R / G / B / A four tickboxes** decides which channels to counter. |
+| `channelMixer` | In (vec3)、OutRed、OutGreen、OutBlue (vec3) | vec3 | Channel mixing: weighted by three input channels for each output channel |
+| `fadeTransition` | NoiseValue (0.5)、FadeValue (0.5)、FadeContrast (1) | float | Solution transition mask: transition with contrast control from noise map to progress value |
+
+:::note[White for Hue invalid]
+Pure white, pure black saturation is 0, and the color rotates to them.**It doesn't work at all.**. The white texture test `hue` Node will get "no reaction."
+error conclusion, the test is coloured.
+:::
+
+<span id="blend--22-种图层混合"></span>
+
+## blend - 22 layers mix
+
+Menu: `color` → `blend`
+
+| Input | Type | Default | illustrate |
+|---|---|---|---|
+| Base | Dynamics (float~vec4) | — | Bottom Colour |
+| Blend | Dynamics (float~vec4) | — | Mixed Layer Colour |
+| Opacity | float | 1 | Mixed strength. Result = `mix` |
+
+Modes and formulae (`Base` as A, `Blend` as B):
+
+| Group | Mode | Formula |
+|---|---|---|
+| **Darken** | `Darken` | `min(A, B)` |
+| | `Multiply` | `A × B` |
+| | `LinearBurn` | `A + B − 1` |
+| | `Burn` | `1 − (1 − B) / A` |
+| **Lighten** | `Lighten` | `max(A, B)` |
+| | `Screen` | `1 − (1 − A)(1 − B)` |
+| | `LinearDodge` | `A + B` |
+| | `Dodge` | `A / (1 − B)` |
+| **Contrast** | `Overlay` | A ≤ 0.5 hours `2AB`, otherwise `1 − 2(1−A)(1−B)` |
+| | `HardLight` | Same as Overlay, but judging branch by B |
+| | `SoftLight` | Softly folded and smoother edges |
+| | `VividLight` | By A branch deepening/deflating combination, strongest contrast |
+| | `LinearLight` | Linear deepening/deflating by B branch |
+| | `LinearLightAddSub` | `B + 2A − 1` |
+| | `PinLight` | Press B branch to take max/ min to generate hard edge replacement |
+| | `HardMix` | `step(1 − A, B)`, result only 0 or 1, pure mass |
+| **margin** | `Difference` | `abs(B − A)` |
+| | `Exclusion` | `A + B − 2AB` |
+| | `Negation` | `1 − abs(1 − A − B)` |
+| | `Subtract` | `A − B` |
+| | `Divide` | `A / B` |
+| **Replace** | `Overwrite` | Directly B, in conjunction with Opacity, to fade out the whole. |
+
+:::tip[Verify whether the blue mode really works]
+Select a set of tests that "isn't like Base or Blend, with different passages going through different branches". For example HardLight
+With Base (0.8, 0.2, 0.2) + Blend (0.3, 0.6, 0.9), the correct result is that one passageway is darkened and two channels are lighted;
+If it collapses into Multiply, it will get the whole dark red.
+:::
+
+<span id="法线处理"></span>
+
+## Line processing
+
+Menu: `color`
+
+| node | Input | Output | illustrate |
+|---|---|---|---|
+| `normalUnpack` | In (vec4) | vec3 | Decode the texture Map value of 0-1 to the line of −1~1: `normalize(In.xyz × 2 − 1)` |
+| `normalStrength` | In (vec3)、Strength (1) | vec3 | Reconciliation line strength, 0 = plane, >1 = exaggeration |
+| `normalBlend` | A、B (vec3) | vec3 | Mixed two lines. **Mode**: `Default` (simple stacking)/ `Reoriented` (redirection, more correct) |
+| `normalReconstructZ` | In (vec2) | vec3 | extrapolated from XY Z fractions used to store only two channels |
+| `normalFromHeight` | In (float)、Strength (1) | vec3 | Generate a line of space law from a height value using a screen lead |
+| `normalFromTexture` | Tex (sampler2D)、UV、Offset (0.005)、Strength (8) | vec3 | A three-point gap between the height of texture Map, Offset is the sampling distance |
+
+:::caution[normalFromHeight Depending on the guide, only for a segment]
+It is internally restricted by `dFdx` / `dFdy`, as with [Node](/shader-blueprint/nodes-math/#mathderivative--屏幕空间导数).
+Change the line disturbance that requires the vertex to a visible algorithm other than `normalFromTexture`.
+:::
+
+<span id="utility--抖动"></span>
+
+## utility-- shaking
+
+| node | Menu | Input | Output | illustrate |
+|---|---|---|---|---|
+| `dither` | `utility` | In (dynamic) | Dynamic | 4×4 Bayer has an orderly shaking. Appea tailors the solubility of "deep but half-perfect", LOD fades out. |
+
+<span id="噪声"></span>
+
+## Noise
+
+menu: `function`. Noise is the basis for solution, flow, disturbance effects.
+
+| node | Input | Output | illustrate |
+|---|---|---|---|
+| `GradientNoiseFloat` | UVInfo (vec2)、Scale | float | Gradient Noise (Perlin style), natural smooth, most commonly |
+| `SimpleNoiseFloat` | texcoord (vec2)、Scale | float | The multi-fold overlap of the noises makes the particles feel stronger. |
+| `VoronoiFloat` | UVInfo (vec2)、AngleOffset、CellDensity | float | Voronoy cell noise, to make turtle cracks, scales, cells texture |
+
+:::note[No Hash Type Options]
+Unity noise node can switch the Hashi algorithm to one that is fixed on the Laya side. The same set. UV With Scale, the noise on both sides.
+**The overall features are similar but different from pixel-by-pixel patterns** The migration from Unity requires a reprogramming of Scale and thresholds.
+:::
+
+<span id="通用工具"></span>
+
+## Common tools
+
+Menu: `function`
+
+| node | Input | Output | illustrate |
+|---|---|---|---|
+| `custom` | Defined by User | any | **Custom GLSL Code none** See you. |
+| `switch` | True, false (dynamic), value (bool) | Dynamic | Select one by Boolean value, equal to `logic/branch` |
+| `normalScale` | normal (vec3)、scale (float) | vec3 | Line Strength |
+| `ContrastFloat` | In (vec3)、Contrast | vec3 | Contrast (equivalent to `color/contrast`, for compatibility) |
+| `RemapVec4` | In (vec4)、InMinMax、OutMinMax | vec4 | vec4 remap (equivalent to `math/range/remap` for compatible retention) |
+
+<span id="custom--自定义-glsl"></span>
+
+### custom -- Custom GLSL
+
+Use a structure that is not possible when an effect is set up with node too rounded up, or needs to be recycled. `custom` Write directly GLSL：
+
+| Attributes | illustrate |
+|---|---|
+| `code` | GLSL Code body (not including list of functions and parameters, only writing functions) |
+| `inputList` | Enter the name and type of parameter |
+| `outType` | Return value type |
+| `outputList` | Output Parameters |
+| `defines` | The macro you need |
+| `includes` | Header file to be introduced GLSL |
+
+:::caution[But not the sampler as a function parameter in the costom.]
+Blueprinter copyer does not accept `sampler2D` as the shape of a custom function. When you need to sample texture in `custom`, you need to sample the results
+The map was first picked up and sent in vec4.
+:::
+
+<span id="隐藏的内部实现节点"></span>
+
+## Hide Internal Realization
+
+There's another group of nodes that are **Details of the realization of other node**: they're involved in the compile, they'll see it in the generation of GLSL, but **Not on the inside.**,
+Nor can you put it manually. The column is here to let you know where these functions come from when you read the product of the compile:
+
+| Hide none | By whom? |
+|---|---|
+| `colorSRGBToLinear`、`colorLinearToSRGB`、`colorRGBToHSV`、`colorHSVToRGB` | `colorspaceConversion` |
+| `colorHueShift` | `hue` |
+| `uvRotateRadians` | `uv/rotate` |
+| `rotateAboutAxisRad` | `math/vector/rotateAboutAxis` |
+| `shapeRectangleFastest`、`shapeRectangleNicest` | `procedural/rectangle` |
+| `gradientNoise`、`gradientNoise_dir` | `GradientNoiseFloat` |
+| `noise_randomValue`、`noise_interpolate`、`valueNoise` | `SimpleNoiseFloat` |
+| `voronoi_noise_randomVector` | `VoronoiFloat` |
+| `residue` | Noise Haci's Modulation |
+| `parallaxOffset1Step` | `uv/parallax` |
+
+## debug
+
+| node | Menu | Input | illustrate |
+|---|---|---|---|
+| `debug` | `debug` | color (vec4) | "Look at what's on this line." |
+
+:::tip[Standard practice for mapping]
+Suspecting a connection problem, it is received in `debug` or directly in the terminal's colour slot.
+`append` Read again in three ways to avoid being misjudged as greyscale.
+:::
+
+<span id="下一步"></span>
+
+## Next
+
+- Relocation of assets from Unity: [Unity ShaderGraph Contrast](/shader-blueprint/unity-shadergraph/)

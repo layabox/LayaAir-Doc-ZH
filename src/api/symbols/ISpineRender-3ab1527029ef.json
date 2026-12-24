@@ -1,0 +1,541 @@
+{
+  "slug": "ISpineRender",
+  "name": "Laya.ISpineRender",
+  "shortName": "ISpineRender",
+  "kind": "接口",
+  "signature": "interface ISpineRender",
+  "signatures": [
+    "interface ISpineRender"
+  ],
+  "summary": "",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-premultipliedAlpha",
+          "name": "premultipliedAlpha",
+          "signature": "premultipliedAlpha: boolean;",
+          "summary": "是否启用透明预乘",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-mode",
+          "name": "mode",
+          "signature": "mode: ESpineRenderMode;",
+          "summary": "当前渲染模式",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-state",
+          "name": "state",
+          "signature": "state: ESpineRenderState;",
+          "summary": "当前渲染状态",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-currentTime",
+          "name": "currentTime",
+          "signature": "currentTime: number;",
+          "summary": "当前播放时间（秒）",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-trackEntry",
+          "name": "trackEntry",
+          "signature": "trackEntry: ITrackEntry;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getSkeleton",
+          "name": "getSkeleton",
+          "signature": "getSkeleton(): spine.Skeleton;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-init",
+          "name": "init",
+          "signature": "init(templet: SpineTemplet): void;",
+          "summary": "初始化渲染器",
+          "summary-en": "Initialize the renderer",
+          "meta": [
+            {
+              "label": "templet",
+              "value": "Spine模板，可选参数，如果实现类在构造函数中已经获取了templet，可以不传",
+              "value-en": "Spine template, optional parameter. If the implementation class already gets templet in constructor, it can be omitted"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-play",
+          "name": "play",
+          "signature": "play(animationName: string, loop?: boolean, trackIndex?: number, start?: number, end?: number): void;",
+          "summary": "播放动画",
+          "meta": [
+            {
+              "label": "animationName",
+              "value": "动画名称"
+            },
+            {
+              "label": "loop",
+              "value": "是否循环"
+            },
+            {
+              "label": "trackIndex",
+              "value": "轨道索引"
+            },
+            {
+              "label": "start",
+              "value": "起始时间（秒）"
+            },
+            {
+              "label": "end",
+              "value": "结束时间（秒），0表示到结尾"
+            },
+            {
+              "label": "返回值",
+              "value": "轨道信息"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addAnimation",
+          "name": "addAnimation",
+          "signature": "addAnimation(animationName: string, loop?: boolean, delay?: number, trackIndex?: number): void;",
+          "summary": "添加动画到队列",
+          "meta": [
+            {
+              "label": "animationName",
+              "value": "动画名称"
+            },
+            {
+              "label": "loop",
+              "value": "是否循环"
+            },
+            {
+              "label": "delay",
+              "value": "延迟时间（秒）"
+            },
+            {
+              "label": "trackIndex",
+              "value": "轨道索引"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setMix",
+          "name": "setMix",
+          "signature": "setMix(fromAnimation: string, toAnimation: string, duration: number): void;",
+          "summary": "设置动画混合",
+          "meta": [
+            {
+              "label": "fromAnimation",
+              "value": "源动画名称"
+            },
+            {
+              "label": "toAnimation",
+              "value": "目标动画名称"
+            },
+            {
+              "label": "duration",
+              "value": "混合持续时间（秒）"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-update",
+          "name": "update",
+          "signature": "update(delta: number): void;",
+          "summary": "更新动画",
+          "meta": [
+            {
+              "label": "delta",
+              "value": "时间增量（秒）"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateWorldTransform",
+          "name": "updateWorldTransform",
+          "signature": "updateWorldTransform(physicsUpdate: number): void;",
+          "summary": "更新骨骼的世界变换。",
+          "summary-en": "Update the world transforms of the skeleton bones.",
+          "meta": [
+            {
+              "label": "physicsUpdate",
+              "value": "Spine 物理更新模式。",
+              "value-en": "The Spine physics update mode."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-render",
+          "name": "render",
+          "signature": "render(time: number, physicsUpdate: number): void;",
+          "summary": "渲染动画。",
+          "summary-en": "Render the animation.",
+          "meta": [
+            {
+              "label": "time",
+              "value": "渲染动画的时间。",
+              "value-en": "The time to render the animation at."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-showSkinByIndex",
+          "name": "showSkinByIndex",
+          "signature": "showSkinByIndex(skinIndex: number): void;",
+          "summary": "通过索引显示皮肤",
+          "meta": [
+            {
+              "label": "skinIndex",
+              "value": "皮肤索引"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setAttachment",
+          "name": "setAttachment",
+          "signature": "setAttachment(slotName: string, attachmentName: string | null): void;",
+          "summary": "设置插槽附件",
+          "meta": [
+            {
+              "label": "slotName",
+              "value": "插槽名称"
+            },
+            {
+              "label": "attachmentName",
+              "value": "附件名称，null 表示清空插槽附件"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-findBone",
+          "name": "findBone",
+          "signature": "findBone(boneName: string): IBoneInfo | null;",
+          "summary": "通过名称查找骨骼",
+          "meta": [
+            {
+              "label": "boneName",
+              "value": "骨骼名称"
+            },
+            {
+              "label": "返回值",
+              "value": "骨骼信息，如果不存在返回null"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-findSlot",
+          "name": "findSlot",
+          "signature": "findSlot(slotName: string): ISlotInfo | null;",
+          "summary": "通过名称查找插槽",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "only WEB"
+            },
+            {
+              "label": "slotName",
+              "value": "插槽名称"
+            },
+            {
+              "label": "返回值",
+              "value": "插槽信息，如果不存在返回null"
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "only WEB"
+        },
+        {
+          "id": "m-setSkeletonPosition",
+          "name": "setSkeletonPosition",
+          "signature": "setSkeletonPosition(x: number, y: number): void;",
+          "summary": "设置骨骼位置（用于transform更新）",
+          "meta": [
+            {
+              "label": "x",
+              "value": "X坐标"
+            },
+            {
+              "label": "y",
+              "value": "Y坐标"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-physicsTranslate",
+          "name": "physicsTranslate",
+          "signature": "physicsTranslate(x: number, y: number): void;",
+          "summary": "物理移动（支持Spine物理时有效）",
+          "meta": [
+            {
+              "label": "x",
+              "value": "X轴偏移"
+            },
+            {
+              "label": "y",
+              "value": "Y轴偏移"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getBones",
+          "name": "getBones",
+          "signature": "getBones(): IBoneInfo[];",
+          "summary": "获取骨骼列表（用于创建骨骼可视化）",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "骨骼信息数组"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getSkeletonTransform",
+          "name": "getSkeletonTransform",
+          "signature": "getSkeletonTransform(): Vector2;",
+          "summary": "获取骨骼位置",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "包含x, y的向量"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-resetExternalSkin",
+          "name": "resetExternalSkin",
+          "signature": "resetExternalSkin(): void;",
+          "summary": "重置外部皮肤",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-reset",
+          "name": "reset",
+          "signature": "reset(): void;",
+          "summary": "重置渲染器",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-complete",
+          "name": "complete",
+          "signature": "complete(): void;",
+          "summary": "完成动画",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-initBake",
+          "name": "initBake",
+          "signature": "initBake(obj: TSpineBakeData | null): void;",
+          "summary": "初始化烘焙数据",
+          "meta": [
+            {
+              "label": "obj",
+              "value": "烘焙数据"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setEventListener",
+          "name": "setEventListener",
+          "signature": "setEventListener(listeners: {\n    start?: (entry: any) => void;\n    interrupt?: (entry: any) => void;\n    end?: (entry: any) => void;\n    dispose?: (entry: any) => void;\n    complete?: (entry: any) => void;\n    event?: (entry: any, event: any) => void;\n}): void;",
+          "summary": "设置动画事件监听器",
+          "meta": [
+            {
+              "label": "listeners",
+              "value": "事件监听器对象"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "销毁渲染器",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-enableCache",
+          "name": "enableCache",
+          "signature": "enableCache(): void;",
+          "summary": "启用缓存。启用后，Spine动画的渲染数据会自动缓存，提高重复播放的性能。",
+          "summary-en": "Enable cache. When enabled, the Spine animation's render data will be automatically cached, improving performance for repeated playback.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-disableCache",
+          "name": "disableCache",
+          "signature": "disableCache(): void;",
+          "summary": "禁用缓存。",
+          "summary-en": "Disable cache.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearCacheMaterials",
+          "name": "clearCacheMaterials",
+          "signature": "clearCacheMaterials(): void;",
+          "summary": "清理渲染器内部缓存的材质列表。",
+          "summary-en": "Clear the renderer's cached material lists.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setSlotTexture",
+          "name": "setSlotTexture",
+          "signature": "setSlotTexture(slotName: string, texture: Texture, createAttachment: boolean, updateAttachmentSize?: boolean): void;",
+          "summary": "设置插槽纹理",
+          "summary-en": "Set slot texture.",
+          "meta": [
+            {
+              "label": "slotName",
+              "value": "插槽名称",
+              "value-en": "Slot name."
+            },
+            {
+              "label": "texture",
+              "value": "纹理对象",
+              "value-en": "Texture object."
+            },
+            {
+              "label": "createAttachment",
+              "value": "是否创建新的附件副本",
+              "value-en": "Whether to create a new attachment copy."
+            },
+            {
+              "label": "updateAttachmentSize",
+              "value": "是否将附件宽高更新为新纹理区域的宽高",
+              "value-en": "Whether to update the attachment width and height to match the new texture region."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-restoreSlotTexture",
+          "name": "restoreSlotTexture",
+          "signature": "restoreSlotTexture(slotName: string): boolean;",
+          "summary": "恢复当前皮肤中插槽的设置姿势附件。",
+          "summary-en": "Restore the slot's setup-pose attachment from the current skin.",
+          "meta": [
+            {
+              "label": "slotName",
+              "value": "插槽名称。",
+              "value-en": "Slot name."
+            },
+            {
+              "label": "返回值",
+              "value": "是否成功恢复附件。",
+              "value-en": "Whether the attachment was restored successfully."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setTempletAttachment",
+          "name": "setTempletAttachment",
+          "signature": "setTempletAttachment(templet: SpineTemplet, targetSlotName: string, skinName: string, attachmentName: string): void;",
+          "summary": "设置插槽附件",
+          "meta": [
+            {
+              "label": "templet",
+              "value": "Spine模板"
+            },
+            {
+              "label": "targetSlotName",
+              "value": "目标插槽名称"
+            },
+            {
+              "label": "skinName",
+              "value": "皮肤名称"
+            },
+            {
+              "label": "attachmentName",
+              "value": "附件名称"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "",
+    "letter": "I",
+    "keywords": "premultipliedAlpha mode state currentTime trackEntry getSkeleton init play addAnimation setMix update updateWorldTransform render showSkinByIndex setAttachment findBone findSlot setSkeletonPosition physicsTranslate getBones getSkeletonTransform resetExternalSkin reset complete initBake setEventListener destroy enableCache disableCache clearCacheMaterials setSlotTexture restoreSlotTexture setTempletAttachment"
+  }
+}

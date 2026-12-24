@@ -1,0 +1,392 @@
+{
+  "slug": "VideoNode",
+  "name": "Laya.VideoNode",
+  "shortName": "VideoNode",
+  "kind": "类",
+  "signature": "class VideoNode extends Sprite",
+  "signatures": [
+    "class VideoNode extends Sprite"
+  ],
+  "summary": "VideoNode将视频显示到Canvas上。Video可能不会在所有浏览器有效。\n\n关于Video支持的所有事件参见：http://www.w3school.com.cn/tags/html_ref_audio_video_dom.asp。\n\n\n\n注意：\n\n在PC端可以在任何时机调用play()因此，可以在程序开始运行时就使Video开始播放。但是在移动端，只有在用户第一次触碰屏幕后才可以调用play()，所以移动端不可能在程序开始运行时就自动开始播放Video。\n\n\n\n\nMDN Video链接： https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Sprite",
+      "slug": "Sprite"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-videoTexture",
+          "name": "get videoTexture",
+          "signature": "get videoTexture(): VideoTexture;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-videoTexture",
+          "name": "set videoTexture",
+          "signature": "set videoTexture(value: VideoTexture);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-source",
+          "name": "get source",
+          "signature": "get source(): string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-source",
+          "name": "set source",
+          "signature": "set source(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-buffered",
+          "name": "get buffered",
+          "signature": "get buffered(): any;",
+          "summary": "buffered 属性返回 TimeRanges(JS)对象。TimeRanges 对象表示用户的音视频缓冲范围。缓冲范围指的是已缓冲音视频的时间范围。如果用户在音视频中跳跃播放，会得到多个缓冲范围。\n\nbuffered.length返回缓冲范围个数。如获取第一个缓冲范围则是buffered.start(0)和buffered.end(0)。以秒计。",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "TimeRanges(JS)对象"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-currentSrc",
+          "name": "get currentSrc",
+          "signature": "get currentSrc(): string;",
+          "summary": "获取当前播放源路径。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-currentTime",
+          "name": "get currentTime",
+          "signature": "get currentTime(): number;",
+          "summary": "设置和获取当前播放头位置。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-currentTime",
+          "name": "set currentTime",
+          "signature": "set currentTime(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-volume",
+          "name": "set volume",
+          "signature": "set volume(value: number);",
+          "summary": "设置和获取当前音量。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-volume",
+          "name": "get volume",
+          "signature": "get volume(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-readyState",
+          "name": "get readyState",
+          "signature": "get readyState(): any;",
+          "summary": "表示视频元素的就绪状态：\n<ul>\n<li>0 = HAVE_NOTHING - 没有关于音频/视频是否就绪的信息</li>\n<li>1 = HAVE_METADATA - 关于音频/视频就绪的元数据</li>\n<li>2 = HAVE_CURRENT_DATA - 关于当前播放位置的数据是可用的，但没有足够的数据来播放下一帧/毫秒</li>\n<li>3 = HAVE_FUTURE_DATA - 当前及至少下一帧的数据是可用的</li>\n<li>4 = HAVE_ENOUGH_DATA - 可用数据足以开始播放</li>\n</ul>",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-videoWidth",
+          "name": "get videoWidth",
+          "signature": "get videoWidth(): number;",
+          "summary": "获取视频源尺寸。ready事件触发后可用。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-videoHeight",
+          "name": "get videoHeight",
+          "signature": "get videoHeight(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-duration",
+          "name": "get duration",
+          "signature": "get duration(): number;",
+          "summary": "获取视频长度（秒）。ready事件触发后可用。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-ended",
+          "name": "get ended",
+          "signature": "get ended(): boolean;",
+          "summary": "返回音频/视频的播放是否已结束",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-error",
+          "name": "get error",
+          "signature": "get error(): MediaError;",
+          "summary": "返回表示音频/视频错误状态的 MediaError（JS）对象。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-loop",
+          "name": "get loop",
+          "signature": "get loop(): boolean;",
+          "summary": "设置或返回音频/视频是否应在结束时重新播放。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-loop",
+          "name": "set loop",
+          "signature": "set loop(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-playbackRate",
+          "name": "get playbackRate",
+          "signature": "get playbackRate(): number;",
+          "summary": "playbackRate 属性设置或返回音频/视频的当前播放速度。如：\n<ul>\n<li>1.0 正常速度</li>\n<li>0.5 半速（更慢）</li>\n<li>2.0 倍速（更快）</li>\n<li>-1.0 向后，正常速度</li>\n<li>-0.5 向后，半速</li>\n</ul>\n\n只有 Google Chrome 和 Safari 支持 playbackRate 属性。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-playbackRate",
+          "name": "set playbackRate",
+          "signature": "set playbackRate(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-muted",
+          "name": "get muted",
+          "signature": "get muted(): boolean;",
+          "summary": "获取和设置静音状态。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-muted",
+          "name": "set muted",
+          "signature": "set muted(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-paused",
+          "name": "get paused",
+          "signature": "get paused(): boolean;",
+          "summary": "返回视频是否暂停",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-preload",
+          "name": "get preload",
+          "signature": "get preload(): string;",
+          "summary": "preload 属性设置或返回是否在页面加载后立即加载视频。可赋值如下：\n<ul>\n<li>auto\t指示一旦页面加载，则开始加载视频。</li>\n<li>metadata\t指示当页面加载后仅加载音频/视频的元数据。</li>\n<li>none\t指示页面加载后不应加载音频/视频。</li>\n</ul>",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-preload",
+          "name": "set preload",
+          "signature": "set preload(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-seekable",
+          "name": "get seekable",
+          "signature": "get seekable(): any;",
+          "summary": "参见 http://www.w3school.com.cn/tags/av_prop_seekable.asp。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-seeking",
+          "name": "get seeking",
+          "signature": "get seeking(): boolean;",
+          "summary": "seeking 属性返回用户目前是否在音频/视频中寻址。\n寻址中（Seeking）指的是用户在音频/视频中移动/跳跃到新的位置。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-load",
+          "name": "load",
+          "signature": "load(url: string): void;",
+          "summary": "设置播放源。",
+          "summary-en": "Set playback source",
+          "meta": [
+            {
+              "label": "url",
+              "value": "播放源路径。",
+              "value-en": "Play source path."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-play",
+          "name": "play",
+          "signature": "play(): void;",
+          "summary": "开始播放视频。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-pause",
+          "name": "pause",
+          "signature": "pause(): void;",
+          "summary": "暂停视频播放。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-reload",
+          "name": "reload",
+          "signature": "reload(): void;",
+          "summary": "重新加载视频。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-canPlayType",
+          "name": "canPlayType",
+          "signature": "canPlayType(type: string): CanPlayTypeResult;",
+          "summary": "检测是否支持播放指定格式视频。",
+          "summary-en": "Check if the specified video format is supported for playback.",
+          "meta": [
+            {
+              "label": "type",
+              "value": "\"mp4\",\"ogg\",\"webm\",\"m3u8\"等。"
+            },
+            {
+              "label": "返回值",
+              "value": "表示支持的级别。可能的值：\n<ul>\n<li>\"probably\" - 浏览器最可能支持该音频/视频类型</li>\n<li>\"maybe\" - 浏览器也许支持该音频/视频类型</li>\n<li>\"\" - （空字符串）浏览器不支持该音频/视频类型</li>\n</ul>"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_width",
+          "name": "set_width",
+          "signature": "set_width(value: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_height",
+          "name": "set_height",
+          "signature": "set_height(value: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(detroyChildren?: boolean): void;",
+          "summary": "销毁内部事件绑定。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "VideoNode将视频显示到Canvas上。Video可能不会在所有浏览器有效。 关于Video支持的所有事件参见：http://www.w3school.com.cn/tags/html_ref_audio_video_dom.asp。 注意： 在PC端可以在任何时机调用play()因此，可以在程序开始运行时就使V",
+    "letter": "V",
+    "keywords": "constructor videoTexture source load play pause reload canPlayType buffered currentSrc currentTime volume readyState videoWidth videoHeight duration ended error loop playbackRate muted paused preload seekable seeking set_width set_height destroy"
+  }
+}

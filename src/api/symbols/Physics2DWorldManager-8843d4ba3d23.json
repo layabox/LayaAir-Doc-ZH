@@ -1,0 +1,463 @@
+{
+  "slug": "Physics2DWorldManager",
+  "name": "Laya.Physics2DWorldManager",
+  "shortName": "Physics2DWorldManager",
+  "kind": "类",
+  "signature": "class Physics2DWorldManager implements IElementComponentManager",
+  "signatures": [
+    "class Physics2DWorldManager implements IElementComponentManager"
+  ],
+  "summary": "场景对应的2D物理管理类",
+  "summary-en": "2D physics world manager class for the scene",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IElementComponentManager",
+      "slug": "IElementComponentManager"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-name",
+          "name": "name",
+          "signature": "name: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-box2DWorld",
+          "name": "get box2DWorld",
+          "signature": "get box2DWorld(): any;",
+          "summary": "获取当前场景对应的box2D世界",
+          "summary-en": "Get the box2D world corresponding to the current scene",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-gravity",
+          "name": "get gravity",
+          "signature": "get gravity(): Vector2;",
+          "summary": "获取当前物理世界的重力值",
+          "summary-en": "Get the current gravity value of the physical world",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(scene: Scene | Sprite);",
+          "summary": "构造方法",
+          "summary-en": "constructor method",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-Init",
+          "name": "Init",
+          "signature": "Init(data: any): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-update",
+          "name": "update",
+          "signature": "update(dt: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setGravity",
+          "name": "setGravity",
+          "signature": "setGravity(gravity: Vector2): void;",
+          "summary": "设置重力向量",
+          "summary-en": "Set the gravity vector",
+          "meta": [
+            {
+              "label": "gravity",
+              "value": "重力",
+              "value-en": "gravity"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getRootSprite",
+          "name": "getRootSprite",
+          "signature": "getRootSprite(): Scene | Sprite;",
+          "summary": "获取物理世界绑定的场景或根节点",
+          "summary-en": "Get the physics world bound to the scene or root node",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "场景或根节点",
+              "value-en": "Scene | Sprite"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-shiftOrigin",
+          "name": "shiftOrigin",
+          "signature": "shiftOrigin(newOrigin: Vector2): void;",
+          "summary": "平移物理世界原点（物理单位）。当前绑定不支持时警告并保持世界不变。",
+          "summary-en": "Shift the world origin in physics units. Unsupported bindings warn and leave the world unchanged.",
+          "meta": [
+            {
+              "label": "newOrigin",
+              "value": "新的物理世界原点"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-enableDebugDraw",
+          "name": "enableDebugDraw",
+          "signature": "enableDebugDraw(enable: boolean, bli: EPhycis2DBlit): void;",
+          "summary": "设置是否开启物理世界的Debug绘制",
+          "summary-en": "Set whether to enable the debug drawing of the physics world",
+          "meta": [
+            {
+              "label": "enable",
+              "value": "是否开启",
+              "value-en": "enable"
+            },
+            {
+              "label": "bli",
+              "value": "绘制模式",
+              "value-en": "blit mode"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setPixel_Ratio",
+          "name": "setPixel_Ratio",
+          "signature": "setPixel_Ratio(pixelRatio: number): void;",
+          "summary": "设置物理世界像素对照单位",
+          "summary-en": "Set the pixel ratio of the physics world",
+          "meta": [
+            {
+              "label": "pixelRatio",
+              "value": "设置像素比例",
+              "value-en": "The pixel ratio of the physics world"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getPixel_Ratio",
+          "name": "getPixel_Ratio",
+          "signature": "getPixel_Ratio(): number;",
+          "summary": "获取物理世界像素对照单位",
+          "summary-en": "Get the pixel ratio of the physics world",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "The pixel ratio of the physics world",
+              "value-en": "获取物理世界像素对照单位"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setSubStep",
+          "name": "setSubStep",
+          "signature": "setSubStep(subStep: number): void;",
+          "summary": "显式设置运行时子步数。旧项目保存的 subStep 配置保留原先单步行为。",
+          "summary-en": "Explicitly opt into runtime substeps. Saved legacy subStep settings retain single-step behavior.",
+          "meta": [
+            {
+              "label": "subStep",
+              "value": "设置物理世界子步迭代次数",
+              "value-en": "The number of substeps in the physics world"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getSubStep",
+          "name": "getSubStep",
+          "signature": "getSubStep(): number;",
+          "summary": "获取物理世界子步迭代次数",
+          "summary-en": "Get the number of substeps in the physics world",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "获取物理世界子步迭代次数",
+              "value-en": "The number of substeps in the physics world"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sendEvent",
+          "name": "sendEvent",
+          "signature": "sendEvent(): void;",
+          "summary": "派发物理世界的事件",
+          "summary-en": "dispath the events of the physics2d world",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setVelocityIterations",
+          "name": "setVelocityIterations",
+          "signature": "setVelocityIterations(velocityIterations: number): void;",
+          "summary": "设置物理世界模拟中速度的迭代次数，迭代次数越多越精确，性能越差.",
+          "summary-en": "Set the number of iterations of the physics world simulation, the more iterations, the more accurate, but the more performance.",
+          "meta": [
+            {
+              "label": "velocityIterations",
+              "value": "速度迭代次数",
+              "value-en": "velocityIterations"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getVelocityIterations",
+          "name": "getVelocityIterations",
+          "signature": "getVelocityIterations(): number;",
+          "summary": "获取物理世界模拟中速度的迭代次数.",
+          "summary-en": "Get the number of iterations of the physics world simulation.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "速度迭代次数",
+              "value-en": "velocityIterations"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setPositionIterations",
+          "name": "setPositionIterations",
+          "signature": "setPositionIterations(positionIterations: number): void;",
+          "summary": "设置物理世界模拟中位置的迭代次数.",
+          "summary-en": "Set the number of iterations of the physics world simulation.",
+          "meta": [
+            {
+              "label": "positionIterations",
+              "value": "位置迭代次数",
+              "value-en": "positionIterations"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getPositionIterations",
+          "name": "getPositionIterations",
+          "signature": "getPositionIterations(): number;",
+          "summary": "获取物理世界模拟中位置的迭代次数.",
+          "summary-en": "Get the number of iterations of the physics world simulation.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "位置迭代次数.",
+              "value-en": "positionIterations."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getBodyCount",
+          "name": "getBodyCount",
+          "signature": "getBodyCount(): number;",
+          "summary": "获取物理世界中刚体的数量.",
+          "summary-en": "Get the number of bodies in the physics world.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "刚体的数量.",
+              "value-en": "bodyCount."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getJointCount",
+          "name": "getJointCount",
+          "signature": "getJointCount(): number;",
+          "summary": "获取物理世界中关节的数量.",
+          "summary-en": "Get the number of joints in the physics world.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "关节的数量.",
+              "value-en": "jointCount."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getContactCount",
+          "name": "getContactCount",
+          "signature": "getContactCount(): number;",
+          "summary": "获取物理世界中碰撞的数量.",
+          "summary-en": "Get the number of collisions in the physics world.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "碰撞的数量.",
+              "value-en": "contactCount."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-layaToPhysics2D",
+          "name": "layaToPhysics2D",
+          "signature": "layaToPhysics2D(value: number): number;",
+          "summary": "将Laya坐标转换到物理坐标系.",
+          "summary-en": "Convert Laya coordinates to physics coordinates.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "Laya坐标.",
+              "value-en": "Laya coordinates."
+            },
+            {
+              "label": "返回值",
+              "value": "Physics2D坐标.",
+              "value-en": "Physics2D coordinates."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-physics2DToLaya",
+          "name": "physics2DToLaya",
+          "signature": "physics2DToLaya(value: number): number;",
+          "summary": "将物理坐标系转换到Laya坐标.",
+          "summary-en": "Convert physics coordinates to Laya coordinates.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "Physics2D坐标.",
+              "value-en": "Physics2D coordinates."
+            },
+            {
+              "label": "返回值",
+              "value": "Laya坐标.",
+              "value-en": "Laya coordinates."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearAllForces",
+          "name": "clearAllForces",
+          "signature": "clearAllForces(): void;",
+          "summary": "清除场景中所有的力",
+          "summary-en": "Clear all forces in the scene",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-QueryAABB",
+          "name": "QueryAABB",
+          "signature": "QueryAABB(res: ColliderBase[], bounds: any): void;",
+          "summary": "查询物理世界中所有可能与提供的AABB重叠的内容",
+          "summary-en": "Query the physical world for all possible overlaps with the provided AABB",
+          "meta": [
+            {
+              "label": "res",
+              "value": "返回的ColliderBase数组",
+              "value-en": "Returned ColliderBase array"
+            },
+            {
+              "label": "bounds",
+              "value": "要查询的AABB包围盒",
+              "value-en": "The AABB bounding box to query"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-RayCast",
+          "name": "RayCast",
+          "signature": "RayCast(res: Physics2DHitResult[], startPos: Vector2, endPos: Vector2): void;",
+          "summary": "查询物理世界中对射线路径上的所有形状，可以获取最近点、任意点、还是 n 点。射线投射会忽略包含起点的形状。",
+          "summary-en": "Query the physical world for all shapes on a ray path, either the closest point, any point, or n points. Ray casting ignores shapes that contain the starting point.",
+          "meta": [
+            {
+              "label": "startPos",
+              "value": "射线开始位置",
+              "value-en": "ray start position"
+            },
+            {
+              "label": "endPos",
+              "value": "射线结束位置",
+              "value-en": "ray end position"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "销毁物理世界。",
+          "summary-en": "Destroy the physics world.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "场景对应的2D物理管理类",
+    "summary-en": "2D physics world manager class for the scene",
+    "letter": "P",
+    "keywords": "name box2DWorld gravity constructor Init update setGravity getRootSprite shiftOrigin enableDebugDraw setPixel_Ratio getPixel_Ratio setSubStep getSubStep sendEvent setVelocityIterations getVelocityIterations setPositionIterations getPositionIterations getBodyCount getJointCount getContactCount layaToPhysics2D physics2DToLaya clearAllForces QueryAABB RayCast destroy"
+  }
+}

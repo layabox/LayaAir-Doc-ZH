@@ -1,0 +1,539 @@
+{
+  "slug": "JsonBinRead",
+  "name": "Laya.JsonBinRead",
+  "shortName": "JsonBinRead",
+  "kind": "类",
+  "signature": "class JsonBinRead",
+  "signatures": [
+    "class JsonBinRead"
+  ],
+  "summary": "JsonBinRead 类提供了用于解析和读取二进制 JSON 数据的方法。\n 它使用自定义的类型码，支持压缩和多种数据结构。",
+  "summary-en": "JsonBinRead class provides methods for parsing and reading binary JSON-like data.\n It uses custom type codes and supports compression and various data structures.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-ISJSONBIN",
+          "name": "ISJSONBIN",
+          "signature": "static ISJSONBIN: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ISJSONBIN2",
+          "name": "ISJSONBIN2",
+          "signature": "static ISJSONBIN2: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ISJSONBIN3",
+          "name": "ISJSONBIN3",
+          "signature": "static ISJSONBIN3: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SPLITCHAR",
+          "name": "SPLITCHAR",
+          "signature": "static SPLITCHAR: string;",
+          "summary": "用于在序列化数据中分割字符串的字符。",
+          "summary-en": "The character used to split strings in the serialized data.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-COMPRESS_NEW",
+          "name": "COMPRESS_NEW",
+          "signature": "static COMPRESS_NEW: number;",
+          "summary": "代表一种新的压缩类型或模式的常量。",
+          "summary-en": "A constant representing a new compression type or mode.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-COMPRESS_REF",
+          "name": "COMPRESS_REF",
+          "signature": "static COMPRESS_REF: number;",
+          "summary": "代表一种基于引用的压缩类型或模式的常量。",
+          "summary-en": "A constant representing a reference-based compression type or mode.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-COMPRESS_REFMODIFY",
+          "name": "COMPRESS_REFMODIFY",
+          "signature": "static COMPRESS_REFMODIFY: number;",
+          "summary": "代表一种修改后的基于引用的压缩类型或模式的常量。",
+          "summary-en": "A constant representing a modified reference-based compression type or mode.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-NUM8",
+          "name": "NUM8",
+          "signature": "static NUM8: number;",
+          "summary": "代表一个8位整数值的类型码。",
+          "summary-en": "A type code representing an 8-bit integer value.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-NUM16",
+          "name": "NUM16",
+          "signature": "static NUM16: number;",
+          "summary": "代表一个16位整数值的类型码。",
+          "summary-en": "A type code representing a 16-bit integer value.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-NUM32",
+          "name": "NUM32",
+          "signature": "static NUM32: number;",
+          "summary": "代表一个32位整数值的类型码。",
+          "summary-en": "A type code representing a 32-bit integer value.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BOOLEAN",
+          "name": "BOOLEAN",
+          "signature": "static BOOLEAN: number;",
+          "summary": "代表一个布尔值的类型码。",
+          "summary-en": "A type code representing a boolean value.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-DOUBLE",
+          "name": "DOUBLE",
+          "signature": "static DOUBLE: number;",
+          "summary": "代表一个双精度浮点值的类型码。",
+          "summary-en": "A type code representing a double-precision floating-point value.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-STRING",
+          "name": "STRING",
+          "signature": "static STRING: number;",
+          "summary": "代表一个字符串值的类型码。",
+          "summary-en": "A type code representing a string value.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ARRAY8",
+          "name": "ARRAY8",
+          "signature": "static ARRAY8: number;",
+          "summary": "代表一个具有8个元素的数组的类型码。",
+          "summary-en": "A type code representing an 8-element array.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ARRAY16",
+          "name": "ARRAY16",
+          "signature": "static ARRAY16: number;",
+          "summary": "代表一个具有16个元素的数组的类型码。",
+          "summary-en": "A type code representing a 16-element array.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ARRAYEMPTY",
+          "name": "ARRAYEMPTY",
+          "signature": "static ARRAYEMPTY: number;",
+          "summary": "代表一个空数组的类型码。",
+          "summary-en": "A type code representing an empty array.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ARRAYNUM8",
+          "name": "ARRAYNUM8",
+          "signature": "static ARRAYNUM8: number;",
+          "summary": "代表一个由8位整数值组成的数组的类型码。",
+          "summary-en": "A type code representing an array of 8-bit integer values.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ARRAYNUM16",
+          "name": "ARRAYNUM16",
+          "signature": "static ARRAYNUM16: number;",
+          "summary": "代表一个由16位整数值组成的数组的类型码。",
+          "summary-en": "A type code representing an array of 16-bit integer values.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ARRAYNUM32",
+          "name": "ARRAYNUM32",
+          "signature": "static ARRAYNUM32: number;",
+          "summary": "代表一个由32位整数值组成的数组的类型码。",
+          "summary-en": "A type code representing an array of 32-bit integer values.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ARRAYDOUBLE",
+          "name": "ARRAYDOUBLE",
+          "signature": "static ARRAYDOUBLE: number;",
+          "summary": "代表一个由双精度浮点值组成的数组的类型码。",
+          "summary-en": "A type code representing an array of double-precision floating-point values.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ARRAYSTRING",
+          "name": "ARRAYSTRING",
+          "signature": "static ARRAYSTRING: number;",
+          "summary": "代表一个由字符串组成的数组的类型码。",
+          "summary-en": "A type code representing an array of strings.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-NULL",
+          "name": "NULL",
+          "signature": "static NULL: number;",
+          "summary": "代表一个空值的类型码。",
+          "summary-en": "A type code representing a null value.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-OBJECT",
+          "name": "OBJECT",
+          "signature": "static OBJECT: number;",
+          "summary": "代表一个对象的类型码。",
+          "summary-en": "A type code representing an object.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-NUM16_1000",
+          "name": "NUM16_1000",
+          "signature": "static NUM16_1000: number;",
+          "summary": "代表一个乘以1000的16位整数值的类型码。",
+          "summary-en": "A type code representing a 16-bit integer value multiplied by 1000.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-NUM32_1000",
+          "name": "NUM32_1000",
+          "signature": "static NUM32_1000: number;",
+          "summary": "代表一个乘以1000的32位整数值的类型码。",
+          "summary-en": "A type code representing a 32-bit integer value multiplied by 1000.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-WORDTEXT",
+          "name": "WORDTEXT",
+          "signature": "static WORDTEXT: number;",
+          "summary": "代表一个单词文本值的类型码。",
+          "summary-en": "A type code representing a word text value.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ARRAYBUFFER",
+          "name": "ARRAYBUFFER",
+          "signature": "static ARRAYBUFFER: number;",
+          "summary": "代表一个数组缓冲区的类型码。",
+          "summary-en": "A type code representing an array buffer.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ARRAYREF",
+          "name": "ARRAYREF",
+          "signature": "static ARRAYREF: number;",
+          "summary": "代表一个数组引用的类型码。",
+          "summary-en": "A type code representing an array reference.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ARRAYREFSOURCE8",
+          "name": "ARRAYREFSOURCE8",
+          "signature": "static ARRAYREFSOURCE8: number;",
+          "summary": "代表一个用于引用的8位整数源数组的类型码。",
+          "summary-en": "A type code representing a source array of 8-bit integers for reference.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ARRAYREFSOURCE16",
+          "name": "ARRAYREFSOURCE16",
+          "signature": "static ARRAYREFSOURCE16: number;",
+          "summary": "代表一个用于引用的16位整数源数组的类型码。",
+          "summary-en": "A type code representing a source array of 16-bit integers for reference.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ARRAYBUFFER32",
+          "name": "ARRAYBUFFER32",
+          "signature": "static ARRAYBUFFER32: number;",
+          "summary": "代表一个具有32位大小的数组缓冲区的类型码。",
+          "summary-en": "A type code representing an array buffer with 32-bit size.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ARRAYREF32",
+          "name": "ARRAYREF32",
+          "signature": "static ARRAYREF32: number;",
+          "summary": "代表一个具有32位大小的数组引用的类型码。",
+          "summary-en": "A type code representing an array reference with 32-bit size.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ARRAY32",
+          "name": "ARRAY32",
+          "signature": "static ARRAY32: number;",
+          "summary": "代表一个具有32个元素的数组的类型码。",
+          "summary-en": "A type code representing a 32-element array.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-OBJECTTHISCLASS",
+          "name": "OBJECTTHISCLASS",
+          "signature": "static OBJECTTHISCLASS: number;",
+          "summary": "代表一个具有特定类的对象的类型码。",
+          "summary-en": "A type code representing an object with a specific class.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-NUM64",
+          "name": "NUM64",
+          "signature": "static NUM64: number;",
+          "summary": "代表一个64位整数值的类型码。",
+          "summary-en": "A type code representing a 64-bit integer value.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-INT8ARRAY",
+          "name": "INT8ARRAY",
+          "signature": "static INT8ARRAY: number;",
+          "summary": "代表一个Int8Array的类型码。",
+          "summary-en": "A type code representing an Int8Array.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-UINT8ARRAY",
+          "name": "UINT8ARRAY",
+          "signature": "static UINT8ARRAY: number;",
+          "summary": "代表一个Uint8Array的类型码。",
+          "summary-en": "A type code representing a Uint8Array.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-INT16ARRAY",
+          "name": "INT16ARRAY",
+          "signature": "static INT16ARRAY: number;",
+          "summary": "代表一个Int16Array的类型码。",
+          "summary-en": "A type code representing an Int16Array.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-FLOAT32ARRAY",
+          "name": "FLOAT32ARRAY",
+          "signature": "static FLOAT32ARRAY: number;",
+          "summary": "代表一个Float32Array的类型码。",
+          "summary-en": "A type code representing a Float32Array.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-OBJECTEND",
+          "name": "OBJECTEND",
+          "signature": "static OBJECTEND: number;",
+          "summary": "用于在序列化数据中标记对象结束的常量值。",
+          "summary-en": "A constant value used to mark the end of an object in the serialized data.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-instance",
+          "name": "get instance",
+          "signature": "static get instance(): JsonBinRead;",
+          "summary": "获取JsonBinRead类的单例实例。如果不存在，则创建一个新的实例。",
+          "summary-en": "Gets the singleton instance of the JsonBinRead class. If it doesn't exist, creates a new one.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "JsonBinRead类的单例实例。",
+              "value-en": "The singleton instance of the JsonBinRead class."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-IsJsonbin",
+          "name": "IsJsonbin",
+          "signature": "static IsJsonbin(data: ArrayBuffer): boolean;",
+          "summary": "检查给定的ArrayBuffer是否包含JsonBin数据。",
+          "summary-en": "Checks if the given ArrayBuffer contains JSONBin data.",
+          "meta": [
+            {
+              "label": "data",
+              "value": "要检查的ArrayBuffer。",
+              "value-en": "The ArrayBuffer to be checked."
+            },
+            {
+              "label": "返回值",
+              "value": "如果数据被识别为JsonBin数据则返回true，否则返回false。",
+              "value-en": "True if the data is identified as JSONBin data, false otherwise."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-parse",
+          "name": "parse",
+          "signature": "static parse(value: ArrayBuffer): any;",
+          "summary": "将给定的ArrayBuffer解析为JsonBin数据。如果不是预期的JsonBin格式，\n 则尝试将其作为常规JSON字符串进行解析。",
+          "summary-en": "Parses the given ArrayBuffer as JSONBin data. If it's not in the expected JSONBin format,\n tries to parse it as a regular JSON string.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "要解析的ArrayBuffer。",
+              "value-en": "The ArrayBuffer to be parsed."
+            },
+            {
+              "label": "返回值",
+              "value": "解析后的数据作为一个对象。如果解析失败，则返回null。",
+              "value-en": "The parsed data as an object. If parsing fails, returns null."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-parsePack",
+          "name": "parsePack",
+          "signature": "static parsePack(value: any): any;",
+          "summary": "解析给定的值（假定为JsonBin数据）并使用Loader缓存结果。",
+          "summary-en": "Parses the given value (assumed to be JSONBin data) and caches the result using the Loader.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "要解析的价值。",
+              "value-en": "The value to be parsed."
+            },
+            {
+              "label": "返回值",
+              "value": "解析后的数据作为一个对象。",
+              "value-en": "The parsed data as an object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-read",
+          "name": "read",
+          "signature": "read(data: ArrayBuffer, createObjWithClass?: Function): any;",
+          "summary": "从给定的ArrayBuffer中读取二进制JSON数据并将其解析为对象。\n 它首先初始化一些内部状态，根据缓冲区中的标记确定格式，创建用于解码的键映射，然后使用_readOne方法开始解析数据。如果解析时间超过一定阈值，它还会测量并可能记录解析时间。",
+          "summary-en": "Reads binary JSON data from the given ArrayBuffer and parses it into an object.\n It first initializes some internal state, determines the format based on a marker in the buffer, creates a keyMap for decoding, and then uses the _readOne method to start parsing the data. It also measures and may log the parsing time if it exceeds a certain threshold.",
+          "meta": [
+            {
+              "label": "data",
+              "value": "包含要读取的二进制JSON数据的ArrayBuffer。",
+              "value-en": "The ArrayBuffer containing the binary JSON data to be read."
+            },
+            {
+              "label": "createObjWithClass",
+              "value": "在解析过程中用于创建具有特定类的对象的函数（可选）。",
+              "value-en": "A function used to create objects with specific classes during the parsing process (optional)."
+            },
+            {
+              "label": "返回值",
+              "value": "解析后的对象。如果数据格式无法识别，则返回null。",
+              "value-en": "The parsed object. If the data format is not recognized, it returns null."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "JsonBinRead 类提供了用于解析和读取二进制 JSON 数据的方法。 它使用自定义的类型码，支持压缩和多种数据结构。",
+    "summary-en": "JsonBinRead class provides methods for parsing and reading binary JSON-like data. It uses custom type codes and supports compression and various data structures",
+    "letter": "J",
+    "keywords": "ISJSONBIN ISJSONBIN2 ISJSONBIN3 SPLITCHAR COMPRESS_NEW COMPRESS_REF COMPRESS_REFMODIFY NUM8 NUM16 NUM32 BOOLEAN DOUBLE STRING ARRAY8 ARRAY16 ARRAYEMPTY ARRAYNUM8 ARRAYNUM16 ARRAYNUM32 ARRAYDOUBLE ARRAYSTRING NULL OBJECT NUM16_1000 NUM32_1000 WORDTEXT ARRAYBUFFER ARRAYREF ARRAYREFSOURCE8 ARRAYREFSOURCE16 ARRAYBUFFER32 ARRAYREF32 ARRAY32 OBJECTTHISCLASS NUM64 INT8ARRAY UINT8ARRAY INT16ARRAY FLOAT32ARRAY OBJECTEND instance IsJsonbin parse parsePack read"
+  }
+}

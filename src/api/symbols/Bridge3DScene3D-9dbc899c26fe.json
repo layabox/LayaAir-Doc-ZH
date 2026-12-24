@@ -1,0 +1,170 @@
+{
+  "slug": "Bridge3DScene3D",
+  "name": "Laya.Bridge3DScene3D",
+  "shortName": "Bridge3DScene3D",
+  "kind": "类",
+  "signature": "class Bridge3DScene3D extends Scene3D",
+  "signatures": [
+    "class Bridge3DScene3D extends Scene3D"
+  ],
+  "summary": "Bridge3DScene3D is a lightweight Scene3D implementation optimized for Bridge3D system.\nOnly responsible for rendering pipeline — lifecycle and list management are handled by Bridge3DSceneInternal.\n\nMain optimizations:\n1. _addRenderObject/_removeRenderObject delegated to Bridge3DSprite management\n2. _update only updates root-level Bridge3DSprite renderUpdate, avoiding redundant _collectRenderNodes\n3. Removes unnecessary heavyweight features (physics, light management, volume management, etc.)",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Scene3D",
+      "slug": "Scene3D"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-sharedCamera",
+          "name": "get sharedCamera",
+          "signature": "get sharedCamera(): Bridge3DCamera;",
+          "summary": "Get the shared Bridge3D camera",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-bridge3DContext",
+          "name": "get bridge3DContext",
+          "signature": "get bridge3DContext(): Bridge3DContext | LayaXBridge3DContext | RTBridge3DContext;",
+          "summary": "Bridge3D渲染上下文（供process访问）",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(holder: Bridge3DSceneInternal);",
+          "summary": "Create Bridge3DScene3D instance",
+          "meta": [
+            {
+              "label": "holder",
+              "value": "- The owning Bridge3DSceneInternal"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-applyCameraZDistance",
+          "name": "applyCameraZDistance",
+          "signature": "applyCameraZDistance(value: number): void;",
+          "summary": "Apply camera Z distance (called by holder)",
+          "meta": [
+            {
+              "label": "value",
+              "value": "- Camera Z distance"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-applyOrthographicCamera",
+          "name": "applyOrthographicCamera",
+          "signature": "applyOrthographicCamera(value: boolean): void;",
+          "summary": "Apply Bridge3D camera projection mode (called by holder).",
+          "meta": [
+            {
+              "label": "value",
+              "value": "- True for orthographic camera, false for perspective camera."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-applyCameraFarPlane",
+          "name": "applyCameraFarPlane",
+          "signature": "applyCameraFarPlane(value: number): void;",
+          "summary": "Apply camera far plane (called by holder)",
+          "meta": [
+            {
+              "label": "value",
+              "value": "- Camera far clipping plane distance"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateContext",
+          "name": "updateContext",
+          "signature": "updateContext(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setupCamera",
+          "name": "setupCamera",
+          "signature": "setupCamera(): void;",
+          "summary": "Setup shared camera intrinsics (projection / orientation / position).\nCalled once by the constructor as part of output initialization.\nData-driven parameters (cameraZDistance / farPlane) are applied via applyCamera*.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onStageResize",
+          "name": "onStageResize",
+          "signature": "onStageResize(): void;",
+          "summary": "Handle stage resize",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-renderSubmit",
+          "name": "renderSubmit",
+          "signature": "renderSubmit(): void;",
+          "summary": "Override renderSubmit method",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(destroyChild?: boolean): void;",
+          "summary": "Destroy rendering resources (stage/list management is handled by holder)",
+          "meta": [
+            {
+              "label": "destroyChild",
+              "value": "- Whether to destroy child nodes"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Bridge3DScene3D is a lightweight Scene3D implementation optimized for Bridge3D system. Only responsible for rendering pipeline — lifecycle and list management a",
+    "letter": "B",
+    "keywords": "sharedCamera bridge3DContext constructor applyCameraZDistance applyOrthographicCamera applyCameraFarPlane updateContext setupCamera onStageResize renderSubmit destroy"
+  }
+}

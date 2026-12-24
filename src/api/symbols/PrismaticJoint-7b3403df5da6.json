@@ -1,0 +1,189 @@
+{
+  "slug": "PrismaticJoint",
+  "name": "Laya.PrismaticJoint",
+  "shortName": "PrismaticJoint",
+  "kind": "类",
+  "signature": "class PrismaticJoint extends JointBase",
+  "signatures": [
+    "class PrismaticJoint extends JointBase"
+  ],
+  "summary": "平移关节：移动关节允许两个物体沿指定轴相对移动，它会阻止相对旋转",
+  "summary-en": "Translation joint: A movement joint allows two objects to move relative to each other along a specified axis, but it prevents relative rotation",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.JointBase",
+      "slug": "JointBase"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-selfBody",
+          "name": "selfBody",
+          "signature": "selfBody: RigidBody;",
+          "summary": "[首次设置有效]关节的自身刚体",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-otherBody",
+          "name": "otherBody",
+          "signature": "otherBody: RigidBody;",
+          "summary": "[首次设置有效]关节的连接刚体，可不设置，默认为左上角空刚体",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-anchor",
+          "name": "anchor",
+          "signature": "anchor: any[];",
+          "summary": "[首次设置有效]关节的控制点，是相对于自身刚体的左上角位置偏移",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-axis",
+          "name": "axis",
+          "signature": "axis: any[];",
+          "summary": "[首次设置有效]一个向量值，描述运动方向，比如1,0是沿X轴向右",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-collideConnected",
+          "name": "collideConnected",
+          "signature": "collideConnected: boolean;",
+          "summary": "[首次设置有效]两个刚体是否可以发生碰撞，默认为false",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-enableMotor",
+          "name": "get enableMotor",
+          "signature": "get enableMotor(): boolean;",
+          "summary": "是否开启马达，开启马达可使目标刚体运动",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-enableMotor",
+          "name": "set enableMotor",
+          "signature": "set enableMotor(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-motorSpeed",
+          "name": "get motorSpeed",
+          "signature": "get motorSpeed(): number;",
+          "summary": "启用马达后，在axis坐标轴上移动可以达到的最大速度",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-motorSpeed",
+          "name": "set motorSpeed",
+          "signature": "set motorSpeed(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-maxMotorForce",
+          "name": "get maxMotorForce",
+          "signature": "get maxMotorForce(): number;",
+          "summary": "启用马达后，可以施加的最大作用力",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-maxMotorForce",
+          "name": "set maxMotorForce",
+          "signature": "set maxMotorForce(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-enableLimit",
+          "name": "get enableLimit",
+          "signature": "get enableLimit(): boolean;",
+          "summary": "是否对刚体的移动范围加以约束",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-enableLimit",
+          "name": "set enableLimit",
+          "signature": "set enableLimit(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-lowerTranslation",
+          "name": "get lowerTranslation",
+          "signature": "get lowerTranslation(): number;",
+          "summary": "启用约束后，刚体移动范围的下限，是距离anchor的偏移量",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-lowerTranslation",
+          "name": "set lowerTranslation",
+          "signature": "set lowerTranslation(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-upperTranslation",
+          "name": "get upperTranslation",
+          "signature": "get upperTranslation(): number;",
+          "summary": "启用约束后，刚体移动范围的上限，是距离anchor的偏移量",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-upperTranslation",
+          "name": "set upperTranslation",
+          "signature": "set upperTranslation(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "平移关节：移动关节允许两个物体沿指定轴相对移动，它会阻止相对旋转",
+    "summary-en": "Translation joint: A movement joint allows two objects to move relative to each other along a specified axis, but it prevents relative rotation",
+    "letter": "P",
+    "keywords": "selfBody otherBody anchor axis collideConnected enableMotor motorSpeed maxMotorForce enableLimit lowerTranslation upperTranslation"
+  }
+}

@@ -1,0 +1,292 @@
+{
+  "slug": "Camera",
+  "name": "Laya.Camera",
+  "shortName": "Camera",
+  "kind": "类",
+  "signature": "class Camera extends BaseCamera",
+  "signatures": [
+    "class Camera extends BaseCamera"
+  ],
+  "summary": "Camera 类用于创建摄像机。",
+  "summary-en": "The Camera class is used to create cameras.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.BaseCamera",
+      "slug": "BaseCamera"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-aspectRatio",
+          "name": "aspectRatio",
+          "signature": "aspectRatio: number;",
+          "summary": "设置横纵比。",
+          "summary-en": "Sets the horizontal ratio.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "横纵比。",
+              "value-en": "The aspect ratio of the camera view."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-viewport",
+          "name": "viewport",
+          "signature": "viewport: Viewport;",
+          "summary": "设置屏幕空间的视口。",
+          "summary-en": "Sets the view portal of the screenspace.",
+          "meta": [
+            {
+              "label": "屏幕空间的视口",
+              "value": "。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-normalizedViewport",
+          "name": "normalizedViewport",
+          "signature": "normalizedViewport: Viewport;",
+          "summary": "设置裁剪空间的视口。",
+          "summary-en": "Sets the view mouth of the cropspace.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "裁剪空间的视口。",
+              "value-en": "The viewport in clip space."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-needViewport",
+          "name": "needViewport",
+          "signature": "readonly needViewport: boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-viewMatrix",
+          "name": "viewMatrix",
+          "signature": "readonly viewMatrix: Matrix4x4;",
+          "summary": "获取视图矩阵。",
+          "summary-en": "Gets the view matrix.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "视图矩阵。",
+              "value-en": "view matrix."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-projectionMatrix",
+          "name": "projectionMatrix",
+          "signature": "projectionMatrix: Matrix4x4;",
+          "summary": "设置投影矩阵。",
+          "summary-en": "Sets the projection matrix.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-projectionViewMatrix",
+          "name": "projectionViewMatrix",
+          "signature": "readonly projectionViewMatrix: Matrix4x4;",
+          "summary": "获取视图投影矩阵。",
+          "summary-en": "Gets a view projection matrix.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "视图投影矩阵。",
+              "value-en": "The projection view matrix."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-boundFrustum",
+          "name": "boundFrustum",
+          "signature": "readonly boundFrustum: BoundFrustum;",
+          "summary": "获取摄像机视锥。",
+          "summary-en": "Get the camera view cone.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(aspectRatio?: number, nearPlane?: number, farPlane?: number);",
+          "summary": "创建一个 Camera 实例。",
+          "summary-en": "Creates a Camera instance.",
+          "meta": [
+            {
+              "label": "aspectRatio",
+              "value": "横纵比。",
+              "value-en": "The aspect ratio of the camera view."
+            },
+            {
+              "label": "nearPlane",
+              "value": "近裁面。",
+              "value-en": "The near clipping plane distance."
+            },
+            {
+              "label": "farPlane",
+              "value": "远裁面。",
+              "value-en": "The far clipping plane distance."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-viewportPointToRay",
+          "name": "viewportPointToRay",
+          "signature": "viewportPointToRay(point: Vector2, out: Ray): void;",
+          "summary": "计算从屏幕空间生成的射线。",
+          "summary-en": "Calculate a ray from screen space.",
+          "meta": [
+            {
+              "label": "point",
+              "value": "屏幕空间的位置位置。",
+              "value-en": "The position in screen space."
+            },
+            {
+              "label": "返回值",
+              "value": "out  输出射线。",
+              "value-en": "Out output rays."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-normalizedViewportPointToRay",
+          "name": "normalizedViewportPointToRay",
+          "signature": "normalizedViewportPointToRay(point: Vector2, out: Ray): void;",
+          "summary": "计算从裁切空间生成的射线。",
+          "summary-en": "Calculates the rays generated from the space of appreciation.",
+          "meta": [
+            {
+              "label": "point",
+              "value": "裁切空间的位置。。",
+              "value-en": "The location of the space."
+            },
+            {
+              "label": "返回值",
+              "value": "out  输出射线。",
+              "value-en": "Out output rays."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-worldToViewportPoint",
+          "name": "worldToViewportPoint",
+          "signature": "worldToViewportPoint(position: Vector3, out: Vector3): void;",
+          "summary": "计算从世界空间准换三维坐标到屏幕空间。",
+          "summary-en": "Computes a three-dimensional conversion of coordinates from world space to screen space.",
+          "meta": [
+            {
+              "label": "position",
+              "value": "世界空间的位置。",
+              "value-en": "Location of world space."
+            },
+            {
+              "label": "返回值",
+              "value": "out  输出位置。",
+              "value-en": "out output position."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-worldToNormalizedViewportPoint",
+          "name": "worldToNormalizedViewportPoint",
+          "signature": "worldToNormalizedViewportPoint(position: Vector3, out: Vector3): void;",
+          "summary": "计算从世界空间准换三维坐标到裁切空间。",
+          "summary-en": "Computes a three-dimensional conversion of coordinates from world space to space.",
+          "meta": [
+            {
+              "label": "position",
+              "value": "世界空间的位置。",
+              "value-en": "Location of world space."
+            },
+            {
+              "label": "返回值",
+              "value": "out  输出位置。",
+              "value-en": "out output position."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-convertScreenCoordToOrthographicCoord",
+          "name": "convertScreenCoordToOrthographicCoord",
+          "signature": "convertScreenCoordToOrthographicCoord(source: Vector3, out: Vector3): boolean;",
+          "summary": "转换2D屏幕坐标系统到3D正交投影下的坐标系统，注:只有正交模型下有效。",
+          "summary-en": "Convert the 2D screen coordinate system to the coordinate system under 3D ortho-project, note: only under the ortho-mode are effective.",
+          "meta": [
+            {
+              "label": "source",
+              "value": "源坐标。",
+              "value-en": "The source coordinate."
+            },
+            {
+              "label": "out",
+              "value": "输出坐标。",
+              "value-en": "The output coordinate."
+            },
+            {
+              "label": "返回值",
+              "value": "是否转换成功。",
+              "value-en": "Whether the conversion was successful."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Camera 类用于创建摄像机。",
+    "summary-en": "The Camera class is used to create cameras.",
+    "letter": "C",
+    "keywords": "aspectRatio viewport normalizedViewport needViewport viewMatrix projectionMatrix projectionViewMatrix boundFrustum constructor viewportPointToRay normalizedViewportPointToRay worldToViewportPoint worldToNormalizedViewportPoint convertScreenCoordToOrthographicCoord"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "slug": "LayaXChunkPages",
+  "name": "Laya.LayaXChunkPages",
+  "shortName": "LayaXChunkPages",
+  "kind": "类",
+  "signature": "class LayaXChunkPages",
+  "signatures": [
+    "class LayaXChunkPages"
+  ],
+  "summary": "LayaXChunkPages —— JS 供页注册表（stable_row_chunk_design.md §7.1）。\n\nECS chunk 页内存由 JS 分配（1MB = 64 chunk）并注册给 C++ 当 chunk 内存：\nchunk 数据因此住在 JS 自己的 ArrayBuffer 里，零拷贝视图是自家 buffer 上的\n普通 TypedArray——V8 沙箱（Android）/OHOS JSVM 无 external ArrayBuffer 的\n缺口全消失，全平台统一。\n\n规则：\n  - 注册表持强引用防 GC（INV-7）；页归 JS 所有，跨 device 重建存活。\n  - register 返回 0xFFFFFFFF（provider 未启用/失败）则永久停供，\n    回退 C++ 堆页（行为不变，仅丢沙箱零拷贝）。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-ensure",
+          "name": "ensure",
+          "signature": "static ensure(nativeObj: any, minFree?: number): boolean;",
+          "summary": "实体创建是页消耗的唯一来源：每次创建前补足储备页（稳态零成本，一次跨界查询）。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ensureForEntityCreate",
+          "name": "ensureForEntityCreate",
+          "signature": "static ensureForEntityCreate(nativeObj: any): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-page",
+          "name": "page",
+          "signature": "static page(pageId: number): ArrayBuffer;",
+          "summary": "按 page_id 取已注册页（视图定位用；未注册返回 undefined）",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "LayaXChunkPages —— JS 供页注册表（stable_row_chunk_design.md §7.1）。 ECS chunk 页内存由 JS 分配（1MB = 64 chunk）并注册给 C++ 当 chunk 内存： chunk 数据因此住在 JS 自己的 ArrayBuffer 里，零拷贝视图是自",
+    "letter": "L",
+    "keywords": "ensure ensureForEntityCreate page"
+  }
+}

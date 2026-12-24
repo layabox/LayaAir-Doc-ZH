@@ -1,0 +1,22 @@
+{
+  "slug": "NoEmptyRecord",
+  "name": "Laya.NoEmptyRecord",
+  "shortName": "NoEmptyRecord",
+  "kind": "类型别名",
+  "signature": "type NoEmptyRecord<T> = T & (keyof T extends never ? 'No empty object' : {});",
+  "signatures": [
+    "type NoEmptyRecord<T> = T & (keyof T extends never ? 'No empty object' : {});"
+  ],
+  "summary": "use Doc\nconst { view, buffer, struct } = new wgsl.StructBuffer({\nambient: 'vec3f', // vec{2,3,4}{f,h,u,i}\nlightCount: 'u32', // f32, f16, u32, i32\nlights: [\n{\n  position: 'vec3f',\n  range: 'f32',\n  color: 'vec3f',\n  intensity: 'f32',\n},\n4,\n],\n});\nview.ambient.set([0, 0, 0]);\nview.lightCount = 4;\nview.lights.forEach(light => {\nlight.position.set([1, 2, 3]);\nlight.color.set([1, 1, 1]);\nlight.range = 10;\nlight.intensity = 0.8;\n});\nconsole.log(buffer);\nconsole.log(wgsl.stringifyStruct('LightInfo', struct));\n/** output\nstruct LightInfo_lights {\nposition: vec3f,\nrange: f32,\ncolor: vec3f,\nintensity: f32,\n};\nstruct LightInfo {\nambient: vec3f,\nlightCount: u32,\nlights: array<LightInfo_lights, 4>,\n};",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [],
+  "search": {
+    "summary": "use Doc const { view, buffer, struct } = new wgsl.StructBuffer({ ambient: 'vec3f', // vec{2,3,4}{f,h,u,i} lightCount: 'u32', // f32, f16, u32, i32 lights: [ { p",
+    "letter": "N",
+    "keywords": ""
+  }
+}

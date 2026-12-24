@@ -1,0 +1,34 @@
+---
+title: "Handling Android Back Button"
+description: "LayaAir 2.x tutorial on Handling Android Back Button."
+slug: "layanative/android-backpress"
+---
+
+These two functions, conch. setOnBackPressedFunction (onBack) and conch. exit (), can be used in LayaNative to take over the processing of pressing the Back Key. When the setOnBackPressedFunction is taken over, the function is executed when the user presses the Back key.
+
+Once this function is invoked, the default function of pressing exit twice in the engine is blocked. At this time, if you want to exit the application, you can call exit () function.
+
+
+**Tips**  
+* 1. Conh can only be invoked in LayaNative environment. There is no conch definition in the web version, so we need to judge whether it exists or not. *
+* 2. When developing in as language, conch objects can be obtained through Browser. window ['conch']. *
+* 3. LayaNative only has these two functions in Android. *
+
+
+The JS example is as follows:
+
+```javascript
+
+var n=3;
+if(window.conch){
+    window.conch.setOnBackPressedFunction(()=>{
+        console.log('press back '+n);
+        if(n-- <=0){
+            window.conch.exit();
+        }
+        else{
+            //User 's own code, e.g. return to the top page
+        }
+    });
+}
+```

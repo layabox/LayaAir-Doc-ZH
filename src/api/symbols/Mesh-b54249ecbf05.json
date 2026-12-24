@@ -1,0 +1,573 @@
+{
+  "slug": "Mesh",
+  "name": "Laya.Mesh",
+  "shortName": "Mesh",
+  "kind": "类",
+  "signature": "class Mesh extends Resource implements IClone",
+  "signatures": [
+    "class Mesh extends Resource implements IClone"
+  ],
+  "summary": "Mesh 类用于创建文件网格数据模板。",
+  "summary-en": "Mesh class is used to create a template for file mesh data.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Resource",
+      "slug": "Resource"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-load",
+          "name": "load",
+          "signature": "static load(url: string, complete: Handler): void;",
+          "summary": "从指定的URL加载网格模板，并在加载完成后执行完成回调。",
+          "summary-en": "Loads a mesh template from the specified URL and calls the complete callback upon completion.",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "请使用Loader.load(url:string, type: ILaya.Loader.MESH)"
+            },
+            {
+              "label": "url",
+              "value": "网格模板的URL。",
+              "value-en": "The URL of the mesh template."
+            },
+            {
+              "label": "complete",
+              "value": "加载完成后的回调函数。",
+              "value-en": "The callback function to call when the mesh is loaded."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "请使用Loader.load(url:string, type: ILaya.Loader.MESH)"
+        },
+        {
+          "id": "m-getSubMesh",
+          "name": "getSubMesh",
+          "signature": "getSubMesh(index: number): SubMesh;",
+          "summary": "根据索引获取子网格。",
+          "summary-en": "Retrieves a sub-mesh based on the index.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "子网格的索引。",
+              "value-en": "The index of the sub-mesh."
+            },
+            {
+              "label": "返回值",
+              "value": "索引处的子网格。",
+              "value-en": "The sub-mesh at the specified index."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getPositions",
+          "name": "getPositions",
+          "signature": "getPositions(positions: Vector3[]): void;",
+          "summary": "拷贝并填充位置数据至数组。该方法为拷贝操作，比较耗费性能。",
+          "summary-en": "Copies and fills position data into an array.This method is a copy operation, which may be time-consuming.",
+          "meta": [
+            {
+              "label": "positions",
+              "value": "用于填充位置数据的数组。",
+              "value-en": "The array to fill with position data."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setPositions",
+          "name": "setPositions",
+          "signature": "setPositions(positions: Vector3[]): void;",
+          "summary": "设置位置数据。",
+          "summary-en": "Sets the position data.",
+          "meta": [
+            {
+              "label": "positions",
+              "value": "要设置的新位置数据。",
+              "value-en": "The new position data to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getColors",
+          "name": "getColors",
+          "signature": "getColors(colors: Color[]): void;",
+          "summary": "拷贝并填充颜色数据至数组。该方法为拷贝操作，比较耗费性",
+          "summary-en": "Copies and fills color data into an array.This method is a copy operation, which may be time-consuming.",
+          "meta": [
+            {
+              "label": "colors",
+              "value": "用于填充颜色数据的数组。",
+              "value-en": "The array to fill with color data."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setColors",
+          "name": "setColors",
+          "signature": "setColors(colors: Color[]): void;",
+          "summary": "设置颜色数据。",
+          "summary-en": "Sets the color data.",
+          "meta": [
+            {
+              "label": "colors",
+              "value": "要设置的新颜色数据。",
+              "value-en": "The new color data to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getUVs",
+          "name": "getUVs",
+          "signature": "getUVs(uvs: Vector2[], channel?: number): void;",
+          "summary": "拷贝并填充纹理坐标数据至数组。该方法为拷贝操作，比较耗费性能。",
+          "summary-en": "Copies and fills texture coordinate data into an array.This method is a copy operation, which may be time-consuming.",
+          "meta": [
+            {
+              "label": "uvs",
+              "value": "纹理坐标数组。",
+              "value-en": "The array to fill with texture coordinate data."
+            },
+            {
+              "label": "channel",
+              "value": "纹理坐标通道。",
+              "value-en": "The texture coordinate channel."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setUVs",
+          "name": "setUVs",
+          "signature": "setUVs(uvs: Vector2[], channel?: number): void;",
+          "summary": "设置纹理坐标数据。",
+          "summary-en": "Sets the texture coordinate data.",
+          "meta": [
+            {
+              "label": "uvs",
+              "value": "要设置的新纹理坐标数据。",
+              "value-en": "The new texture coordinate data to set."
+            },
+            {
+              "label": "channel",
+              "value": "纹理坐标通道。",
+              "value-en": "The texture coordinate channel."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getNormals",
+          "name": "getNormals",
+          "signature": "getNormals(normals: Vector3[]): void;",
+          "summary": "拷贝并填充法线数据至数组。该方法为拷贝操作，比较耗费性能。",
+          "summary-en": "Copies and fills normal data into an array.This method is a copy operation, which may be time-consuming.",
+          "meta": [
+            {
+              "label": "normals",
+              "value": "用于填充法线数据的数组。",
+              "value-en": "The array to fill with normal data."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setNormals",
+          "name": "setNormals",
+          "signature": "setNormals(normals: Vector3[]): void;",
+          "summary": "设置法线数据。",
+          "summary-en": "Sets the normal data.",
+          "meta": [
+            {
+              "label": "normals",
+              "value": "要设置的新法线数据。",
+              "value-en": "The new normal data to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getTangents",
+          "name": "getTangents",
+          "signature": "getTangents(tangents: Vector4[]): void;",
+          "summary": "拷贝并填充切线数据至数组。",
+          "summary-en": "Copies and fills tangent data into an array.",
+          "meta": [
+            {
+              "label": "tangents",
+              "value": "用于填充切线数据的数组。",
+              "value-en": "The array to fill with tangent data."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setTangents",
+          "name": "setTangents",
+          "signature": "setTangents(tangents: Vector4[]): void;",
+          "summary": "设置切线数据。",
+          "summary-en": "Sets the tangent data.",
+          "meta": [
+            {
+              "label": "tangents",
+              "value": "要设置的新切线数据。",
+              "value-en": "The new tangent data to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getBoneWeights",
+          "name": "getBoneWeights",
+          "signature": "getBoneWeights(boneWeights: Vector4[]): void;",
+          "summary": "拷贝并填充骨骼权重数据至数组。",
+          "summary-en": "Copies and fills bone weight data into an array.",
+          "meta": [
+            {
+              "label": "boneWeights",
+              "value": "用于填充骨骼权重数据的数组。",
+              "value-en": "The array to fill with bone weight data."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setBoneWeights",
+          "name": "setBoneWeights",
+          "signature": "setBoneWeights(boneWeights: Vector4[]): void;",
+          "summary": "拷贝并填充骨骼权重数据至数组。",
+          "summary-en": "Copy and fill the bone weight data into the array.",
+          "meta": [
+            {
+              "label": "boneWeights",
+              "value": "骨骼权重。",
+              "value-en": "Bone weight data."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getBoneIndices",
+          "name": "getBoneIndices",
+          "signature": "getBoneIndices(boneIndices: Vector4[]): void;",
+          "summary": "获取骨骼索引。",
+          "summary-en": "Gets the bone indices.",
+          "meta": [
+            {
+              "label": "boneIndices",
+              "value": "骨骼索引。",
+              "value-en": "The bone indices"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setBoneIndices",
+          "name": "setBoneIndices",
+          "signature": "setBoneIndices(boneIndices: Vector4[]): void;",
+          "summary": "设置骨骼索引数据。",
+          "summary-en": "Sets the bone index data.",
+          "meta": [
+            {
+              "label": "boneIndices",
+              "value": "要设置的新骨骼索引数据。",
+              "value-en": "The new bone index data to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-markAsUnreadbale",
+          "name": "markAsUnreadbale",
+          "signature": "markAsUnreadbale(): void;",
+          "summary": "将Mesh标记为不可读，可以减少内存使用。标记后，不能再调用任何读取方法。",
+          "summary-en": "Marks the Mesh as non-readable, which can reduce memory usage. Once marked, no read methods can be called.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getVertexDeclaration",
+          "name": "getVertexDeclaration",
+          "signature": "getVertexDeclaration(): VertexDeclaration;",
+          "summary": "获取顶点声明。",
+          "summary-en": "Gets the vertex declaration.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getVertices",
+          "name": "getVertices",
+          "signature": "getVertices(): ArrayBuffer;",
+          "summary": "拷贝并获取顶点数据的副本。",
+          "summary-en": "Copies and retrieves a copy of the vertex data.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "顶点数据副本。",
+              "value-en": "A copy of the vertex data."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setVertices",
+          "name": "setVertices",
+          "signature": "setVertices(vertices: ArrayBuffer): void;",
+          "summary": "设置顶点数据。",
+          "summary-en": "Sets the vertex data.",
+          "meta": [
+            {
+              "label": "vertices",
+              "value": "要设置的顶点数据。",
+              "value-en": "The vertex data to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getIndices",
+          "name": "getIndices",
+          "signature": "getIndices(): Uint8Array | Uint16Array | Uint32Array;",
+          "summary": "拷贝并获取网格索引的副本。",
+          "summary-en": "Copies and retrieves a copy of the mesh indices.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "网格索引的副本。",
+              "value-en": "A copy of the mesh indices."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setIndices",
+          "name": "setIndices",
+          "signature": "setIndices(indices: Uint8Array | Uint16Array | Uint32Array): void;",
+          "summary": "设置网格索引。",
+          "summary-en": "Sets the mesh indices.",
+          "meta": [
+            {
+              "label": "indices",
+              "value": "要设置的网格索引。",
+              "value-en": "The mesh indices to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-calculateBounds",
+          "name": "calculateBounds",
+          "signature": "calculateBounds(): void;",
+          "summary": "从模型位置数据生成包围盒。",
+          "summary-en": "Generates a bounding box from the model's position data.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getCorveMesh",
+          "name": "getCorveMesh",
+          "signature": "getCorveMesh(): Mesh;",
+          "summary": "获取凸包模型。",
+          "summary-en": "Gets the convex model.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "凸包网格。",
+              "value-en": "The convex mesh."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cloneTo",
+          "name": "cloneTo",
+          "signature": "cloneTo(destObject: Mesh): void;",
+          "summary": "克隆当前网格到目标对象。",
+          "summary-en": "Clones this mesh to the destination object.",
+          "meta": [
+            {
+              "label": "destObject",
+              "value": "克隆的目标对象。",
+              "value-en": "The destination object to clone to."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clone",
+          "name": "clone",
+          "signature": "clone(): any;",
+          "summary": "克隆当前网格。",
+          "summary-en": "Clones this mesh.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "当前网格的克隆副本。",
+              "value-en": "A clone of the current mesh."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-morphTargetData",
+          "name": "morphTargetData",
+          "signature": "morphTargetData: MorphTargetData;",
+          "summary": "网格的变形目标数据。",
+          "summary-en": "Morph target data for the mesh.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-inverseAbsoluteBindPoses",
+          "name": "get inverseAbsoluteBindPoses",
+          "signature": "get inverseAbsoluteBindPoses(): Matrix4x4[];",
+          "summary": "网格的全局默认绑定动作逆矩阵数组。",
+          "summary-en": "The array of inverse absolute bind poses for the mesh.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-vertexCount",
+          "name": "get vertexCount",
+          "signature": "get vertexCount(): number;",
+          "summary": "网格中的顶点数。",
+          "summary-en": "The number of vertices in the mesh.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-indexCount",
+          "name": "get indexCount",
+          "signature": "get indexCount(): number;",
+          "summary": "网格中的索引个数。",
+          "summary-en": "The number of indices in the mesh.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-subMeshCount",
+          "name": "get subMeshCount",
+          "signature": "get subMeshCount(): number;",
+          "summary": "子网格的个数。",
+          "summary-en": "The number of SubMeshes in the mesh.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-bounds",
+          "name": "get bounds",
+          "signature": "get bounds(): Bounds;",
+          "summary": "网格的边界",
+          "summary-en": "The bounds of the mesh.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-bounds",
+          "name": "set bounds",
+          "signature": "set bounds(value: Bounds);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-indexFormat",
+          "name": "get indexFormat",
+          "signature": "get indexFormat(): IndexFormat;",
+          "summary": "网格的索引格式。",
+          "summary-en": "The index format of the mesh.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-indexFormat",
+          "name": "set indexFormat",
+          "signature": "set indexFormat(value: IndexFormat);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(isReadable?: boolean);",
+          "summary": "构造方法，禁止使用。",
+          "summary-en": "Constructor method, do not use.",
+          "meta": [
+            {
+              "label": "isReadable",
+              "value": "是否可读。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Mesh 类用于创建文件网格数据模板。",
+    "summary-en": "Mesh class is used to create a template for file mesh data.",
+    "letter": "M",
+    "keywords": "load morphTargetData inverseAbsoluteBindPoses vertexCount indexCount subMeshCount bounds indexFormat constructor getSubMesh getPositions setPositions getColors setColors getUVs setUVs getNormals setNormals getTangents setTangents getBoneWeights setBoneWeights getBoneIndices setBoneIndices markAsUnreadbale getVertexDeclaration getVertices setVertices getIndices setIndices calculateBounds getCorveMesh cloneTo clone"
+  }
+}

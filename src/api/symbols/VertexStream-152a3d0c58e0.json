@@ -1,0 +1,325 @@
+{
+  "slug": "VertexStream",
+  "name": "Laya.VertexStream",
+  "shortName": "VertexStream",
+  "kind": "类",
+  "signature": "class VertexStream",
+  "signatures": [
+    "class VertexStream"
+  ],
+  "summary": "顶点流工具，用于顶点数据和三角形数据的添加。",
+  "summary-en": "Vertex stream is a tool for appending vertices and triangles.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-contentRect",
+          "name": "contentRect",
+          "signature": "readonly contentRect: Rectangle;",
+          "summary": "内容的矩形区域。原点在左上角。",
+          "summary-en": "The rectangle of the content. The origin is at the top-left corner.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-uvRect",
+          "name": "uvRect",
+          "signature": "readonly uvRect: Rectangle;",
+          "summary": "uv 的矩形区域。原点在左上角。",
+          "summary-en": "The rectangle of the uv. The origin is at the top-left corner.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-color",
+          "name": "color",
+          "signature": "readonly color: Color;",
+          "summary": "顶点的默认颜色。",
+          "summary-en": "The default color of the vertices.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-mainTex",
+          "name": "mainTex",
+          "signature": "readonly mainTex: Texture;",
+          "summary": "主贴图。",
+          "summary-en": "The main texture.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-pool",
+          "name": "pool",
+          "signature": "static readonly pool: IPool<VertexStream>;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-vertCount",
+          "name": "get vertCount",
+          "signature": "get vertCount(): number;",
+          "summary": "获取顶点数量。",
+          "summary-en": "Get the number of vertices.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-init",
+          "name": "init",
+          "signature": "init(mainTex?: Texture): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addVert",
+          "name": "addVert",
+          "signature": "addVert(x: number, y: number, color?: Readonly<Color>, u?: number, v?: number): void;",
+          "summary": "添加一个顶点。",
+          "summary-en": "Add a vertex.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "顶点的 x 坐标。",
+              "value-en": "The x coordinate of the vertex."
+            },
+            {
+              "label": "y",
+              "value": "顶点的 y 坐标。",
+              "value-en": "The y coordinate of the vertex."
+            },
+            {
+              "label": "color",
+              "value": "顶点的颜色。如果不设置，颜色将会是默认颜色。",
+              "value-en": "The color of the vertex. If not set, the color will be the default color."
+            },
+            {
+              "label": "u",
+              "value": "顶点的 u。如果不设置，u 将根据 contentRect 和 uvRect 计算。",
+              "value-en": "The u of the vertex. If not set, the u will be calculated based on the contentRect and uvRect."
+            },
+            {
+              "label": "v",
+              "value": "顶点的 v。如果不设置，v 将根据 contentRect 和 uvRect 计算。",
+              "value-en": "The v of the vertex. If not set, the v will be calculated based on the contentRect and uvRect."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addQuad",
+          "name": "addQuad",
+          "signature": "addQuad(rect: Readonly<Rectangle>, color?: Readonly<Color>, uvRect?: Readonly<Rectangle>): void;",
+          "summary": "添加一个四边形。四边形由四个顶点组成。",
+          "summary-en": "Add a quad. A quad is composed of four vertices.",
+          "meta": [
+            {
+              "label": "rect",
+              "value": "四边形的矩形区域。",
+              "value-en": "The rectangle of the quad."
+            },
+            {
+              "label": "color",
+              "value": "四边形的颜色。如果不设置，颜色将会是默认颜色。",
+              "value-en": "The color of the quad. If not set, the color will be the default color."
+            },
+            {
+              "label": "uvRect",
+              "value": "四边形的 uvs。如果不设置，uv 将根据 contentRect 和 uvRect 计算。",
+              "value-en": "The uvs of the quad. If not set, the uv will be calculated based on the contentRect and uvRect."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addTriangle",
+          "name": "addTriangle",
+          "signature": "addTriangle(idx0: number, idx1: number, idx2: number): void;",
+          "summary": "添加一个三角形。三角形由三个索引组成。",
+          "summary-en": "Add a triangle. A triangle is composed of three indices.",
+          "meta": [
+            {
+              "label": "idx0",
+              "value": "三角形的第一个索引。",
+              "value-en": "The first index of the triangle."
+            },
+            {
+              "label": "idx1",
+              "value": "三角形的第二个索引。",
+              "value-en": "The second index of the triangle."
+            },
+            {
+              "label": "idx2",
+              "value": "三角形的第三个索引。",
+              "value-en": "The third index of the triangle."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addTriangles",
+          "name": "addTriangles",
+          "signature": "addTriangles(indices: ReadonlyArray<number>): void;",
+          "summary": "添加三角形。三角形由索引组成。",
+          "summary-en": "Add triangles. The triangles are composed of indices.",
+          "meta": [
+            {
+              "label": "indices",
+              "value": "三角形的索引。",
+              "value-en": "The indices of the triangles."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-triangulateQuad",
+          "name": "triangulateQuad",
+          "signature": "triangulateQuad(baseIndex: number): void;",
+          "summary": "将四边形分割成三角形。",
+          "summary-en": "Triangulate the quads.",
+          "meta": [
+            {
+              "label": "baseIndex",
+              "value": "第一个四边形的第一个顶点的索引。如果是负数，则会从末尾计算。",
+              "value-en": "The index of the first vertex of the first quad. If it is negative, it will be calculated from the end."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getPos",
+          "name": "getPos",
+          "signature": "getPos(index: number): Readonly<Vector2>;",
+          "summary": "根据索引获取顶点的位置。",
+          "summary-en": "Get the position of the vertex by index.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "顶点的索引。如果是负数，则会从末尾计算。",
+              "value-en": "The index of the vertex. If it is negative, it will be calculated from the end."
+            },
+            {
+              "label": "返回值",
+              "value": "顶点的位置。",
+              "value-en": "The position of the vertex."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getVertices",
+          "name": "getVertices",
+          "signature": "getVertices(): Float32Array;",
+          "summary": "获取顶点的类型化数组。",
+          "summary-en": "Get the vertices typed array.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "顶点的类型化数组。",
+              "value-en": "The vertices typed array."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getUVs",
+          "name": "getUVs",
+          "signature": "getUVs(): Float32Array;",
+          "summary": "获取uv的类型化数组。",
+          "summary-en": "Get the uvs typed array.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "uv的类型化数组。",
+              "value-en": "The uvs typed array."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getColors",
+          "name": "getColors",
+          "signature": "getColors(): Float32Array;",
+          "summary": "获取颜色的类型化数组。",
+          "summary-en": "Get the colors typed array.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "颜色的类型化数组。",
+              "value-en": "The colors typed array."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getIndices",
+          "name": "getIndices",
+          "signature": "getIndices(): VertexStreamIndexArray;",
+          "summary": "获取索引的类型化数组。",
+          "summary-en": "Get the indices typed array.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "索引的类型化数组。",
+              "value-en": "The indices typed array."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "顶点流工具，用于顶点数据和三角形数据的添加。",
+    "summary-en": "Vertex stream is a tool for appending vertices and triangles.",
+    "letter": "V",
+    "keywords": "contentRect uvRect color mainTex pool constructor init addVert addQuad addTriangle addTriangles triangulateQuad getPos vertCount getVertices getUVs getColors getIndices"
+  }
+}

@@ -1,0 +1,305 @@
+---
+title: "Node Reference · Math and Logic"
+description: "Complete reference for Shader Blueprint math, vector, matrix, derivative, logic, and channel operation nodes."
+slug: "shader-blueprint/nodes-math"
+---
+
+This page covers **operation nodes**: 76 in `math`, 11 in `logic`, and 3 in `channel`, for a total of 90 nodes.
+A **dynamic** port is polymorphic. Its actual type is inferred from its connections, and all inputs on these nodes are unified to the same type (see [Concepts](/shader-blueprint/concepts/#多态节点)).
+
+<span id="mathbasic--四则运算"></span>
+
+## math/basic — Arithmetic Operations
+
+Menu: `math` → `basic`. All inputs and outputs are dynamic. Supported types: float / int / vec2 / vec3 / vec4 / mat2 / mat3 / mat4.
+
+| Node | Description | Shortcut |
+|---|---|---|
+| `add` | Addition | `a` |
+| `minus` | Subtraction | `M` |
+| `multiply` | Multiplication. **Also used to multiply a matrix by a vector.** | `m` |
+| `divide` | Division | `d` |
+| `oneMinus` | `1 − x`, inversion; commonly used to invert masks | `o` |
+
+<span id="mathcommon--常用函数"></span>
+
+## math/common — Common Functions
+
+Menu: `math` → `common`
+
+| Node | Input | Description |
+|---|---|---|
+| `abs` | Dynamic | Absolute value |
+| `sign` | Dynamic | Sign: positive 1, negative −1, zero 0 |
+| `floor` | Dynamic | Round down |
+| `ceil` | Dynamic | Round up |
+| `fract` | Dynamic | Fractional part. Used for infinite tiling and looping animation. |
+| `mod` | Dynamic × 2 | Modulo |
+| `min` | Dynamic × 2 | Minimum |
+| `max` | Dynamic × 2 | Maximum |
+| `clamp` | Value, min, max (default max = 1) | Limit a value to a range. With min = 0 and max = 1, it is equivalent to saturate. |
+| `mix` | A, B, Alpha | Linear interpolation: `A×(1−Alpha) + B×Alpha`. Shortcut `l` |
+| `step` | edge, value | Returns 1 when value ≥ edge, otherwise 0. Produces a hard edge. |
+| `smoothstep` | edge0, edge1, value | Smooth transition between two thresholds (S-curve), producing a soft edge. |
+
+:::tip[Choosing between step and smoothstep]
+Use `step` for **sharp boundaries** (cartoon outlines and hard masks), and `smoothstep` for **soft transitions** (glow edges and fading).
+Both take the edge values first, then the value. Reversing the connections reverses the result.
+:::
+
+<span id="mathadvanced--进阶运算"></span>
+
+## math/advanced — Advanced Operations
+
+Menu: `math` → `advanced`
+
+| Node | Input | Description |
+|---|---|---|
+| `negate` | Dynamic | Negation: `−In` |
+| `posterize` | In, Steps (default 4) | Quantize color levels: `floor(In × Steps) / Steps`, for cartoon shading and pixel-art effects. |
+| `reciprocal` | In(default 1) | Reciprocal: `1 / In` |
+| `reciprocalSqrt` | In(default 1) | Reciprocal square root: `inversesqrt(In)` |
+
+<span id="mathround--取整"></span>
+
+## math/round — Rounding
+
+Menu: `math` → `round`
+
+| Node | Description |
+|---|---|
+| `round` | Round to the nearest integer: `floor(In + 0.5)` |
+| `truncate` | Round toward zero: `sign(In) × floor(abs(In))` |
+
+<span id="mathexponential--指数与对数"></span>
+
+## math/exponential — Exponential and Logarithmic Functions
+
+Menu: `math` → `exponential`. All inputs and outputs are dynamic.
+
+| Node | Description |
+|---|---|
+| `pow` | Power: A raised to the power of B. Shortcut `e` |
+| `sqrt` | Square root |
+| `inversesqrt` | Reciprocal square root |
+| `exp` | e raised to the power of x |
+| `log` | Natural logarithm |
+| `exp2` | 2 raised to the power of x |
+| `log2` | Base-2 logarithm |
+
+<span id="mathtrigonometry--三角与双曲"></span>
+
+## math/trigonometry — Trigonometric and Hyperbolic Functions
+
+Menu: `math` → `trigonometry`
+
+| Node | Input | Description |
+|---|---|---|
+| `radians` | Dynamic | Convert degrees to radians |
+| `degrees` | Dynamic | Convert radians to degrees |
+| `sin` / `cos` / `tan` | Dynamic | Sine / cosine / tangent (input in radians) |
+| `asin` / `acos` / `atan` | Dynamic | Arcsine / arccosine / arctangent |
+| `atan2` | y, x (float) | Two-argument arctangent, returning the angle in the full quadrant range |
+| `hyperbolicSine` | Dynamic | Hyperbolic sine: `(eˣ − e⁻ˣ) / 2` |
+| `hyperbolicCosine` | Dynamic | Hyperbolic cosine: `(eˣ + e⁻ˣ) / 2` |
+| `hyperbolicTangent` | Dynamic | Hyperbolic tangent |
+
+:::tip[Creating periodic animations]
+`Time` → `multiply` (adjust speed) → `sin` → `remap` (map −1 to 1 to the desired range) is a standard combination for pulses, breathing lights, and vertical oscillation.
+:::
+
+<span id="mathgeometric--几何运算"></span>
+
+## math/geometric — Geometric Operations
+
+Menu: `math` → `geometric`
+
+| Node | Input | Output | Description |
+|---|---|---|---|
+| `length` | Dynamic | float | Vector length |
+| `distance` | Dynamic × 2 | float | Distance between two points |
+| `dot` | Dynamic × 2 | float | Dot product. Used to determine directional agreement and calculate lighting intensity. |
+| `cross` | vec3 × 2 | vec3 | Cross product. Finds the direction perpendicular to two vectors. |
+| `normalize` | Dynamic | Dynamic | Normalize to unit length. Shortcut `n` |
+| `faceforward` | N, I, Nref | Dynamic | Orient N to face away from I. |
+| `reflect` | I (incident), N (normal) | Dynamic | Reflection vector for reflection sampling |
+| `refract` | I, N, eta | Dynamic | GLSL built-in refraction, with eta as the ratio of refractive indices |
+
+<span id="mathvector--向量工具"></span>
+
+## math/vector — Vector Utilities
+
+Menu: `math` → `vector`
+
+| Node | Input | Output | Description |
+|---|---|---|---|
+| `projection` | A, B | Dynamic | Projection of A onto B: `B × dot(A,B) / dot(B,B)` |
+| `rejection` | A, B | Dynamic | Component of A perpendicular to B: `A − projection(A,B)` |
+| `sphereMask` | Coords, Center, Radius (0.1), Hardness (0.8) | float | Spherical/circular mask. The closer to the center, the larger the value. Hardness controls edge hardness. |
+| `rotateAboutAxis` | In, Axis (default 0,1,0), Rotation | vec3 | Rotate a vector around an arbitrary axis. **Unit mode**: Radians / Degrees |
+| `refract` | Incident, Normal, IORSource (1), IORMedium (1.5) | Refracted (vec3) + Intensity (float) | Complete refraction with two outputs. Intensity gives the transmitted intensity (Schlick approximation), and is 0 under total internal reflection. |
+
+**Mode** options for `refract`:
+
+| Mode | Behavior |
+|---|---|
+| `Safe` | Always return a refraction vector (the result is clamped beyond the critical angle). |
+| `CriticalAngle` | Return the **reflection** vector beyond the critical angle, which is more physically accurate. |
+
+:::note[The two refract nodes differ]
+`math/geometric/refract` is the GLSL built-in function (one output and an eta ratio parameter).
+`math/vector/refract` is the complete refraction node (two outputs, separate incident-side and medium-side refractive indices, and a mode selection). Use the latter for glass and water surfaces.
+:::
+
+<span id="mathinterpolation-与-mathrange--插值与重映射"></span>
+
+## math/interpolation and math/range — Interpolation and Remapping
+
+| Node | Menu | Input | Description |
+|---|---|---|---|
+| `inverseLerp` | `math/interpolation` | A (0), B (1), T | Inverse of `mix`: find the normalized position of T within A to B. |
+| `remap` | `math/range` | In, InMinMax (−1,1), OutMinMax (0,1) | Linear remapping of a value from one range to another. |
+| `randomRange` | `math/range` | Seed (vec2), Min (0), Max (1) | Generate a pseudo-random number in Min to Max from a two-dimensional seed. |
+
+<span id="mathwave--波形"></span>
+
+## math/wave — Waveforms
+
+Menu: `math` → `wave`. All inputs and outputs are dynamic. The period is 1.
+
+| Node | Description |
+|---|---|
+| `sawtoothWave` | Sawtooth wave, output −1 to 1 |
+| `squareWave` | Square wave, output −1 or 1 |
+| `triangleWave` | Triangle wave, output −1 to 1 |
+| `noiseSineWave` | Sine wave with noise; MinMax (default −0.5,0.5) controls the noise amplitude. |
+
+<span id="matheffect--效果"></span>
+
+## math/effect — Effects
+
+| Node | Menu | Input | Output | Description |
+|---|---|---|---|---|
+| `fresnel` | `math/effect` | normal, viewDir, power | float | Fresnel: `pow(1 − dot(normal, viewDir), power)`. Used for rim lighting, energy shields, and water reflection intensity. |
+
+<span id="mathexpression--分量组合"></span>
+
+## math/expression — Component Combinations
+
+Menu: `math` → `expression`
+
+| Node | Input | Output | Description |
+|---|---|---|---|
+| `append` | Dynamic × 2 | Dynamic | Combine two values into a higher-dimensional vector, e.g. float + float → vec2. |
+| `mask` | vec2 / vec3 / vec4 | Dynamic | Extract selected components using the four **R / G / B / A checkboxes**. Output dimension = number of checked boxes. |
+
+<span id="mathmatrix--矩阵与空间变换"></span>
+
+## math/matrix — Matrices and Space Transformations
+
+Menu: `math` → `matrix`. Matrices are stored in **column-major order**.
+
+| Node | Input | Output | Description |
+|---|---|---|---|
+| `matrixTranspose` | In (mat2/3/4) | Same matrix type | Transpose |
+| `matrixDeterminant` | In (mat2/3/4) | float | Determinant |
+| `matrixSplit` | In (mat2/3/4) | M0 / M1 / M2 / M3 | Split a matrix into vectors. **Axis**: Row / Column. |
+| `matrixConstruction` | M0~M3 (vec4) | Three outputs: 4x4 / 3x3 / 2x2 | Assemble matrices from four vectors, providing all three sizes. **Axis**: Row / Column. |
+| `transformationMatrix` | — | mat4 | Retrieve a built-in engine transformation matrix. |
+| `transform` | In (vec3) | vec3 | Transform between coordinate spaces. |
+
+**Matrix** options for `transformationMatrix`: `Model`, `View`, `Projection`, `ViewProjection`, and `ModelView`.
+
+Options for `transform`:
+
+| Option | Values | Description |
+|---|---|---|
+| From / To | Object / World / View / Clip / AbsoluteWorld | Source and destination spaces |
+| Type | Position / Direction / Normal | Position transforms a point (including translation), while Direction and Normal transform directions (ignoring translation). |
+
+:::caution[Two limitations of transform]
+**Tangent space** is unsupported (a TBN matrix is required; multiply manually using `inputdata/geometry/TBNMatrix`).
+`Normal` is currently approximated using Direction, which is **inaccurate for non-uniformly scaled objects**.
+:::
+
+<span id="mathderivative--屏幕空间导数"></span>
+
+## math/derivative — Screen-space Derivatives
+
+Menu: `math` → `derivative`. All inputs and outputs are dynamic.
+
+| Node | Description |
+|---|---|
+| `DDX` | Change between adjacent pixels along the screen X direction |
+| `DDY` | Change between adjacent pixels along the screen Y direction |
+| `DDXY` | `abs(DDX) + abs(DDY)`, i.e. `fwidth`. Used to anti-alias edges independently of screen pixel size. |
+
+:::caution[Derivative nodes are for the fragment stage only]
+Derivatives depend on adjacent pixels, which are not defined in the vertex shader. Connecting any of these three nodes to the vertex terminal has no effect.
+:::
+
+<span id="math-顶层--流程控制"></span>
+
+## math Top Level — Flow Control
+
+| Node | Input | Output | Description |
+|---|---|---|---|
+| `if` | A, B, `A>B`, `A<B`, `A==B` | Dynamic | Compare A and B and output one of the three branches. Shortcut `i` |
+| `forLoop` | fistIndex (int), lastIndex (int), body | completed, index (int) | Loop from fistIndex to lastIndex, writing the value of body to the result each iteration. |
+
+:::caution[forLoop assigns by overwriting]
+The loop body **overwrites** the result variable each iteration; after the loop, `completed` outputs **the value of the final iteration**.
+`index` outputs the current iteration number for the body subgraph. The loop is meaningful only if body depends on `index`.
+To accumulate a sum, construct an expression that depends on index in the body.
+:::
+
+<span id="logic--布尔逻辑与分支"></span>
+
+## logic — Boolean Logic and Branching
+
+Menu: `logic`
+
+| Node | Input | Output | Description |
+|---|---|---|---|
+| `and` | A, B (bool) | bool | AND |
+| `or` | A, B (bool) | bool | OR |
+| `nand` | A, B (bool) | bool | NAND |
+| `not` | In (bool) | bool | NOT |
+| `branch` | Predicate (bool), True, False | Dynamic | Select one of two values based on the condition. **Output dimension follows the True / False types.** |
+| `comparison` | A, B (float) | bool | Numerical comparison; see modes below. |
+| `all` | In (dynamic) | bool | True when every component is nonzero |
+| `any` | In (dynamic) | bool | True when any component is nonzero |
+| `isNaN` | In (float) | bool | Whether the value is NaN |
+| `isInfinite` | In (float) | bool | Whether the value is infinite |
+| `isFrontFace` | — | bool | Whether the current pixel belongs to the front face. Use this to distinguish front and back in double-sided materials. |
+
+**Comparison** modes for `comparison`: `Equal`, `NotEqual`, `Less`, `LessOrEqual`, `Greater`, `GreaterOrEqual`.
+
+:::tip[branch and Define]
+`branch` is a per-pixel runtime decision, and both branches are evaluated. For global feature toggles (snow on/off or outline on/off),
+a **Define macro** in Params is more efficient because the unused branch is removed at compile time.
+:::
+
+<span id="channel--分量操作"></span>
+
+## channel — Component Operations
+
+Menu: `channel`. All three nodes have dynamic inputs and outputs, and are configured using **checkboxes or a string** instead of wires.
+
+| Node | Configuration | Description |
+|---|---|---|
+| `flip` | R / G / B / A checkboxes | Negate the selected components (`x → −x`). |
+| `channelMask` | R / G / B / A checkboxes | Zero out unchecked components and retain checked components (dimension unchanged). |
+| `swizzle` | Mask string | Reorder or repeat components arbitrarily, e.g. `xxy`, `wzyx`, `rgb`. |
+
+:::note[swizzle and mask]
+`math/expression/mask` selects a subset in order (output dimension = number of checked boxes).
+`channel/swizzle` can reorder and repeat components (for example, `xxx` broadcasts R into three channels). Output dimension = length of the mask string. Use swizzle to change the RGB order.
+:::
+
+<span id="下一步"></span>
+
+## Next Steps
+
+- For color, blending, and normal operations, see the [Node Reference · Color and Artistic Effects](/shader-blueprint/nodes-color/).
+- For migration from Unity, see the [Unity Shader Graph Reference](/shader-blueprint/unity-shadergraph/).

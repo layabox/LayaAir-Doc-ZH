@@ -1,0 +1,522 @@
+{
+  "slug": "BaseLight2D",
+  "name": "Laya.BaseLight2D",
+  "shortName": "BaseLight2D",
+  "kind": "类",
+  "signature": "class BaseLight2D extends Component",
+  "signatures": [
+    "class BaseLight2D extends Component"
+  ],
+  "summary": "2D灯光基类",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Component",
+      "slug": "Component"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-LIGHTANDSHADOW",
+          "name": "LIGHTANDSHADOW",
+          "signature": "static LIGHTANDSHADOW: number;",
+          "summary": "光影图",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-LIGHTANDSHADOW_ADDMODE",
+          "name": "LIGHTANDSHADOW_ADDMODE",
+          "signature": "static LIGHTANDSHADOW_ADDMODE: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-LIGHTANDSHADOW_SUBMODE",
+          "name": "LIGHTANDSHADOW_SUBMODE",
+          "signature": "static LIGHTANDSHADOW_SUBMODE: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-LIGHTANDSHADOW_LIGHT_DIRECTION",
+          "name": "LIGHTANDSHADOW_LIGHT_DIRECTION",
+          "signature": "static LIGHTANDSHADOW_LIGHT_DIRECTION: number;",
+          "summary": "灯光高度值",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-LIGHTANDSHADOW_PARAM",
+          "name": "LIGHTANDSHADOW_PARAM",
+          "signature": "static LIGHTANDSHADOW_PARAM: number;",
+          "summary": "光影图尺寸和偏移",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-LIGHTANDSHADOW_AMBIENT",
+          "name": "LIGHTANDSHADOW_AMBIENT",
+          "signature": "static LIGHTANDSHADOW_AMBIENT: number;",
+          "summary": "环境光",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-owner",
+          "name": "owner",
+          "signature": "readonly owner: Sprite;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-showLightTexture",
+          "name": "showLightTexture",
+          "signature": "showLightTexture: boolean;",
+          "summary": "是否显示灯光贴图",
+          "summary-en": "Is show light texture",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-order",
+          "name": "get order",
+          "signature": "get order(): number;",
+          "summary": "灯光渲染顺序",
+          "summary-en": "The light render order",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-order",
+          "name": "set order",
+          "signature": "set order(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-lightMode",
+          "name": "get lightMode",
+          "signature": "get lightMode(): Light2DMode;",
+          "summary": "灯光之间混合模式",
+          "summary-en": "The light blend mode",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-lightMode",
+          "name": "set lightMode",
+          "signature": "set lightMode(value: Light2DMode);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sceneMode",
+          "name": "get sceneMode",
+          "signature": "get sceneMode(): Light2DMode;",
+          "summary": "灯光场景混合模式",
+          "summary-en": "The scene blend mode",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-sceneMode",
+          "name": "set sceneMode",
+          "signature": "set sceneMode(value: Light2DMode);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-color",
+          "name": "get color",
+          "signature": "get color(): Color;",
+          "summary": "灯光颜色",
+          "summary-en": "The light color",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-color",
+          "name": "set color",
+          "signature": "set color(value: Color);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-intensity",
+          "name": "get intensity",
+          "signature": "get intensity(): number;",
+          "summary": "灯光强度",
+          "summary-en": "The light intensity",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-intensity",
+          "name": "set intensity",
+          "signature": "set intensity(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-antiAlias",
+          "name": "get antiAlias",
+          "signature": "get antiAlias(): boolean;",
+          "summary": "是否抗锯齿",
+          "summary-en": "Is antiAlias",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-antiAlias",
+          "name": "set antiAlias",
+          "signature": "set antiAlias(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-lightRotation",
+          "name": "get lightRotation",
+          "signature": "get lightRotation(): number;",
+          "summary": "灯光旋转角度",
+          "summary-en": "The light rotation angle",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-lightRotation",
+          "name": "set lightRotation",
+          "signature": "set lightRotation(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-lightScale",
+          "name": "get lightScale",
+          "signature": "get lightScale(): Vector2;",
+          "summary": "灯光的缩放值",
+          "summary-en": "The light scale",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-lightScale",
+          "name": "set lightScale",
+          "signature": "set lightScale(value: Vector2);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-shadowEnable",
+          "name": "get shadowEnable",
+          "signature": "get shadowEnable(): boolean;",
+          "summary": "阴影是否启用，true 表示启用阴影，false 表示禁用阴影。",
+          "summary-en": "Is shadow enable, true means enable shadow, false means disable shadow.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-shadowEnable",
+          "name": "set shadowEnable",
+          "signature": "set shadowEnable(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-shadowColor",
+          "name": "get shadowColor",
+          "signature": "get shadowColor(): Color;",
+          "summary": "阴影颜色",
+          "summary-en": "The shadow color",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-shadowColor",
+          "name": "set shadowColor",
+          "signature": "set shadowColor(value: Color);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-shadowStrength",
+          "name": "get shadowStrength",
+          "signature": "get shadowStrength(): number;",
+          "summary": "阴影强度",
+          "summary-en": "The shadow strength",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-shadowStrength",
+          "name": "set shadowStrength",
+          "signature": "set shadowStrength(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-shadowFilterType",
+          "name": "get shadowFilterType",
+          "signature": "get shadowFilterType(): ShadowFilterType;",
+          "summary": "阴影滤波类型\n- 0: None: 没有滤波处理，阴影边缘是完全锐利的。计算效率最高，但视觉效果最差，适合性能敏感的场景。\n- 1: PCF5: 使用 5 个采样点 进行模糊处理。阴影边缘有一定的平滑效果，但模糊程度有限，适合中等模糊需求的场景。计算开销较低，平衡性能和质量。\n- 2: PCF9: 使用 9 个采样点进行模糊处理。阴影边缘有更强的平滑效果，适合高质量光影的场景。计算开销适中，视觉效果明显提升。\n- 3: PCF13: 使用 13 个采样点进行模糊处理，是最高质量的模糊算法之一。阴影边缘非常柔和，适合对视觉质量要求极高的场景。计算开销较高，但效果非常细腻。",
+          "summary-en": "Shadow filter type\n- 0: None: not filter, the edge is completely sharp. The calculation efficiency is the highest, but the visual effect is the worst, suitable for performance-sensitive scenarios.\n- 1: PCF5: Use 5 sampling points for blurring. The edge has a certain smooth effect, but the blur degree is limited, suitable for medium blur requirements.\n- 2: PCF9: Use 9 sampling points for blurring. The edge has a stronger smooth effect, suitable for high-quality shadow scenes. Calculation cost is medium, visual effect is significantly improved.\n- 3: PCF13: Use 13 sampling points for blurring, one of the highest quality blur algorithms. The edge is very soft, suitable for scenes that require extremely",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-shadowFilterType",
+          "name": "set shadowFilterType",
+          "signature": "set shadowFilterType(value: ShadowFilterType);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-shadowFilterSmooth",
+          "name": "get shadowFilterSmooth",
+          "signature": "get shadowFilterSmooth(): number;",
+          "summary": "阴影滤波平滑系数",
+          "summary-en": "The shadow filter smooth",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-shadowFilterSmooth",
+          "name": "set shadowFilterSmooth",
+          "signature": "set shadowFilterSmooth(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-layerMask",
+          "name": "get layerMask",
+          "signature": "get layerMask(): number;",
+          "summary": "灯光层遮罩（灯光影响哪些层）",
+          "summary-en": "the layer mask",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-layerMask",
+          "name": "set layerMask",
+          "signature": "set layerMask(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-layers",
+          "name": "get layers",
+          "signature": "get layers(): number[];",
+          "summary": "获取灯光层数组（灯光影响哪些层）",
+          "summary-en": "Get light layers",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-shadowLayerMask",
+          "name": "get shadowLayerMask",
+          "signature": "get shadowLayerMask(): number;",
+          "summary": "阴影层遮罩（阴影影响哪些层）",
+          "summary-en": "The shadow layer mask",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-shadowLayerMask",
+          "name": "set shadowLayerMask",
+          "signature": "set shadowLayerMask(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getLightType",
+          "name": "getLightType",
+          "signature": "getLightType(): Light2DType;",
+          "summary": "获取灯光类型",
+          "summary-en": "Get light type",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getGlobalPosX",
+          "name": "getGlobalPosX",
+          "signature": "getGlobalPosX(): number;",
+          "summary": "获取灯光世界位置的X坐标值",
+          "summary-en": "Get light global position x",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getGlobalPosY",
+          "name": "getGlobalPosY",
+          "signature": "getGlobalPosY(): number;",
+          "summary": "获取灯光世界位置的Y坐标值",
+          "summary-en": "Get light global position y",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getGlobalPos",
+          "name": "getGlobalPos",
+          "signature": "getGlobalPos(out: Point): Point;",
+          "summary": "获取灯光位置的X坐标值（基于全局坐标系）",
+          "summary-en": "Get light global position",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setLayerMaskByList",
+          "name": "setLayerMaskByList",
+          "signature": "setLayerMaskByList(layerList: number[]): void;",
+          "summary": "用列表设置灯光层掩码",
+          "summary-en": "Set layer mask by list",
+          "meta": [
+            {
+              "label": "layerList",
+              "value": "层列表",
+              "value-en": "Layer list"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isLayerEnable",
+          "name": "isLayerEnable",
+          "signature": "isLayerEnable(layer: number): number;",
+          "summary": "灯光对指定层是否开启",
+          "summary-en": "Is the light turned on for the specified layer",
+          "meta": [
+            {
+              "label": "layer",
+              "value": "指定层",
+              "value-en": "Specified layer"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setShadowLayerMaskByList",
+          "name": "setShadowLayerMaskByList",
+          "signature": "setShadowLayerMaskByList(layerList: number[]): void;",
+          "summary": "用列表设置阴影层掩码",
+          "summary-en": "Set shadow layer mask by list",
+          "meta": [
+            {
+              "label": "layerList",
+              "value": "层列表",
+              "value-en": "Layer list"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isShadowLayerEnable",
+          "name": "isShadowLayerEnable",
+          "signature": "isShadowLayerEnable(layer: number): number;",
+          "summary": "阴影对指定层是否开启",
+          "summary-en": "Is the shadow turned on for the specified layer",
+          "meta": [
+            {
+              "label": "layer",
+              "value": "指定层",
+              "value-en": "Specified layer"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-renderLightTexture",
+          "name": "renderLightTexture",
+          "signature": "renderLightTexture(): void;",
+          "summary": "渲染灯光贴图",
+          "summary-en": "Render light texture",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "2D灯光基类",
+    "letter": "B",
+    "keywords": "LIGHTANDSHADOW LIGHTANDSHADOW_ADDMODE LIGHTANDSHADOW_SUBMODE LIGHTANDSHADOW_LIGHT_DIRECTION LIGHTANDSHADOW_PARAM LIGHTANDSHADOW_AMBIENT owner showLightTexture order lightMode sceneMode color intensity antiAlias lightRotation lightScale shadowEnable shadowColor shadowStrength shadowFilterType shadowFilterSmooth layerMask layers shadowLayerMask getLightType getGlobalPosX getGlobalPosY getGlobalPos setLayerMaskByList isLayerEnable setShadowLayerMaskByList isShadowLayerEnable renderLightTexture"
+  }
+}

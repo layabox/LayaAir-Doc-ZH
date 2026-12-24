@@ -1,0 +1,218 @@
+{
+  "slug": "ISelection",
+  "name": "Laya.ISelection",
+  "shortName": "ISelection",
+  "kind": "接口",
+  "signature": "interface ISelection",
+  "signatures": [
+    "interface ISelection"
+  ],
+  "summary": "",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-mode",
+          "name": "mode",
+          "signature": "mode: SelectionMode;",
+          "summary": "选择的模式。",
+          "summary-en": "The selection mode of the selection.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-scrollItemToViewOnClick",
+          "name": "scrollItemToViewOnClick",
+          "signature": "scrollItemToViewOnClick: boolean;",
+          "summary": "选择时滚动到视图中。",
+          "summary-en": "Scroll the item into view when it is selected.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-index",
+          "name": "get index",
+          "signature": "get index(): number;",
+          "summary": "当前选中的项。",
+          "summary-en": "The currently selected item.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-index",
+          "name": "set index",
+          "signature": "set index(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-controller",
+          "name": "get controller",
+          "signature": "get controller(): ControllerRef;",
+          "summary": "与选择关联的控制器。",
+          "summary-en": "The controller associated with the selection.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-controller",
+          "name": "set controller",
+          "signature": "set controller(value: ControllerRef);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-get",
+          "name": "get",
+          "signature": "get(out?: number[]): number[];",
+          "summary": "当前选中的项。",
+          "summary-en": "The currently selected items.",
+          "meta": [
+            {
+              "label": "out",
+              "value": "可选的数组，用于存储选中的项。",
+              "value-en": "An optional array to store the selected items."
+            },
+            {
+              "label": "返回值",
+              "value": "返回当前选中的项。",
+              "value-en": "The currently selected items."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-add",
+          "name": "add",
+          "signature": "add(index: number, scrollItToView?: boolean): void;",
+          "summary": "添加一个项到选择中。",
+          "summary-en": "Add an item to the selection.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "要添加的项的索引。",
+              "value-en": "The index of the item to add."
+            },
+            {
+              "label": "scrollItToView",
+              "value": "是否将该项滚动到视图中。",
+              "value-en": "Whether to scroll the item into view."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-remove",
+          "name": "remove",
+          "signature": "remove(index: number): void;",
+          "summary": "从选择中移除一个项。",
+          "summary-en": "Remove an item from the selection.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "要移除的项的索引。",
+              "value-en": "The index of the item to remove."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clear",
+          "name": "clear",
+          "signature": "clear(): void;",
+          "summary": "清除选择。",
+          "summary-en": "Clear the selection.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-selectAll",
+          "name": "selectAll",
+          "signature": "selectAll(): void;",
+          "summary": "选择所有项。",
+          "summary-en": "Select all items.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-selectReverse",
+          "name": "selectReverse",
+          "signature": "selectReverse(): void;",
+          "summary": "反选。",
+          "summary-en": "Invert the selection.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-enableFocusEvents",
+          "name": "enableFocusEvents",
+          "signature": "enableFocusEvents(enabled: boolean): void;",
+          "summary": "启用或禁用焦点事件。",
+          "summary-en": "Enable or disable focus events.",
+          "meta": [
+            {
+              "label": "enabled",
+              "value": "是否启用焦点事件。",
+              "value-en": "Whether to enable focus events."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-enableArrowKeyNavigation",
+          "name": "enableArrowKeyNavigation",
+          "signature": "enableArrowKeyNavigation(enabled: boolean, keySelectEvent?: string): void;",
+          "summary": "启用或禁用箭头键导航。",
+          "summary-en": "Enable or disable arrow key navigation.",
+          "meta": [
+            {
+              "label": "enabled",
+              "value": "是否启用箭头键导航。",
+              "value-en": "Whether to enable arrow key navigation."
+            },
+            {
+              "label": "keySelectEvent",
+              "value": "使用箭头键选择项时触发的事件名称。",
+              "value-en": "The event name to trigger when an item is selected using arrow keys."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "",
+    "letter": "I",
+    "keywords": "mode scrollItemToViewOnClick index controller get add remove clear selectAll selectReverse enableFocusEvents enableArrowKeyNavigation"
+  }
+}

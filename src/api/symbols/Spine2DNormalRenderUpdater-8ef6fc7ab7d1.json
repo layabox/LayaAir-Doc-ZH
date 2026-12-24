@@ -1,0 +1,172 @@
+{
+  "slug": "Spine2DNormalRenderUpdater",
+  "name": "Laya.Spine2DNormalRenderUpdater",
+  "shortName": "Spine2DNormalRenderUpdater",
+  "kind": "类",
+  "signature": "class Spine2DNormalRenderUpdater implements ISpineNormalUpdater",
+  "signatures": [
+    "class Spine2DNormalRenderUpdater implements ISpineNormalUpdater"
+  ],
+  "summary": "Spine normal 渲染更新器 - 使用统一缓冲区视图的重构版本",
+  "summary-en": "Spine normal render updater - refactored version using unified buffer view",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.ISpineNormalUpdater",
+      "slug": "ISpineNormalUpdater"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-materials",
+          "name": "materials",
+          "signature": "materials: Material[];",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-needUpdate",
+          "name": "needUpdate",
+          "signature": "needUpdate: boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-subMeshes",
+          "name": "subMeshes",
+          "signature": "subMeshes: IRenderGeometryElement[];",
+          "summary": "子网格输出数组 - 仅用于渲染输出，从 batches 中填充",
+          "summary-en": "Output array for subMeshes - only used for rendering output, populated from batches",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-autoCacheEnabled",
+          "name": "autoCacheEnabled",
+          "signature": "autoCacheEnabled: boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-batches",
+          "name": "batches",
+          "signature": "batches: Spine2DRenderBatch[];",
+          "summary": "渲染批次数组 - 内部管理结构，包含 geometry、view 和 material。",
+          "summary-en": "Render batches array - internal management structure containing geometry, view and material.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-matrix",
+          "name": "matrix",
+          "signature": "matrix: Matrix;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-renderUpdate",
+          "name": "renderUpdate",
+          "signature": "renderUpdate(time: number, skeleton: spine.Skeleton, updater: SpineRenderUpdater, slotRangeStart?: number, slotRangeEnd?: number, offsetX?: number, offsetY?: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-appendVerticesClip",
+          "name": "appendVerticesClip",
+          "signature": "appendVerticesClip(vertices: ArrayLike<number>, indices: ArrayLike<number>, stride: number, offsetX: number, offsetY: number): void;",
+          "summary": "附加裁剪后的顶点，保留局部 XY 并同时写入最终世界坐标。",
+          "summary-en": "Append clipped vertices, retaining local XY while writing final world-space positions.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-appendVertices",
+          "name": "appendVertices",
+          "signature": "appendVertices(positions: spine.NumberArrayLike, uvs: spine.NumberArrayLike, finalColor: spine.Color, darkColor: spine.Color, verticesLength: number, indices: spine.NumberArrayLike, indicesLength: number, stride: number, offsetX: number, offsetY: number): void;",
+          "summary": "附加顶点，保留局部 XY 并同时写入最终世界坐标。",
+          "summary-en": "Append vertices, retaining local XY while writing final world-space positions.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getViewForGeometry",
+          "name": "getViewForGeometry",
+          "signature": "getViewForGeometry(geometry: IRenderGeometryElement): SpineBufferView | undefined;",
+          "summary": "获取与 geometry 关联的 view（用于合批）",
+          "summary-en": "Get the view associated with a geometry (for batching)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-restoreFromCache",
+          "name": "restoreFromCache",
+          "signature": "restoreFromCache(cache: FrameRenderCache, offsetX?: number, offsetY?: number): void;",
+          "summary": "从缓存恢复渲染数据（Spine2D 版本）。",
+          "summary-en": "Restore rendering data from cache (Spine2D version).",
+          "meta": [
+            {
+              "label": "cache",
+              "value": "缓存的帧数据。",
+              "value-en": "Cached frame data."
+            },
+            {
+              "label": "offsetX",
+              "value": "X轴偏移。",
+              "value-en": "X axis offset."
+            },
+            {
+              "label": "offsetY",
+              "value": "Y轴偏移。",
+              "value-en": "Y axis offset."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Spine normal 渲染更新器 - 使用统一缓冲区视图的重构版本",
+    "summary-en": "Spine normal render updater - refactored version using unified buffer view",
+    "letter": "S",
+    "keywords": "materials needUpdate subMeshes autoCacheEnabled batches matrix renderUpdate appendVerticesClip appendVertices getViewForGeometry destroy restoreFromCache"
+  }
+}

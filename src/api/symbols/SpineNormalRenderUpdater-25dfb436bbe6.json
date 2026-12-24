@@ -1,0 +1,221 @@
+{
+  "slug": "SpineNormalRenderUpdater",
+  "name": "Laya.SpineNormalRenderUpdater",
+  "shortName": "SpineNormalRenderUpdater",
+  "kind": "类",
+  "signature": "class SpineNormalRenderUpdater implements ISpineNormalUpdater",
+  "signatures": [
+    "class SpineNormalRenderUpdater implements ISpineNormalUpdater"
+  ],
+  "summary": "",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.ISpineNormalUpdater",
+      "slug": "ISpineNormalUpdater"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-positions",
+          "name": "positions",
+          "signature": "static positions: Float32Array;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-batches",
+          "name": "batches",
+          "signature": "batches: SpineRenderBatch[];",
+          "summary": "渲染批次数组 - 每个批次包含 geometry、buffer 和 material。",
+          "summary-en": "Render batches array - each batch contains geometry, buffer and material.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-materials",
+          "name": "materials",
+          "signature": "materials: Material[];",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-needUpdate",
+          "name": "needUpdate",
+          "signature": "needUpdate: boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-subMeshes",
+          "name": "subMeshes",
+          "signature": "subMeshes: IRenderGeometryElement[];",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-autoCacheEnabled",
+          "name": "autoCacheEnabled",
+          "signature": "autoCacheEnabled: boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-restoreFromCache",
+          "name": "restoreFromCache",
+          "signature": "restoreFromCache(cache: FrameRenderCache, offsetX?: number, offsetY?: number): void;",
+          "summary": "从缓存恢复渲染数据。",
+          "summary-en": "Restore rendering data from cache.",
+          "meta": [
+            {
+              "label": "cache",
+              "value": "缓存的帧数据。",
+              "value-en": "Cached frame data."
+            },
+            {
+              "label": "offsetX",
+              "value": "X轴偏移。",
+              "value-en": "X axis offset."
+            },
+            {
+              "label": "offsetY",
+              "value": "Y轴偏移。",
+              "value-en": "Y axis offset."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-renderUpdate",
+          "name": "renderUpdate",
+          "signature": "renderUpdate(time: number, skeleton: spine.Skeleton, updater: SpineRenderUpdater, slotRangeStart?: number, slotRangeEnd?: number, offsetX?: number, offsetY?: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-canAppend",
+          "name": "canAppend",
+          "signature": "canAppend(verticesLength: number): boolean;",
+          "summary": "检查当前 submesh 是否能够添加更多的顶点。",
+          "summary-en": "Check if the current submesh can append more vertices.",
+          "meta": [
+            {
+              "label": "verticesLength",
+              "value": "要添加的顶点数量。",
+              "value-en": "Number of vertices to be appended."
+            },
+            {
+              "label": "返回值",
+              "value": "如果可以添加则返回 true，否则返回 false。",
+              "value-en": "True if can append, false otherwise."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-appendVerticesClip",
+          "name": "appendVerticesClip",
+          "signature": "appendVerticesClip(vertices: ArrayLike<number>, indices: ArrayLike<number>, stride: number, offsetX: number, offsetY: number): void;",
+          "summary": "裁剪后的顶点和索引（缓存原始数据，上传时应用偏移）。",
+          "summary-en": "Append clipped vertices and indices (cache raw data, apply offset on upload)",
+          "meta": [
+            {
+              "label": "vertices",
+              "value": "顶点数据数组。",
+              "value-en": "Array of vertex data."
+            },
+            {
+              "label": "indices",
+              "value": "索引数据数组。",
+              "value-en": "Array of index data."
+            },
+            {
+              "label": "stride",
+              "value": "顶点步长。",
+              "value-en": "Vertex stride."
+            },
+            {
+              "label": "offsetX",
+              "value": "偏移X。",
+              "value-en": "Offset X."
+            },
+            {
+              "label": "offsetY",
+              "value": "偏移Y。",
+              "value-en": "Offset Y."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-appendVertices",
+          "name": "appendVertices",
+          "signature": "appendVertices(positions: spine.NumberArrayLike, uvs: spine.NumberArrayLike, finalColor: spine.Color, darkColor: spine.Color, verticesLength: number, indices: spine.NumberArrayLike, indicesLength: number, stride: number, offsetX: number, offsetY: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-exportToCache",
+          "name": "exportToCache",
+          "signature": "exportToCache(): FrameRenderCache;",
+          "summary": "导出当前渲染数据为缓存格式。",
+          "summary-en": "Export current render data to cache format.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "帧缓存数据。",
+              "value-en": "Frame cache data."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "",
+    "letter": "S",
+    "keywords": "positions batches materials needUpdate subMeshes autoCacheEnabled restoreFromCache renderUpdate canAppend appendVerticesClip appendVertices exportToCache destroy"
+  }
+}

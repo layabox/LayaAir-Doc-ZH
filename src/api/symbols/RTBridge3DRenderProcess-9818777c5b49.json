@@ -1,0 +1,127 @@
+{
+  "slug": "RTBridge3DRenderProcess",
+  "name": "Laya.RTBridge3DRenderProcess",
+  "shortName": "RTBridge3DRenderProcess",
+  "kind": "类",
+  "signature": "class RTBridge3DRenderProcess implements IBridge3DRenderProcess",
+  "signatures": [
+    "class RTBridge3DRenderProcess implements IBridge3DRenderProcess"
+  ],
+  "summary": "RTBridge3DRenderProcess - Native端Bridge3D统一渲染流程\n\n遵循 RTRender3DProcess 的模式：声明式属性配置 → 单次C++执行调用\n阴影阶段使用 RTDirCascadeShadowRP/RTBaseSpotRP\n前向阶段委托C++ conchGLESBridge3DRenderProcess 处理",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IBridge3DRenderProcess",
+      "slug": "IBridge3DRenderProcess"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-render3DManager",
+          "name": "get render3DManager",
+          "signature": "get render3DManager(): ISceneRenderManager;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-render3DManager",
+          "name": "set render3DManager",
+          "signature": "set render3DManager(value: ISceneRenderManager);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-addBridgeElement",
+          "name": "addBridgeElement",
+          "signature": "addBridgeElement(element: IBridgeRenderElement): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeBridgeElement",
+          "name": "removeBridgeElement",
+          "signature": "removeBridgeElement(element: IBridgeRenderElement): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-fowardRender",
+          "name": "fowardRender",
+          "signature": "fowardRender(context3d: IRenderContext3D, camera: Camera): void;",
+          "summary": "统一渲染入口（对标 RTRender3DProcess.fowardRender）\n由 Bridge3DCamera.render() 调用，编排完整流程：\n  1. Bridge3D context 准备（单次 C++ 调用）\n  2. 元素收集（直接遍历已注册的元素列表）\n  3. 阴影渲染（条件）",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-renderShadows",
+          "name": "renderShadows",
+          "signature": "renderShadows(context: IRenderContext3D, camera: Camera): void;",
+          "summary": "阴影渲染（由 fowardRender 内部调用）\n遵循 RTRender3DProcess.initRenderpass 的声明式模式：\n  TS 端配置属性 → 单次 C++ renderShadows 执行",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-render",
+          "name": "render",
+          "signature": "render(element: IBridgeRenderElement, context2d: IRenderContext2D, context3d: IRenderContext3D): void;",
+          "summary": "完整前向渲染流程 (单次C++调用)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "RTBridge3DRenderProcess - Native端Bridge3D统一渲染流程 遵循 RTRender3DProcess 的模式：声明式属性配置 → 单次C++执行调用 阴影阶段使用 RTDirCascadeShadowRP/RTBaseSpotRP 前向阶段委托C++ conchGLESBridge3",
+    "letter": "R",
+    "keywords": "render3DManager constructor addBridgeElement removeBridgeElement fowardRender renderShadows render destroy"
+  }
+}

@@ -1,0 +1,329 @@
+{
+  "slug": "GList",
+  "name": "Laya.GList",
+  "shortName": "GList",
+  "kind": "类",
+  "signature": "class GList extends GPanel",
+  "signatures": [
+    "class GList extends GPanel"
+  ],
+  "summary": "GList 是一个显示项目列表的小部件，允许进行项目渲染和选择。",
+  "summary-en": "GList is a widget that displays a list of items, allowing for item rendering and selection.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.GPanel",
+      "slug": "GPanel"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-itemRenderer",
+          "name": "itemRenderer",
+          "signature": "itemRenderer: (index: number, item: any) => void;",
+          "summary": "用于渲染列表中每个项目的函数。",
+          "summary-en": "The function used to render each item in the list.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-itemProvider",
+          "name": "itemProvider",
+          "signature": "itemProvider: (index: number) => string;",
+          "summary": "用于提供列表中每个项目的模板资源的函数。",
+          "summary-en": "The function used to provide the template resource for each item in the list.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-itemTemplate",
+          "name": "get itemTemplate",
+          "signature": "get itemTemplate(): Prefab;",
+          "summary": "列表中项目使用的模板资源。",
+          "summary-en": "The template resource used for items in the list.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-itemTemplate",
+          "name": "set itemTemplate",
+          "signature": "set itemTemplate(value: Prefab);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-itemPool",
+          "name": "get itemPool",
+          "signature": "get itemPool(): WidgetPool;",
+          "summary": "GList内建对象池功能。",
+          "summary-en": "Built-in object pool functionality for GList.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-numItems",
+          "name": "get numItems",
+          "signature": "get numItems(): number;",
+          "summary": "列表中的项目数量。如果列表不是虚拟的，则为子项的数量，否则为数据源中的项目数量。",
+          "summary-en": "The number of items in the list. If the list not virtual, this is the number of children, else it is the number of items in the data source.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-numItems",
+          "name": "set numItems",
+          "signature": "set numItems(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getFromPool",
+          "name": "getFromPool",
+          "signature": "getFromPool(url?: string): GWidget;",
+          "summary": "从对象池中取出一个子项对象。",
+          "summary-en": "Get a child object from the pool.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "资源地址，如果不传则使用默认的对象池资源。",
+              "value-en": "The resource URL, if not provided, the default pool resource will be used."
+            },
+            {
+              "label": "返回值",
+              "value": "返回一个 GWidget 对象。",
+              "value-en": "A GWidget object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-returnToPool",
+          "name": "returnToPool",
+          "signature": "returnToPool(obj: GWidget): void;",
+          "summary": "将一个对象返回到对象池中。",
+          "summary-en": "Return an object to the pool.",
+          "meta": [
+            {
+              "label": "obj",
+              "value": "要返回的 GWidget 对象。",
+              "value-en": "The GWidget object to return."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addItemFromPool",
+          "name": "addItemFromPool",
+          "signature": "addItemFromPool(url?: string): GWidget;",
+          "summary": "从对象池中添加一个项目到列表中。",
+          "summary-en": "Add an item from the pool to the list.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "项目的资源地址，如果不传则使用默认的对象池资源。",
+              "value-en": "The resource URL of the item to add. If not provided, the default pool resource will be used."
+            },
+            {
+              "label": "返回值",
+              "value": "返回一个已添加到列表中的 GWidget 对象。",
+              "value-en": "A GWidget object that has been added to the list."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeChildToPoolAt",
+          "name": "removeChildToPoolAt",
+          "signature": "removeChildToPoolAt(index: number): void;",
+          "summary": "移除指定索引处的子项并将其返回到对象池。",
+          "summary-en": "Remove a child at the specified index and return it to the pool.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "要移除的子项的索引。",
+              "value-en": "The index of the child to remove."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeChildToPool",
+          "name": "removeChildToPool",
+          "signature": "removeChildToPool(child: GWidget): void;",
+          "summary": "从列表中移除特定的子项并将其返回到对象池。",
+          "summary-en": "Remove a specific child from the list and return it to the pool.",
+          "meta": [
+            {
+              "label": "child",
+              "value": "要移除的子项小部件。",
+              "value-en": "The child widget to remove."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeChildrenToPool",
+          "name": "removeChildrenToPool",
+          "signature": "removeChildrenToPool(beginIndex?: number, endIndex?: number): void;",
+          "summary": "从列表中移除一系列子项并将它们返回到对象池。",
+          "summary-en": "Remove a range of children from the list and return them to the pool.",
+          "meta": [
+            {
+              "label": "beginIndex",
+              "value": "要移除的范围的起始索引。",
+              "value-en": "The starting index of the range to remove. Defaults to 0."
+            },
+            {
+              "label": "endIndex",
+              "value": "要移除的范围的结束索引。如果未提供，将从起始索引移除到列表末尾的所有子项。",
+              "value-en": "The ending index of the range to remove. If not provided, it will remove all children from the beginning index to the end of the list."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-resizeToFit",
+          "name": "resizeToFit",
+          "signature": "resizeToFit(itemCount?: number, minSize?: number): void;",
+          "summary": "调整列表大小以适应项目数量和最小大小。",
+          "summary-en": "Resize the list to fit the number of items and minimum size.",
+          "meta": [
+            {
+              "label": "itemCount",
+              "value": "要适应列表中的项目数量。如果未提供，将使用当前的项目数量。",
+              "value-en": "The number of items to fit in the list. If not provided, it will use the current number of items."
+            },
+            {
+              "label": "minSize",
+              "value": "列表的最小大小。如果未提供，将使用列表的当前大小。",
+              "value-en": "The minimum size of the list. If not provided, it will use the current size of the list."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-childIndexToItemIndex",
+          "name": "childIndexToItemIndex",
+          "signature": "childIndexToItemIndex(index: number): number;",
+          "summary": "如果列表是虚拟列表，这个函数可以将孩子索引转换到数据列表中的索引。",
+          "summary-en": "If the list is a virtual list, this function can convert the child index to the index in the data list.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "列表中子项的索引。",
+              "value-en": "The index of the child in the list."
+            },
+            {
+              "label": "返回值",
+              "value": "数据列表中项目的索引。",
+              "value-en": "The index of the item in the data list."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-itemIndexToChildIndex",
+          "name": "itemIndexToChildIndex",
+          "signature": "itemIndexToChildIndex(index: number): number;",
+          "summary": "如果列表是虚拟列表，这个函数可以将数据列表中的项目索引转换为子项索引。",
+          "summary-en": "If the list is a virtual list, this function can convert the item index in the data list to the child index.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "数据列表中项目的索引。",
+              "value-en": "The index of the item in the data list."
+            },
+            {
+              "label": "返回值",
+              "value": "列表中子项的索引。",
+              "value-en": "The index of the child in the list."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-refreshVirtualList",
+          "name": "refreshVirtualList",
+          "signature": "refreshVirtualList(): void;",
+          "summary": "刷新虚拟列表。",
+          "summary-en": "Refresh the virtual list.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setVirtual",
+          "name": "setVirtual",
+          "signature": "setVirtual(): void;",
+          "summary": "设置列表为虚拟列表。",
+          "summary-en": "Set the list to be a virtual list.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setVirtualAndLoop",
+          "name": "setVirtualAndLoop",
+          "signature": "setVirtualAndLoop(): void;",
+          "summary": "设置列表为虚拟列表，并具有循环行为。",
+          "summary-en": "Set the list to be virtual list, and has loop behavior.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "GList 是一个显示项目列表的小部件，允许进行项目渲染和选择。",
+    "summary-en": "GList is a widget that displays a list of items, allowing for item rendering and selection.",
+    "letter": "G",
+    "keywords": "itemRenderer itemProvider constructor itemTemplate itemPool getFromPool returnToPool addItemFromPool removeChildToPoolAt removeChildToPool removeChildrenToPool numItems resizeToFit childIndexToItemIndex itemIndexToChildIndex refreshVirtualList setVirtual setVirtualAndLoop"
+  }
+}

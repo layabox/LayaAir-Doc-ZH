@@ -1,0 +1,423 @@
+{
+  "slug": "btCustomJoint",
+  "name": "Laya.btCustomJoint",
+  "shortName": "btCustomJoint",
+  "kind": "类",
+  "signature": "class btCustomJoint extends btJoint implements ID6Joint",
+  "signatures": [
+    "class btCustomJoint extends btJoint implements ID6Joint"
+  ],
+  "summary": "类`btCustomJoint`用于实现关节的详细控制。",
+  "summary-en": "The `btCustomJoint` class is used for detailed control of joints.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.btJoint",
+      "slug": "btJoint"
+    }
+  ],
+  "implements": [
+    {
+      "name": "Laya.ID6Joint",
+      "slug": "ID6Joint"
+    }
+  ],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-isEnable",
+          "name": "isEnable",
+          "signature": "isEnable(value: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-initJoint",
+          "name": "initJoint",
+          "signature": "initJoint(): void;",
+          "summary": "初始化关节。",
+          "summary-en": "Initializes the joint.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setLocalPos",
+          "name": "setLocalPos",
+          "signature": "setLocalPos(pos: Vector3): void;",
+          "summary": "设置关节的局部位置。",
+          "summary-en": "Sets the local position of the joint.",
+          "meta": [
+            {
+              "label": "pos",
+              "value": "新的局部位置向量。",
+              "value-en": "The new local position vector."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setConnectLocalPos",
+          "name": "setConnectLocalPos",
+          "signature": "setConnectLocalPos(pos: Vector3): void;",
+          "summary": "设置关节的连接局部位置。",
+          "summary-en": "Sets the connected local position of the joint.",
+          "meta": [
+            {
+              "label": "pos",
+              "value": "新的连接局部位置向量。",
+              "value-en": "The new connected local position vector."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setAxis",
+          "name": "setAxis",
+          "signature": "setAxis(axis: Vector3, secendary: Vector3): void;",
+          "summary": "设置关节的主轴和次轴。",
+          "summary-en": "Sets the primary and secondary axes for the joint.",
+          "meta": [
+            {
+              "label": "axis",
+              "value": "主轴向量。",
+              "value-en": "The primary axis vector."
+            },
+            {
+              "label": "secendary",
+              "value": "次轴向量。",
+              "value-en": "The secondary axis vector."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setMotion",
+          "name": "setMotion",
+          "signature": "setMotion(axis: D6Axis, motionType: D6MotionType): void;",
+          "summary": "设置约束特定轴的运动类型。",
+          "summary-en": "Sets the motion type for a specific axis of the constraint.",
+          "meta": [
+            {
+              "label": "axis",
+              "value": "要设置的约束类型。",
+              "value-en": "The constraint type to set."
+            },
+            {
+              "label": "motionType",
+              "value": "要应用的运动类型。",
+              "value-en": "The motion type to apply."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setDistanceLimit",
+          "name": "setDistanceLimit",
+          "signature": "setDistanceLimit(limit: number, bounceness: number, bounceThreshold: number, spring: number, damp: number): void;",
+          "summary": "设置约束的距离限制。",
+          "summary-en": "Sets the distance limit for the constraint.",
+          "meta": [
+            {
+              "label": "limit",
+              "value": "距离限制。",
+              "value-en": "The distance limit."
+            },
+            {
+              "label": "bounceness",
+              "value": "约束的弹性。",
+              "value-en": "The bounciness of the constraint."
+            },
+            {
+              "label": "bounceThreshold",
+              "value": "弹跳阈值。",
+              "value-en": "The bounce threshold."
+            },
+            {
+              "label": "spring",
+              "value": "弹簧刚度。",
+              "value-en": "The spring stiffness."
+            },
+            {
+              "label": "damp",
+              "value": "阻尼值。",
+              "value-en": "The damping value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setLinearLimit",
+          "name": "setLinearLimit",
+          "signature": "setLinearLimit(linearAxis: D6MotionType, upper: number, lower: number, bounceness: number, bounceThreshold: number, spring: number, damping: number): void;",
+          "summary": "设置约束特定轴的线性限制。",
+          "summary-en": "Sets the linear limit for a specific axis of the constraint.",
+          "meta": [
+            {
+              "label": "linearAxis",
+              "value": "要设置限制的线性轴。",
+              "value-en": "The linear axis to set the limit for."
+            },
+            {
+              "label": "upper",
+              "value": "上限。",
+              "value-en": "The upper limit."
+            },
+            {
+              "label": "lower",
+              "value": "下限。",
+              "value-en": "The lower limit."
+            },
+            {
+              "label": "bounceness",
+              "value": "约束的弹性。",
+              "value-en": "The bounciness of the constraint."
+            },
+            {
+              "label": "bounceThreshold",
+              "value": "弹跳阈值。",
+              "value-en": "The bounce threshold."
+            },
+            {
+              "label": "spring",
+              "value": "弹簧刚度。",
+              "value-en": "The spring stiffness."
+            },
+            {
+              "label": "damping",
+              "value": "阻尼值。",
+              "value-en": "The damping value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setTwistLimit",
+          "name": "setTwistLimit",
+          "signature": "setTwistLimit(upper: number, lower: number, bounceness: number, bounceThreshold: number, spring: number, damping: number): void;",
+          "summary": "设置约束的扭转限制。",
+          "summary-en": "Sets the twist limit for the constraint.",
+          "meta": [
+            {
+              "label": "upper",
+              "value": "上扭转限制（弧度）。",
+              "value-en": "The upper twist limit (in radians)."
+            },
+            {
+              "label": "lower",
+              "value": "下扭转限制（弧度）。",
+              "value-en": "The lower twist limit (in radians)."
+            },
+            {
+              "label": "bounceness",
+              "value": "约束的弹性。",
+              "value-en": "The bounciness of the constraint."
+            },
+            {
+              "label": "bounceThreshold",
+              "value": "弹跳阈值。",
+              "value-en": "The bounce threshold."
+            },
+            {
+              "label": "spring",
+              "value": "弹簧刚度。",
+              "value-en": "The spring stiffness."
+            },
+            {
+              "label": "damping",
+              "value": "阻尼值。",
+              "value-en": "The damping value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setSwingLimit",
+          "name": "setSwingLimit",
+          "signature": "setSwingLimit(yAngle: number, zAngle: number, bounceness: number, bounceThreshold: number, spring: number, damping: number): void;",
+          "summary": "设置约束的摆动限制。",
+          "summary-en": "Sets the swing limit for the constraint.",
+          "meta": [
+            {
+              "label": "yAngle",
+              "value": "Y轴摆动限制（弧度）。",
+              "value-en": "The Y-axis swing limit (in radians)."
+            },
+            {
+              "label": "zAngle",
+              "value": "Z轴摆动限制（弧度）。",
+              "value-en": "The Z-axis swing limit (in radians)."
+            },
+            {
+              "label": "bounceness",
+              "value": "约束的弹性。",
+              "value-en": "The bounciness of the constraint."
+            },
+            {
+              "label": "bounceThreshold",
+              "value": "弹跳阈值。",
+              "value-en": "The bounce threshold."
+            },
+            {
+              "label": "spring",
+              "value": "弹簧刚度。",
+              "value-en": "The spring stiffness."
+            },
+            {
+              "label": "damping",
+              "value": "阻尼值。",
+              "value-en": "The damping value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setDrive",
+          "name": "setDrive",
+          "signature": "setDrive(index: D6Drive, stiffness: number, damping: number, forceLimit: number): void;",
+          "summary": "设置约束特定轴的驱动参数。",
+          "summary-en": "Sets the drive parameters for a specific axis of the constraint.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "驱动轴索引。",
+              "value-en": "The drive axis index."
+            },
+            {
+              "label": "stiffness",
+              "value": "驱动刚度。",
+              "value-en": "The drive stiffness."
+            },
+            {
+              "label": "damping",
+              "value": "驱动阻尼。",
+              "value-en": "The drive damping."
+            },
+            {
+              "label": "forceLimit",
+              "value": "驱动力限制。",
+              "value-en": "The force limit for the drive."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setDriveTransform",
+          "name": "setDriveTransform",
+          "signature": "setDriveTransform(position: Vector3, rotate: Quaternion): void;",
+          "summary": "设置约束的驱动变换。",
+          "summary-en": "Sets the drive transform for the constraint.",
+          "meta": [
+            {
+              "label": "position",
+              "value": "目标位置。",
+              "value-en": "The target position."
+            },
+            {
+              "label": "rotate",
+              "value": "目标旋转。",
+              "value-en": "The target rotation."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setDriveVelocity",
+          "name": "setDriveVelocity",
+          "signature": "setDriveVelocity(position: Vector3, angular: Vector3): void;",
+          "summary": "设置约束的驱动速度。",
+          "summary-en": "Sets the drive velocity for the constraint.",
+          "meta": [
+            {
+              "label": "position",
+              "value": "目标线性速度。",
+              "value-en": "The target linear velocity."
+            },
+            {
+              "label": "angular",
+              "value": "目标角速度。",
+              "value-en": "The target angular velocity."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getTwistAngle",
+          "name": "getTwistAngle",
+          "signature": "getTwistAngle(): number;",
+          "summary": "获取约束当前的扭转角度。",
+          "summary-en": "Gets the current twist angle of the constraint.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getSwingYAngle",
+          "name": "getSwingYAngle",
+          "signature": "getSwingYAngle(): number;",
+          "summary": "获取约束当前的Y轴摆动角度。",
+          "summary-en": "Gets the current swing Y angle of the constraint.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "当前Y轴摆动角度。",
+              "value-en": "The current swing Y angle."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getSwingZAngle",
+          "name": "getSwingZAngle",
+          "signature": "getSwingZAngle(): number;",
+          "summary": "获取约束当前的Z轴摆动角度。",
+          "summary-en": "Gets the current swing Z angle of the constraint.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "当前Z轴摆动角度。",
+              "value-en": "The current swing Z angle."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "销毁关节",
+          "summary-en": "Destroy joint",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "类`btCustomJoint`用于实现关节的详细控制。",
+    "summary-en": "The `btCustomJoint` class is used for detailed control of joints.",
+    "letter": "B",
+    "keywords": "isEnable initJoint setLocalPos setConnectLocalPos setAxis setMotion setDistanceLimit setLinearLimit setTwistLimit setSwingLimit setDrive setDriveTransform setDriveVelocity getTwistAngle getSwingYAngle getSwingZAngle destroy"
+  }
+}

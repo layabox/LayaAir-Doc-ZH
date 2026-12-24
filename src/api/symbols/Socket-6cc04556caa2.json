@@ -1,0 +1,237 @@
+{
+  "slug": "Socket",
+  "name": "Laya.Socket",
+  "shortName": "Socket",
+  "kind": "类",
+  "signature": "class Socket extends EventDispatcher",
+  "signatures": [
+    "class Socket extends EventDispatcher"
+  ],
+  "summary": "Socket 封装了 HTML5 WebSocket ，允许服务器端与客户端进行全双工（full-duplex）的实时通信，并且允许跨域通信。在建立连接后，服务器和 Browser/Client Agent 都能主动的向对方发送或接收文本和二进制数据。\n\n\n要使用 Socket 类的方法，请先使用构造函数 new Socket 创建一个 Socket 对象。 Socket 以异步方式传输和接收数据。",
+  "summary-en": "Socket encrypts HTML5 WebSocket to allow real-time full-time (full-duplex) communication from the server and client, and to allow cross-domain communication. After creating a connection, both the server and Brownserver/ClieentAgent can voluntarily send or receive text and binary data to each other.\n\n\nTo use the Socket class method, first create a Socket object using the construction function new Socket. Socket transmits and receives data by an asterisk.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.EventDispatcher",
+      "slug": "EventDispatcher"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-LITTLE_ENDIAN",
+          "name": "LITTLE_ENDIAN",
+          "signature": "static LITTLE_ENDIAN: string;",
+          "summary": "主机字节序，是 CPU 存放数据的两种不同顺序，包括小端字节序和大端字节序。\n\n\n LITTLE_ENDIAN ：小端字节序，地址低位存储值的低位，地址高位存储值的高位。\n\n\n BIG_ENDIAN ：大端字节序，地址低位存储值的高位，地址高位存储值的低位。有时也称之为网络字节序。",
+          "summary-en": "The host byte order is the two different order in which the CPU stored the data, including the small byte and the large byte order.\n\n\nLITTE_ENDIAN: Small byte sequence, low address value for low location storage, high address value for high location storage.\n\n\nBIG_ENDIAN: Large-end byte sequence, high-level address low-bit storage value, low-level address storage value. Sometimes it is called network byte order.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BIG_ENDIAN",
+          "name": "BIG_ENDIAN",
+          "signature": "static BIG_ENDIAN: string;",
+          "summary": "主机字节序，是 CPU 存放数据的两种不同顺序，包括小端字节序和大端字节序。\n\n\n BIG_ENDIAN ：大端字节序，地址低位存储值的高位，地址高位存储值的低位。有时也称之为网络字节序。\n\n\n LITTLE_ENDIAN ：小端字节序，地址低位存储值的低位，地址高位存储值的高位。",
+          "summary-en": "The host byte order is the two different order in which the CPU stored the data, including the small byte and the large byte order.\n\n\nBIG_ENDIAN: Large-end byte sequence, high-level address low-bit storage value, low-level address storage value. Sometimes it is called network byte order.\n\n\nLITTE_ENDIAN: Small byte sequence, low address value for low location storage, high address value for high location storage.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-disableInput",
+          "name": "disableInput",
+          "signature": "disableInput: boolean;",
+          "summary": "不再缓存服务端发来的数据。",
+          "summary-en": "Can not delete folder: %s: No such folder",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-protocols",
+          "name": "protocols",
+          "signature": "protocols: any;",
+          "summary": "子协议名称。子协议名称字符串，或由多个子协议名称字符串构成的数组。必须在调用 connect 或者 connectByUrl 之前进行赋值，否则无效。\n\n\n指定后，只有当服务器选择了其中的某个子协议，连接才能建立成功，否则建立失败，派发 Event.ERROR 事件。",
+          "summary-en": "sub-agreement name. The sub-agreement name string, or the array of sub-agreement names. The value must be given before calling connect or connectByUrl, otherwise it is invalid.\n\n\nWhen specified, the connection can be created only if the server selects one of the sub-agreements. Otherwise, the creation fails to distribute the Event.ERROR events.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-input",
+          "name": "input",
+          "signature": "readonly input: any;",
+          "summary": "缓存的服务端发来的数据。",
+          "summary-en": "Cache service end sent data.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-output",
+          "name": "output",
+          "signature": "readonly output: any;",
+          "summary": "表示需要发送至服务端的缓冲区中的数据。",
+          "summary-en": "Indicates the data in the buffer zone that needs to be sent to the service end.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-connected",
+          "name": "connected",
+          "signature": "readonly connected: boolean;",
+          "summary": "表示此 Socket 对象目前是否已连接。",
+          "summary-en": "Indicates whether this Socket object is currently connected.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-endian",
+          "name": "endian",
+          "signature": "endian: string;",
+          "summary": "主机字节序，是 CPU 存放数据的两种不同顺序，包括小端字节序和大端字节序。\n\n\n LITTLE_ENDIAN ：小端字节序，地址低位存储值的低位，地址高位存储值的高位。\n\n\n BIG_ENDIAN ：大端字节序，地址低位存储值的高位，地址高位存储值的低位。",
+          "summary-en": "The host byte order is the two different order in which the CPU stored the data, including the small byte and the large byte order.\n\n\nLITTE_ENDIAN: Small byte sequence, low address value for low location storage, high address value for high location storage.\n\n\nBIG_ENDIAN: Large-end byte sequence, high-level address low-level storage value, low-level address storage value.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(host?: string, port?: number, byteClass?: any);",
+          "summary": "创建新的 Socket 对象。默认字节序为 Socket.BIG_ENDIAN 。若未指定参数，将创建一个最初处于断开状态的套接字。若指定了有效参数，则尝试连接到指定的主机和端口。\n\n\n注意：强烈建议使用不带参数的构造函数形式，并添加任意事件侦听器和设置 protocols 等属性，然后使用 host 和 port 参数调用 connect 方法。此顺序将确保所有事件侦听器和其他相关流程工作正常。",
+          "summary-en": "Creates a new Socket object. The default byte is Socket. BIG_ENDIAN. If no parameter is specified, a package word that was initially in a breakout state is created. If a valid parameter is specified, try to connect to the specified host and port.\n\n\nNote: It is strongly recommended to use a construction function without parameters and to add properties such as an event detector and setting protocols, and then to call connect using host and port parameters. This order will ensure that all event detectors and other related processes work properly.",
+          "meta": [
+            {
+              "label": "host",
+              "value": "服务器地址。",
+              "value-en": "The server address."
+            },
+            {
+              "label": "port",
+              "value": "服务器端口。",
+              "value-en": "The server port."
+            },
+            {
+              "label": "byteClass",
+              "value": "用于接收和发送数据的 Byte 类。如果为 null ，则使用 Byte 类，也可传入 Byte 类的子类。",
+              "value-en": "The Byte class used for receiving and sending data. If null, the Byte class will be used. You can also pass in a subclass of the Byte class."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-connect",
+          "name": "connect",
+          "signature": "connect(host: string, port: number): void;",
+          "summary": "连接到指定的主机和端口。\n\n\n连接成功派发 Event.OPEN 事件；连接失败派发 Event.ERROR 事件；连接被关闭派发 Event.CLOSE 事件；接收到数据派发 Event.MESSAGE 事件； 除了 Event.MESSAGE 事件参数为数据内容，其他事件参数都是原生的 HTML DOM Event 对象。",
+          "summary-en": "Connects to the specified host and port.\n\n\nConnects to the Event. OPEN events successfully; connects to the Event. ERROR events; connects to the closed dispatching Event. CLOSE events; receives data distribution Event. MESSAGE events; except for Event. MESSAGE event parameters, which are data content, all other event parameters are original HTML Dom Event objects.",
+          "meta": [
+            {
+              "label": "host",
+              "value": "服务器地址。",
+              "value-en": "The server address."
+            },
+            {
+              "label": "port",
+              "value": "服务器端口。",
+              "value-en": "The server port."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-connectByUrl",
+          "name": "connectByUrl",
+          "signature": "connectByUrl(url: string): void;",
+          "summary": "连接到指定的服务端 WebSocket URL。 URL 类似 ws://yourdomain:port。\n\n\n连接成功派发 Event.OPEN 事件；连接失败派发 Event.ERROR 事件；连接被关闭派发 Event.CLOSE 事件；接收到数据派发 Event.MESSAGE 事件； 除了 Event.MESSAGE 事件参数为数据内容，其他事件参数都是原生的 HTML DOM Event 对象。",
+          "summary-en": "Connects to the specified server WebSocket URL. URLs are similar to ws://yourdomain:port.\n\n\nConnects to the Event. OPEN events successfully; connects to the Event. ERROR events; connects to the closed dispatching Event. CLOSE events; receives data distribution Event. MESSAGE events; except for Event. MESSAGE event parameters, which are data content, all other event parameters are original HTML Dom Event objects.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "要连接的服务端 WebSocket URL。 URL 类似 ws://yourdomain:port。",
+              "value-en": "The server WebSocket URL to connect to. The URL is similar to ws://yourdomain:port."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cleanSocket",
+          "name": "cleanSocket",
+          "signature": "cleanSocket(): void;",
+          "summary": "清理socket。",
+          "summary-en": "Clean up socket.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-close",
+          "name": "close",
+          "signature": "close(): void;",
+          "summary": "关闭连接。",
+          "summary-en": "Close the connection.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-send",
+          "name": "send",
+          "signature": "send(data: any): void;",
+          "summary": "发送数据到服务器。",
+          "summary-en": "Send data to the server.",
+          "meta": [
+            {
+              "label": "data",
+              "value": "需要发送的数据，可以是String或者ArrayBuffer。",
+              "value-en": "The data to be sent, which can be either a String or an ArrayBuffer."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-flush",
+          "name": "flush",
+          "signature": "flush(): void;",
+          "summary": "发送缓冲区中的数据到服务器。",
+          "summary-en": "Send the data in the buffer to the server.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Socket 封装了 HTML5 WebSocket ，允许服务器端与客户端进行全双工（full-duplex）的实时通信，并且允许跨域通信。在建立连接后，服务器和 Browser/Client Agent 都能主动的向对方发送或接收文本和二进制数据。 要使用 Socket 类的方法，请先使用构造函数 new Sock",
+    "summary-en": "Socket encrypts HTML5 WebSocket to allow real-time full-time (full-duplex) communication from the server and client, and to allow cross-domain communication. Af",
+    "letter": "S",
+    "keywords": "LITTLE_ENDIAN BIG_ENDIAN disableInput protocols input output connected endian constructor connect connectByUrl cleanSocket close send flush"
+  }
+}

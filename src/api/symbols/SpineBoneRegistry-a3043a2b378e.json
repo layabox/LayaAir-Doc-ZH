@@ -1,0 +1,152 @@
+{
+  "slug": "SpineBoneRegistry",
+  "name": "Laya.SpineBoneRegistry",
+  "shortName": "SpineBoneRegistry",
+  "kind": "类",
+  "signature": "class SpineBoneRegistry",
+  "signatures": [
+    "class SpineBoneRegistry"
+  ],
+  "summary": "Spine骨架的共享骨骼映射注册表。\n在一个SpineTemplet的所有VBCreator之间维护统一的骨骼索引到ID的映射。",
+  "summary-en": "Shared bone mapping registry for a Spine skeleton.\nMaintains a unified mapping of bone indices to IDs across all VBCreators of a SpineTemplet.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getOrRegisterBoneId",
+          "name": "getOrRegisterBoneId",
+          "signature": "getOrRegisterBoneId(boneIndex: number): number;",
+          "summary": "获取或注册给定骨骼索引的骨骼ID。\n如果骨骼索引尚未注册，则分配一个新的ID。",
+          "summary-en": "Get or register a bone ID for the given bone index.\nIf the bone index hasn't been registered, assigns a new ID.",
+          "meta": [
+            {
+              "label": "boneIndex",
+              "value": "来自spine骨架的骨骼索引。",
+              "value-en": "The bone index from spine skeleton."
+            },
+            {
+              "label": "返回值",
+              "value": "分配的骨骼ID。",
+              "value-en": "The assigned bone ID."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getBoneId",
+          "name": "getBoneId",
+          "signature": "getBoneId(boneIndex: number): number | undefined;",
+          "summary": "获取已注册骨骼索引的骨骼ID。",
+          "summary-en": "Get the bone ID for a registered bone index.",
+          "meta": [
+            {
+              "label": "boneIndex",
+              "value": "要查找的骨骼索引。",
+              "value-en": "The bone index to look up."
+            },
+            {
+              "label": "返回值",
+              "value": "如果已注册则返回骨骼ID，否则返回undefined。",
+              "value-en": "The bone ID if registered, undefined otherwise."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clear",
+          "name": "clear",
+          "signature": "clear(): void;",
+          "summary": "清除所有已注册的骨骼数据。",
+          "summary-en": "Clear all registered bone data.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-boneCount",
+          "name": "get boneCount",
+          "signature": "get boneCount(): number;",
+          "summary": "获取已注册的骨骼总数。",
+          "summary-en": "Get total number of registered bones.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "已注册的唯一骨骼数量。",
+              "value-en": "The count of unique bones registered."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-boneIdIndexPairs",
+          "name": "get boneIdIndexPairs",
+          "signature": "get boneIdIndexPairs(): number[];",
+          "summary": "获取扁平化的骨骼ID和索引对数组。\n格式：[骨骼ID0, 骨骼索引0, 骨骼ID1, 骨骼索引1, ...]",
+          "summary-en": "Get the flattened array of bone ID and index pairs.\nFormat: [boneId0, boneIndex0, boneId1, boneIndex1, ...]",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "骨骼ID-索引对数组。",
+              "value-en": "Array of bone ID-index pairs."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-boneIndexToIdMap",
+          "name": "get boneIndexToIdMap",
+          "signature": "get boneIndexToIdMap(): Map<number, number>;",
+          "summary": "获取骨骼索引到骨骼ID的映射。",
+          "summary-en": "Get the map of bone index to bone ID.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "从骨骼索引到骨骼ID的映射。",
+              "value-en": "Map from bone index to bone ID."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Spine骨架的共享骨骼映射注册表。 在一个SpineTemplet的所有VBCreator之间维护统一的骨骼索引到ID的映射。",
+    "summary-en": "Shared bone mapping registry for a Spine skeleton. Maintains a unified mapping of bone indices to IDs across all VBCreators of a SpineTemplet.",
+    "letter": "S",
+    "keywords": "constructor getOrRegisterBoneId getBoneId boneCount boneIdIndexPairs boneIndexToIdMap clear"
+  }
+}

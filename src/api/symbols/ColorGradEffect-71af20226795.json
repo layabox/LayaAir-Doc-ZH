@@ -1,0 +1,605 @@
+{
+  "slug": "ColorGradEffect",
+  "name": "Laya.ColorGradEffect",
+  "shortName": "ColorGradEffect",
+  "kind": "类",
+  "signature": "class ColorGradEffect extends PostProcessEffect",
+  "signatures": [
+    "class ColorGradEffect extends PostProcessEffect"
+  ],
+  "summary": "ColorGradEffect 类用于创建调色Effect",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.PostProcessEffect",
+      "slug": "PostProcessEffect"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-SHADERDEFINE_ACES",
+          "name": "SHADERDEFINE_ACES",
+          "signature": "static SHADERDEFINE_ACES: ShaderDefine;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADERDEFINE_CUSTOMLUT",
+          "name": "SHADERDEFINE_CUSTOMLUT",
+          "signature": "static SHADERDEFINE_CUSTOMLUT: ShaderDefine;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADERVALUE_LUT",
+          "name": "SHADERVALUE_LUT",
+          "signature": "static SHADERVALUE_LUT: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADERVALUE_LUTPARAMS",
+          "name": "SHADERVALUE_LUTPARAMS",
+          "signature": "static SHADERVALUE_LUTPARAMS: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADERVALUE_CUSTOMLUT",
+          "name": "SHADERVALUE_CUSTOMLUT",
+          "signature": "static SHADERVALUE_CUSTOMLUT: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADERVALUE_CUSTOMLUTPARAMS",
+          "name": "SHADERVALUE_CUSTOMLUTPARAMS",
+          "signature": "static SHADERVALUE_CUSTOMLUTPARAMS: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-toneMapping",
+          "name": "get toneMapping",
+          "signature": "get toneMapping(): ToneMappingType;",
+          "summary": "Tone Map色彩空间",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-toneMapping",
+          "name": "set toneMapping",
+          "signature": "set toneMapping(value: ToneMappingType);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-enableSplitTone",
+          "name": "get enableSplitTone",
+          "signature": "get enableSplitTone(): boolean;",
+          "summary": "是否开启Split Tone",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-enableSplitTone",
+          "name": "set enableSplitTone",
+          "signature": "set enableSplitTone(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-splitShadow",
+          "name": "get splitShadow",
+          "signature": "get splitShadow(): Vector3;",
+          "summary": "split shadow",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-splitShadow",
+          "name": "set splitShadow",
+          "signature": "set splitShadow(value: Vector3);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-splithighlights",
+          "name": "get splithighlights",
+          "signature": "get splithighlights(): Vector3;",
+          "summary": "split hightLight",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-splithighlights",
+          "name": "set splithighlights",
+          "signature": "set splithighlights(value: Vector3);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-splitBalance",
+          "name": "get splitBalance",
+          "signature": "get splitBalance(): number;",
+          "summary": "split balance",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-splitBalance",
+          "name": "set splitBalance",
+          "signature": "set splitBalance(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-enableSMH",
+          "name": "get enableSMH",
+          "signature": "get enableSMH(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-enableSMH",
+          "name": "set enableSMH",
+          "signature": "set enableSMH(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-shadows",
+          "name": "get shadows",
+          "signature": "get shadows(): Vector3;",
+          "summary": "shadows 0-5",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-shadows",
+          "name": "set shadows",
+          "signature": "set shadows(value: Vector3);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-midtones",
+          "name": "get midtones",
+          "signature": "get midtones(): Vector3;",
+          "summary": "midtones 0-5",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-midtones",
+          "name": "set midtones",
+          "signature": "set midtones(value: Vector3);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-highlights",
+          "name": "get highlights",
+          "signature": "get highlights(): Vector3;",
+          "summary": "highlights 0-5",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-highlights",
+          "name": "set highlights",
+          "signature": "set highlights(value: Vector3);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-shadowLimitStart",
+          "name": "get shadowLimitStart",
+          "signature": "get shadowLimitStart(): number;",
+          "summary": "shadow limit start 0-1",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-shadowLimitStart",
+          "name": "set shadowLimitStart",
+          "signature": "set shadowLimitStart(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-shadowLimitEnd",
+          "name": "get shadowLimitEnd",
+          "signature": "get shadowLimitEnd(): number;",
+          "summary": "shadow limit end 0-1",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-shadowLimitEnd",
+          "name": "set shadowLimitEnd",
+          "signature": "set shadowLimitEnd(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-highLightLimitStart",
+          "name": "get highLightLimitStart",
+          "signature": "get highLightLimitStart(): number;",
+          "summary": "high Light limit start 0-1",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-highLightLimitStart",
+          "name": "set highLightLimitStart",
+          "signature": "set highLightLimitStart(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-highLightLimitEnd",
+          "name": "get highLightLimitEnd",
+          "signature": "get highLightLimitEnd(): number;",
+          "summary": "high Light limit end 0-1",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-highLightLimitEnd",
+          "name": "set highLightLimitEnd",
+          "signature": "set highLightLimitEnd(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-enableLiftGammaGain",
+          "name": "get enableLiftGammaGain",
+          "signature": "get enableLiftGammaGain(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-enableLiftGammaGain",
+          "name": "set enableLiftGammaGain",
+          "signature": "set enableLiftGammaGain(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-lift",
+          "name": "get lift",
+          "signature": "get lift(): Vector3;",
+          "summary": "lift -1-1",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-lift",
+          "name": "set lift",
+          "signature": "set lift(value: Vector3);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-gamma",
+          "name": "get gamma",
+          "signature": "get gamma(): Vector3;",
+          "summary": "gamma 999-0.5",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-gamma",
+          "name": "set gamma",
+          "signature": "set gamma(value: Vector3);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-gain",
+          "name": "get gain",
+          "signature": "get gain(): Vector3;",
+          "summary": "gain 0-2",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-gain",
+          "name": "set gain",
+          "signature": "set gain(value: Vector3);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-enableBalance",
+          "name": "get enableBalance",
+          "signature": "get enableBalance(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-enableBalance",
+          "name": "set enableBalance",
+          "signature": "set enableBalance(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-tint",
+          "name": "get tint",
+          "signature": "get tint(): number;",
+          "summary": "tint -100 - 100",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-tint",
+          "name": "set tint",
+          "signature": "set tint(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-temperature",
+          "name": "get temperature",
+          "signature": "get temperature(): number;",
+          "summary": "temperature -100-100",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-temperature",
+          "name": "set temperature",
+          "signature": "set temperature(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-enableColorAdjust",
+          "name": "get enableColorAdjust",
+          "signature": "get enableColorAdjust(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-enableColorAdjust",
+          "name": "set enableColorAdjust",
+          "signature": "set enableColorAdjust(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-postExposure",
+          "name": "get postExposure",
+          "signature": "get postExposure(): number;",
+          "summary": "曝光",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-postExposure",
+          "name": "set postExposure",
+          "signature": "set postExposure(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-contrast",
+          "name": "get contrast",
+          "signature": "get contrast(): number;",
+          "summary": "contrast颜色对比度range 0-2",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-contrast",
+          "name": "set contrast",
+          "signature": "set contrast(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-colorFilter",
+          "name": "get colorFilter",
+          "signature": "get colorFilter(): Color;",
+          "summary": "正片叠底",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-colorFilter",
+          "name": "set colorFilter",
+          "signature": "set colorFilter(value: Color);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-HueShift",
+          "name": "get HueShift",
+          "signature": "get HueShift(): number;",
+          "summary": "色相 -0.5-0.5",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-HueShift",
+          "name": "set HueShift",
+          "signature": "set HueShift(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-saturation",
+          "name": "get saturation",
+          "signature": "get saturation(): number;",
+          "summary": "饱和度",
+          "summary-en": "Saturation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-saturation",
+          "name": "set saturation",
+          "signature": "set saturation(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-init",
+          "name": "init",
+          "signature": "static init(): void;",
+          "summary": "bloom resource init",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-effectInit",
+          "name": "effectInit",
+          "signature": "effectInit(postprocess: PostProcess): void;",
+          "summary": "添加到后期处理栈时,会调用",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-release",
+          "name": "release",
+          "signature": "release(postprocess: PostProcess): void;",
+          "summary": "释放Effect",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "创建一个 BloomEffect 实例。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "ColorGradEffect 类用于创建调色Effect",
+    "letter": "C",
+    "keywords": "SHADERDEFINE_ACES SHADERDEFINE_CUSTOMLUT SHADERVALUE_LUT SHADERVALUE_LUTPARAMS SHADERVALUE_CUSTOMLUT SHADERVALUE_CUSTOMLUTPARAMS init toneMapping enableSplitTone splitShadow splithighlights splitBalance enableSMH shadows midtones highlights shadowLimitStart shadowLimitEnd highLightLimitStart highLightLimitEnd enableLiftGammaGain lift gamma gain enableBalance tint temperature enableColorAdjust postExposure contrast colorFilter HueShift saturation constructor effectInit release"
+  }
+}

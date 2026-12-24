@@ -1,0 +1,461 @@
+{
+  "slug": "Animation",
+  "name": "Laya.Animation",
+  "shortName": "Animation",
+  "kind": "类",
+  "signature": "class Animation extends Sprite",
+  "signatures": [
+    "class Animation extends Sprite"
+  ],
+  "summary": "Animation 是用于播放序列帧动画的类。",
+  "summary-en": "The Animation class is used to play frame animation.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Sprite",
+      "slug": "Sprite"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-framesMap",
+          "name": "framesMap",
+          "signature": "static readonly framesMap: Record<string, string[]>;",
+          "summary": "动画模版缓存池，以key-value键值对存储",
+          "summary-en": "The animation template cache pool, stored as key-value pairs.",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "此接口已标记为弃用。",
+              "value-en": "This API is deprecated."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "此接口已标记为弃用。",
+          "deprecatedReason-en": "This API is deprecated."
+        },
+        {
+          "id": "m-get-loop",
+          "name": "get loop",
+          "signature": "get loop(): boolean;",
+          "summary": "是否循环播放。默认为 true。",
+          "summary-en": "Whether to loop playback. Default is true.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-loop",
+          "name": "set loop",
+          "signature": "set loop(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-wrapMode",
+          "name": "get wrapMode",
+          "signature": "get wrapMode(): AnimationWrapMode;",
+          "summary": "播放顺序类型.",
+          "summary-en": "Playback order type.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-wrapMode",
+          "name": "set wrapMode",
+          "signature": "set wrapMode(value: AnimationWrapMode);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-interval",
+          "name": "get interval",
+          "signature": "get interval(): number;",
+          "summary": "帧改变之间的间隔时间，单位为毫秒。",
+          "summary-en": "The interval between frame changes, in milliseconds.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-interval",
+          "name": "set interval",
+          "signature": "set interval(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-rangeStart",
+          "name": "get rangeStart",
+          "signature": "get rangeStart(): number;",
+          "summary": "完整帧列表中的开始帧索引，包含此帧，默认为 0。",
+          "summary-en": "The inclusive start index in the full frame list. Default is 0.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-rangeStart",
+          "name": "set rangeStart",
+          "signature": "set rangeStart(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-rangeEnd",
+          "name": "get rangeEnd",
+          "signature": "get rangeEnd(): number;",
+          "summary": "完整帧列表中的结束帧索引，包含此帧。默认为 -1，表示最后一帧。",
+          "summary-en": "The inclusive end index in the full frame list. Default is -1, meaning the last frame.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-rangeEnd",
+          "name": "set rangeEnd",
+          "signature": "set rangeEnd(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-index",
+          "name": "get index",
+          "signature": "get index(): number;",
+          "summary": "当前有效播放区间内的帧索引。",
+          "summary-en": "The index of the current frame within the active playback range.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-index",
+          "name": "set index",
+          "signature": "set index(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-count",
+          "name": "get count",
+          "signature": "get count(): number;",
+          "summary": "当前有效播放区间中的帧数。",
+          "summary-en": "The number of frames in the active playback range.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-source",
+          "name": "get source",
+          "signature": "get source(): string;",
+          "summary": "图集路径。",
+          "summary-en": "Atlas path.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-source",
+          "name": "set source",
+          "signature": "set source(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-images",
+          "name": "get images",
+          "signature": "get images(): string[];",
+          "summary": "动画的图片路径数组。",
+          "summary-en": "The image path array of the animation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-images",
+          "name": "set images",
+          "signature": "set images(value: string[]);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-isPlaying",
+          "name": "get isPlaying",
+          "signature": "get isPlaying(): boolean;",
+          "summary": "是否正在播放中。",
+          "summary-en": "Whether the animation is currently playing.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-autoPlay",
+          "name": "set autoPlay",
+          "signature": "set autoPlay(value: boolean);",
+          "summary": "是否自动播放，默认为false。如果设置为true，则动画被创建并添加到舞台后自动播放。",
+          "summary-en": "Whether to auto-play, default is false. If set to true, the animation will automatically play after being created and added to the stage.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-autoPlay",
+          "name": "get autoPlay",
+          "signature": "get autoPlay(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "动画类的构造方法",
+          "summary-en": "Constructor method of Animation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-play",
+          "name": "play",
+          "signature": "play(start?: string | number, loop?: boolean, name?: string): void;",
+          "summary": "开始播放动画。play(...)方法被设计为在创建实例后的任何时候都可以被调用，当相应的资源加载完毕、调用动画帧填充方法(set frames)或者将实例显示在舞台上时，会判断是否正在播放中，如果是，则进行播放。\n配合wrapMode属性，可设置动画播放顺序类型。",
+          "summary-en": "Starts playing the animation. The play(...) method is designed to be called at any time after creating an instance.\nWhen the corresponding resources are loaded, the animation frame filling method (set frames) is called, or the instance is displayed on the stage,\nit will check if it's currently playing, and if so, it will start playing.\nCombined with the wrapMode property, you can set the animation playback order type.",
+          "meta": [
+            {
+              "label": "start",
+              "value": "（可选）指定动画播放开始的区间内帧索引(int)或帧标签(String)。帧标签可以通过addLabel(...)和removeLabel(...)进行添加和删除。",
+              "value-en": "(Optional) Specifies the starting local frame index (int) or frame label (String) for animation playback. Frame labels can be added and removed using addLabel(...) and removeLabel(...)."
+            },
+            {
+              "label": "loop",
+              "value": "（可选）是否循环播放。",
+              "value-en": "(Optional) Whether to loop playback."
+            },
+            {
+              "label": "name",
+              "value": "（可选）动画名称。",
+              "value-en": "(Optional) Animation name."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clear",
+          "name": "clear",
+          "signature": "clear(): this;",
+          "summary": "停止动画播放，并清理对象属性。之后可存入对象池，方便对象复用。",
+          "summary-en": "Stops animation playback and clears object properties. It can then be stored in the object pool for easy object reuse.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "AnimationBase"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-stop",
+          "name": "stop",
+          "signature": "stop(): void;",
+          "summary": "停止动画播放。",
+          "summary-en": "Stop the animation playback.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-gotoAndStop",
+          "name": "gotoAndStop",
+          "signature": "gotoAndStop(position: number | string): void;",
+          "summary": "将动画切换到指定帧并停在那里。",
+          "summary-en": "Switch the animation to the specified frame and stop there.",
+          "meta": [
+            {
+              "label": "position",
+              "value": "区间内帧索引或帧标签。",
+              "value-en": "Local frame index or frame label."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addLabel",
+          "name": "addLabel",
+          "signature": "addLabel(label: string, index: number): void;",
+          "summary": "增加一个帧标签到指定索引的帧上。当动画播放到此索引的帧时会派发Event.LABEL事件，派发事件是在完成当前帧画面更新之后。",
+          "summary-en": "Add a frame label to the specified frame index. When the animation plays to this frame, it will dispatch an Event.LABEL event after updating the current frame.",
+          "meta": [
+            {
+              "label": "label",
+              "value": "帧标签名称。",
+              "value-en": "The name of the frame label."
+            },
+            {
+              "label": "index",
+              "value": "相对于播放区间的帧索引。",
+              "value-en": "The frame index relative to the playback range."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeLabel",
+          "name": "removeLabel",
+          "signature": "removeLabel(label: string): void;",
+          "summary": "删除指定的帧标签。",
+          "summary-en": "Remove the specified frame label.",
+          "meta": [
+            {
+              "label": "label",
+              "value": "帧标签名称。注意：如果为空，则删除所有帧标签！",
+              "value-en": "The name of the frame label. Note: If empty, all frame labels will be deleted!"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-loadImages",
+          "name": "loadImages",
+          "signature": "loadImages(urls: string[]): this;",
+          "summary": "载入一系列的图片。",
+          "summary-en": "Load a series of images.",
+          "meta": [
+            {
+              "label": "urls",
+              "value": "图片路径集合。",
+              "value-en": "Image path collection."
+            },
+            {
+              "label": "返回值",
+              "value": "返回动画本身。",
+              "value-en": "Returns the Animation object itself."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-loadAtlas",
+          "name": "loadAtlas",
+          "signature": "loadAtlas(url: string): this;",
+          "summary": "载入图集。",
+          "summary-en": "Load the atlas.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "图集路径。",
+              "value-en": "Atlas path."
+            },
+            {
+              "label": "返回值",
+              "value": "返回动画本身。",
+              "value-en": "Returns the Animation object itself."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createFrames",
+          "name": "createFrames",
+          "signature": "static createFrames(urls: string[], key: string): void;",
+          "summary": "创建动画帧并加载相关资源。",
+          "summary-en": "Creates animation frames and loads the associated resources.",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "此接口已标记为弃用。",
+              "value-en": "This API is deprecated."
+            },
+            {
+              "label": "urls",
+              "value": "动画帧的 URL 数组。",
+              "value-en": "An array of URLs representing the animation frames."
+            },
+            {
+              "label": "key",
+              "value": "用于存储动画帧的键值。",
+              "value-en": "The key used to store the animation frames in the frames map."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "此接口已标记为弃用。",
+          "deprecatedReason-en": "This API is deprecated."
+        },
+        {
+          "id": "m-clearCache",
+          "name": "clearCache",
+          "signature": "static clearCache(key: string): void;",
+          "summary": "从动画模版缓存池中清除指定key值的动画数据。\n开发者在调用创建动画模版函数时，可以手动指定此值。而如果是由LayaAir IDE创建的动画集，解析后的key格式为：\"url#\"：表示动画集的默认动画模版，如果以此值为参数，会清除整个动画集数据；\"url#aniName\"：表示相应名称的动画模版。",
+          "summary-en": "Clears the animation data with the specified key value from the animation template cache pool.\nWhen calling the function to create an animation template, developers can manually specify this value. For animation sets created by LayaAir IDE, the parsed key format is: \"url#\": represents the default animation template of the animation set, if this value is used as a parameter, it will clear the entire animation set data; \"url#aniName\": represents the animation template with the corresponding name.",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "此接口已标记为弃用。",
+              "value-en": "This API is deprecated."
+            },
+            {
+              "label": "key",
+              "value": "动画模板在动画模版缓存池中的key。",
+              "value-en": "The key of the animation template in the animation template cache pool."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "此接口已标记为弃用。",
+          "deprecatedReason-en": "This API is deprecated."
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Animation 是用于播放序列帧动画的类。",
+    "summary-en": "The Animation class is used to play frame animation.",
+    "letter": "A",
+    "keywords": "framesMap constructor loop wrapMode interval rangeStart rangeEnd index count source images isPlaying autoPlay play clear stop gotoAndStop addLabel removeLabel loadImages loadAtlas createFrames clearCache"
+  }
+}

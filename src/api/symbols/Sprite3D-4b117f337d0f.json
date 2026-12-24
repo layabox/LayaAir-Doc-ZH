@@ -1,0 +1,262 @@
+{
+  "slug": "Sprite3D",
+  "name": "Laya.Sprite3D",
+  "shortName": "Sprite3D",
+  "kind": "类",
+  "signature": "class Sprite3D extends Node",
+  "signatures": [
+    "class Sprite3D extends Node"
+  ],
+  "summary": "`Sprite3D` 类用于实现3D精灵。",
+  "summary-en": "The `Sprite3D` class is used to implement 3D sprites.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Node",
+      "slug": "Node"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-WORLDMATRIX",
+          "name": "WORLDMATRIX",
+          "signature": "static WORLDMATRIX: number;",
+          "summary": "着色器变量名，世界矩阵。",
+          "summary-en": "Shader variable name for world matrix.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-WORLDINVERTFRONT",
+          "name": "WORLDINVERTFRONT",
+          "signature": "static WORLDINVERTFRONT: number;",
+          "summary": "-1 表示翻转了背面，1 表示正常情况。",
+          "summary-en": "Indicates the front face direction. -1 for inverted back face, 1 for normal situation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-id",
+          "name": "get id",
+          "signature": "get id(): number;",
+          "summary": "唯一标识ID。",
+          "summary-en": "Unique identifier ID.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-layer",
+          "name": "get layer",
+          "signature": "get layer(): number;",
+          "summary": "蒙版层。",
+          "summary-en": "Mask layer.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-layer",
+          "name": "set layer",
+          "signature": "set layer(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-isStatic",
+          "name": "get isStatic",
+          "signature": "get isStatic(): boolean;",
+          "summary": "是否为静态。",
+          "summary-en": "Whether the sprite is static.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-transform",
+          "name": "get transform",
+          "signature": "get transform(): Transform3D;",
+          "summary": "精灵变换。",
+          "summary-en": "Sprite transformation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-scene",
+          "name": "get scene",
+          "signature": "get scene(): Scene3D;",
+          "summary": "获取精灵所属的场景。",
+          "summary-en": "Get the scene to which the sprite belongs.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-instantiate",
+          "name": "instantiate",
+          "signature": "static instantiate(original: Sprite3D, parent?: Node, worldPositionStays?: boolean, position?: Vector3, rotation?: Quaternion): Sprite3D;",
+          "summary": "创建精灵的克隆实例。",
+          "summary-en": "Create a clone instance of the sprite.",
+          "meta": [
+            {
+              "label": "original",
+              "value": "原始精灵。",
+              "value-en": "The original sprite."
+            },
+            {
+              "label": "parent",
+              "value": "父节点。默认为 null。",
+              "value-en": "The parent node. Default is null."
+            },
+            {
+              "label": "worldPositionStays",
+              "value": "是否保持自身世界变换。默认为 true。",
+              "value-en": "Whether to maintain its own world transformation. Default is true."
+            },
+            {
+              "label": "position",
+              "value": "世界位置，worldPositionStays 为 false 时生效。默认为 null。",
+              "value-en": "World position, effective when worldPositionStays is false. Default is null."
+            },
+            {
+              "label": "rotation",
+              "value": "世界旋转，worldPositionStays 为 false 时生效。默认为 null。",
+              "value-en": "World rotation, effective when worldPositionStays is false. Default is null."
+            },
+            {
+              "label": "返回值",
+              "value": "克隆实例。",
+              "value-en": "The cloned instance."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-load",
+          "name": "load",
+          "signature": "static load(url: string, complete: Handler): void;",
+          "summary": "加载网格模板。",
+          "summary-en": "Load mesh template.",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "请使用Loader.load(url:string, type: ILaya.Loader.HIERARCHY)"
+            },
+            {
+              "label": "url",
+              "value": "模板地址。",
+              "value-en": "The template URL."
+            },
+            {
+              "label": "complete",
+              "value": "完成回调。",
+              "value-en": "The completion callback."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "请使用Loader.load(url:string, type: ILaya.Loader.HIERARCHY)"
+        },
+        {
+          "id": "m-getRenderersInChildren",
+          "name": "getRenderersInChildren",
+          "signature": "getRenderersInChildren(): ReadonlyArray<BaseRender>;",
+          "summary": "获取自身及所有子节点的渲染组件缓存快照，包含未激活节点和禁用的渲染组件。\n层级或渲染组件变化后，应重新调用以获取最新快照。请勿修改返回的数组。",
+          "summary-en": "Gets a cached, read-only snapshot of renderers on this node and its descendants,\nincluding inactive nodes and disabled renderers. Call again after hierarchy or renderer\nchanges to obtain the updated snapshot. Do not modify the returned array.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "自身及所有子节点的渲染组件列表。",
+              "value-en": "The renderers on this node and its descendants."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clone",
+          "name": "clone",
+          "signature": "clone(): Sprite3D;",
+          "summary": "克隆。",
+          "summary-en": "clone.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "克隆副本。",
+              "value-en": "clone instance."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(destroyChild?: boolean): void;",
+          "summary": "销毁",
+          "summary-en": "destroy",
+          "meta": [
+            {
+              "label": "destroyChild",
+              "value": "是否销毁子节点",
+              "value-en": "whether to destroy the child node."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(name?: string, isStatic?: boolean);",
+          "summary": "创建 Sprite3D 类的实例。",
+          "summary-en": "Creates an instance of the Sprite3D class.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "精灵名称。",
+              "value-en": "Sprite name."
+            },
+            {
+              "label": "isStatic",
+              "value": "是否为静态。",
+              "value-en": "Whether it is static."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "`Sprite3D` 类用于实现3D精灵。",
+    "summary-en": "The `Sprite3D` class is used to implement 3D sprites.",
+    "letter": "S",
+    "keywords": "WORLDMATRIX WORLDINVERTFRONT instantiate load id layer isStatic transform scene constructor getRenderersInChildren clone destroy"
+  }
+}

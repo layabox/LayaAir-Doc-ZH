@@ -1,0 +1,109 @@
+{
+  "slug": "AnimatorManager",
+  "name": "Laya.AnimatorManager",
+  "shortName": "AnimatorManager",
+  "kind": "类",
+  "signature": "class AnimatorManager implements IElementComponentManager",
+  "signatures": [
+    "class AnimatorManager implements IElementComponentManager"
+  ],
+  "summary": "Scene3D 级 Animator 管理器。\n\n每帧分两阶段：\n  阶段 1 — `tickOne` 推进状态机（time / transition / event）并把本帧 layer 任务提交到工厂的 TaskSlot；\n          slot 内部做脏判定 + 维护 activeList / dirtyList。\n  阶段 2 — `factory.flushEvaluate` + `factory.flushApply` 批处理；\n          `drainPendingSwitches` 处理 cross-fade 完成的状态切换通知；\n          最后 invoke 所有 animator 的 `_LateUpdateEvents`（transition 触发的 crossFade）。\n\n工厂实例 per-AnimatorManager（即 per-Scene3D）。Native 启动序列覆盖\n`AnimatorManager.factoryCreator = () => new RTAnimatorFactory()` 以注入 Native 后端。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IElementComponentManager",
+      "slug": "IElementComponentManager"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-factoryCreator",
+          "name": "factoryCreator",
+          "signature": "static factoryCreator: () => IAnimatorFactory;",
+          "summary": "工厂注入点：Native 启动序列覆盖。\n\n**必须在 `Laya.init` 之前覆盖，且只覆盖一次** —— Scene3D 创建时同步实例化 AnimatorManager 并锁定工厂，\n之后覆盖对已有 scene 无效。多 scene 场景下所有 scene 共享同一种工厂（不支持 per-scene 不同后端）。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-name",
+          "name": "name",
+          "signature": "name: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-Init",
+          "name": "Init",
+          "signature": "Init(_data: any): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-update",
+          "name": "update",
+          "signature": "update(_dt: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-tickOne",
+          "name": "tickOne",
+          "signature": "tickOne(animator: Animator): void;",
+          "summary": "单个 Animator 的逐帧推进。\n步骤：\n  1) 取 delta 并按 updateMode 调整（LowFrame 抽帧 / UnScaleTime 等）；\n  2) speed=0 / delta=0 / Stat 关闭 / 完全裁剪 → 全 layer 置 Idle 并提前返回；\n  3) bump slot._updateMark（applier 同帧多 layer 合并要用）；\n  4) 遍历 controllerLayers：disable 或 sleep+finished+playType==0 → Idle；\n     否则按 _playType 分派给 _tickPlayTypeNormal / Cross / FixedCross。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Scene3D 级 Animator 管理器。 每帧分两阶段： 阶段 1 — `tickOne` 推进状态机（time / transition / event）并把本帧 layer 任务提交到工厂的 TaskSlot； slot 内部做脏判定 + 维护 activeList / dirtyList。 阶段 2 — `",
+    "letter": "A",
+    "keywords": "factoryCreator name constructor Init update destroy tickOne"
+  }
+}

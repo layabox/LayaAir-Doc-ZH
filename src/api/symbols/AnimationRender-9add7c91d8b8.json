@@ -1,0 +1,247 @@
+{
+  "slug": "AnimationRender",
+  "name": "Laya.AnimationRender",
+  "shortName": "AnimationRender",
+  "kind": "类",
+  "signature": "class AnimationRender",
+  "signatures": [
+    "class AnimationRender"
+  ],
+  "summary": "表示骨骼动画的动画渲染器。",
+  "summary-en": "Represents an animation renderer for spine animations.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-tempIbCreate",
+          "name": "tempIbCreate",
+          "signature": "static tempIbCreate: IBCreator;",
+          "summary": "用于创建索引缓冲区的临时IBCreator。",
+          "summary-en": "Temporary IBCreator for index buffer creation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-name",
+          "name": "name",
+          "signature": "name: string;",
+          "summary": "动画的名称。",
+          "summary-en": "Name of the animation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-changeIB",
+          "name": "changeIB",
+          "signature": "changeIB: Map<number, IChange[]>;",
+          "summary": "帧号到IChange对象数组的映射。",
+          "summary-en": "Map of frame numbers to arrays of IChange objects.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-changeVB",
+          "name": "changeVB",
+          "signature": "changeVB: IVBChange[];",
+          "summary": "顶点缓冲区变化的数组。",
+          "summary-en": "Array of vertex buffer changes.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-frames",
+          "name": "frames",
+          "signature": "frames: number[];",
+          "summary": "帧号数组。",
+          "summary-en": "Array of frame numbers.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-frameNumber",
+          "name": "frameNumber",
+          "signature": "frameNumber: number;",
+          "summary": "动画中的总帧数。",
+          "summary-en": "Total number of frames in the animation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-skinDataArray",
+          "name": "skinDataArray",
+          "signature": "skinDataArray: SkinAniRenderData[];",
+          "summary": "皮肤动画渲染数据数组。",
+          "summary-en": "Array of skin animation render data.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-boneFrames",
+          "name": "boneFrames",
+          "signature": "boneFrames: Float32Array[][];",
+          "summary": "每帧的骨骼变换数组。",
+          "summary-en": "Array of bone transforms for each frame.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-eventsFrames",
+          "name": "eventsFrames",
+          "signature": "eventsFrames: spine.Event[][];",
+          "summary": "每帧的事件数组。",
+          "summary-en": "Array of events for each frame.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isCache",
+          "name": "isCache",
+          "signature": "isCache: boolean;",
+          "summary": "指示动画是否已缓存。",
+          "summary-en": "Indicates if the animation is cached.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getFloat32Array",
+          "name": "getFloat32Array",
+          "signature": "static getFloat32Array(bone: spine.Bone): Float32Array;",
+          "summary": "创建表示骨骼变换的Float32Array。",
+          "summary-en": "Creates a Float32Array representing a bone's transform.",
+          "meta": [
+            {
+              "label": "bone",
+              "value": "要获取变换的spine骨骼。",
+              "value-en": "The spine bone to get the transform from."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getFrameIndex",
+          "name": "getFrameIndex",
+          "signature": "getFrameIndex(time: number, frameIndex: number): number;",
+          "summary": "获取给定时间的帧索引。",
+          "summary-en": "Gets the frame index for a given time.",
+          "meta": [
+            {
+              "label": "time",
+              "value": "要获取帧索引的时间。",
+              "value-en": "The time to get the frame index for."
+            },
+            {
+              "label": "frameIndex",
+              "value": "当前帧索引。",
+              "value-en": "The current frame index."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cacheBones",
+          "name": "cacheBones",
+          "signature": "cacheBones(preRender: IPreRender): void;",
+          "summary": "缓存动画的骨骼变换。",
+          "summary-en": "Caches bone transforms for the animation.",
+          "meta": [
+            {
+              "label": "preRender",
+              "value": "用于缓存的预渲染器。",
+              "value-en": "The pre-renderer to use for caching."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-check",
+          "name": "check",
+          "signature": "check(animation: spine.Animation, preRender: IPreRender): void;",
+          "summary": "检查并准备动画数据。",
+          "summary-en": "Checks and prepares the animation data.",
+          "meta": [
+            {
+              "label": "animation",
+              "value": "要检查的spine动画。",
+              "value-en": "The spine animation to check."
+            },
+            {
+              "label": "preRender",
+              "value": "要使用的预渲染器。",
+              "value-en": "The pre-renderer to use."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createSkinData",
+          "name": "createSkinData",
+          "signature": "createSkinData(mainVB: VBCreator, mainIB: IBCreator, slotAttachMap: Map<number, Map<string, AttachmentParse>>, attachMap: AttachmentParse[]): SkinAniRenderData;",
+          "summary": "创建皮肤动画渲染数据。",
+          "summary-en": "Creates skin animation render data.",
+          "meta": [
+            {
+              "label": "mainVB",
+              "value": "主顶点缓冲区创建器。",
+              "value-en": "The main vertex buffer creator."
+            },
+            {
+              "label": "mainIB",
+              "value": "主索引缓冲区创建器。",
+              "value-en": "The main index buffer creator."
+            },
+            {
+              "label": "slotAttachMap",
+              "value": "插槽附件映射。",
+              "value-en": "Map of slot attachments."
+            },
+            {
+              "label": "attachMap",
+              "value": "附件解析数组。",
+              "value-en": "Array of attachment parses."
+            },
+            {
+              "label": "返回值",
+              "value": "创建的皮肤动画渲染数据。",
+              "value-en": "The created skin animation render data."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "表示骨骼动画的动画渲染器。",
+    "summary-en": "Represents an animation renderer for spine animations.",
+    "letter": "A",
+    "keywords": "tempIbCreate name changeIB changeVB frames frameNumber skinDataArray boneFrames eventsFrames isCache getFloat32Array getFrameIndex cacheBones check createSkinData"
+  }
+}

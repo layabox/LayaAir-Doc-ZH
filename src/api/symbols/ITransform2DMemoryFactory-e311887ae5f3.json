@@ -1,0 +1,88 @@
+{
+  "slug": "ITransform2DMemoryFactory",
+  "name": "Laya.ITransform2DMemoryFactory",
+  "shortName": "ITransform2DMemoryFactory",
+  "kind": "接口",
+  "signature": "interface ITransform2DMemoryFactory",
+  "signatures": [
+    "interface ITransform2DMemoryFactory"
+  ],
+  "summary": "2D Transform SoA 的「内存工厂」—— 整个系统唯一可切换后端的边界。\n     *\n     * 由当前 2D 渲染后端的 `I2DRenderPassFactory.createTransform2DMemoryFactory()` 提供(各 driver 分别给)：\n     * - Web 系(WebGL/WebGPU/NoRender)：{@link \"./WebTransform2DMemoryFactory\"}直接 `new Float32Array(...)`(只 JS 读写)。\n     * - native(GLES/LayaX)：{@link \"./runtime/RTTransform2DStore\".RTTransform2DMemoryFactory}返回 view over native ArrayBuffer\n     *   (上下层共享读写,数据创建下沉 native),算法层零改动。\n     *\n     * 约定：同一个 chunkIndex 的多次调用必须返回稳定(地址不变)的 buffer；\n     * 扩容只追加新 chunk，已存在 chunk 的 buffer 永不重分配 —— 保证零拷贝视图永久有效。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-createChunkBuffers",
+          "name": "createChunkBuffers",
+          "signature": "createChunkBuffers(chunkIndex: number, capacity: number, dirtyWords: number): ITransform2DChunkBuffers;",
+          "summary": "为第 chunkIndex 个 chunk 创建/获取全部列 buffer。",
+          "meta": [
+            {
+              "label": "chunkIndex",
+              "value": "第几个 chunk"
+            },
+            {
+              "label": "capacity",
+              "value": "每 chunk 的 slot 容量(= Chunk.Capacity)"
+            },
+            {
+              "label": "dirtyWords",
+              "value": "每 chunk 的脏 word 数(= Chunk.DirtyWords)"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createControlBuffer",
+          "name": "createControlBuffer",
+          "signature": "createControlBuffer(length: number): Int32Array;",
+          "summary": "全局控制 buffer(dirty 标志 + changed 计数，布局见 {@link \"./Transform2DLayout\".Control})。\n         * 上下层共享读写：上层写入时置 dirty、Stage flush 读 changed 计数；native sweep 直接读/清这块共享内存。\n         * 创建一次(store 构造时)。\n         *",
+          "meta": [
+            {
+              "label": "length",
+              "value": "槽位数(= Control.Length)"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createChangedBuffers",
+          "name": "createChangedBuffers",
+          "signature": "createChangedBuffers(capacity: number): {\n    slots: Int32Array;\n    masks: Int32Array;\n};",
+          "summary": "changed 输出列表(slot 列 + channelMask 列)，上下共享读写：sweep 写、Stage flush 读。\n容量随 store 的总 slot 容量增长重建(内容是每帧重写的瞬态产出，重建无损)。",
+          "meta": [
+            {
+              "label": "capacity",
+              "value": "slot 容量(= chunks 数 × Chunk.Capacity)"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-freeChunkBuffers",
+          "name": "freeChunkBuffers",
+          "signature": "freeChunkBuffers?(chunkIndex: number): void;",
+          "summary": "释放第 chunkIndex 个 chunk(可选；Web 实现可不做，等 GC)。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "2D Transform SoA 的「内存工厂」—— 整个系统唯一可切换后端的边界。 * * 由当前 2D 渲染后端的 `I2DRenderPassFactory.createTransform2DMemoryFactory()` 提供(各 driver 分别给)： * - Web 系(WebGL/WebGPU/NoR",
+    "letter": "I",
+    "keywords": "createChunkBuffers createControlBuffer createChangedBuffers freeChunkBuffers"
+  }
+}

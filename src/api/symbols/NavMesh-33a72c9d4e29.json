@@ -1,0 +1,275 @@
+{
+  "slug": "NavMesh",
+  "name": "Laya.NavMesh",
+  "shortName": "NavMesh",
+  "kind": "类",
+  "signature": "class NavMesh",
+  "signatures": [
+    "class NavMesh"
+  ],
+  "summary": "NavMesh 类用于创建和管理导航网格。",
+  "summary-en": "NavMesh class is used to create and manage navigation meshes.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-min",
+          "name": "get min",
+          "signature": "get min(): Vector3;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-max",
+          "name": "get max",
+          "signature": "get max(): Vector3;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-addAgent",
+          "name": "addAgent",
+          "signature": "addAgent(agent: NavAgent): void;",
+          "summary": "向 NavMesh 添加一个代理。",
+          "summary-en": "Add an agent to the NavMesh.",
+          "meta": [
+            {
+              "label": "agent",
+              "value": "要添加的 NavAgent。",
+              "value-en": "The NavAgent to be added."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeAgent",
+          "name": "removeAgent",
+          "signature": "removeAgent(agent: NavAgent): void;",
+          "summary": "从 NavMesh 中移除一个代理。",
+          "summary-en": "Remove an agent from the NavMesh.",
+          "meta": [
+            {
+              "label": "agent",
+              "value": "要移除的 NavAgent。",
+              "value-en": "The NavAgent to be removed."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-raycastNavMesh",
+          "name": "raycastNavMesh",
+          "signature": "raycastNavMesh(ray: Ray, outPos: Vector3): boolean;",
+          "summary": "在 NavMesh 上执行射线投射。",
+          "summary-en": "Perform a raycast on the NavMesh.",
+          "meta": [
+            {
+              "label": "ray",
+              "value": "要投射的射线。",
+              "value-en": "The ray to cast."
+            },
+            {
+              "label": "outPos",
+              "value": "用于存储命中位置的输出向量。",
+              "value-en": "The output vector to store the hit position."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getPolyFlags",
+          "name": "getPolyFlags",
+          "signature": "getPolyFlags(pos: Vector3, fiter?: any): number;",
+          "summary": "获取指定位置多边形的标志。",
+          "summary-en": "Get the flag of the polygon at the specified position.",
+          "meta": [
+            {
+              "label": "pos",
+              "value": "世界坐标。",
+              "value-en": "World coordinates."
+            },
+            {
+              "label": "fiter",
+              "value": "可选的查询过滤器。",
+              "value-en": "Optional filter for the query."
+            },
+            {
+              "label": "返回值",
+              "value": "多边形的标志。",
+              "value-en": "The flag of the polygon."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getPolyArea",
+          "name": "getPolyArea",
+          "signature": "getPolyArea(pos: Vector3, fiter?: any): number;",
+          "summary": "获取指定位置多边形的区域标志。",
+          "summary-en": "Get the area flag of the polygon at the specified position.",
+          "meta": [
+            {
+              "label": "pos",
+              "value": "世界坐标。",
+              "value-en": "World coordinates."
+            },
+            {
+              "label": "fiter",
+              "value": "可选的查询过滤器。",
+              "value-en": "Optional filter for the query."
+            },
+            {
+              "label": "返回值",
+              "value": "多边形的区域标志。",
+              "value-en": "The area flag of the polygon."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-findNearestPoly",
+          "name": "findNearestPoly",
+          "signature": "findNearestPoly(pos: Vector3, fiter?: any): any;",
+          "summary": "查找指定位置最近的多边形。",
+          "summary-en": "Find the nearest polygon to the specified position.",
+          "meta": [
+            {
+              "label": "pos",
+              "value": "世界坐标。",
+              "value-en": "World coordinates."
+            },
+            {
+              "label": "fiter",
+              "value": "可选的查询过滤器。",
+              "value-en": "Optional filter for the query."
+            },
+            {
+              "label": "返回值",
+              "value": "最近多边形的信息。",
+              "value-en": "Information about the nearest polygon."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-findFllowPath",
+          "name": "findFllowPath",
+          "signature": "findFllowPath(agent: NavAgent, fllowPaths: NavigationPathData[]): boolean;",
+          "summary": "为指定的代理查找跟随路径。",
+          "summary-en": "Find a follow path for the specified agent.",
+          "meta": [
+            {
+              "label": "agent",
+              "value": "导航代理。",
+              "value-en": "The navigation agent."
+            },
+            {
+              "label": "fllowPaths",
+              "value": "用于存储结果路径数据的数组。",
+              "value-en": "Array to store the resulting path data."
+            },
+            {
+              "label": "返回值",
+              "value": "是否成功找到路径。",
+              "value-en": "Whether the path was successfully found."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-findDistanceToWall",
+          "name": "findDistanceToWall",
+          "signature": "findDistanceToWall(agent: NavAgent): {\n    dist: number;\n    pos: Array<number>;\n    normal: Array<number>;\n};",
+          "summary": "查找指定代理到最近墙壁的距离。",
+          "summary-en": "Find the distance to the nearest wall for the specified agent.",
+          "meta": [
+            {
+              "label": "agent",
+              "value": "导航代理。",
+              "value-en": "The navigation agent."
+            },
+            {
+              "label": "返回值",
+              "value": "包含最近墙壁的距离、位置和法线的对象，如果未找到则返回 null。",
+              "value-en": "An object containing the distance, position, and normal of the nearest wall, or null if not found."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-requestMoveTarget",
+          "name": "requestMoveTarget",
+          "signature": "requestMoveTarget(agent: NavAgent, destination: Vector3): boolean;",
+          "summary": "为指定的代理请求移动目标。",
+          "summary-en": "Request a move target for the specified agent.",
+          "meta": [
+            {
+              "label": "agent",
+              "value": "导航代理。",
+              "value-en": "The navigation agent."
+            },
+            {
+              "label": "destination",
+              "value": "目标位置。",
+              "value-en": "The target destination."
+            },
+            {
+              "label": "返回值",
+              "value": "移动目标请求是否成功。",
+              "value-en": "Whether the move target request was successful."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-buildDebugMesh",
+          "name": "buildDebugMesh",
+          "signature": "buildDebugMesh(): Mesh;",
+          "summary": "构建并获取 NavMesh 的调试网格。",
+          "summary-en": "Build and get the debug mesh for the NavMesh.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "创建的调试网格。",
+              "value-en": "The created debug mesh."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "NavMesh 类用于创建和管理导航网格。",
+    "summary-en": "NavMesh class is used to create and manage navigation meshes.",
+    "letter": "N",
+    "keywords": "min max addAgent removeAgent raycastNavMesh getPolyFlags getPolyArea findNearestPoly findFllowPath findDistanceToWall requestMoveTarget buildDebugMesh"
+  }
+}

@@ -1,0 +1,292 @@
+{
+  "slug": "CommandBuffer2D",
+  "name": "Laya.CommandBuffer2D",
+  "shortName": "CommandBuffer2D",
+  "kind": "类",
+  "signature": "class CommandBuffer2D",
+  "signatures": [
+    "class CommandBuffer2D"
+  ],
+  "summary": "接口用来收集2D渲染指令",
+  "summary-en": "Interface is used to collect 2D rendering instructions",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getName",
+          "name": "getName",
+          "signature": "getName(): string;",
+          "summary": "命令缓冲区的名称。",
+          "summary-en": "The name of the command buffer.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-apply",
+          "name": "apply",
+          "signature": "apply(render?: boolean, recoverContextStat?: boolean): void;",
+          "summary": "调用所有渲染指令。",
+          "summary-en": "Executes all rendering commands.",
+          "meta": [
+            {
+              "label": "render",
+              "value": "是否立即渲染，默认为true",
+              "value-en": "Whether to render immediately, the default is true"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-applyOne",
+          "name": "applyOne",
+          "signature": "applyOne(recoverContextStat?: boolean): boolean;",
+          "summary": "从命令缓冲区执行单个命令。",
+          "summary-en": "Executes a single command from the command buffer.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clear",
+          "name": "clear",
+          "signature": "clear(recover?: boolean): void;",
+          "summary": "清除命令缓冲区",
+          "summary-en": "Clears the command buffer.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getCommandsSize",
+          "name": "getCommandsSize",
+          "signature": "getCommandsSize(): number;",
+          "summary": "获取命令缓冲区包含的命令数量",
+          "summary-en": "Gets the number of commands contained in the command buffer",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setShaderDataValue",
+          "name": "setShaderDataValue",
+          "signature": "setShaderDataValue(shaderData: ShaderData, nameID: number, dataType: ShaderDataType, value: any): void;",
+          "summary": "设置渲染数据渲染指令",
+          "summary-en": "Set rendering instructions for rendering data",
+          "meta": [
+            {
+              "label": "shaderData",
+              "value": "目标渲染数据",
+              "value-en": "dest render data"
+            },
+            {
+              "label": "nameID",
+              "value": "属性ID",
+              "value-en": "property id"
+            },
+            {
+              "label": "dataType",
+              "value": "属性类型",
+              "value-en": "proprty type"
+            },
+            {
+              "label": "value",
+              "value": "设置数据",
+              "value-en": "set value"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setGlobalShaderDataValue",
+          "name": "setGlobalShaderDataValue",
+          "signature": "setGlobalShaderDataValue(nameID: number, dataType: ShaderDataType, value: any): void;",
+          "summary": "设置全局渲染数据",
+          "summary-en": "set global render data",
+          "meta": [
+            {
+              "label": "nameID",
+              "value": "属性ID",
+              "value-en": "property id"
+            },
+            {
+              "label": "dataType",
+              "value": "属性类型",
+              "value-en": "proprty type"
+            },
+            {
+              "label": "value",
+              "value": "设置数据",
+              "value-en": "set value"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setShaderDefine",
+          "name": "setShaderDefine",
+          "signature": "setShaderDefine(shaderData: ShaderData, define: ShaderDefine, value: boolean): void;",
+          "summary": "设置渲染宏的指令",
+          "summary-en": "set Shader Define marco cmd",
+          "meta": [
+            {
+              "label": "shaderData",
+              "value": "目标渲染数据",
+              "value-en": "dest render data"
+            },
+            {
+              "label": "define",
+              "value": "着色器宏",
+              "value-en": "marco of shader"
+            },
+            {
+              "label": "value",
+              "value": "是否开启",
+              "value-en": "set bool of marco"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-blitTextureQuad",
+          "name": "blitTextureQuad",
+          "signature": "blitTextureQuad(source: BaseTexture, dest: IRenderTarget, offsetScale?: Vector4, shader?: Shader3D, shaderData?: ShaderData, invert?: boolean): void;",
+          "summary": "拷贝纹理到渲染目标渲染指令",
+          "meta": [
+            {
+              "label": "source",
+              "value": "copy source"
+            },
+            {
+              "label": "dest",
+              "value": "dest of render"
+            },
+            {
+              "label": "offsetScale",
+              "value": "offset&scale of copy"
+            },
+            {
+              "label": "shader",
+              "value": "copy use shader"
+            },
+            {
+              "label": "shaderData",
+              "value": "copy use data for shader"
+            },
+            {
+              "label": "invert",
+              "value": "copy use geomerty invert uv"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-blitTextureBlur",
+          "name": "blitTextureBlur",
+          "signature": "blitTextureBlur(source: BaseTexture, dest: IRenderTarget, blurParams: any): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setRenderTarget",
+          "name": "setRenderTarget",
+          "signature": "setRenderTarget(renderTexture: IRenderTarget, clearColor: boolean, colorValue?: Color, invertY?: boolean, viewportX?: number, viewportY?: number): void;",
+          "summary": "设置渲染目标指令",
+          "meta": [
+            {
+              "label": "renderTexture",
+              "value": "dest render target"
+            },
+            {
+              "label": "clearColor",
+              "value": "clear color when change target"
+            },
+            {
+              "label": "colorValue",
+              "value": "clear color value"
+            },
+            {
+              "label": "invertY",
+              "value": "invert y coordinate"
+            },
+            {
+              "label": "viewportX",
+              "value": "viewport x offset"
+            },
+            {
+              "label": "viewportY",
+              "value": "viewport y offset"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-drawRenderElement",
+          "name": "drawRenderElement",
+          "signature": "drawRenderElement(renderelement: IRenderElement2D, mat: Matrix): void;",
+          "summary": "渲染元素位置指令",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-drawMesh",
+          "name": "drawMesh",
+          "signature": "drawMesh(mesh: Mesh2D, mat: Matrix, meshTexture?: BaseTexture, color?: Color, material?: Material): void;",
+          "summary": "渲染Mesh2D指令",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-drawQuad",
+          "name": "drawQuad",
+          "signature": "drawQuad(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-drawLine",
+          "name": "drawLine",
+          "signature": "drawLine(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addCacheCommand",
+          "name": "addCacheCommand",
+          "signature": "addCacheCommand(cmd: Command2D): void;",
+          "summary": "添加缓存渲染指令",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "接口用来收集2D渲染指令",
+    "summary-en": "Interface is used to collect 2D rendering instructions",
+    "letter": "C",
+    "keywords": "getName apply applyOne clear getCommandsSize setShaderDataValue setGlobalShaderDataValue setShaderDefine blitTextureQuad blitTextureBlur setRenderTarget drawRenderElement drawMesh drawQuad drawLine addCacheCommand"
+  }
+}

@@ -1,0 +1,291 @@
+{
+  "slug": "Physics2D",
+  "name": "Laya.Physics2D",
+  "shortName": "Physics2D",
+  "kind": "类",
+  "signature": "class Physics2D extends EventDispatcher",
+  "signatures": [
+    "class Physics2D extends EventDispatcher"
+  ],
+  "summary": "2D物理引擎",
+  "summary-en": "2D Physics Engine",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.EventDispatcher",
+      "slug": "EventDispatcher"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-I",
+          "name": "get I",
+          "signature": "static get I(): Physics2D;",
+          "summary": "获取全局的 Physics2D 单例。",
+          "summary-en": "Gets the global singleton instance of the Physics2D.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-enableDebugDraw",
+          "name": "set enableDebugDraw",
+          "signature": "set enableDebugDraw(enable: boolean);",
+          "summary": "是否启用2D物理绘制",
+          "summary-en": "whether to enable 2D phyiscs debug draw.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-drawShape",
+          "name": "set drawShape",
+          "signature": "set drawShape(enable: boolean);",
+          "summary": "是否绘制物理对象的形状。",
+          "summary-en": "Whether to draw the shape.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-drawJoint",
+          "name": "set drawJoint",
+          "signature": "set drawJoint(enable: boolean);",
+          "summary": "是否绘制物理对象的关节。",
+          "summary-en": "Whether to draw the joints of physics objects.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-drawAABB",
+          "name": "set drawAABB",
+          "signature": "set drawAABB(enable: boolean);",
+          "summary": "是否绘制物理对象的包围盒。",
+          "summary-en": "Whether to draw the AABB of physics objects.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-drawPair",
+          "name": "set drawPair",
+          "signature": "set drawPair(enable: boolean);",
+          "summary": "是否绘制物理对象碰撞对。",
+          "summary-en": "Whether to draw the collision pairs of the physics object.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-drawCenterOfMass",
+          "name": "set drawCenterOfMass",
+          "signature": "set drawCenterOfMass(enable: boolean);",
+          "summary": "是否绘制物理对象的质心。",
+          "summary-en": "Whether to draw the center of mass of physics objects.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-allowSleeping",
+          "name": "get allowSleeping",
+          "signature": "get allowSleeping(): boolean;",
+          "summary": "引擎是否允许休眠。允许引擎休眠可以提高稳定性和性能，但通常会牺牲准确性。",
+          "summary-en": "Whether the engine is allowed to sleep. Allowing the engine to sleep can improve stability and performance, but it usually comes at the cost of accuracy.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-allowSleeping",
+          "name": "set allowSleeping",
+          "signature": "set allowSleeping(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-gravity",
+          "name": "get gravity",
+          "signature": "get gravity(): any;",
+          "summary": "物理世界的重力环境。默认值为 {x: 0, y: 9.8}。\n如果要修改y方向使重力方向向上，可以直接设置 `gravity.y` 为 -9.8。",
+          "summary-en": "The gravity of the physics world. The default value is {x: 0, y: 9.8}.\nModifying the y direction to make the gravity upward can be done by setting `gravity.y` to -9.8 directly.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-gravity",
+          "name": "set gravity",
+          "signature": "set gravity(value: Vector2);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-worldRoot",
+          "name": "get worldRoot",
+          "signature": "get worldRoot(): Sprite;",
+          "summary": "物理世界的根容器，它作为物理世界的坐标系，用于坐标变换，默认值是舞台（stage）。\n设置特定的容器后，可以整体移动物理对象，同时保持物理世界的坐标不变。\n注意，只有在设置 `worldRoot` 时才会平移一次，在其他情况下，请配合使用 `updatePhysicsByWorldRoot` 函数。",
+          "summary-en": "The root container of the physics world. It serves as the coordinate system for the physics world and is used for coordinate transformations. The default value is the stage.\nSetting a specific container allows for the collective movement of physical objects while keeping the physics world unchanged.\nNote that translation will only occur once when setting `worldRoot`. For other situations, use it in conjunction with the `updatePhysicsByWorldRoot` function.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-worldRoot",
+          "name": "set worldRoot",
+          "signature": "set worldRoot(value: Sprite);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-bodyCount",
+          "name": "get bodyCount",
+          "signature": "get bodyCount(): number;",
+          "summary": "刚体的总数量。",
+          "summary-en": "The total number of rigid bodies.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-contactCount",
+          "name": "get contactCount",
+          "signature": "get contactCount(): number;",
+          "summary": "碰撞的总数量。",
+          "summary-en": "The total number of contacts.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-jointCount",
+          "name": "get jointCount",
+          "signature": "get jointCount(): number;",
+          "summary": "关节的总数量。",
+          "summary-en": "The total number of joints.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-enable",
+          "name": "enable",
+          "signature": "enable(): Promise<void>;",
+          "summary": "开启物理世界。此方法初始化物理引擎并启动模拟。",
+          "summary-en": "Enables the physics world. This method initializes the physics engine and starts the simulation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-start",
+          "name": "start",
+          "signature": "start(): void;",
+          "summary": "开启物理世界。此方法在物理引擎初始化后被调用。",
+          "summary-en": "Starts the physics world. This method is called after the physics engine is initialized.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroyWorld",
+          "name": "destroyWorld",
+          "signature": "destroyWorld(): void;",
+          "summary": "销毁当前物理世界。",
+          "summary-en": "Destroys the current physics world.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-stop",
+          "name": "stop",
+          "signature": "stop(): void;",
+          "summary": "停止物理世界。",
+          "summary-en": "Stops the physics world.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getBodyCount",
+          "name": "getBodyCount",
+          "signature": "getBodyCount(): number;",
+          "summary": "",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "获得刚体总数量\nuse bodyCount instead"
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "获得刚体总数量\nuse bodyCount instead"
+        },
+        {
+          "id": "m-getContactCount",
+          "name": "getContactCount",
+          "signature": "getContactCount(): number;",
+          "summary": "",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "获得碰撞总数量\nuse contactCount instead"
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "获得碰撞总数量\nuse contactCount instead"
+        },
+        {
+          "id": "m-getJointCount",
+          "name": "getJointCount",
+          "signature": "getJointCount(): number;",
+          "summary": "",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "获得关节总数量\nuse jointCount instead"
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "获得关节总数量\nuse jointCount instead"
+        },
+        {
+          "id": "m-updatePhysicsByWorldRoot",
+          "name": "updatePhysicsByWorldRoot",
+          "signature": "updatePhysicsByWorldRoot(): void;",
+          "summary": "在设定 `worldRoot` 后，手动触发物理世界的更新。",
+          "summary-en": "Manually triggers an update of the physics world after setting the `worldRoot`.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "2D物理引擎",
+    "summary-en": "2D Physics Engine",
+    "letter": "P",
+    "keywords": "I enableDebugDraw drawShape drawJoint drawAABB drawPair drawCenterOfMass allowSleeping gravity worldRoot bodyCount contactCount jointCount enable start destroyWorld stop getBodyCount getContactCount getJointCount updatePhysicsByWorldRoot"
+  }
+}

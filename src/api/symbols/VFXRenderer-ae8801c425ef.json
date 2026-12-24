@@ -1,0 +1,175 @@
+{
+  "slug": "VFXRenderer",
+  "name": "Laya.VFXRenderer",
+  "shortName": "VFXRenderer",
+  "kind": "类",
+  "signature": "class VFXRenderer extends BaseRender",
+  "signatures": [
+    "class VFXRenderer extends BaseRender"
+  ],
+  "summary": "",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.BaseRender",
+      "slug": "BaseRender"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getDefaultDotTexture",
+          "name": "getDefaultDotTexture",
+          "signature": "static getDefaultDotTexture(): Texture2D;",
+          "summary": "程序生成 DefaultDot 软圆纹理（对齐 Unity VFX Graph DefaultParticle.png）\n64×64 白色软圆，alpha 为距中心的平滑衰减",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getBillboardMaterial",
+          "name": "getBillboardMaterial",
+          "signature": "static getBillboardMaterial(blendMode?: string): Material;",
+          "summary": "按 blendMode 获取/创建 Billboard 默认材质（带 DefaultDot 纹理）\n用户未配置 sharedMaterials[0] 时使用",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-smoothMeshNormals",
+          "name": "smoothMeshNormals",
+          "signature": "static smoothMeshNormals(mesh: Mesh): void;",
+          "summary": "给 mesh 跑 smooth normal: Unity .fbx import 默认 split vertex by hard edge + smooth normal\n平均化, 让相邻 face 共享 normal → shading 平滑无 alternating. Laya .fbx import 没这步,\n让蓝图 PBR shader 算 SurfaceShading 时邻接 face normal 不一致 → fragment shading 跳变 →\n三角形 alternating striping (image 56 蜡池区现象). 这里 weld by position + 平均 normal 复用\nvc smooth 的 cluster 基础设施.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-smoothMeshVertexColors",
+          "name": "smoothMeshVertexColors",
+          "signature": "static smoothMeshVertexColors(mesh: Mesh, iterations?: number, factor?: number): void;",
+          "summary": "给 mesh 跑 Laplacian vertex color smooth: 蓝图 ShaderGraph 用 mesh 顶点色驱动多区域选色\n(e.g. SG_Candle 用 vc.g 分饰圈/蜡池/dripping), per-vertex 颜色直接 dump 显示三角形渐变.\nUnity 端因为有 bloom + AA + tonemap 视觉融合, Laya 简单 lighting 直接暴露相邻三角形色差.\n这里对相邻 vertex (共三角形) 颜色做加权平均, 减少 striping 同时保留大尺度 region 差异.\n只 smooth r/g/a 通道 (b 通道在 vertex shader vfxTransformVertex 阶段 override 给 per-particle).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getBillboardProceduralMaterial",
+          "name": "getBillboardProceduralMaterial",
+          "signature": "static getBillboardProceduralMaterial(primitive: string, blendMode?: string, cropFactor?: number, mainTextureUuid?: string, uvMode?: string, fbW?: number, fbH?: number, geoUid?: number): Material | null;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getDistortionMaterial",
+          "name": "getDistortionMaterial",
+          "signature": "static getDistortionMaterial(mode: string, blendMode: string, distortionStrength: number): Material | null;",
+          "summary": "对齐 Unity VFXDistortion：采样 u_CameraOpaqueTexture 做 UV 偏移\nmode: \"Procedural\"（径向透镜）/ \"NormalMap\"（用 u_AlbedoTexture 的 RG 当法线）\ndistortionStrength: UV 偏移乘法因子 [0, 1]\nCamera 必须启用 opaqueTexture 才能看到效果",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getCubeProceduralMaterial",
+          "name": "getCubeProceduralMaterial",
+          "signature": "static getCubeProceduralMaterial(blendMode?: string): Material | null;",
+          "summary": "对齐 Unity VFXBasicCubeOutput：3D cube 粒子（6 面，带简易 Lambert 光照）",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getCustomShaderMaterial",
+          "name": "getCustomShaderMaterial",
+          "signature": "static getCustomShaderMaterial(shaderName: string, blendMode?: string, instanceKey?: string, variant?: \"instanced\" | \"strip\"): Material;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getMeshTexturedMaterial",
+          "name": "getMeshTexturedMaterial",
+          "signature": "static getMeshTexturedMaterial(blendMode?: string, mainTextureUrl?: string, uvMode?: string, flipbookSize?: Vector2, cullMode?: string): Material;",
+          "summary": "基础 mesh 纹理材质：无 shadergraph(.bps)时,用内置 VFXUnlit + 绑定 MainTexture 到 u_AlbedoTexture。\n对齐 Unity —— Output Mesh 自带 Main Texture,默认材质即可显示纹理,不依赖 Shader Graph。\n按 (blendMode, 纹理 URL, uvMode, flipbook) 缓存,避免共享材质被不同纹理互相覆盖。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getStripMaterial",
+          "name": "getStripMaterial",
+          "signature": "static getStripMaterial(blendMode?: string, mainTextureUuid?: string, colorMapping?: string, uvScale?: {\n    x: number;\n    y: number;\n}, uvBias?: {\n    x: number;\n    y: number;\n}, gradientStops?: {\n    t: number;\n    color: [\n        number,\n        number,\n        number,\n        number\n    ];\n}[], tilingMode?: string, tilingSegments?: number): Material;",
+          "summary": "按 blendMode 获取/创建 strip 材质（缓存共享）\nblendMode: \"Alpha\" | \"Additive\" | \"Premultiplied\" | \"Opaque\"\n\n使用 VFXUnlit shader（支持 a_AttrPosition 等 VFX 实例属性），\n不能用 UnlitMaterial（engine 的标准 Unlit shader 不认识 VFX 属性）",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addGeometry",
+          "name": "addGeometry",
+          "signature": "addGeometry(geometry: GeometryElement): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeGeometry",
+          "name": "removeGeometry",
+          "signature": "removeGeometry(geometry: GeometryElement): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearGeometries",
+          "name": "clearGeometries",
+          "signature": "clearGeometries(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-renderUpdate",
+          "name": "renderUpdate",
+          "signature": "renderUpdate(context: RenderContext3D): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "",
+    "letter": "V",
+    "keywords": "getDefaultDotTexture getBillboardMaterial smoothMeshNormals smoothMeshVertexColors getBillboardProceduralMaterial getDistortionMaterial getCubeProceduralMaterial getCustomShaderMaterial getMeshTexturedMaterial getStripMaterial addGeometry removeGeometry clearGeometries constructor renderUpdate"
+  }
+}

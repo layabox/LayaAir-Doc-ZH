@@ -1,0 +1,426 @@
+{
+  "slug": "PopupMenu",
+  "name": "Laya.PopupMenu",
+  "shortName": "PopupMenu",
+  "kind": "类",
+  "signature": "class PopupMenu extends EventDispatcher",
+  "signatures": [
+    "class PopupMenu extends EventDispatcher"
+  ],
+  "summary": "",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.EventDispatcher",
+      "slug": "EventDispatcher"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-visibleItemCount",
+          "name": "visibleItemCount",
+          "signature": "visibleItemCount: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-hideOnClickItem",
+          "name": "hideOnClickItem",
+          "signature": "hideOnClickItem: boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-autoSize",
+          "name": "autoSize",
+          "signature": "autoSize: boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-itemCount",
+          "name": "get itemCount",
+          "signature": "get itemCount(): number;",
+          "summary": "获取弹出菜单中的菜单项数量。",
+          "summary-en": "Get the number of items in the popup menu.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-contentPane",
+          "name": "get contentPane",
+          "signature": "get contentPane(): GWidget;",
+          "summary": "获取弹出菜单的内容面板。",
+          "summary-en": "Get the content pane of the popup menu.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-list",
+          "name": "get list",
+          "signature": "get list(): GList;",
+          "summary": "获取弹出菜单的列表组件。",
+          "summary-en": "Get the list component of the popup menu.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(res?: string, seperatorRes?: string);",
+          "summary": "创建一个弹出菜单。",
+          "summary-en": "Create a popup menu.",
+          "meta": [
+            {
+              "label": "res",
+              "value": "弹出菜单的资源地址，如果未定义，则使用默认的内部资源。",
+              "value-en": "The resource URL of the popup menu. If not defined, the default internal resource will be used."
+            },
+            {
+              "label": "seperatorRes",
+              "value": "分隔符的资源地址，如果未定义，则使用默认的内部资源。",
+              "value-en": "The resource URL of the seperator. If not defined, the default internal resource will be used."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "销毁弹出菜单。",
+          "summary-en": "Destroy the popup menu.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addItem",
+          "name": "addItem",
+          "signature": "addItem(caption: string, callback?: Function, target?: any): GWidget;",
+          "summary": "向弹出菜单中添加一个菜单项。",
+          "summary-en": "Add an item to the popup menu.",
+          "meta": [
+            {
+              "label": "caption",
+              "value": "菜单项的标题。",
+              "value-en": "The caption of the item."
+            },
+            {
+              "label": "callback",
+              "value": "菜单项被点击时的回调函数。",
+              "value-en": "The callback function when the item is clicked."
+            },
+            {
+              "label": "target",
+              "value": "回调函数的 this 对象。",
+              "value-en": "The callback function's this object."
+            },
+            {
+              "label": "返回值",
+              "value": "创建的菜单项。",
+              "value-en": "The created item."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addItemAt",
+          "name": "addItemAt",
+          "signature": "addItemAt(caption: string, index: number, callback?: Function, target?: any): GWidget;",
+          "summary": "在指定索引处向弹出菜单中添加一个菜单项。",
+          "summary-en": "Add an item to the popup menu at a specified index.",
+          "meta": [
+            {
+              "label": "caption",
+              "value": "菜单项的标题。",
+              "value-en": "The caption of the item."
+            },
+            {
+              "label": "index",
+              "value": "要添加菜单项的索引。",
+              "value-en": "The index to add the item."
+            },
+            {
+              "label": "callback",
+              "value": "菜单项被点击时的回调函数。",
+              "value-en": "The callback function when the item is clicked."
+            },
+            {
+              "label": "target",
+              "value": "回调函数的 this 对象。",
+              "value-en": "The callback function's this object."
+            },
+            {
+              "label": "返回值",
+              "value": "创建的菜单项。",
+              "value-en": "The created item."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addSeperator",
+          "name": "addSeperator",
+          "signature": "addSeperator(index?: number): void;",
+          "summary": "向弹出菜单中添加一个分隔符。",
+          "summary-en": "Add a seperator to the popup menu.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "要添加分隔符的索引。",
+              "value-en": "The index to add the seperator."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getItemName",
+          "name": "getItemName",
+          "signature": "getItemName(index: number): string;",
+          "summary": "获取指定索引处菜单项的名称。",
+          "summary-en": "Get the name of the item at a specified index.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "菜单项的索引。",
+              "value-en": "The index of the item."
+            },
+            {
+              "label": "返回值",
+              "value": "菜单项的名称。",
+              "value-en": "The name of the item."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setItemText",
+          "name": "setItemText",
+          "signature": "setItemText(name: string, caption: string): void;",
+          "summary": "设置指定名称菜单项的文本。",
+          "summary-en": "Set the text of the item with the specified name.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "菜单项的名称。",
+              "value-en": "The name of the item."
+            },
+            {
+              "label": "caption",
+              "value": "要设置的标题。",
+              "value-en": "The caption to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setItemVisible",
+          "name": "setItemVisible",
+          "signature": "setItemVisible(name: string, visible: boolean): void;",
+          "summary": "设置指定名称菜单项的可见性。",
+          "summary-en": "Set the visibility of the item with the specified name.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "菜单项的名称。",
+              "value-en": "The name of the item."
+            },
+            {
+              "label": "visible",
+              "value": "要设置的可见性。",
+              "value-en": "The visibility to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setItemGrayed",
+          "name": "setItemGrayed",
+          "signature": "setItemGrayed(name: string, grayed: boolean): void;",
+          "summary": "设置指定名称菜单项的灰显状态。",
+          "summary-en": "Set the grayed state of the item with the specified name.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "菜单项的名称。",
+              "value-en": "The name of the item."
+            },
+            {
+              "label": "grayed",
+              "value": "要设置的灰显状态。",
+              "value-en": "The grayed state to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setItemCheckable",
+          "name": "setItemCheckable",
+          "signature": "setItemCheckable(name: string, checkable: boolean): void;",
+          "summary": "设置指定名称菜单项的可选中状态。",
+          "summary-en": "Set the checkable state of the item with the specified name.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "菜单项的名称。",
+              "value-en": "The name of the item."
+            },
+            {
+              "label": "checkable",
+              "value": "要设置的可选中状态。",
+              "value-en": "The checkable state to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setItemChecked",
+          "name": "setItemChecked",
+          "signature": "setItemChecked(name: string, checked: boolean): void;",
+          "summary": "设置指定名称菜单项的选中状态。",
+          "summary-en": "Set the checked state of the item with the specified name.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "菜单项的名称。",
+              "value-en": "The name of the item."
+            },
+            {
+              "label": "checked",
+              "value": "要设置的选中状态。",
+              "value-en": "The checked state to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isItemChecked",
+          "name": "isItemChecked",
+          "signature": "isItemChecked(name: string): boolean;",
+          "summary": "获取指定名称菜单项的选中状态。",
+          "summary-en": "Get the checked state of the item with the specified name.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "菜单项的名称。",
+              "value-en": "The name of the item."
+            },
+            {
+              "label": "返回值",
+              "value": "菜单项的选中状态。",
+              "value-en": "The checked state of the item."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeItem",
+          "name": "removeItem",
+          "signature": "removeItem(name: string): boolean;",
+          "summary": "移除指定名称的菜单项。",
+          "summary-en": "Remove the item with the specified name.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "菜单项的名称。",
+              "value-en": "The name of the item."
+            },
+            {
+              "label": "返回值",
+              "value": "菜单项是否移除成功。",
+              "value-en": "Whether the item is removed successfully."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearItems",
+          "name": "clearItems",
+          "signature": "clearItems(): void;",
+          "summary": "清除弹出菜单中的所有菜单项。",
+          "summary-en": "Clear all items in the popup menu.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-show",
+          "name": "show",
+          "signature": "show(target?: GWidget, dir?: PopupDirection): void;",
+          "summary": "显示弹出菜单。",
+          "summary-en": "Show the popup menu.",
+          "meta": [
+            {
+              "label": "target",
+              "value": "弹出菜单显示的目标组件。",
+              "value-en": "The target widget where the popup menu is displayed."
+            },
+            {
+              "label": "dir",
+              "value": "弹出菜单显示的方向。",
+              "value-en": "The direction where the popup menu is displayed."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-hide",
+          "name": "hide",
+          "signature": "hide(): void;",
+          "summary": "隐藏菜单。",
+          "summary-en": "Hide the popup menu.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "",
+    "letter": "P",
+    "keywords": "visibleItemCount hideOnClickItem autoSize constructor destroy addItem addItemAt addSeperator getItemName setItemText setItemVisible setItemGrayed setItemCheckable setItemChecked isItemChecked removeItem clearItems itemCount contentPane list show hide"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "slug": "UVClippingUtils",
+  "name": "Laya.UVClippingUtils",
+  "shortName": "UVClippingUtils",
+  "kind": "类",
+  "signature": "class UVClippingUtils",
+  "signatures": [
+    "class UVClippingUtils"
+  ],
+  "summary": "用于2D渲染的UV三角形裁剪工具类",
+  "summary-en": "UV-based triangle clipping utilities for 2D rendering",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-clipTrianglesByUVRange",
+          "name": "clipTrianglesByUVRange",
+          "signature": "static clipTrianglesByUVRange(vertices: Float32Array, indices: ArrayLike<number>, uvs: Float32Array, uvRange: ArrayLike<number>, colors: Float32Array, reuseBuffer?: boolean): {\n    vertices: Float32Array;\n    indices: ArrayLike<number>;\n    uvs: Float32Array;\n    colors: Float32Array;\n};",
+          "summary": "CPU端UV顶点裁剪。根据UV范围裁剪三角形，输出裁剪后的顶点、索引、UV和颜色数据。",
+          "summary-en": "CPU-side UV vertex clipping. Clips triangles based on UV range and outputs clipped vertices, indices, UVs, and color data.",
+          "meta": [
+            {
+              "label": "vertices",
+              "value": "顶点位置数组 (x, y 成对)",
+              "value-en": "Vertex position array (x, y pairs)"
+            },
+            {
+              "label": "indices",
+              "value": "索引数组 (每3个一组表示一个三角形)",
+              "value-en": "Index array (groups of 3 for each triangle)"
+            },
+            {
+              "label": "uvs",
+              "value": "UV坐标数组 (u, v 成对)",
+              "value-en": "UV coordinate array (u, v pairs)"
+            },
+            {
+              "label": "uvRange",
+              "value": "裁剪范围 [minU, minV, width, height]",
+              "value-en": "Clipping range [minU, minV, width, height]"
+            },
+            {
+              "label": "colors",
+              "value": "顶点颜色数组 (r, g, b, a 四个一组)",
+              "value-en": "Vertex color array (r, g, b, a groups of 4)"
+            },
+            {
+              "label": "reuseBuffer",
+              "value": "是否复用内部缓冲区（默认：true）。为true时返回可复用缓冲区的视图以获得更好的性能，为false时返回新创建的数组。",
+              "value-en": "Whether to reuse internal buffers (default: true). When true, returns views of reusable buffers for better performance. When false, returns newly created arrays."
+            },
+            {
+              "label": "返回值",
+              "value": "裁剪后的数据 {vertices, indices, uvs, colors}",
+              "value-en": "Clipped data {vertices, indices, uvs, colors}"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "用于2D渲染的UV三角形裁剪工具类",
+    "summary-en": "UV-based triangle clipping utilities for 2D rendering",
+    "letter": "U",
+    "keywords": "clipTrianglesByUVRange"
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "slug": "Render",
+  "name": "Laya.Render",
+  "shortName": "Render",
+  "kind": "类",
+  "signature": "class Render",
+  "signatures": [
+    "class Render"
+  ],
+  "summary": "负责驱动引擎主循环的类。",
+  "summary-en": "The class responsible for driving the engine's main loop.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-frameInterval",
+          "name": "frameInterval",
+          "signature": "static frameInterval: number;",
+          "summary": "每帧的间隔时间，单位为毫秒。",
+          "summary-en": "The interval time of each frame in milliseconds.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-lastFrame",
+          "name": "lastFrame",
+          "signature": "static lastFrame: number;",
+          "summary": "最近一次运行的帧号。",
+          "summary-en": "The frame number of the last run.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-frameStartTime",
+          "name": "frameStartTime",
+          "signature": "static frameStartTime: number;",
+          "summary": "当前帧的开始时间，单位为毫秒。",
+          "summary-en": "The start time of the current frame in milliseconds.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-throttleMode",
+          "name": "throttleMode",
+          "signature": "static throttleMode: 0 | 1 | 2 | 3;",
+          "summary": "限能模式：0-无，正常帧率运行; 1-帧率减半; 2-鼠标活动后满帧，鼠标不动2秒后满帧减半; 3-固定每秒1帧;",
+          "summary-en": "Throttle mode: 0 - none, normal frame rate; 1 - half frame rate; 2 - full frame after mouse activity, half frame rate after 2 seconds of mouse inactivity; 3 - fixed 1 frame per second;",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-predicate",
+          "name": "predicate",
+          "signature": "static predicate: (timestamp: number) => boolean;",
+          "summary": "自定义帧更新条件函数，函数签名为：function(timestamp:number):boolean;",
+          "summary-en": "Custom frame update predicate function. The function signature is: function(timestamp:number):boolean;",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-paused",
+          "name": "get paused",
+          "signature": "static get paused(): boolean;",
+          "summary": "暂停或恢复渲染循环。",
+          "summary-en": "Pauses or resumes the rendering loop.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-paused",
+          "name": "set paused",
+          "signature": "static set paused(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-forceOnce",
+          "name": "forceOnce",
+          "signature": "static forceOnce: boolean;",
+          "summary": "强制渲染下一帧。渲染后该标记会自动清除。",
+          "summary-en": "Force the next frame to be rendered. This flag is automatically cleared after rendering.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-stepMode",
+          "name": "stepMode",
+          "signature": "static stepMode: boolean;",
+          "summary": "指示引擎是否处于单步模式。\n为 true 时，Timer 将使用固定的帧间隔而非真实经过的时间。\n这确保了动画在单步执行时精确前进一帧。",
+          "summary-en": "Indicates whether the engine is in step mode.\nWhen true, Timer will use a fixed frame interval instead of real elapsed time.\nThis ensures animations advance by exactly one frame during step execution.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-canvas",
+          "name": "get canvas",
+          "signature": "static get canvas(): any;",
+          "summary": "",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "此接口已标记为弃用。",
+              "value-en": "This API is deprecated."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "此接口已标记为弃用。",
+          "deprecatedReason-en": "This API is deprecated."
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "负责驱动引擎主循环的类。",
+    "summary-en": "The class responsible for driving the engine's main loop.",
+    "letter": "R",
+    "keywords": "frameInterval lastFrame frameStartTime throttleMode predicate paused forceOnce stepMode canvas"
+  }
+}

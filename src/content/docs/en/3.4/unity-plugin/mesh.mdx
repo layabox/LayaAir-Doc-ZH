@@ -1,0 +1,184 @@
+---
+title: "Mesh Export"
+description: "Unity Mesh to LayaAir.lm 's export process: the top-point structure, the coordinates of the left hand to the right hand system flip, 24 skeletal groups of the sub-mesh index area, the copy of the skin mesh with the top, bindpose equivalents and optional mesh simplifications are validated with the 3D Game Kit Ellen model."
+slug: "unity-plugin/mesh"
+---
+
+- **Entrance**：`MeshFile.SaveFile` → `MeshUitls`
+- **Format**：`LAYAMODEL:0501`（`.lm`）
+- **Two roads.**: Static `writeMesh` • Mungpi `writeSkinnerMesh`
+
+:::note[This chapter's thinking]
+Mesh export geometric data (top flow, index, bone binding) from Unity Mesh to Laya `.lm`, processed in the following order - 1 item of toppoint compliance and build layout → 2 coordinate conversions of left hand to right hand chain → 3 division of sub-mesh index areas by mathematical.**Static mesh is done.**; skin mesh extra processing 4 24 bones group with cross-packing tops, 5 bindpose. 6 Simplifys for optional mesh.
+:::
+
+:::note[This page-based empirical model]
+Roles **Ellen** from Unity Official Free Example Project [3D Game Kit Lite](https://assetstore.unity.com/packages/templates/tutorials/3d-game-kit-lite-135162) (Unity Technology, Asset Store downloads free of charge). The top points, bone sizes, etc. below are all true export data for the model.
+:::
+
+<span id="-顶点结构组织"></span>
+
+## 1 vertex structure organization
+
+**First list the vertex of the mesh, so the vertex of the buld declares (`vbDeclaration`) and adds the number of bytes per vertex.** In addition to the location, the top point may contain a line of law, UV Colours, skin mesh, other weights of bones and indexes. The following are measured. `Ellen_Body` mesh ——**18727 vertex, 30320 triangle, 1 meth, 85 bones**：
+
+![Ellen_Body mesh Details](/zh/3.4/unity-plugin/mesh-mesh-info.png)
+
+**Ellen_Body mesh message:** Top stream (Position/Nomal/Tangent/UV/BlendWeight/BlendIndices), index formatting, submesh count, skeletal count at a glance.
+
+| Top Stream | vbDeclaration | Bytes | Controlled Switches (Model Settings) |
+| --- | --- | --- | --- |
+| Location | `POSITION` | 12 | There must be. |
+| Line | `NORMAL` | 12 | Ignore the vertex to strip away |
+| Colours | `COLOR` | 16 | Ignore vertex colours to strip away |
+| UV | `UV` | 8 | Ignore vertex UV Stripable |
+| UV1 | `UV1` | 8 | Lightmap UV (auto-generated) |
+| Bone weight + index | `BLENDWEIGHT,BLENDINDICES` | 16 + 4 | Skin mesh only; weight `Float32×4` (16B), index **Export Press As `Uint8×4`** (4B) |
+| Cut | `TANGENT` | 16 | Ignore the vertex cut wires and strip away |
+
+![Export Tool Model Settings](/zh/3.4/unity-plugin/mesh-model-settings.png)
+
+**Model settings folding area:** Four stripes off the switch. UV / Color / Normal / Cut) to reduce volume; automatic generation UV1 Make up lightmap UV。
+
+![Model import settings](/zh/3.4/unity-plugin/mesh-import-settings.png)
+
+**Precondition · Model import settings:** Read/ write must be turned on to export to read the top data; settings such as the bar / cut / welding tops also determine which top streams exist in the table above.
+
+:::note
+`.lm` is a partition binary (version → content information → paragraph → character → mesh → sub mesh → character data → VB → IB), using the expression "first place, offset, last push back to fill." Index format: > 65535 and 32 bits for UInt32, otherwise 16 bits (Ellen_Body UInt16).
+:::
+
+<span id="-坐标翻转"></span>
+
+## Two. Flip coordinates.
+
+**When the vertex data is ready, the coordinate system differences are processed.** Unity is for the left hand. LayaAir For the right hand, the two are X-axis mirrors, and the spatial data are counter-reversed accordingly. The data processing categories are as follows:
+
+| Data | Processing |
+| --- | --- |
+| Location / Wire / Cut | **X fraction inverse**（`-vertice.x` / `-normal.x` / `-tangent.x`） |
+| UV | **V Flip**: `uv.y × -1 + 1` (Unity texture V up, Laya down) |
+| Surround Box | `-max.x, min.y, min.z, -min.x, max.y, max.z` (X reverse and exchange min/max) |
+
+<span id="-子网格索引区间"></span>
+
+## 3 sub-mesh index area
+
+**Mesh divides into multiple meshs (SubMesh) by using the matial slots, each of which has a section of the index buffer.** Inter-district records starting point `ibStart` and length `ibLength` (from `mesh.GetIndices(i)` The static mesh is written in the original order; the zone of the skin mesh is recalculated after the bones are grouped.
+
+:::note
+This page example `Ellen_Body` is only **1xh**, so it is a single segment (single mesh `ibStart=0`, `ibLength` = all indexes). **More than one model.** There are multiple mesh segments, each corresponding to a material slot, which is drawn by the compartmental division at the time of operation.
+:::
+
+<span id="-蒙皮-24-骨骼分组--顶点复制"></span>
+
+## 4 Mask 24 Bones Group + vertex copy
+
+**The following two sections are Monpimesh exclusive.** LayaAir The bone of the single drawcall is capped at matrix. **24 Roots**(uniform limit) and role bones often reach hundreds of roots. So when a son mesh refers to more than 24 skeletal skeletal skeletal skeletal skeletal skeletal skeletal skeletal skeletal skeletal skeletal skeletal skeletal skeletal skeletal skeletal skeletal skeletal skeletal skeletal skeletal synthesis.`Ellen_Body` Reference **85 root**, the grouping is required.
+
+![Ellen's bone hirarchy tree](/zh/3.4/unity-plugin/mesh-bones-tree.png)
+
+**Ellen's skeletal tree:** From `Ellen_Root` In the past few years, the country has been able to expand its activities into hundreds of bones, node (fingers, faces, hair, and bones).`Ellen_Body` Quote 85 of them.
+
+![I'm sorry, I'm sorry.](/zh/3.4/unity-plugin/mesh-skinned-renderer.png)
+
+**Mush Renderer:** Read from here when exporting `bones` List (85 root), Ellen Hips and sharedMesh, and do the next grouping.
+
+**Group Icon**: A skeletal skeletal pile quoted by triangle by SubMesh (30320 triangles, reference 85 bones) with ≤ 24 skeletal skeletal skeletal skeletal units, each containing a number of triangles.
+
+**Group algorithm**（`MaxBoneCount = 24`）：
+
+1. **The skeletal skeletal assembly with a triangle.**: Up to 12 skeletal bones (`triangleBoneIndex`) were cited at 3 vertexes per triangle.
+2. **Try to merge into the existing piles (grutting)**: The pile is already**Include all**These bones are directly added; if not,**Total number of bones 24** Expanding and adding the reactor; none is satisfied **New pile**Note: Take the " first to house" stacks**Greedy.**Strategy, does not guarantee the minimum number of piles (i.e., the minimum number of drawcalls).
+3. **vertex copy**: If the same vertex is assigned to **Different piles.**, it must be **Copy One** — because of its 4 boneIndex to be reworded to read "below in the local bone watch of the pile" with different labels (`checkPoint` to be weighed with the dictionaries of `commonPoint`). **This is why the top number after export may be higher than the original number of Unity.**
+4. **Index Remap + boneDic**: The top globalboneIndex has been reworded to local subscripts in the stacks (`changeBoneIndex`); each pile has a local skeletal map of the whole body `boneDic` to be restored when running.
+
+**• Increase in the number of ceremonial points due to reproduction of ceremonial points**:Unity Original **18727** vertex - (24 skeletal groups / over stack) Export `.lm` **19629** Top = extra **902** (c) The vertex.
+
+![After Export. lmmesh Info](/zh/3.4/unity-plugin/mesh-lm-info.png)
+
+**After export `.lm` (see in LayaAir:** Tops **19629**(> Unity 18727), 85 bones, Uint16 index;`BLENDINDICES` It's been UInt32 Press. `Uint8 × 4` (in the corresponding code) `(byte)boneIndex`）。
+
+:::note[Summing up]
+More than 24 bones → group triangles into batches (≤24 bones per batch) → duplicate vertices shared across batches (18,727 → 19,629) → remap boneIndex using each batch’s local bone table.
+:::
+
+<span id="静态网格-vs-蒙皮网格"></span>
+
+### Static mesh vs
+
+Normal `MeshRenderer` Walk `writeMesh`, no bones, non-grouping, **Do not copy vertex**; only the mesh of the skin has the above set. Take a plot of ProBuilder plot `pb_Mesh` compared to Ellen.
+
+| Contrast | Static. pb_Mesh | Monty. Ellen_Body. |
+| --- | --- | --- |
+| Export Method | `writeMesh` | `writeSkinnerMesh` |
+| Number of bones | 0 | 85 |
+| Export the front vertex | 729 | 18727 |
+| Export vertex | **729 (No change)** | **19629（+902）** |
+| vertex copy | None | Yes (24 due to skeletal grouping) |
+| ♪ Mesh ♪ | 1 | 1 |
+
+![Static mesh pre-export information](/zh/3.4/unity-plugin/mesh-static-info.png)
+
+**Prior to export:** Land mesh `pb_Mesh`, 729 tops, no bones, surrounded the center of the box `(25,0,25)`.
+
+![Static mesh after export. lm](/zh/3.4/unity-plugin/mesh-static-lm.png)
+
+**After export:....** The top is still. **729**(No copy),`Bones: 0`; encircling box centre changes `(-25,0,25)`——**X-reversed**, the empirical coordinates are turned.
+
+:::note[Core differences]
+Static mesh vertex **Export as Original** (729 ff 729); skin mesh due to 24 skeletal groups **Increase the peak.** (18727 ff 19629). The higher number of vertexes after export is the expected result of 24 skeletal groups.
+:::
+
+<span id="-bindpose-处理"></span>
+
+## 5 bindpose process
+
+**Bindpose (strapped position matrix) records the initial transformation of the bone relative to the mesh while the skin is ploughed, the same spatial data that are required to be converted at the same price as the coordinate system.** Because it's for matrix, there are more steps than 2:
+
+Bindpose & Reverse & Fragmentation TRS → **position.x Reverse, quaternion.x / w Reverse** ♪ Normalized + Reassemble ♪ Reverse ♪ `inverseGlobalBindPoses`
+
+:::note[position.x Reasons for contrasting x-w with Queenion]
+Unity Use**Left hand.**、LayaAir Adoption**Right hand department.**, the difference is equal to a mirror that runs the entire space along the x-axis. Under the mirror, just shift **position.x Reverse**(The rest of the fractions remain unchanged); and rotation between the right and left hands is not a simple mirror -- the same physical rotation, which is equal to the four-dollar number after the exchange of hands. `x` and `w` Inverse (%1) `y、z` So this is not a formula that's copied, but an equal price for "skeletal relativity towards consistency"; scale is not handy, it's not processed. The first step is to turn bindpose back into a positive bone change, and then reverse it back. `inverseGlobalBindPoses`。
+:::
+
+<span id="-网格简化"></span>
+
+## 6 mesh simplified
+
+**Optional steps: To reduce mesh when the number of vertexes is excessive.** Normal mesh export defaults are not simplified. The mechanism is used primarily for the spin-down of the particle peak when it exceeds the time limit.
+
+| Policy | illustrate |
+| --- | --- |
+| QEM (priority, high quality) | Adjustment `UnityMeshSimplifier` Secondary error measure algorithm for library (required) `UnityMeshSimplifier` Pack and open `UNITY_MESH_SIMPLIFIER` The compile macro,`MeshSimplifier.cs` Good security. |
+| Draw a triangle (twice) | `SimplifyByVertexSampling` — Degraded to extraction triangles when the library is not available and of low quality |
+
+:::note
+Main uses: **Particle system mesh automatically simplifys the time limit for the top limit** (Exports particles from the " Custom Shader Settings" panel optimized by `ENABLE_PARTICLE_MESH_OPTIMIZATION` macro). Normal mesh export defaults **Oh, no.** simplified.
+:::
+
+:::note[Current version. Two separate macros]
+The particle Mesh optimisation function is controlled by `ENABLE_PARTICLE_MESH_OPTIMIZATION` (**Default not enabled**, so the switch is not shown on the export panel) - it is enabled by adding the symbol of project comptration (Scripting Defense Symbols). **Quality QEM** Control is also controlled by `UNITY_MESH_SIMPLIFIER`: the macro needs to be added and installed and the package `UnityMeshSimplifier` package needs to be installed, otherwise it is reduced to the bottom of the sample (see table above).
+:::
+
+<span id="-验证--导出前后对比"></span>
+
+## 7 Verify. Export comparison
+
+Same Ellen model, export parallel contrast -- mesh shapes are identical, proof the top / triangle / bone binding is correctly restored:
+
+![Unity mesh frame before export](/zh/3.4/unity-plugin/mesh-wireframe.png)
+
+**Prior to export:** Scene views the mesh up (top/ triangle) in the colour line frame.
+
+![Rendering after export LayaAir](/zh/3.4/unity-plugin/mesh-laya-render.png)
+
+**After Export... LayaAir：** The same Ellen mesh + scepter rewrites in the engine in the same shape.
+
+![Exporting.lm model files](/zh/3.4/unity-plugin/mesh-output-lm.png)
+
+Under **Product `.lm`:** Export directory `Models/`, each mesh is a file - e.g. `Ellen-Ellen_Body`, `Staff-Staff_Body`.
+
+---
+
+This page is based on plugins 1.1.7 source code and actual measurement.

@@ -1,0 +1,258 @@
+{
+  "slug": "WebGPURenderEngine",
+  "name": "Laya.WebGPURenderEngine",
+  "shortName": "WebGPURenderEngine",
+  "kind": "类",
+  "signature": "class WebGPURenderEngine extends EventDispatcher implements IRenderEngine",
+  "signatures": [
+    "class WebGPURenderEngine extends EventDispatcher implements IRenderEngine"
+  ],
+  "summary": "WebGPU渲染引擎",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.EventDispatcher",
+      "slug": "EventDispatcher"
+    }
+  ],
+  "implements": [
+    {
+      "name": "Laya.IRenderEngine",
+      "slug": "IRenderEngine"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-gpuBufferMgr",
+          "name": "gpuBufferMgr",
+          "signature": "gpuBufferMgr: WebGPUBufferManager;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-useSPRIV",
+          "name": "useSPRIV",
+          "signature": "useSPRIV: boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-globalId",
+          "name": "globalId",
+          "signature": "globalId: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-objectName",
+          "name": "objectName",
+          "signature": "objectName: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-shaderCompiler",
+          "name": "shaderCompiler",
+          "signature": "shaderCompiler: WebGPUShaderCompiler;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-bindGroupCache",
+          "name": "bindGroupCache",
+          "signature": "bindGroupCache: WebGPUBindGroupCache;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-pipelineCache",
+          "name": "pipelineCache",
+          "signature": "pipelineCache: WebGPUPipelineCache;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(config: WebGPUConfig, canvas: any);",
+          "summary": "实例化一个webgpuEngine",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-resizeOffScreen",
+          "name": "resizeOffScreen",
+          "signature": "resizeOffScreen(width: number, height: number): void;",
+          "summary": "画布尺寸改变",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getDevice",
+          "name": "getDevice",
+          "signature": "getDevice(): GPUDevice;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-upload",
+          "name": "upload",
+          "signature": "upload(): void;",
+          "summary": "上传数据",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-initRenderEngine",
+          "name": "initRenderEngine",
+          "signature": "initRenderEngine(): Promise<void>;",
+          "summary": "初始化渲染引擎",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-copySubFrameBuffertoTex",
+          "name": "copySubFrameBuffertoTex",
+          "signature": "copySubFrameBuffertoTex(texture: InternalTexture, level: number, xoffset: number, yoffset: number, x: number, y: number, width: number, height: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-propertyNameToID",
+          "name": "propertyNameToID",
+          "signature": "propertyNameToID(name: string): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-propertyIDToName",
+          "name": "propertyIDToName",
+          "signature": "propertyIDToName(id: number): string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getDefineByName",
+          "name": "getDefineByName",
+          "signature": "getDefineByName(name: string): ShaderDefine;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getNamesByDefineData",
+          "name": "getNamesByDefineData",
+          "signature": "getNamesByDefineData(defineData: IDefineDatas, out: string[]): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addTexGammaDefine",
+          "name": "addTexGammaDefine",
+          "signature": "addTexGammaDefine(key: number, value: ShaderDefine): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getParams",
+          "name": "getParams",
+          "signature": "getParams(params: RenderParams): number;",
+          "summary": "获得各个参数",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getCapable",
+          "name": "getCapable",
+          "signature": "getCapable(capatableType: RenderCapable): boolean;",
+          "summary": "获得是否支持某种能力",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getTextureContext",
+          "name": "getTextureContext",
+          "signature": "getTextureContext(): ITextureContext;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-startFrame",
+          "name": "startFrame",
+          "signature": "startFrame(): void;",
+          "summary": "开始一帧",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-endFrame",
+          "name": "endFrame",
+          "signature": "endFrame(): void;",
+          "summary": "结束一帧",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "WebGPU渲染引擎",
+    "letter": "W",
+    "keywords": "gpuBufferMgr useSPRIV globalId objectName shaderCompiler bindGroupCache pipelineCache constructor resizeOffScreen getDevice upload initRenderEngine copySubFrameBuffertoTex propertyNameToID propertyIDToName getDefineByName getNamesByDefineData addTexGammaDefine getParams getCapable getTextureContext startFrame endFrame"
+  }
+}

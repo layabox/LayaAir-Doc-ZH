@@ -1,0 +1,226 @@
+{
+  "slug": "PrismaticJoint",
+  "name": "Laya.PrismaticJoint",
+  "shortName": "PrismaticJoint",
+  "kind": "类",
+  "signature": "class PrismaticJoint extends JointBase",
+  "signatures": [
+    "class PrismaticJoint extends JointBase"
+  ],
+  "summary": "平移关节：移动关节允许两个物体沿指定轴相对移动，它会阻止相对旋转",
+  "summary-en": "Translation joint: A movement joint allows two objects to move relative to each other along a specified axis, but it prevents relative rotation",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.JointBase",
+      "slug": "JointBase"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-selfBody",
+          "name": "selfBody",
+          "signature": "selfBody: RigidBody;",
+          "summary": "[首次设置有效]关节的自身刚体。",
+          "summary-en": "The rigid body to which the joint is attached. This setting is effective only on the first assignment.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-otherBody",
+          "name": "otherBody",
+          "signature": "otherBody: RigidBody;",
+          "summary": "[首次设置有效]关节的连接刚体，可不设置，默认为左上角空刚体。",
+          "summary-en": "The connected rigid body of the joint. It can be left unspecified, in which case it defaults to an empty rigid body at the top left corner. This setting is effective only on the first assignment.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-anchor",
+          "name": "anchor",
+          "signature": "anchor: any[];",
+          "summary": "[首次设置有效]关节的控制点，是相对于自身刚体左上角位置的偏移。",
+          "summary-en": "The anchor point of the joint, which is the offset relative to the top-left corner of the own rigid body. This setting is effective only on the first assignment.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-angle",
+          "name": "angle",
+          "signature": "angle: number;",
+          "summary": "[首次设置有效]描述运动方向的角度，例如 0 度表示沿 X 轴向右移动。",
+          "summary-en": "The angle describing the axis of motion, e.g., 0 degrees represents movement to the right along the X-axis. This setting is effective only on the first assignment.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-collideConnected",
+          "name": "collideConnected",
+          "signature": "collideConnected: boolean;",
+          "summary": "[首次设置有效]两个刚体是否可以发生碰撞，默认为 false。",
+          "summary-en": "Specifies whether the two connected rigid bodies should collide with each other. Default is false. This setting is effective only on the first assignment.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-enableMotor",
+          "name": "get enableMotor",
+          "signature": "get enableMotor(): boolean;",
+          "summary": "是否开启马达，开启马达可使目标刚体运动。",
+          "summary-en": "Whether the motor is enabled to drive the connected body.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-enableMotor",
+          "name": "set enableMotor",
+          "signature": "set enableMotor(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-motorSpeed",
+          "name": "get motorSpeed",
+          "signature": "get motorSpeed(): number;",
+          "summary": "启用马达后，在axis坐标轴上移动可以达到的最大速度。",
+          "summary-en": "The maximum speed that the motor can achieve along the axis when the motor is enabled.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-motorSpeed",
+          "name": "set motorSpeed",
+          "signature": "set motorSpeed(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-maxMotorForce",
+          "name": "get maxMotorForce",
+          "signature": "get maxMotorForce(): number;",
+          "summary": "启用马达后，可以施加的最大作用力。",
+          "summary-en": "The maximum force that can be applied by the motor when it is enabled.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-maxMotorForce",
+          "name": "set maxMotorForce",
+          "signature": "set maxMotorForce(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-enableLimit",
+          "name": "get enableLimit",
+          "signature": "get enableLimit(): boolean;",
+          "summary": "是否对刚体的移动范围加以约束。",
+          "summary-en": "Whether to constrain the movement range of the rigid body.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-enableLimit",
+          "name": "set enableLimit",
+          "signature": "set enableLimit(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-lowerTranslation",
+          "name": "get lowerTranslation",
+          "signature": "get lowerTranslation(): number;",
+          "summary": "启用限制后，刚体移动范围的下限，是距离anchor的偏移量。",
+          "summary-en": "The lower limit of the body's movement range when the limit is enabled, as an offset from the anchor.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-lowerTranslation",
+          "name": "set lowerTranslation",
+          "signature": "set lowerTranslation(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-upperTranslation",
+          "name": "get upperTranslation",
+          "signature": "get upperTranslation(): number;",
+          "summary": "启用限制后，刚体移动范围的上限，是距离anchor的偏移量。",
+          "summary-en": "The upper limit of the body's movement range when the limit is enabled, as an offset from the anchor.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-upperTranslation",
+          "name": "set upperTranslation",
+          "signature": "set upperTranslation(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-axis",
+          "name": "get axis",
+          "signature": "get axis(): any;",
+          "summary": "启用约束后，刚体移动范围的上限，是距离anchor的偏移量",
+          "summary-en": "The axis of motion, which is a vector describing the direction of movement.",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "此接口已标记为弃用。",
+              "value-en": "This API is deprecated."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "此接口已标记为弃用。",
+          "deprecatedReason-en": "This API is deprecated."
+        },
+        {
+          "id": "m-set-axis",
+          "name": "set axis",
+          "signature": "set axis(value: any);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "平移关节：移动关节允许两个物体沿指定轴相对移动，它会阻止相对旋转",
+    "summary-en": "Translation joint: A movement joint allows two objects to move relative to each other along a specified axis, but it prevents relative rotation",
+    "letter": "P",
+    "keywords": "selfBody otherBody anchor angle collideConnected enableMotor motorSpeed maxMotorForce enableLimit lowerTranslation upperTranslation axis"
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "slug": "ConstraintComponent",
+  "name": "Laya.ConstraintComponent",
+  "shortName": "ConstraintComponent",
+  "kind": "类",
+  "signature": "class ConstraintComponent extends Component",
+  "signatures": [
+    "class ConstraintComponent extends Component"
+  ],
+  "summary": "ConstraintComponent 类用于创建约束的父类。",
+  "summary-en": "ConstraintComponent class is the base class for creating constraints.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Component",
+      "slug": "Component"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-enabled",
+          "name": "get enabled",
+          "signature": "get enabled(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-enabled",
+          "name": "set enabled",
+          "signature": "set enabled(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-appliedImpulse",
+          "name": "get appliedImpulse",
+          "signature": "get appliedImpulse(): number;",
+          "summary": "获取应用的冲力。",
+          "summary-en": "Get the impulses of the application.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-connectedBody",
+          "name": "get connectedBody",
+          "signature": "get connectedBody(): Rigidbody3D;",
+          "summary": "获取连接的刚体B。",
+          "summary-en": "Get the connection to the B.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "已连接刚体B。",
+              "value-en": "Connected to B."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-ownBody",
+          "name": "get ownBody",
+          "signature": "get ownBody(): Rigidbody3D;",
+          "summary": "获取连接的刚体A。",
+          "summary-en": "Get the connection to the ace.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "已连接刚体A。",
+              "value-en": "Connected to the Ace."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-currentForce",
+          "name": "get currentForce",
+          "signature": "get currentForce(): Vector3;",
+          "summary": "获得收到的总力",
+          "summary-en": "Total amount received",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-currentTorque",
+          "name": "get currentTorque",
+          "signature": "get currentTorque(): Vector3;",
+          "summary": "获取的总力矩",
+          "summary-en": "The total torque of the acquisition",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-breakForce",
+          "name": "get breakForce",
+          "signature": "get breakForce(): number;",
+          "summary": "设置最大承受力",
+          "summary-en": "Set maximum tolerance",
+          "meta": [
+            {
+              "label": "value",
+              "value": "最大承受力",
+              "value-en": "Maximum tolerance."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-breakForce",
+          "name": "set breakForce",
+          "signature": "set breakForce(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-breakTorque",
+          "name": "get breakTorque",
+          "signature": "get breakTorque(): number;",
+          "summary": "设置最大承受力矩",
+          "summary-en": "Set Maximum Consistency Ruler",
+          "meta": [
+            {
+              "label": "value",
+              "value": "最大承受力矩",
+              "value-en": "Max. Insist."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-breakTorque",
+          "name": "set breakTorque",
+          "signature": "set breakTorque(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-anchor",
+          "name": "set anchor",
+          "signature": "set anchor(value: Vector3);",
+          "summary": "设置锚点",
+          "summary-en": "Set anchor",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-anchor",
+          "name": "get anchor",
+          "signature": "get anchor(): Vector3;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-connectAnchor",
+          "name": "set connectAnchor",
+          "signature": "set connectAnchor(value: Vector3);",
+          "summary": "设置链接锚点",
+          "summary-en": "Set Link anchor",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-connectAnchor",
+          "name": "get connectAnchor",
+          "signature": "get connectAnchor(): Vector3;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(constraintType: number);",
+          "summary": "创建一个 ConstraintComponent 实例。",
+          "summary-en": "Creates a ConstraintComponent instance.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-setOverrideNumSolverIterations",
+          "name": "setOverrideNumSolverIterations",
+          "signature": "setOverrideNumSolverIterations(overideNumIterations: number): void;",
+          "summary": "设置迭代的次数，次数越高，越精确",
+          "summary-en": "Set the number of overlaps, the higher the number, the more accurate",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setConstraintEnabled",
+          "name": "setConstraintEnabled",
+          "signature": "setConstraintEnabled(enable: boolean): void;",
+          "summary": "设置约束是否可用",
+          "summary-en": "Sets whether the constraint is available",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setConnectRigidBody",
+          "name": "setConnectRigidBody",
+          "signature": "setConnectRigidBody(ownerRigid: Rigidbody3D, connectRigidBody: Rigidbody3D): void;",
+          "summary": "设置约束刚体",
+          "summary-en": "Set Constraint",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getcurrentForce",
+          "name": "getcurrentForce",
+          "signature": "getcurrentForce(out: Vector3): void;",
+          "summary": "获得当前力",
+          "summary-en": "Get Current Power",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getcurrentTorque",
+          "name": "getcurrentTorque",
+          "signature": "getcurrentTorque(out: Vector3): void;",
+          "summary": "获得当前力矩",
+          "summary-en": "Get Current Rectangular",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "ConstraintComponent 类用于创建约束的父类。",
+    "summary-en": "ConstraintComponent class is the base class for creating constraints.",
+    "letter": "C",
+    "keywords": "enabled appliedImpulse connectedBody ownBody currentForce currentTorque breakForce breakTorque anchor connectAnchor constructor setOverrideNumSolverIterations setConstraintEnabled setConnectRigidBody getcurrentForce getcurrentTorque"
+  }
+}

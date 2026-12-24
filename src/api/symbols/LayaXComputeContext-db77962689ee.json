@@ -1,0 +1,148 @@
+{
+  "slug": "LayaXComputeContext",
+  "name": "Laya.LayaXComputeContext",
+  "shortName": "LayaXComputeContext",
+  "kind": "类",
+  "signature": "class LayaXComputeContext implements IComputeContext",
+  "signatures": [
+    "class LayaXComputeContext implements IComputeContext"
+  ],
+  "summary": "LayaX Compute Context — 对标 GLESComputeContext\n\nTS 只传 _nativeObj 引用，C++ 提取 handle 和组装 POD。\nexecuteCMDs() = schedule，实际 flush 在 layax_render 中由 FeatureManager 统一驱动。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IComputeContext",
+      "slug": "IComputeContext"
+    }
+  ],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-clearCMDs",
+          "name": "clearCMDs",
+          "signature": "clearCMDs(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addDispatchCommand",
+          "name": "addDispatchCommand",
+          "signature": "addDispatchCommand(cmd: IComputeCMD_Dispatch): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addDispatchIndirectCommand",
+          "name": "addDispatchIndirectCommand",
+          "signature": "addDispatchIndirectCommand(cmd: IComputeCMD_DispatchIndirect): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addSetShaderDataCommand",
+          "name": "addSetShaderDataCommand",
+          "signature": "addSetShaderDataCommand(shaderData: ShaderData, propertyID: number, shaderDataType: ShaderDataType, value: ShaderDataItem): void;",
+          "summary": "把\"设置 ShaderData 值\"作为命令录到 ComputeFeature 的命令流,\nflush 时按录制顺序写回 ShaderDataBlock CPU 数据并更新 UBO。\n保证命令流的\"录制+重放\"语义 —— 同一个 ComputeCommandBuffer 被重复\nexecute 时每次都按原始值序列写。对标 WebGPUComputeContext 行为。\n\nDeviceBuffer / ReadOnlyDeviceBuffer 暂不走命令流(C++ ShaderDataValue\n未包含该变体),保留立即写到 ShaderDataBlock。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addBufferToBufferCommand",
+          "name": "addBufferToBufferCommand",
+          "signature": "addBufferToBufferCommand(src: IGPUBuffer, dest: IGPUBuffer, sourceOffset?: number, destinationOffset?: number, size?: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addBufferToTextureCommand",
+          "name": "addBufferToTextureCommand",
+          "signature": "addBufferToTextureCommand(_src: IGPUBuffer, _srcInfo: any, _dstInfo: any, _copySize: any): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addTextureToBufferCommand",
+          "name": "addTextureToBufferCommand",
+          "signature": "addTextureToBufferCommand(_srcInfo: any, _dst: IGPUBuffer, _dstInfo: any, _copySize: Iterable<number>): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addTextureToTextureCommand",
+          "name": "addTextureToTextureCommand",
+          "signature": "addTextureToTextureCommand(srcTextureInfo: CopyTextureInfo, destTextureInfo: CopyTextureInfo, copySize: Iterable<number>): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addClearBufferCommand",
+          "name": "addClearBufferCommand",
+          "signature": "addClearBufferCommand(dest: IDeviceBuffer, destoffset: number, destCount: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-executeCMDs",
+          "name": "executeCMDs",
+          "signature": "executeCMDs(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "LayaX Compute Context — 对标 GLESComputeContext TS 只传 _nativeObj 引用，C++ 提取 handle 和组装 POD。 executeCMDs() = schedule，实际 flush 在 layax_render 中由 FeatureManager 统一驱动",
+    "letter": "L",
+    "keywords": "constructor clearCMDs addDispatchCommand addDispatchIndirectCommand addSetShaderDataCommand addBufferToBufferCommand addBufferToTextureCommand addTextureToBufferCommand addTextureToTextureCommand addClearBufferCommand executeCMDs destroy"
+  }
+}

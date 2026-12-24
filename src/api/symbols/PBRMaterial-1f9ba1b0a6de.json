@@ -1,0 +1,632 @@
+{
+  "slug": "PBRMaterial",
+  "name": "Laya.PBRMaterial",
+  "shortName": "PBRMaterial",
+  "kind": "类",
+  "signature": "class PBRMaterial extends Material",
+  "signatures": [
+    "class PBRMaterial extends Material"
+  ],
+  "summary": "PBR材质的父类,该类为抽象类。",
+  "summary-en": "The parent class of PBR material, which is an abstract class.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Material",
+      "slug": "Material"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-renderQuality",
+          "name": "renderQuality",
+          "signature": "static renderQuality: PBRRenderQuality;",
+          "summary": "渲染质量。",
+          "summary-en": "render quality",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-albedoColor",
+          "name": "get albedoColor",
+          "signature": "get albedoColor(): Color;",
+          "summary": "漫反射颜色。",
+          "summary-en": "Albedo color",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-albedoColor",
+          "name": "set albedoColor",
+          "signature": "set albedoColor(value: Color);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-albedoTexture",
+          "name": "get albedoTexture",
+          "signature": "get albedoTexture(): BaseTexture;",
+          "summary": "漫反射贴图。",
+          "summary-en": "Albedo texture",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-albedoTexture",
+          "name": "set albedoTexture",
+          "signature": "set albedoTexture(value: BaseTexture);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-normalTexture",
+          "name": "get normalTexture",
+          "signature": "get normalTexture(): BaseTexture;",
+          "summary": "法线贴图。",
+          "summary-en": "Normal texture",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-normalTexture",
+          "name": "set normalTexture",
+          "signature": "set normalTexture(value: BaseTexture);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-normalTextureScale",
+          "name": "get normalTextureScale",
+          "signature": "get normalTextureScale(): number;",
+          "summary": "法线贴图缩放系数。",
+          "summary-en": "Normal texture scaling factor.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-normalTextureScale",
+          "name": "set normalTextureScale",
+          "signature": "set normalTextureScale(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-parallaxTexture",
+          "name": "get parallaxTexture",
+          "signature": "get parallaxTexture(): BaseTexture;",
+          "summary": "视差贴图。",
+          "summary-en": "Parallax texture",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-parallaxTexture",
+          "name": "set parallaxTexture",
+          "signature": "set parallaxTexture(value: BaseTexture);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-parallaxTextureScale",
+          "name": "get parallaxTextureScale",
+          "signature": "get parallaxTextureScale(): number;",
+          "summary": "视差贴图缩放系数。",
+          "summary-en": "Parallax texture scaling factor.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-parallaxTextureScale",
+          "name": "set parallaxTextureScale",
+          "signature": "set parallaxTextureScale(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-occlusionTexture",
+          "name": "get occlusionTexture",
+          "signature": "get occlusionTexture(): BaseTexture;",
+          "summary": "遮挡贴图。",
+          "summary-en": "Occlusion texture",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-occlusionTexture",
+          "name": "set occlusionTexture",
+          "signature": "set occlusionTexture(value: BaseTexture);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-occlusionTextureStrength",
+          "name": "get occlusionTextureStrength",
+          "signature": "get occlusionTextureStrength(): number;",
+          "summary": "遮挡贴图强度,范围为0到1。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-occlusionTextureStrength",
+          "name": "set occlusionTextureStrength",
+          "signature": "set occlusionTextureStrength(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-smoothness",
+          "name": "get smoothness",
+          "signature": "get smoothness(): number;",
+          "summary": "光滑度,范围为0到1。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-smoothness",
+          "name": "set smoothness",
+          "signature": "set smoothness(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-enableVertexColor",
+          "name": "get enableVertexColor",
+          "signature": "get enableVertexColor(): boolean;",
+          "summary": "是否支持顶点色。",
+          "summary-en": "Whether to support vertex color.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-enableVertexColor",
+          "name": "set enableVertexColor",
+          "signature": "set enableVertexColor(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-enableEmission",
+          "name": "get enableEmission",
+          "signature": "get enableEmission(): boolean;",
+          "summary": "是否开启自发光。",
+          "summary-en": "Whether to enable emission.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-enableEmission",
+          "name": "set enableEmission",
+          "signature": "set enableEmission(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-emissionColor",
+          "name": "get emissionColor",
+          "signature": "get emissionColor(): Color;",
+          "summary": "自发光颜色。",
+          "summary-en": "Emission color.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-emissionColor",
+          "name": "set emissionColor",
+          "signature": "set emissionColor(value: Color);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-emissionIntensity",
+          "name": "set emissionIntensity",
+          "signature": "set emissionIntensity(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-emissionIntensity",
+          "name": "get emissionIntensity",
+          "signature": "get emissionIntensity(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-emissionTexture",
+          "name": "get emissionTexture",
+          "signature": "get emissionTexture(): BaseTexture;",
+          "summary": "自发光贴图。",
+          "summary-en": "Emission texture.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-emissionTexture",
+          "name": "set emissionTexture",
+          "signature": "set emissionTexture(value: BaseTexture);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-tilingOffset",
+          "name": "get tilingOffset",
+          "signature": "get tilingOffset(): Vector4;",
+          "summary": "纹理平铺和偏移。",
+          "summary-en": "Texture tiling and offsetting.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-tilingOffset",
+          "name": "set tilingOffset",
+          "signature": "set tilingOffset(value: Vector4);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-detailAlbedoTexture",
+          "name": "get detailAlbedoTexture",
+          "signature": "get detailAlbedoTexture(): BaseTexture;",
+          "summary": "细节贴图。",
+          "summary-en": "Detail texture.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-detailAlbedoTexture",
+          "name": "set detailAlbedoTexture",
+          "signature": "set detailAlbedoTexture(value: BaseTexture);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-detailNormalTexture",
+          "name": "get detailNormalTexture",
+          "signature": "get detailNormalTexture(): BaseTexture;",
+          "summary": "细节法线贴图。",
+          "summary-en": "Detail normal texture.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-detailNormalTexture",
+          "name": "set detailNormalTexture",
+          "signature": "set detailNormalTexture(value: BaseTexture);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-detailTilingOffset",
+          "name": "get detailTilingOffset",
+          "signature": "get detailTilingOffset(): Vector4;",
+          "summary": "细节图纹理平铺和偏移。",
+          "summary-en": "The tiling and offset values for the detail textures.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-detailTilingOffset",
+          "name": "set detailTilingOffset",
+          "signature": "set detailTilingOffset(value: Vector4);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-detailNormalScale",
+          "name": "get detailNormalScale",
+          "signature": "get detailNormalScale(): number;",
+          "summary": "细节法线贴图缩放系数。",
+          "summary-en": "The scale factor for the detail normal textures.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-detailNormalScale",
+          "name": "set detailNormalScale",
+          "signature": "set detailNormalScale(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-renderMode",
+          "name": "set renderMode",
+          "signature": "set renderMode(value: number);",
+          "summary": "渲染模式。",
+          "summary-en": "Render mode.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-anisotropyEnable",
+          "name": "get anisotropyEnable",
+          "signature": "get anisotropyEnable(): boolean;",
+          "summary": "是否开启 anisotropy",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-anisotropyEnable",
+          "name": "set anisotropyEnable",
+          "signature": "set anisotropyEnable(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-anisotropy",
+          "name": "get anisotropy",
+          "signature": "get anisotropy(): number;",
+          "summary": "anisotropy 强度",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-anisotropy",
+          "name": "set anisotropy",
+          "signature": "set anisotropy(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-anisotropyTexture",
+          "name": "get anisotropyTexture",
+          "signature": "get anisotropyTexture(): Texture2D;",
+          "summary": "anisotropy 强度贴图",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-anisotropyTexture",
+          "name": "set anisotropyTexture",
+          "signature": "set anisotropyTexture(value: Texture2D);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-anisotropyRotation",
+          "name": "get anisotropyRotation",
+          "signature": "get anisotropyRotation(): number;",
+          "summary": "anisotropy 在 切线空间 中的旋转",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-anisotropyRotation",
+          "name": "set anisotropyRotation",
+          "signature": "set anisotropyRotation(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-clearCoatEnable",
+          "name": "get clearCoatEnable",
+          "signature": "get clearCoatEnable(): boolean;",
+          "summary": "是否开启 clear coat",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-clearCoatEnable",
+          "name": "set clearCoatEnable",
+          "signature": "set clearCoatEnable(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-clearCoat",
+          "name": "get clearCoat",
+          "signature": "get clearCoat(): number;",
+          "summary": "clear coat 层 强度",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-clearCoat",
+          "name": "set clearCoat",
+          "signature": "set clearCoat(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-clearCoatTexture",
+          "name": "get clearCoatTexture",
+          "signature": "get clearCoatTexture(): BaseTexture;",
+          "summary": "clear coat 强度贴图",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-clearCoatTexture",
+          "name": "set clearCoatTexture",
+          "signature": "set clearCoatTexture(value: BaseTexture);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-clearCoatRoughness",
+          "name": "get clearCoatRoughness",
+          "signature": "get clearCoatRoughness(): number;",
+          "summary": "clear coat 层 粗糙度",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-clearCoatRoughness",
+          "name": "set clearCoatRoughness",
+          "signature": "set clearCoatRoughness(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-clearCoatRoughnessTexture",
+          "name": "get clearCoatRoughnessTexture",
+          "signature": "get clearCoatRoughnessTexture(): BaseTexture;",
+          "summary": "clear coat 层 粗糙度贴图",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-clearCoatRoughnessTexture",
+          "name": "set clearCoatRoughnessTexture",
+          "signature": "set clearCoatRoughnessTexture(value: BaseTexture);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-clearCoatNormalTexture",
+          "name": "get clearCoatNormalTexture",
+          "signature": "get clearCoatNormalTexture(): BaseTexture;",
+          "summary": "clear coat 法线贴图",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-clearCoatNormalTexture",
+          "name": "set clearCoatNormalTexture",
+          "signature": "set clearCoatNormalTexture(value: BaseTexture);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-smoothnessTextureScale",
+          "name": "get smoothnessTextureScale",
+          "signature": "get smoothnessTextureScale(): number;",
+          "summary": "",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "光滑度缩放系数,范围为0到1。"
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "光滑度缩放系数,范围为0到1。"
+        },
+        {
+          "id": "m-set-smoothnessTextureScale",
+          "name": "set smoothnessTextureScale",
+          "signature": "set smoothnessTextureScale(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "PBR材质的父类,该类为抽象类。",
+    "summary-en": "The parent class of PBR material, which is an abstract class.",
+    "letter": "P",
+    "keywords": "renderQuality albedoColor albedoTexture normalTexture normalTextureScale parallaxTexture parallaxTextureScale occlusionTexture occlusionTextureStrength smoothness enableVertexColor enableEmission emissionColor emissionIntensity emissionTexture tilingOffset detailAlbedoTexture detailNormalTexture detailTilingOffset detailNormalScale renderMode anisotropyEnable anisotropy anisotropyTexture anisotropyRotation clearCoatEnable clearCoat clearCoatTexture clearCoatRoughness clearCoatRoughnessTexture clearCoatNormalTexture constructor smoothnessTextureScale"
+  }
+}

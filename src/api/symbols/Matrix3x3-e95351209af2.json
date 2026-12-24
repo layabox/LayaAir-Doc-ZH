@@ -1,0 +1,458 @@
+{
+  "slug": "Matrix3x3",
+  "name": "Laya.Matrix3x3",
+  "shortName": "Matrix3x3",
+  "kind": "类",
+  "signature": "class Matrix3x3 implements IClone",
+  "signatures": [
+    "class Matrix3x3 implements IClone"
+  ],
+  "summary": "Matrix3x3 类用于创建 3x3 矩阵。",
+  "summary-en": "The Matrix3x3 class is used to create a 3x3 matrix.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IClone",
+      "slug": "IClone"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-DEFAULT",
+          "name": "DEFAULT",
+          "signature": "static readonly DEFAULT: Readonly<Matrix3x3>;",
+          "summary": "默认值",
+          "summary-en": "Default value",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TEMP",
+          "name": "TEMP",
+          "signature": "static readonly TEMP: Matrix3x3;",
+          "summary": "临时变量",
+          "summary-en": "Temporary variable",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-elements",
+          "name": "elements",
+          "signature": "elements: Float32Array;",
+          "summary": "矩阵元素数组",
+          "summary-en": "Matrix element array",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-createRotationQuaternion",
+          "name": "createRotationQuaternion",
+          "signature": "static createRotationQuaternion(rotation: Quaternion, out: Matrix3x3): void;",
+          "summary": "通过四元数创建旋转矩阵。",
+          "summary-en": "Create a rotation matrix from a quaternion.",
+          "meta": [
+            {
+              "label": "rotation",
+              "value": "旋转四元数。",
+              "value-en": "The rotation quaternion."
+            },
+            {
+              "label": "out",
+              "value": "输出的旋转矩阵。",
+              "value-en": "The output rotation matrix."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createFromTranslation",
+          "name": "createFromTranslation",
+          "signature": "static createFromTranslation(trans: Vector2, out: Matrix3x3): void;",
+          "summary": "根据指定平移生成 3x3 矩阵。",
+          "summary-en": "Generate a 3x3 matrix based on the specified translation.",
+          "meta": [
+            {
+              "label": "trans",
+              "value": "平移向量。",
+              "value-en": "The translation vector."
+            },
+            {
+              "label": "out",
+              "value": "输出矩阵。",
+              "value-en": "The output matrix."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createMatrixFromValue",
+          "name": "createMatrixFromValue",
+          "signature": "static createMatrixFromValue(pos: Vector2, rotate: number, scale: Vector2, out: Matrix3x3): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createFromRotation",
+          "name": "createFromRotation",
+          "signature": "static createFromRotation(rad: number, out: Matrix3x3): void;",
+          "summary": "根据指定旋转生成 3x3 矩阵。",
+          "summary-en": "Generate a 3x3 matrix based on the specified rotation.",
+          "meta": [
+            {
+              "label": "rad",
+              "value": "旋转值。",
+              "value-en": "The rotation value."
+            },
+            {
+              "label": "out",
+              "value": "输出矩阵。",
+              "value-en": "The output matrix."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createFromScaling",
+          "name": "createFromScaling",
+          "signature": "static createFromScaling(scale: Vector3, out: Matrix3x3): void;",
+          "summary": "根据指定缩放生成 3x3 矩阵。",
+          "summary-en": "Generate a 3x3 matrix based on the specified scaling.",
+          "meta": [
+            {
+              "label": "scale",
+              "value": "缩放向量。",
+              "value-en": "The scaling vector."
+            },
+            {
+              "label": "out",
+              "value": "输出矩阵。",
+              "value-en": "The output matrix."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createFromMatrix4x4",
+          "name": "createFromMatrix4x4",
+          "signature": "static createFromMatrix4x4(sou: Matrix4x4, out: Matrix3x3): void;",
+          "summary": "从 4x4 矩阵转换为一个 3x3 的矩阵（原则为 upper-left，忽略第四行四列）。",
+          "summary-en": "Convert a 4x4 matrix to a 3x3 matrix (upper-left principle, ignoring the fourth row and column).",
+          "meta": [
+            {
+              "label": "sou",
+              "value": "4x4 源矩阵。",
+              "value-en": "The source 4x4 matrix."
+            },
+            {
+              "label": "out",
+              "value": "3x3 输出矩阵。",
+              "value-en": "The output 3x3 matrix."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-multiply",
+          "name": "multiply",
+          "signature": "static multiply(left: Matrix3x3, right: Matrix3x3, out: Matrix3x3): void;",
+          "summary": "两个 3x3 矩阵的相乘。",
+          "summary-en": "Multiply two 3x3 matrices.",
+          "meta": [
+            {
+              "label": "left",
+              "value": "左矩阵。",
+              "value-en": "The left matrix."
+            },
+            {
+              "label": "right",
+              "value": "右矩阵。",
+              "value-en": "The right matrix."
+            },
+            {
+              "label": "out",
+              "value": "输出矩阵。",
+              "value-en": "The output matrix."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cloneByArray",
+          "name": "cloneByArray",
+          "signature": "cloneByArray(destObject: Float32Array): void;",
+          "summary": "通过数组克隆矩阵。",
+          "summary-en": "Clone the matrix by array.",
+          "meta": [
+            {
+              "label": "destObject",
+              "value": "克隆目标数组。",
+              "value-en": "The target array to clone to."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-determinant",
+          "name": "determinant",
+          "signature": "determinant(): number;",
+          "summary": "计算 3x3 矩阵的行列式。",
+          "summary-en": "Calculate the determinant of the 3x3 matrix.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "返回矩阵的行列式。",
+              "value-en": "The determinant of the matrix."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-translate",
+          "name": "translate",
+          "signature": "translate(trans: Vector2, out: Matrix3x3): void;",
+          "summary": "通过一个二维向量转换 3x3 矩阵。",
+          "summary-en": "Transform the 3x3 matrix by a two-dimensional vector.",
+          "meta": [
+            {
+              "label": "trans",
+              "value": "转换向量。",
+              "value-en": "The translation vector."
+            },
+            {
+              "label": "out",
+              "value": "输出矩阵。",
+              "value-en": "The output matrix."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-rotate",
+          "name": "rotate",
+          "signature": "rotate(rad: number, out: Matrix3x3): void;",
+          "summary": "根据指定角度旋转 3x3 矩阵。",
+          "summary-en": "Rotate the 3x3 matrix by a specified angle.",
+          "meta": [
+            {
+              "label": "rad",
+              "value": "旋转角度（弧度）。",
+              "value-en": "The rotation angle in radians."
+            },
+            {
+              "label": "out",
+              "value": "输出矩阵。",
+              "value-en": "The output matrix."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-scale",
+          "name": "scale",
+          "signature": "scale(scale: Vector2, out: Matrix3x3): void;",
+          "summary": "根据指定缩放值缩放 3x3 矩阵。",
+          "summary-en": "Scale the 3x3 matrix by a specified value.",
+          "meta": [
+            {
+              "label": "scale",
+              "value": "缩放向量。",
+              "value-en": "The scaling vector."
+            },
+            {
+              "label": "out",
+              "value": "输出矩阵。",
+              "value-en": "The output matrix."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-invert",
+          "name": "invert",
+          "signature": "invert(out: Matrix3x3): void;",
+          "summary": "计算 3x3 矩阵的逆矩阵。",
+          "summary-en": "Calculate the inverse of the 3x3 matrix.",
+          "meta": [
+            {
+              "label": "out",
+              "value": "输出的逆矩阵。",
+              "value-en": "The output inverse matrix."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-transpose",
+          "name": "transpose",
+          "signature": "transpose(out: Matrix3x3): void;",
+          "summary": "计算 3x3 矩阵的转置矩阵。",
+          "summary-en": "Calculate the transpose of the 3x3 matrix.",
+          "meta": [
+            {
+              "label": "out",
+              "value": "输出矩阵。",
+              "value-en": "The output matrix."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-identity",
+          "name": "identity",
+          "signature": "identity(): void;",
+          "summary": "设置已有的矩阵为单位矩阵。",
+          "summary-en": "Set the existing matrix to an identity matrix.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cloneTo",
+          "name": "cloneTo",
+          "signature": "cloneTo(destObject: Matrix3x3): void;",
+          "summary": "克隆矩阵。",
+          "summary-en": "Clone the matrix.",
+          "meta": [
+            {
+              "label": "destObject",
+              "value": "克隆目标。",
+              "value-en": "The clone target."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clone",
+          "name": "clone",
+          "signature": "clone(): Matrix3x3;",
+          "summary": "克隆矩阵。",
+          "summary-en": "Clone the matrix.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "矩阵的克隆副本。",
+              "value-en": "A clone of the matrix."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-lookAt",
+          "name": "lookAt",
+          "signature": "static lookAt(eye: Vector3, target: Vector3, up: Vector3, out: Matrix3x3): void;",
+          "summary": "计算观察3x3矩阵。",
+          "summary-en": "Calculate the 3x3 view matrix.",
+          "meta": [
+            {
+              "label": "eye",
+              "value": "观察者位置。",
+              "value-en": "The position of the observer."
+            },
+            {
+              "label": "target",
+              "value": "目标位置。",
+              "value-en": "The position of the target."
+            },
+            {
+              "label": "up",
+              "value": "上向量。",
+              "value-en": "The up vector."
+            },
+            {
+              "label": "out",
+              "value": "输出3x3矩阵。",
+              "value-en": "The output 3x3 matrix."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-forwardLookAt",
+          "name": "forwardLookAt",
+          "signature": "static forwardLookAt(eye: Vector3, target: Vector3, up: Vector3, out: Matrix3x3): void;",
+          "summary": "计算前向看向目标的3x3观察矩阵。这里规定前向为z轴。",
+          "summary-en": "Calculate the 3x3 view matrix with forward direction looking at target. Forward is defined as the z-axis here.",
+          "meta": [
+            {
+              "label": "eye",
+              "value": "起始点。",
+              "value-en": "The starting point."
+            },
+            {
+              "label": "target",
+              "value": "目标点。",
+              "value-en": "The target point."
+            },
+            {
+              "label": "up",
+              "value": "向上轴。",
+              "value-en": "The up vector."
+            },
+            {
+              "label": "out",
+              "value": "输出矩阵。",
+              "value-en": "The output matrix."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(createElement?: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Matrix3x3 类用于创建 3x3 矩阵。",
+    "summary-en": "The Matrix3x3 class is used to create a 3x3 matrix.",
+    "letter": "M",
+    "keywords": "DEFAULT TEMP createRotationQuaternion createFromTranslation createMatrixFromValue createFromRotation createFromScaling createFromMatrix4x4 multiply elements constructor cloneByArray determinant translate rotate scale invert transpose identity cloneTo clone lookAt forwardLookAt"
+  }
+}

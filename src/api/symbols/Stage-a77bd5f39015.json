@@ -1,0 +1,688 @@
+{
+  "slug": "Stage",
+  "name": "Laya.Stage",
+  "shortName": "Stage",
+  "kind": "类",
+  "signature": "class Stage extends Sprite",
+  "signatures": [
+    "class Stage extends Sprite"
+  ],
+  "summary": "Stage 是舞台类，显示列表的根节点，所有显示对象都在舞台上显示。通过 Laya.stage 单例访问。\nStage提供几种适配模式，不同的适配模式会产生不同的画布大小，画布越大，渲染压力越大，所以要选择合适的适配方案。\nStage提供不同的帧率模式，帧率越高，渲染压力越大，越费电，合理使用帧率甚至动态更改帧率有利于改进手机耗电。\n- Event.RESIZE(\"resize\"): 舞台大小经过重新调整时进行调度。\n- Event.FOCUS(\"focus\"): 舞台获得焦点时调度。比如浏览器或者当前标签处于后台，重新切换回来时进行调度。\n- Event.BLUR(\"blur\"): 舞台失去焦点时调度。比如浏览器或者当前标签被切换到后台后调度。\n- Event.FOCUS_CHANGE(\"focuschange\"): 舞台焦点变化时调度，使用Laya.stage.isFocused可以获取当前舞台是否获得焦点。\n- Event.VISIBILITY_CHANGE(\"visibilitychange\"): 舞台可见性发生变化时调度（比如浏览器或者当前标签被切换到后台后调度），使用Laya.stage.isVisibility可以获取当前是否处于显示状态。\n- Event.FULL_SCREEN_CHANGE(\"fullscreenchange\"): 浏览器全屏更改时调度，比如进入全屏或者退出全屏。",
+  "summary-en": "Stage is the root node of the display list. All display objects are shown on the stage. It can be accessed through the Laya.stage singleton.\nStage provides several adaptation modes. Different adaptation modes will produce different canvas sizes. The larger the canvas, the greater the rendering pressure, so it's important to choose an appropriate adaptation scheme.\nStage provides different frame rate modes. The higher the frame rate, the greater the rendering pressure and power consumption. Reasonable use of frame rates or even dynamic changes in frame rates can help improve mobile phone power consumption.\n- Event.RESIZE(\"resize\"): Discheduled when the stage size is resized.\n- Event.FOCUS(\"focus\"): Dispatched when the stage gains focus. For example, when the browser or current tab is switched back from the background.\n- Event.BLUR(\"blur\"): Dispatched when the stage loses focus. For example, when the browser or current tab is switched to the background.\n- Event.FOCUS_CHANGE(\"focuschange\"): Dispatched when the stage focus changes. Use Laya.stage.isFocused to get whether the current stage has focus.\n- Event.VISIBILITY_CHANGE(\"visibilitychange\"): Dispatched when the stage visibility changes (e.g., when the browser or current tab is switched to the background). Use Laya.stage.isVisibility to get the current visibility state.\n- Event.FULL_SCREEN_CHANGE(\"fullscreenchange\"): Discheduled when the browser fullscreen state changes, such as entering or exiting fullscreen mode.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Sprite",
+      "slug": "Sprite"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-SCALE_NOSCALE",
+          "name": "SCALE_NOSCALE",
+          "signature": "static readonly SCALE_NOSCALE: string;",
+          "summary": "不进行缩放，舞台按照设计尺寸显示，画布的实际宽度和高度设置为设计宽度和高度。这种模式适合希望保持原始设计比例的应用，但在不同设备上可能会出现空白区域或内容超出屏幕的情况。",
+          "summary-en": "No scaling is applied, and the stage is displayed at its design size. The actual width and height of the canvas are set to the design width and height. This mode is suitable for applications that want to maintain the original design ratio, but it may result in blank areas or content overflow on different devices.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SCALE_SHOWALL",
+          "name": "SCALE_SHOWALL",
+          "signature": "static readonly SCALE_SHOWALL: string;",
+          "summary": "保持设计宽高比例的情况下，将画布和舞台等比缩放至屏幕最大尺寸，缩放系数取设计宽度与屏幕宽度、设计高度与屏幕高度之间的最小缩放因子，以确保整个设计宽高的内容可见，避免裁切，但可能会出现上下或左右的空白边缘，通常需要配合画布的对齐方式使用。",
+          "summary-en": "The canvas and stage are proportionally scaled to fit the screen as much as possible while preserving the original design aspect ratio. The scaling factor is determined by the smaller ratio between the screen size and the design resolution (width and height), ensuring that all design content remains fully visible without cropping. This approach may result in blank margins at the top/bottom or sides of the screen, which are typically handled using appropriate canvas alignment settings.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SCALE_NOBORDER",
+          "name": "SCALE_NOBORDER",
+          "signature": "static readonly SCALE_NOBORDER: string;",
+          "summary": "将舞台缩放以填满屏幕，画布的实际宽度和高度根据设计宽度和高度乘以最大缩放因子计算。这种模式保证内容完全覆盖屏幕，但可能会导致部分设计内容被裁切。",
+          "summary-en": "The stage is scaled to fill the screen, with the actual width and height of the canvas calculated based on the design width and height multiplied by the maximum scale factor. This mode ensures that content fully covers the display area, but it may result in some content being cut off.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SCALE_FULL",
+          "name": "SCALE_FULL",
+          "signature": "static readonly SCALE_FULL: string;",
+          "summary": "将舞台与画布直接设置为屏幕宽度和高度，其它方面与SCALE_NOSCALE模式一样，不对设计内容本身进行缩放。这种模式适用于希望完全利用屏幕空间，自行对屏幕动态排版的需求。",
+          "summary-en": "Set the stage and canvas directly to the screen's width and height. Other aspects are the same as the SCALE_NOSCALE mode, with no scaling applied to the design content itself. This mode is suitable for scenarios where you want to fully utilize the screen space and handle dynamic layout on the screen yourself.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SCALE_FIXED_WIDTH",
+          "name": "SCALE_FIXED_WIDTH",
+          "signature": "static readonly SCALE_FIXED_WIDTH: string;",
+          "summary": "保持舞台的宽度固定，根据屏幕高度进行缩放。画布的高度根据屏幕高度和缩放因子计算，并设置舞台的高度。这种模式确保宽度一致，但在不同设备上可能会改变高度比例。",
+          "summary-en": "The stage width is kept fixed, and scaling is done based on the screen height. The canvas height is calculated based on the screen height and scale factor, and the stage height is set accordingly. This mode ensures consistent width but may alter the height ratio on different devices.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SCALE_FIXED_HEIGHT",
+          "name": "SCALE_FIXED_HEIGHT",
+          "signature": "static readonly SCALE_FIXED_HEIGHT: string;",
+          "summary": "保持舞台的高度固定，根据屏幕宽度进行缩放。画布的宽度根据屏幕宽度和缩放因子计算，并设置舞台的宽度。这种模式确保高度一致，但在不同设备上可能会改变宽度比例。",
+          "summary-en": "The stage height is kept fixed, and scaling is done based on the screen width. The canvas width is calculated based on the screen width and scale factor, and the stage width is set accordingly. This mode ensures consistent height but may alter the width ratio on different devices.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SCALE_FIXED_AUTO",
+          "name": "SCALE_FIXED_AUTO",
+          "signature": "static readonly SCALE_FIXED_AUTO: string;",
+          "summary": "根据屏幕宽高比与设计宽高比的比较，自动选择缩放方式；如果屏幕宽高比小于设计宽高比，则保持宽度固定，缩放因子相等并计算画布高度；否则，保持高度固定，缩放因子相等并计算画布宽度。这种模式可以灵活适应不同的设备，但可能会导致内容被裁切或出现空白边缘。",
+          "summary-en": "The scaling method is automatically chosen based on the comparison between the screen aspect ratio and the design aspect ratio. If the screen aspect ratio is less than the design aspect ratio, the width is kept fixed with equal scale factors and the canvas height is calculated; otherwise, the height is kept fixed with equal scale factors and the canvas width is calculated. This mode flexibly adapts to different devices but may result in content being cut off or blank borders appearing.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ALIGN_LEFT",
+          "name": "ALIGN_LEFT",
+          "signature": "static readonly ALIGN_LEFT: string;",
+          "summary": "画布水平居左对齐。",
+          "summary-en": "Canvas is horizontally aligned to the left.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ALIGN_RIGHT",
+          "name": "ALIGN_RIGHT",
+          "signature": "static readonly ALIGN_RIGHT: string;",
+          "summary": "画布水平居右对齐。",
+          "summary-en": "Canvas is horizontally aligned to the right.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ALIGN_CENTER",
+          "name": "ALIGN_CENTER",
+          "signature": "static readonly ALIGN_CENTER: string;",
+          "summary": "画布水平居中对齐。",
+          "summary-en": "Canvas is horizontally centered.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ALIGN_TOP",
+          "name": "ALIGN_TOP",
+          "signature": "static readonly ALIGN_TOP: string;",
+          "summary": "画布垂直居上对齐。",
+          "summary-en": "Canvas is vertically aligned to the top.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ALIGN_MIDDLE",
+          "name": "ALIGN_MIDDLE",
+          "signature": "static readonly ALIGN_MIDDLE: string;",
+          "summary": "画布垂直居中对齐。",
+          "summary-en": "Canvas is vertically centered.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ALIGN_BOTTOM",
+          "name": "ALIGN_BOTTOM",
+          "signature": "static readonly ALIGN_BOTTOM: string;",
+          "summary": "画布垂直居下对齐。",
+          "summary-en": "Canvas is vertically aligned to the bottom.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SCREEN_NONE",
+          "name": "SCREEN_NONE",
+          "signature": "static readonly SCREEN_NONE: string;",
+          "summary": "不更改屏幕。",
+          "summary-en": "Do not change the screen orientation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SCREEN_HORIZONTAL",
+          "name": "SCREEN_HORIZONTAL",
+          "signature": "static readonly SCREEN_HORIZONTAL: string;",
+          "summary": "自动横屏。",
+          "summary-en": "Automatically switch to landscape mode.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SCREEN_VERTICAL",
+          "name": "SCREEN_VERTICAL",
+          "signature": "static readonly SCREEN_VERTICAL: string;",
+          "summary": "自动竖屏。",
+          "summary-en": "Automatically switch to portrait mode.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-FRAME_FAST",
+          "name": "FRAME_FAST",
+          "signature": "static readonly FRAME_FAST: string;",
+          "summary": "快速模式，以配置的最高帧率运行（不得超过设备最高帧率）。",
+          "summary-en": "Fast mode, running at the configured maximum frame rate (not exceeding the device's maximum frame rate).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-FRAME_SLOW",
+          "name": "FRAME_SLOW",
+          "signature": "static readonly FRAME_SLOW: string;",
+          "summary": "慢速模式的帧率是快速模式的一半，其原理是每隔一帧就会跳过渲染。例如快速模式的满帧为60时，慢速模式的满帧则为30。",
+          "summary-en": "Slow mode has a frame rate that is half of the fast mode. The principle is to skip rendering every other frame. For example, if the maximum frame rate in fast mode is 60, the maximum frame rate in slow mode would be 30.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-FRAME_MOUSE",
+          "name": "FRAME_MOUSE",
+          "signature": "static readonly FRAME_MOUSE: string;",
+          "summary": "鼠标模式，该模式下，会检查上一次鼠标移动的时间，如果是在最近的两秒内，帧率的模式会采用快速模式，否则采用慢速模式。",
+          "summary-en": "Mouse mode, In this mode, it checks if the last mouse movement occurred within the last two seconds. If it did, `frameMode` will be set to `FRAME_FAST`; otherwise, it will be set to `FRAME_SLOW`.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-FRAME_SLEEP",
+          "name": "FRAME_SLEEP",
+          "signature": "static readonly FRAME_SLEEP: string;",
+          "summary": "休眠模式，以每秒1帧的速度运行。",
+          "summary-en": "Sleep mode, running at 1 frame per second.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-focus",
+          "name": "focus",
+          "signature": "readonly focus: Node;",
+          "summary": "当前焦点对象，此对象会影响当前键盘事件的派发主体。",
+          "summary-en": "The current focus object, which will affect the dispatch of current keyboard events.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-offset",
+          "name": "offset",
+          "signature": "offset: Point;",
+          "summary": "相对浏览器左上角的偏移。",
+          "summary-en": "Offset relative to the browser's top-left corner.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-designWidth",
+          "name": "designWidth",
+          "signature": "designWidth: number;",
+          "summary": "设计宽度（初始化时设置的宽度Laya.init(width,height)）",
+          "summary-en": "Design width (the width set during initialization Laya.init(width,height))",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-designHeight",
+          "name": "designHeight",
+          "signature": "designHeight: number;",
+          "summary": "设计高度（初始化时设置的高度Laya.init(width,height)）",
+          "summary-en": "Design height (the height set during initialization Laya.init(width,height))",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-canvasRotation",
+          "name": "canvasRotation",
+          "signature": "canvasRotation: boolean;",
+          "summary": "画布是否发生翻转。",
+          "summary-en": "Whether the canvas has been flipped.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-canvasDegree",
+          "name": "canvasDegree",
+          "signature": "canvasDegree: number;",
+          "summary": "画布的旋转角度。",
+          "summary-en": "The rotation angle of the canvas.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-renderingEnabled",
+          "name": "renderingEnabled",
+          "signature": "renderingEnabled: boolean;",
+          "summary": "设置是否渲染，设置为false，可以停止渲染，画面会停留到最后一次渲染上，减少cpu消耗，此设置不影响时钟。\n比如非激活状态，可以设置renderingEnabled=false以节省消耗。",
+          "summary-en": "Set whether to render. When set to false, rendering can be stopped, the screen will stay on the last render, reducing CPU consumption. This setting does not affect the clock.\nFor example, in an inactive state, you can set renderingEnabled=false to save consumption.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-screenAdaptationEnabled",
+          "name": "screenAdaptationEnabled",
+          "signature": "screenAdaptationEnabled: boolean;",
+          "summary": "是否启用屏幕适配，可以适配后，在某个时候关闭屏幕适配，防止某些操作导致的屏幕意外改变。",
+          "summary-en": "Whether to enable screen adaptation. After adaptation, screen adaptation can be turned off at some point to prevent unexpected screen changes caused by certain operations.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-passManager",
+          "name": "passManager",
+          "signature": "readonly passManager: Render2DProcessor;",
+          "summary": "2D渲染的Pass管理器，管理渲染Pass并处理2D对象的渲染。",
+          "summary-en": "The pass manager for 2D rendering. It manages the rendering passes and processes the rendering of 2D objects.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-isFocused",
+          "name": "get isFocused",
+          "signature": "get isFocused(): boolean;",
+          "summary": "舞台是否获得焦点。",
+          "summary-en": "Whether the stage has focus.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-isVisibility",
+          "name": "get isVisibility",
+          "signature": "get isVisibility(): boolean;",
+          "summary": "舞台是否处于可见状态(是否进入后台)。",
+          "summary-en": "Indicates whether the stage is in a visible state (whether it has entered the background).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-scaleMode",
+          "name": "get scaleMode",
+          "signature": "get scaleMode(): string;",
+          "summary": "缩放模式。默认值为 \"noscale\"。\n取值范围：\n- \"noscale\"：不缩放，舞台与画布采用设计宽高。\n- \"showall\"：画布等于设计宽高，在保障设计内容可见的前提下，按设计宽高对舞台等比缩放至最大。\n- \"full\"：不缩放，舞台与画布的宽高等于屏幕宽高。\n- \"fixedwidth\"：宽度不变，高度根据屏幕比缩放。\n- \"fixedheight\"：高度不变，宽度根据屏幕比缩放。\n- \"fixedauto\"：根据宽高比，自动选择使用fixedwidth或fixedheight。",
+          "summary-en": "The scale mode. Default value is \"noscale\".\nAvailable values:\n- \"noscale\": No scaling.\n- \"showall\": The canvas matches the design width and height, and the stage is scaled proportionally to the maximum size while ensuring the design content remains fully visible.\n- \"full\": No scaling, the stage width and height equal to the screen width and height.\n- \"fixedwidth\": Fixed width, height scales according to the screen ratio.\n- \"fixedheight\": Fixed height, width scales according to the screen ratio.\n- \"fixedauto\": Automatically choose between fixedwidth or fixedheight based on the aspect ratio.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-scaleMode",
+          "name": "set scaleMode",
+          "signature": "set scaleMode(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-alignH",
+          "name": "get alignH",
+          "signature": "get alignH(): string;",
+          "summary": "画布水平对齐方式。默认值为\"left\"。\n取值范围：\n- \"left\"：居左对齐。\n- \"center\"：居中对齐。\n- \"right\"：居右对齐。",
+          "summary-en": "Horizontal alignment of canvas. Default value is \"left\".\nAvailable values:\n- \"left\": Align to the left.\n- \"center\": Align to the center.\n- \"right\": Align to the right.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-alignH",
+          "name": "set alignH",
+          "signature": "set alignH(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-alignV",
+          "name": "get alignV",
+          "signature": "get alignV(): string;",
+          "summary": "画布垂直对齐方式。默认值为\"top\"。\n取值范围：\n- \"top\"：居顶部对齐。\n- \"middle\"：居中对齐。\n- \"bottom\"：居底部对齐。",
+          "summary-en": "Vertical alignment of canvas. Default value is \"top\".\nAvailable values:\n- \"top\": Align to the top.\n- \"middle\": Align to the middle.\n- \"bottom\": Align to the bottom.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-alignV",
+          "name": "set alignV",
+          "signature": "set alignV(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-bgColor",
+          "name": "get bgColor",
+          "signature": "get bgColor(): string;",
+          "summary": "舞台的背景颜色，默认为黑色，null为透明。",
+          "summary-en": "The background color of the stage. Default is black, null for transparent.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-bgColor",
+          "name": "set bgColor",
+          "signature": "set bgColor(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-mouseX",
+          "name": "get mouseX",
+          "signature": "get mouseX(): number;",
+          "summary": "鼠标在 舞台 上的 X 轴坐标。",
+          "summary-en": "The X coordinate of the mouse on the Stage.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-mouseY",
+          "name": "get mouseY",
+          "signature": "get mouseY(): number;",
+          "summary": "鼠标在 舞台 上的 Y 轴坐标。",
+          "summary-en": "The Y coordinate of the mouse on the Stage.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-clientScaleX",
+          "name": "get clientScaleX",
+          "signature": "get clientScaleX(): number;",
+          "summary": "当前视窗由缩放模式导致的 X 轴缩放系数。",
+          "summary-en": "The X-axis scaling factor caused by the current viewport scaling mode.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-clientScaleY",
+          "name": "get clientScaleY",
+          "signature": "get clientScaleY(): number;",
+          "summary": "当前视窗由缩放模式导致的 Y 轴缩放系数。",
+          "summary-en": "The Y-axis scaling factor caused by the current viewport scaling mode.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-screenMode",
+          "name": "get screenMode",
+          "signature": "get screenMode(): string;",
+          "summary": "场景布局类型。\n取值范围：\n- \"none\"：不更改屏幕\n- \"horizontal\"：自动横屏\n- \"vertical\"：自动竖屏",
+          "summary-en": "The scene layout type.\nAvailable values:\n- \"none\": Do not change the screen\n- \"horizontal\": Automatic landscape mode\n- \"vertical\": Automatic portrait mode",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-screenMode",
+          "name": "set screenMode",
+          "signature": "set screenMode(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-visible",
+          "name": "get visible",
+          "signature": "get visible(): boolean;",
+          "summary": "表示是否可见，默认为true。如果设置不可见，节点将不被渲染。",
+          "summary-en": "Indicates whether it is visible, default is true. If set to invisible, the node will not be rendered.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-visible",
+          "name": "set visible",
+          "signature": "set visible(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-fullScreenEnabled",
+          "name": "set fullScreenEnabled",
+          "signature": "set fullScreenEnabled(value: boolean);",
+          "summary": "是否开启全屏，用户点击后进入全屏。\n\n兼容性提示：部分浏览器不允许点击进入全屏，比如iPhone等。",
+          "summary-en": "Whether to enable fullscreen mode. Users can enter fullscreen mode by clicking.\n\nCompatibility note: Some browsers, such as iPhone, do not allow entering fullscreen mode by clicking.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-frameRate",
+          "name": "get frameRate",
+          "signature": "get frameRate(): string;",
+          "summary": "当前帧率类型：fast(默认，满帧)，slow（满帧减半），mouse（鼠标活动后满帧，鼠标不动2秒后满帧减半），sleep（每秒1帧）。",
+          "summary-en": "Frame rate types:fast (default, full frame rate),slow (half of the full frame rate),mouse (full frame rate after mouse activity, switches to half frame rate if the mouse is idle for 2 seconds),sleep (1 frame per second)",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "Use Render.throttleMode instead."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "Use Render.throttleMode instead."
+        },
+        {
+          "id": "m-set-frameRate",
+          "name": "set frameRate",
+          "signature": "set frameRate(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-updateCanvasSize",
+          "name": "updateCanvasSize",
+          "signature": "updateCanvasSize(delay?: boolean): void;",
+          "summary": "更新canvas大小",
+          "summary-en": "Update the canvas size",
+          "meta": [
+            {
+              "label": "delay",
+              "value": "是否延迟执行改动，如果为true，将延迟执行",
+              "value-en": "If true, the change will be executed with a delay"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-needUpdateCanvasSize",
+          "name": "needUpdateCanvasSize",
+          "signature": "needUpdateCanvasSize(): void;",
+          "summary": "同步最终canvas大小",
+          "summary-en": "Synchronize the final canvas size",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setScreenSize",
+          "name": "setScreenSize",
+          "signature": "setScreenSize(screenWidth: number, screenHeight: number): void;",
+          "summary": "设置屏幕大小，场景会根据屏幕大小进行适配。可以动态调用此方法，来更改游戏显示的大小。",
+          "summary-en": "Set the screen size. The scene will adapt to the screen size. This method can be called dynamically to change the game display size.",
+          "meta": [
+            {
+              "label": "screenWidth",
+              "value": "屏幕宽度。",
+              "value-en": "The width of the screen."
+            },
+            {
+              "label": "screenHeight",
+              "value": "屏幕高度。",
+              "value-en": "The height of the screen."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getMousePoint",
+          "name": "getMousePoint",
+          "signature": "getMousePoint(): Point;",
+          "summary": "获得屏幕上的鼠标坐标信息",
+          "summary-en": "Get the mouse coordinate information on the screen",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "屏幕点信息",
+              "value-en": "Screen point information"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getTimeFromFrameStart",
+          "name": "getTimeFromFrameStart",
+          "signature": "getTimeFromFrameStart(): number;",
+          "summary": "获得距当前帧开始后，过了多少时间，单位为毫秒。\n可以用来判断函数内时间消耗，通过合理控制每帧函数处理消耗时长，避免一帧做事情太多，对复杂计算分帧处理，能有效降低帧率波动。",
+          "summary-en": "Get the time elapsed since the current frame started, in milliseconds.\nThis can be used to judge the time consumption within functions, reasonably control the processing time of each frame function, avoid doing too much in one frame, and process complex calculations across frames, which can effectively reduce frame rate fluctuations.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-render",
+          "name": "render",
+          "signature": "render(timestamp: number): void;",
+          "summary": "渲染舞台上的所有显示对象",
+          "summary-en": "Render all display objects on the stage",
+          "meta": [
+            {
+              "label": "timestamp",
+              "value": "当前时间戳",
+              "value-en": "Current time stamp"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setResolution",
+          "name": "setResolution",
+          "signature": "setResolution(width: number, height: number, fullscreen?: boolean): boolean;",
+          "summary": "请求修改 Native 宿主窗口分辨率及全屏状态。此方法与仅执行 Canvas/舞台适配的 `setScreenSize` 不同：它会修改操作系统窗口，随后由窗口 resize 事件更新 Canvas 和舞台适配。\n不支持的平台会返回 `false`，且不会修改舞台。",
+          "summary-en": "Requests a change to the Native host window resolution and fullscreen state. Unlike `setScreenSize`, this changes the operating-system window; the resulting resize event then updates the canvas and Stage adaptation.\nUnsupported platforms return `false` without changing the Stage.",
+          "meta": [
+            {
+              "label": "width",
+              "value": "目标客户区宽度（逻辑像素）。",
+              "value-en": "Target client-area width in logical pixels."
+            },
+            {
+              "label": "height",
+              "value": "目标客户区高度（逻辑像素）。",
+              "value-en": "Target client-area height in logical pixels."
+            },
+            {
+              "label": "fullscreen",
+              "value": "是否进入全屏模式。",
+              "value-en": "Whether to enter fullscreen mode."
+            },
+            {
+              "label": "返回值",
+              "value": "当前平台是否接受了修改请求。",
+              "value-en": "Whether the current platform accepted the request."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setWindowedFullscreen",
+          "name": "setWindowedFullscreen",
+          "signature": "setWindowedFullscreen(enabled: boolean): boolean;",
+          "summary": "Enters or leaves non-exclusive borderless desktop fullscreen mode without changing the display resolution.\nUnsupported platforms return `false` without changing the Stage.",
+          "meta": [
+            {
+              "label": "enabled",
+              "value": "Whether to enable borderless desktop fullscreen mode."
+            },
+            {
+              "label": "返回值",
+              "value": "Whether the current platform accepted the request."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-exitFullscreen",
+          "name": "exitFullscreen",
+          "signature": "exitFullscreen(): void;",
+          "summary": "Exit full screen mode",
+          "summary-en": "退出全屏模式",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Stage 是舞台类，显示列表的根节点，所有显示对象都在舞台上显示。通过 Laya.stage 单例访问。 Stage提供几种适配模式，不同的适配模式会产生不同的画布大小，画布越大，渲染压力越大，所以要选择合适的适配方案。 Stage提供不同的帧率模式，帧率越高，渲染压力越大，越费电，合理使用帧率甚至动态更改帧率有利于",
+    "summary-en": "Stage is the root node of the display list. All display objects are shown on the stage. It can be accessed through the Laya.stage singleton. Stage provides seve",
+    "letter": "S",
+    "keywords": "SCALE_NOSCALE SCALE_SHOWALL SCALE_NOBORDER SCALE_FULL SCALE_FIXED_WIDTH SCALE_FIXED_HEIGHT SCALE_FIXED_AUTO ALIGN_LEFT ALIGN_RIGHT ALIGN_CENTER ALIGN_TOP ALIGN_MIDDLE ALIGN_BOTTOM SCREEN_NONE SCREEN_HORIZONTAL SCREEN_VERTICAL FRAME_FAST FRAME_SLOW FRAME_MOUSE FRAME_SLEEP focus offset designWidth designHeight canvasRotation canvasDegree renderingEnabled screenAdaptationEnabled passManager isFocused isVisibility updateCanvasSize needUpdateCanvasSize setScreenSize scaleMode alignH alignV bgColor mouseX mouseY getMousePoint clientScaleX clientScaleY screenMode getTimeFromFrameStart visible render fullScreenEnabled setResolution setWindowedFullscreen exitFullscreen frameRate"
+  }
+}

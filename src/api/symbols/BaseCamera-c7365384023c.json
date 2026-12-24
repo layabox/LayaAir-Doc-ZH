@@ -1,0 +1,614 @@
+{
+  "slug": "BaseCamera",
+  "name": "Laya.BaseCamera",
+  "shortName": "BaseCamera",
+  "kind": "类",
+  "signature": "class BaseCamera extends Sprite3D",
+  "signatures": [
+    "class BaseCamera extends Sprite3D"
+  ],
+  "summary": "BaseCamera 类用于创建摄像机的父类。",
+  "summary-en": "BaseCamera class is used to create the parent of the camera.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Sprite3D",
+      "slug": "Sprite3D"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-CAMERAPOS",
+          "name": "CAMERAPOS",
+          "signature": "static CAMERAPOS: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-VIEWMATRIX",
+          "name": "VIEWMATRIX",
+          "signature": "static VIEWMATRIX: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-PROJECTMATRIX",
+          "name": "PROJECTMATRIX",
+          "signature": "static PROJECTMATRIX: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-VPMATRIX",
+          "name": "VPMATRIX",
+          "signature": "static VPMATRIX: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-VPMATRIX_NO_TRANSLATE",
+          "name": "VPMATRIX_NO_TRANSLATE",
+          "signature": "static VPMATRIX_NO_TRANSLATE: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-CAMERADIRECTION",
+          "name": "CAMERADIRECTION",
+          "signature": "static CAMERADIRECTION: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-CAMERAUP",
+          "name": "CAMERAUP",
+          "signature": "static CAMERAUP: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ENVIRONMENTDIFFUSE",
+          "name": "ENVIRONMENTDIFFUSE",
+          "signature": "static ENVIRONMENTDIFFUSE: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ENVIRONMENTSPECULAR",
+          "name": "ENVIRONMENTSPECULAR",
+          "signature": "static ENVIRONMENTSPECULAR: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SIMLODINFO",
+          "name": "SIMLODINFO",
+          "signature": "static SIMLODINFO: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-DIFFUSEIRRADMATR",
+          "name": "DIFFUSEIRRADMATR",
+          "signature": "static DIFFUSEIRRADMATR: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-DIFFUSEIRRADMATG",
+          "name": "DIFFUSEIRRADMATG",
+          "signature": "static DIFFUSEIRRADMATG: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-DIFFUSEIRRADMATB",
+          "name": "DIFFUSEIRRADMATB",
+          "signature": "static DIFFUSEIRRADMATB: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-HDREXPOSURE",
+          "name": "HDREXPOSURE",
+          "signature": "static HDREXPOSURE: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-RENDERINGTYPE_DEFERREDLIGHTING",
+          "name": "RENDERINGTYPE_DEFERREDLIGHTING",
+          "signature": "static RENDERINGTYPE_DEFERREDLIGHTING: string;",
+          "summary": "渲染模式,延迟光照渲染，暂未开放。",
+          "summary-en": "Rendering mode, delayed light rendering, not open.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-RENDERINGTYPE_FORWARDRENDERING",
+          "name": "RENDERINGTYPE_FORWARDRENDERING",
+          "signature": "static RENDERINGTYPE_FORWARDRENDERING: string;",
+          "summary": "渲染模式,前向渲染。",
+          "summary-en": "Rendering mode, forward rendering.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-CLEARFLAG_SOLIDCOLOR",
+          "name": "CLEARFLAG_SOLIDCOLOR",
+          "signature": "static CLEARFLAG_SOLIDCOLOR: number;",
+          "summary": "清除标记，固定颜色。",
+          "summary-en": "Clear the mark, fix the color.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-CLEARFLAG_SKY",
+          "name": "CLEARFLAG_SKY",
+          "signature": "static CLEARFLAG_SKY: number;",
+          "summary": "清除标记，天空。",
+          "summary-en": "Clear the mark, sky.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-CLEARFLAG_DEPTHONLY",
+          "name": "CLEARFLAG_DEPTHONLY",
+          "signature": "static CLEARFLAG_DEPTHONLY: number;",
+          "summary": "清除标记，仅深度。",
+          "summary-en": "Clear the mark, only depth.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-CLEARFLAG_NONE",
+          "name": "CLEARFLAG_NONE",
+          "signature": "static CLEARFLAG_NONE: number;",
+          "summary": "清除标记，不清除。",
+          "summary-en": "Clear the mark, don't clear.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearFlag",
+          "name": "clearFlag",
+          "signature": "clearFlag: number;",
+          "summary": "清楚标记。",
+          "summary-en": "Clear mark.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearColor",
+          "name": "clearColor",
+          "signature": "clearColor: Vector4;",
+          "summary": "摄像机的清除颜色。",
+          "summary-en": "The camera clears the color.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cullingMask",
+          "name": "cullingMask",
+          "signature": "cullingMask: number;",
+          "summary": "可视遮罩图层。",
+          "summary-en": "Visual masking layer.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-useOcclusionCulling",
+          "name": "useOcclusionCulling",
+          "signature": "useOcclusionCulling: boolean;",
+          "summary": "渲染时是否用遮挡剔除。",
+          "summary-en": "Whether to filter out when rendering.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sky",
+          "name": "sky",
+          "signature": "sky: Sky;",
+          "summary": "设置天空。",
+          "summary-en": "Set the sky.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-position",
+          "name": "position",
+          "signature": "readonly position: Vector3;",
+          "summary": "获取位置。",
+          "summary-en": "Get the location.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-up",
+          "name": "up",
+          "signature": "readonly up: Vector3;",
+          "summary": "获取上向量。",
+          "summary-en": "Gets an upward vector.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "上向量。",
+              "value-en": "The up vector."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-forward",
+          "name": "forward",
+          "signature": "readonly forward: Vector3;",
+          "summary": "获取前向量。",
+          "summary-en": "Get a forward vector.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "前向量。",
+              "value-en": "The front vector."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-right",
+          "name": "right",
+          "signature": "readonly right: Vector3;",
+          "summary": "获取右向量。",
+          "summary-en": "Get a right vector.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "右向量。",
+              "value-en": "The right vector."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-renderTarget",
+          "name": "renderTarget",
+          "signature": "renderTarget: RenderTexture;",
+          "summary": "设置渲染场景的渲染目标。",
+          "summary-en": "Set the target for rendering the scene.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "渲染场景的渲染目标。",
+              "value-en": "Rendering scenes to target."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-renderTargetSize",
+          "name": "renderTargetSize",
+          "signature": "renderTargetSize: Size;",
+          "summary": "设置渲染目标的尺寸",
+          "summary-en": "Set the size of the Rendering Target",
+          "meta": [
+            {
+              "label": "value",
+              "value": "渲染目标的尺寸。",
+              "value-en": "Rendering target size."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-fieldOfView",
+          "name": "fieldOfView",
+          "signature": "fieldOfView: number;",
+          "summary": "设置视野。",
+          "summary-en": "Set the horizon.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "视野。",
+              "value-en": "Field of view."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-nearPlane",
+          "name": "nearPlane",
+          "signature": "nearPlane: number;",
+          "summary": "设置近裁面。",
+          "summary-en": "Sets the near-cut face.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "近裁面。",
+              "value-en": "Near-cut."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-farPlane",
+          "name": "farPlane",
+          "signature": "farPlane: number;",
+          "summary": "设置远裁面。",
+          "summary-en": "Sets the remote.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "远裁面。",
+              "value-en": "Far-sighted."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-orthographic",
+          "name": "orthographic",
+          "signature": "orthographic: boolean;",
+          "summary": "设置是否正交投影矩阵。",
+          "summary-en": "Sets whether to hand in the projection matrix.",
+          "meta": [
+            {
+              "label": "是否正交投影矩阵",
+              "value": "。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-orthographicVerticalSize",
+          "name": "orthographicVerticalSize",
+          "signature": "orthographicVerticalSize: number;",
+          "summary": "设置正交投影垂直矩阵尺寸。",
+          "summary-en": "Sets the vertical array size of the orthographic projection.",
+          "meta": [
+            {
+              "label": "正交投影垂直矩阵尺寸",
+              "value": "。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-renderingOrder",
+          "name": "renderingOrder",
+          "signature": "renderingOrder: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(nearPlane?: number, farPlane?: number);",
+          "summary": "创建一个 BaseCamera 实例。",
+          "summary-en": "Creates a BaseCamera instance.",
+          "meta": [
+            {
+              "label": "fieldOfView",
+              "value": "视野。",
+              "value-en": "Field of view."
+            },
+            {
+              "label": "nearPlane",
+              "value": "近裁面。",
+              "value-en": "Near-cut."
+            },
+            {
+              "label": "farPlane",
+              "value": "远裁面。",
+              "value-en": "Far-sighted."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-createConchModel",
+          "name": "createConchModel",
+          "signature": "createConchModel(): any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addLayer",
+          "name": "addLayer",
+          "signature": "addLayer(layer: Layer): void;",
+          "summary": "增加可视图层。",
+          "summary-en": "Adds a viewable layer.",
+          "meta": [
+            {
+              "label": "layer",
+              "value": "图层。",
+              "value-en": "Layer."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeLayer",
+          "name": "removeLayer",
+          "signature": "removeLayer(layer: Layer): void;",
+          "summary": "移除可视图层。",
+          "summary-en": "Removes the viewable layer.",
+          "meta": [
+            {
+              "label": "layer",
+              "value": "图层。",
+              "value-en": "Layer."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addAllLayers",
+          "name": "addAllLayers",
+          "signature": "addAllLayers(): void;",
+          "summary": "增加所有图层。",
+          "summary-en": "Add all layers.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeAllLayers",
+          "name": "removeAllLayers",
+          "signature": "removeAllLayers(): void;",
+          "summary": "移除所有图层。",
+          "summary-en": "Remove all layers.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ResetProjectionMatrix",
+          "name": "ResetProjectionMatrix",
+          "signature": "ResetProjectionMatrix(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-moveForward",
+          "name": "moveForward",
+          "signature": "moveForward(distance: number): void;",
+          "summary": "向前移动。",
+          "summary-en": "Move forward.",
+          "meta": [
+            {
+              "label": "distance",
+              "value": "移动距离。",
+              "value-en": "The distance to move."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-moveRight",
+          "name": "moveRight",
+          "signature": "moveRight(distance: number): void;",
+          "summary": "向右移动。",
+          "summary-en": "Move right.",
+          "meta": [
+            {
+              "label": "distance",
+              "value": "移动距离。",
+              "value-en": "The distance to move."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-moveVertical",
+          "name": "moveVertical",
+          "signature": "moveVertical(distance: number): void;",
+          "summary": "向上移动。",
+          "summary-en": "Move up.",
+          "meta": [
+            {
+              "label": "distance",
+              "value": "移动距离。",
+              "value-en": "The distance to move."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(destroyChild?: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "BaseCamera 类用于创建摄像机的父类。",
+    "summary-en": "BaseCamera class is used to create the parent of the camera.",
+    "letter": "B",
+    "keywords": "CAMERAPOS VIEWMATRIX PROJECTMATRIX VPMATRIX VPMATRIX_NO_TRANSLATE CAMERADIRECTION CAMERAUP ENVIRONMENTDIFFUSE ENVIRONMENTSPECULAR SIMLODINFO DIFFUSEIRRADMATR DIFFUSEIRRADMATG DIFFUSEIRRADMATB HDREXPOSURE RENDERINGTYPE_DEFERREDLIGHTING RENDERINGTYPE_FORWARDRENDERING CLEARFLAG_SOLIDCOLOR CLEARFLAG_SKY CLEARFLAG_DEPTHONLY CLEARFLAG_NONE clearFlag clearColor cullingMask useOcclusionCulling sky position up forward right renderTarget renderTargetSize fieldOfView nearPlane farPlane orthographic orthographicVerticalSize renderingOrder constructor createConchModel addLayer removeLayer addAllLayers removeAllLayers ResetProjectionMatrix moveForward moveRight moveVertical destroy"
+  }
+}

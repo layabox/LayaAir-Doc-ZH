@@ -1,0 +1,163 @@
+{
+  "slug": "PostProcessRenderContext",
+  "name": "Laya.PostProcessRenderContext",
+  "shortName": "PostProcessRenderContext",
+  "kind": "类",
+  "signature": "class PostProcessRenderContext",
+  "signatures": [
+    "class PostProcessRenderContext"
+  ],
+  "summary": "`PostProcessRenderContext` 类用于创建后期处理渲染上下文。",
+  "summary-en": "The `PostProcessRenderContext` class is used to create a post-processing rendering context.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-source",
+          "name": "source",
+          "signature": "source: RenderTexture | null;",
+          "summary": "原始渲染 RenderTexture (RT)，禁止改变此 RT。",
+          "summary-en": "The original RenderTexture that is rendered to initially. Do not modify this RT.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-indirectTarget",
+          "name": "indirectTarget",
+          "signature": "indirectTarget: RenderTexture | null;",
+          "summary": "上个后期处理的结果",
+          "summary-en": "forward effect target",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destination",
+          "name": "destination",
+          "signature": "destination: RenderTexture | null;",
+          "summary": "需要将处理后的结果画入此 RenderTexture。",
+          "summary-en": "The RenderTexture where the processed result should be drawn to.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-camera",
+          "name": "camera",
+          "signature": "camera: Camera | null;",
+          "summary": "渲染相机。",
+          "summary-en": "The rendering camera.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-compositeShaderData",
+          "name": "compositeShaderData",
+          "signature": "compositeShaderData: ShaderData | null;",
+          "summary": "合成着色器数据。",
+          "summary-en": "The composite shader data.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-command",
+          "name": "command",
+          "signature": "command: CommandBuffer | null;",
+          "summary": "后期处理指令流。",
+          "summary-en": "The post-processing command buffer.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-deferredReleaseTextures",
+          "name": "deferredReleaseTextures",
+          "signature": "deferredReleaseTextures: RenderTexture[];",
+          "summary": "临时纹理数组。可以将创建的纹理放入此数组，也可以从这里选取要用的 RT 来节省显存。",
+          "summary-en": "Temporary texture array. You can put created textures here or select an RT to use from here to save memory.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-createRTByContextReleaseTexture",
+          "name": "createRTByContextReleaseTexture",
+          "signature": "createRTByContextReleaseTexture(width: number, height: number, colorFormat: RenderTargetFormat, depthFormat: RenderTargetFormat, mipmap?: boolean, multiSamples?: number, depthTexture?: boolean, sRGB?: boolean): RenderTexture;",
+          "summary": "从回收的 RT 中选择一个 RT 用来节省内存。",
+          "summary-en": "Selects an RT from recycled RTs to save memory.",
+          "meta": [
+            {
+              "label": "width",
+              "value": "纹理的宽度。",
+              "value-en": "The width of the RenderTexture."
+            },
+            {
+              "label": "height",
+              "value": "纹理的高度。",
+              "value-en": "The height of the RenderTexture."
+            },
+            {
+              "label": "colorFormat",
+              "value": "纹理的颜色格式。",
+              "value-en": "The color format of the RenderTexture."
+            },
+            {
+              "label": "depthFormat",
+              "value": "纹理的深度格式。",
+              "value-en": "The depth format of the RenderTexture."
+            },
+            {
+              "label": "mipmap",
+              "value": "是否生成 mipmap。",
+              "value-en": "Whether to generate mipmaps."
+            },
+            {
+              "label": "multiSamples",
+              "value": "多重采样数。",
+              "value-en": "The number of multisamples."
+            },
+            {
+              "label": "depthTexture",
+              "value": "是否生成深度纹理。",
+              "value-en": "Whether to generate a depth texture."
+            },
+            {
+              "label": "sRGB",
+              "value": "纹理是否在 sRGB 色彩空间。",
+              "value-en": "Whether the RenderTexture is in sRGB color space."
+            },
+            {
+              "label": "返回值",
+              "value": "选择到的 RenderTexture，如果没有匹配的，则返回 null。",
+              "value-en": "The selected RenderTexture or null if no match is found."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "`PostProcessRenderContext` 类用于创建后期处理渲染上下文。",
+    "summary-en": "The `PostProcessRenderContext` class is used to create a post-processing rendering context.",
+    "letter": "P",
+    "keywords": "source indirectTarget destination camera compositeShaderData command deferredReleaseTextures createRTByContextReleaseTexture"
+  }
+}

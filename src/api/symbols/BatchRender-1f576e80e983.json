@@ -1,0 +1,132 @@
+{
+  "slug": "BatchRender",
+  "name": "Laya.BatchRender",
+  "shortName": "BatchRender",
+  "kind": "类",
+  "signature": "class BatchRender extends BaseRender",
+  "signatures": [
+    "class BatchRender extends BaseRender"
+  ],
+  "summary": "类用来描述合批的渲染节点。",
+  "summary-en": "Class used to describe batched rendering nodes.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.BaseRender",
+      "slug": "BaseRender"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "构造方法, 初始化合批渲染节点。",
+          "summary-en": "constructor, initialize the batch rendering node.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-checkLOD",
+          "name": "get checkLOD",
+          "signature": "get checkLOD(): boolean;",
+          "summary": "是否根据 LOD（细节层次）来进行合批。",
+          "summary-en": "Whether to batch based on LOD (Level of Detail).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-checkLOD",
+          "name": "set checkLOD",
+          "signature": "set checkLOD(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-lodCullRateArray",
+          "name": "get lodCullRateArray",
+          "signature": "get lodCullRateArray(): number[];",
+          "summary": "设置 LOD 裁剪率数组用于过滤。",
+          "summary-en": "Sets the LOD culling rate array for filtering.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-lodCullRateArray",
+          "name": "set lodCullRateArray",
+          "signature": "set lodCullRateArray(value: number[]);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-onPreRender",
+          "name": "onPreRender",
+          "signature": "onPreRender(): void;",
+          "summary": "渲染前调用。处理 LOD（细节级别）计算和变更。",
+          "summary-en": "Called before rendering. Handles LOD (Level of Detail) calculations and changes.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addList",
+          "name": "addList",
+          "signature": "addList(renderNode: BaseRender[]): void;",
+          "summary": "将渲染节点队列添加到合批队列中。",
+          "summary-en": "Adds a list of render nodes to the batch queue.",
+          "meta": [
+            {
+              "label": "renderNode",
+              "value": "要添加到合批的 BaseRender 对象数组。",
+              "value-en": "An array of BaseRender objects to be added to the batch."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-reBatch",
+          "name": "reBatch",
+          "signature": "reBatch(): void;",
+          "summary": "根据 _batchList 执行合批操作。\n此方法遍历 _batchList 并对每个渲染节点进行合批。",
+          "summary-en": "Performs batching based on the _batchList.\nThis method iterates through the _batchList and batches each render node.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "类用来描述合批的渲染节点。",
+    "summary-en": "Class used to describe batched rendering nodes.",
+    "letter": "B",
+    "keywords": "constructor checkLOD lodCullRateArray onPreRender addList reBatch"
+  }
+}

@@ -1,0 +1,10 @@
+---
+title: "RenderTexture概述"
+description: "LayaAir 2.x 开发教程，介绍RenderTexture概述。"
+slug: "layaair-js/3d/texture2d/rendertexture-overview"
+draft: true
+---
+
+##### *version :2.1.0   Update:2019-5-25*
+
+渲染纹理是一种特殊纹理，他是将摄影机成像实时渲染转换为材质使用，常用于制作后视镜等相关实时反射的镜面效果，或者显示器，监视器效果。这种材质一种典型的用法在**摄影机篇** -- **目标纹理**（[地址](/layaair-js/3d/camera/rendertarget/)）有讲解。

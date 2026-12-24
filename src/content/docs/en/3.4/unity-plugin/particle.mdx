@@ -1,0 +1,315 @@
+---
+title: "Particle System Export"
+description: "LayaAir Three sets of party system (GPU / CPU / VFX) overviews correspond to the export of Unity particles; GPU two paths from Shuriken particles and CPU (modular decision-making, module-by-module mapping, particle material, supporting differences); VFX full import of Graph particles by independent converter (transformer window, volume with prefab variants, product and dependence, conversion capacity and boundary)."
+slug: "unity-plugin/particle"
+---
+
+import ParticleOverview from '../../../../../components/ParticleOverview.astro';
+
+:::note[This chapter's thinking]
+Overview LayaAir Particle system GPU / CPU / VFX This page is divided into two parts:**Chapters I to V**Tell me about Shuriken particles exported by Export Tool GPU / CPU Two paths — I, mode decision-making; II, GPU paths; three, CPU Paths; IV, particles, variations in modules.**Chapter VI**Speak. VFX Graph particle import export through independent converter - 6.1 converter portal and interface; 6.2 conversion operating process; 6.3 product and import LayaAir;6.4 Conversion capacity and boundary (consequence/ block / calculator / curve gradient / exposure policy / conversion policy).
+:::
+
+<span id="layaair-粒子系统总览"></span>
+
+## LayaAir Particle system overview
+
+LayaAir Have GPU, CPU, VFX three sets of complementary coexistences covering the full set of needs:
+
+<ParticleOverview />
+
+Export correspondence to Unity particles:
+
+| Unity Particle | LayaAir  particle system | illustrate |
+| --- | --- | --- |
+| Shuriken（`ParticleSystem`  component ） | GPU Particle or CPU Particle | As Export Tool/ preset export, the two recrimination paths are decided on a target-by-target basis according to the rules of chapter I; chapters I to V are detailed |
+| VFX Graph(`.vfx` Assets / `VisualEffect` component) | VFX Particle | "by independence."VFX-SHADER "The converter" `.vfx` Convert to `.laya.vfx`，**Export Tool Export**; chapter VI details |
+
+:::note[Precondition (Laya Project)]
+The conditions available for three sets of party styles--**Only GPU The particles are built into the engines.**Yes.**Project Settings  →  Engine Modules**Enable **3D particle module**（`laya.particle3D`) is available;**CPU Particle**We need to work together. VIP (Business membership) CPU Particle Plugin (Particle Plugin) `com.layabox.cpu-particles`) may only be used, as detailed [CPU particle system](/ide/layapackage/enterprise/cpuparticle/)；**VFX Particle**It needs to be set up for free. VFX Particle plugins are used, as detailed [VFX Graph Document Collection](/vfx-graph/). The exported particles can be rendered in Laya when the corresponding plugin is ready.
+:::
+
+<span id="一模式决策gpu-还是-cpu"></span>
+
+## I. MODALITIES FOR DECISION-making GPU OR CPU
+
+**First step -- each parte stem is determined by the rules GPU or CPU.** Finds that the export pattern is based on the decision of **Level 3 priority**:
+
+1. **Body/ parent hung up. `LayaParticleExportSetting` component**: Find up through the parent chain with its `exportMode` (`ShurikenParticle=0` / `CPUParticle=1`).
+2. **Otherwise, they're automatically detected. `RequiresCPUParticle`**: The particles used any of the **Noise (noise)/ Trails (trail)/ LimitVelocityOverLifetime (speed limit)** → **Force CPU** (these are modules not supported by the GPU path).
+3. **Otherwise, use global default**: `ExportConfig.ParticleExportMode`, exit default `0` = GPU (Shuriken).
+
+![Export window particles to export default mode switch](/zh/3.4/unity-plugin/particle-export-mode.png)
+
+**Level 3 - Global default:** Export window in Other Settings `Particle Export Mode` Switches (`Shuriken (GPU)` / `CPU Particle`) - it works for particles that are not covered by a component and that are not automatically detected.
+
+![LayaParticleExportSetting  component](/zh/3.4/unity-plugin/particle-export-setting.png)
+
+**Level 1: Manual designation:** Adding to particle objects `LayaAir / Particle Export Setting` component, `Export Mode` drop by one: `Shuriken Particle` (GPU/ `CPU Particle`.
+
+When level 2 automatic switch is made, export the print hint for Unity Console:
+
+```
+[LayaAir Export] 'StaffSwish': 检测到 GPU 不支持的模块 [Noise]，自动切换为 CPU 粒子导出。
+```
+
+<span id="二gpu-路径shuriken"></span>
+
+## II. GPU Path (Shuriken)
+
+**Default path - Exported when determined to be GPU `ShurikenParticleRenderer`, map by module.** Export component `_$type: ShurikenParticleRenderer`, module-by-module map: main/ startLifetime / gravity / emission / shape / velocityOverLifetime / colorOverLifetime / sizeOverLifetime / rotationOverLifetime / colorBySpeed / sizeBySpeed / forceOverLifetime / textureSheetAnimation。
+
+![Unity parte system viewer](/zh/3.4/unity-plugin/particle-system-inspector.png)
+
+**Prior to export:** particle system viewer - duration / start life cycle / start speed, launch, outbreak, shape, etc. module exported to Laya.
+
+**Rendering mode (`renderMode`) determines how the particle face is directed and shaped.** -A camera-oriented billboard, stretching along speed, or using mesh as a particle. Unity's rendering mode maps to Laya with the following values:
+
+| renderMode | Value | illustrate |
+| --- | --- | --- |
+| Billboard | 0 | Default, always to the camera. **0 is default value, does not write product JSON** `if (renderMode != 0)` Write field only) |
+| Stretch | 1 | Stretch (with speed orientation parameters) |
+| HorizontalBillboard | 2 | Horizontal |
+| VerticalBillboard | 3 | Vertical Pixel |
+| Mesh | 4 | Use mesh as a particle.`maxParticles × meshVertexCount` (i.e. total vertex) |
+
+**I'm sure you'll find a way to get a better look at this.** A GPU particle that defaults on Billboard + Additive. Export effects are consistent.
+
+![GPU particles in Unity](/zh/3.4/unity-plugin/particle-gpu-unity.png)
+
+**Unity：** Default particle system (Billboard, soft and round particles).
+
+![LayaAir Medium GPU Particle](/zh/3.4/unity-plugin/particle-gpu-laya.png)
+
+**LayaAir：** Normal rendering after export in the same form. `"type":"PARTICLESHURIKEN"`、`materialRenderMode:3` (overlaying).
+
+<span id="三cpu-路径"></span>
+
+## III. CPU Path
+
+** Decided CPU Export Time `ParticleSystem` + `Plus*` Module, Expression GPU The path does not support the effect.** Top floor component `_$type: ParticleSystem`, submodule **Plus Naming** (Laya) CPU Particle module: sudden `PlusBurst`, keyframe `FloatKeyframe`, mesh particles `MeshItem` Wait. In the process, make a semantic conversion of Unitity → Laya, e.g., sudden `cycleCount=0` (Unity Infinite) `-1`（Infinite）。CPU Paths express GPU Unsupported Noise / Trails / velocity limit at the cost of CPU Simulate the cost.
+
+**I'm sure you'll find a way to get a better look at this.** Tuck a particle in. **Noise** Modules with automatic impact detection converted CPU Export. Export results are consistent.
+
+![CPU particles in Unity](/zh/3.4/unity-plugin/particle-cpu-unity.png)
+
+**Unity：** Particle containing Noise module, automatically detected path → CPU.
+
+![LayaAir Medium CPU Particle](/zh/3.4/unity-plugin/particle-cpu-laya.png)
+
+**LayaAir：** Normal rendering after export in the same form. `"type":"CpuParticle3D"`。
+
+<span id="四粒子材质"></span>
+
+## IV. Particle
+
+**The two paths correspond to a particle type.** The following table shows the corresponding picture by export. `type`：
+
+| Situation | Functions | material  type |
+| --- | --- | --- |
+| GPU + Shader registered | `WriteParticleMaterial` | `PARTICLESHURIKEN` |
+| CPU Particle | CPU Path | `CpuParticle3D` |
+| Shacher unregistered + undefined | `WriteParticleMaterialGeneric` | Back to the built-in particles, shadower. |
+
+:::note[Actual product reconciliation]
+(Export Project) `assets/.../Ellen/`）：`Respawn_Particle_Mat.lmat` → `"type":"PARTICLESHURIKEN"`（GPU）；`Staff_Particle_Mat_cpu.lmat` → `"type":"CpuParticle3D"`（CPU. Each path produces a type of matrinal.
+:::
+
+<span id="五各模块支持差异"></span>
+
+## V. DIFFERENCES IN MODEL SUPPORT
+
+**Support of the Unity particle modules under two paths is provided below.** GPU (Shuriken) supports billboards/mesh + over Life, etc., complex simulation modules have to go CPU; a few modules are not supported by either path.
+
+| Unity Module | GPU Path | CPU Path |
+| --- | --- | --- |
+| Noise | ✗ | ✓ |
+| Trails (later) | ✗ | ✓ |
+| Limited Velocity over Life | ✗ | ✓ |
+| Inherit Velocity | ✗ | ✓ |
+| Collision | ✗ | ✓ |
+| Force over Lifetime (power) | ✗ | ✓ |
+| Color / Size / Rotation by Speed | ✗ | ✓ |
+| External Force | ✗ | ✓ |
+| Sub Emitters (sub-launcher) | ✗ | ✓ |
+| Lights. | ✗ | ✗ |
+| Trigger（ trigger ） | ✗ | ✗ |
+| Custom Data (customs) | ✗ | ✗ |
+| The rest of the general module (launching/ shapes/ over Life...) | ✓ | ✓ |
+
+:::caution
+**Plugin automatically rotates CPU Only recognizes `Noise` / `Trails` / `速度限制（LimitVelocityOverLifetime）`**（`RequiresCPUParticle`) the rest GPU Unsupported module to leave CPU You need to hang the particles manually. `LayaParticleExportSetting` Set `CPU Particle`; otherwise press GPU Export, the module's effect is lost.**Lights/ Trigger/custom Data does not support either path.**
+:::
+
+---
+
+<span id="六vfx-graph-粒子导出"></span>
+
+## VI. VFX Graph particle export
+
+Chapters I to V above refer to Unity built-in Shuriken particles `ParticleSystem` Export Tool scene / preset**VFX Graph is another system.**-Unity node pattern GPU Particle (Particle) `.vfx` Assets, scenes. `VisualEffect` component ），LayaAir The corresponding is... **VFX  particle system**. This chapter describes its import export, which is completely independent from the previous Shuriken process.
+
+:::caution[VFX Export Tool Export Export]
+When exporting the whole scene with Export Tool,**Hang up. `VisualEffect` Node of component, of VFX The effect will not be exported.**- Lead outlink does not recognize the component (node) as itself GameObject You can still export with the hierarchy, but the particle effect is lost. To get a copy that can be run in Laya VFX Particle. We have to use the following.**Independent Converter Window**Convert Alone `.vfx` assets.
+:::
+
+:::note[Precondition]
+VFX Particle is rendered in the Laya project and has to be installed first.**It's free. VFX Particle Plugin**（VFX Graph Runtime, see more details [VFX Graph Document Collection](/vfx-graph/). Conversion only takes Unity `.vfx` Translated into Laya `.laya.vfx` Resources, running still depends on the plugin.
+:::
+
+<span id="61-转换器入口与界面"></span>
+
+### 6.1 Converter entrance and interface
+
+The converter is a tool window in the plugin that is independent of Export Tool and is responsible for the conversion of VFX Graph with ShaderGraph (blueprint).
+
+- **Menu Entry**: `LayaAir3D 3.0 / VFX-SHADER Converter`, open the converter window.
+
+![VFX- SHADER Convert entrance in Unity menu](/zh/3.4/unity-plugin/vfx-menu-entry.jpg)
+
+The windows have two pages: **Single File** and **Multiple Documents**:
+
+| Page Sign | Use | Main Controls |
+| --- | --- | --- |
+| **Single file conversion** | Convert Single Source File | Source file (`.vfx` or `.shadergraph`, automatically identifying type by extension), output directory (empty, empty, output to source file and directory), conversion button |
+| **Multi-file conversion** | Convert whole directory in batches | Source directory, destination directory, three conversion type switches (blueprint / VFX / **Apply prefab override**), "start batch conversion" button, keep relative subdirectorial structure |
+
+The bottom of the window is **Log Area**, which is converted to print the results, relies on a copy of the resource report and a list of missing resources.
+
+![Converter window. Single file conversion pagemarks](/zh/3.4/unity-plugin/vfx-converter-window.jpg)
+
+![Converter window multifile conversion pagemarks](/zh/3.4/unity-plugin/vfx-converter-batch.jpg)
+
+:::note[About "Application of prefab coverage"]
+Multi-filed Pagemarks VFX Checks this switch. It scans under the source directory. `.prefab` Put the prefab on. `VisualEffect` Component on Foundation `.vfx` Do it.**Property Overwrite**(change texture / mesh, change value / gradient, initialEventName ♪ And the base of the ding-tao ♪ `.laya.vfx`, for each of them. VFX Prefab Generates a**Variation `.laya.vfx`**. This is the only plugin that's handled on 'prefab ' VisualEffect The place covered.
+:::
+
+<span id="62-转换操作流程"></span>
+
+### 6.2 Conversion of operating processes
+
+Take the individual case `.vfx` (multi-file batch equal, only to replace with selected directories):
+
+1. **Open Converter**: menu `LayaAir3D 3.0 / VFX-SHADER Converter`, to " Single file conversion " pagemark.
+2. **Source File Selection**: Browse the assets to be converted `.vfx`; the window will be prompted to "identify as: VFX (.vfx →. laya.vfx)".
+3. **(optional) set output directory**_Other Organiser `.vfx` Same table of contents.
+4. **Point "conversion"**Plugins first scan the resource map (read Unity Project and VFX/URP It's a bag. `.meta` Construction GUID→ map and extract uuid from the exported Laya project side of the resource `.vfx`（Unity YAML) parsing, converting, writing `<名称>.laya.vfx`（JSON formatting node).
+5. **Collection Dependency**: the converter takes all the resources quoted from the product (`res://uuid`), press uuid countercheck for real files (mesh / texture / shadow) in the Laya resource project, with `.meta` Cuff it to the output directory **`_deps/`** folder.
+6. **Look at the logs.**: The log area lists the path of the product, the amount of reliance that has been copied, and **List of resources not found** (mostly not exported by Export Tool FBX / texture map, hint exported first and re-routed).
+
+![The source file selected is recognized as VFX, and the converted log (product + relying on the report)](/zh/3.4/unity-plugin/vfx-convert-log.jpg)
+
+<span id="63-导入-layaair-与使用"></span>
+
+### 6.3 Imports LayaAir and uses
+
+It's a conversion product. **Laya `.vfx` node**（JSON Format), which contains context, algorithms, exposures, etc., corresponding to Laya VFX Particle system. Putting in the Laya project will be used:
+
+1. The product file name is `<名称>.laya.vfx` (`.laya` suffix only to avoid and rename the Unity source file `<名称>.vfx` that is identical to the directory). When placed in the Laya project **`.laya`**, it is changed to `<名称>.vfx`.
+2. Toculation of the Laya project `assets` directory, in IDE **Double-click Open this `.vfx` → Save Once**, the editor will automatically compile the resources at the time of the operation (`.lvfx` + `computeshader`) without manual processing.
+3. After import, node charts, exposure (Blackboard), pattern settings (Intical Event, etc.) are kept in their entirety:
+
+![Import after LayaAir VFX node diagram and exposure](/zh/3.4/unity-plugin/vfx-laya-graph.jpg)
+
+![Open converted VFX Graph (node graph / chart setup / controller) in LayaAir](/zh/3.4/unity-plugin/vfx-laya-import.jpg)
+
+:::caution[Resources like texture Map require manual reconnection]
+Conversion only moves **Logic** (launchs, modules, curves, gradients, colours, processes). **Resource reference (texture Map / mesh / custom Shader) reserves a guid at the end of Unity** If there are no corresponding resources in the Laya project, the control station will be in place -IDE (see map control above) `res://... texture load returned null`. These texture map/ meshs will also need to be brought into the Laya project and re-directed in the Compont Properties panel / material, or exported to the Laya resource using Export Tool.
+:::
+
+> **How do you play it in the scene and drive it through code?** Converted VFX With Laya Born VFX Completely consistent: hang up `VisualEffect` Read and write on run by component, event trigger, exposed program, see [VFX Graph Documentation](/vfx-graph/) Series [IDE Operating process](/vfx-graph/ide-workflow/)、[Diagram and Component](/vfx-graph/graph-and-components/)、[Code](/vfx-graph/code/)）。
+
+<span id="转换成品对比unity-原版-vs-layaair"></span>
+
+#### Conversion to Product Comparison (Unity original vs LayaAir)
+
+For example, the actual image of the conversion product running in LayaAir is basically the same as the original version of Unity — launch patterns, cross-lights, uplift movements, overall perception — after completion of the treatment special effects:
+
+![Unity Original Run Effects](/zh/3.4/unity-plugin/vfx-result-unity.jpg)
+
+![LayaAir Run effects after conversion (texture Map / Shader completed)](/zh/3.4/unity-plugin/vfx-result-laya.jpg)
+
+> Note: Chart logic (launch, module, curve, gradient, motion) is automatically restored by the converter; texture Map / mesh / custom Shader needs to be completed in the Laya project as above before a final sense of consistency with the original version is obtained.
+
+<span id="64-转换能力与边界"></span>
+
+### 6.4 Conversion capacity and boundaries
+
+VFX Converter to Unity VFX Graph's.**Node Total**Translated into Laya VFX Node figure, with wide coverage - context, algorithms, blocks, curve gradients, exposure profile are all in the range of conversions.
+
+<span id="641-上下文context与输出类型"></span>
+
+#### 6.4.1 Context (Context) and type of output
+
+VFX Graph 's system process node (Spawon → Initialize → Update → Output) can be converted and each Output type maps the output context of Laya:
+
+| Unity Output Type | Laya Output | illustrate |
+| --- | --- | --- |
+| Planar Primitive (with Lit/URP Lit/ HDRP variant) | Billboard | Four-sided particles facing the camera. |
+| Mesh (including Lit/ URP Lit variant) | Mesh Particle | Use mesh as a particle. |
+| Static Mesh (including Lit/ URP Lit variant) | Static mesh particles | Different output type from Mesh |
+| Quad Strip / Partique Strip (including Lit/ URP Lit variant) | Trailing | Ribbon / Drag tail particles |
+| Cube / Line / Point / Line Strip | Cube / Line / Point / Line Band | Each corresponding to Laya's type output |
+| Composed Partique | Combine particle output | Combination Tung |
+| Decal（URP / HDRP） | Billboard (downgrade) | No special output for stickers, close to billboard |
+
+Of which,**If Output uses ShaderGraph as color**(topology for Mesh / Quad and shadowing as ShaderGraph), mesh/ billboard output meeting**Upgrade**"for the special "ShaderGraph mesh  / ShaderGraph The billboard output, and the binding. ShaderGraph Converts the Shacher version.
+
+Spawn block support **Constant Rate (separate rate)/ Burst (single outbreak)/ Periodic Burst (cycle outbreak)/ Variable Rate (variability rate)/ Set Spawn Event Attribute (set generation event)/ Custom (defined packaging)**.
+
+<span id="642-块block"></span>
+
+#### 6.4.2 Block
+
+The map of the block covers the vast majority of categories commonly used in VFX (the map is about 60 pieces), mainly:
+
+- **Property Settings**: Set Attribute (sets any particle property), Attribute from Curve (curve-driven property), Attribute from Map, Color over Lifetime Color.
+- **Heading to position.**: Orient (opinion, including along with along Alliance / Fixed Axis, etc.), Position Shape (ball / box / cone / ring / circle / line launched in all shapes), Position Mesh / Dept / SDF / Sequential (mesh / depth / /SDF / sequence position).
+- **Speed**: Velocity Direction / Randomize / Space / Tangent (direction / random / sphere / tangent speed).
+- **Force Field.**: Gravity (gravity), Drag (linear resistance), Force (power), Turbulence (flux), Victor Field Force (vector field), Vortex (vortex), Conform to Sphere/ SDF (sort to ball / SDF).
+- **Collision and extinction.**: Collision Sphere / AABox / Plane / Cone / Torus / SDF / Oriented Box (collapse of shapes), Kill Sphere / AABox / Plane / Cone / Torus (disappeared of shapes).
+- **Other**: Camera Fade (camera fades out), Subpixel AA, Tile Warp, Flipbook Play (page animated play), Connect Target, Screen Space Size, Trigger Event (trigger event), Custom HLSL (self-defined HLSL block).
+
+<span id="643-算子operator"></span>
+
+#### 6.4.3 Numerical (Operator)
+
+Calculate node coverage (map of about 100 articles), including:
+
+- **Math**: add/ subtract, model, load, absolute value, triangulation (Sin/ Cos/ Tan), whole (Floor / Ceil / Rowd), / Open, Min / Max, Clamp / Saturate / Smoothstep, Lerp /InverseLerp / Step, Remap, One Minus, Fractional, Sign, Reciprocal, etc.
+- **vector  /  matrix**: Length / Distrance / Normalize, Dock / Fork, Append / Swizzle, Transform Position / Direction / Vector / Matrix, Look At, Polar Coordinate / Sphere Coordinates Interrogate.
+- **Sample**: Sample Curve (curve), Sample Gradient (gradut), Sample Texture 2D/ 3D / Cube/ 2DArray, Sample Mesh Position / Normal / Tangent/UV / Col/Index, Sample Point Cache, Sample SDF / Bezier.
+- **Noise**：Perlin / Value Noise、Curl Noise、Voro Noise。
+- **Particle / Time / Logic**: Get Attribute, Age over Life, Total Time, Random, Compare / Branch / Switch, Sequential 3D / Line / Circle, etc.
+- **Attributes**: Get Production (read exposure).
+
+<span id="644-曲线与渐变"></span>
+
+#### 6.4.4 Curves and gradients
+
+- **Curves (AnimationCurve)** Keyframe data baked into the Laya curve - each keyframe retains 7 fractions (time, value, entry/ out-tight, entry/ out weight, weighted mode) using linear defaults of 0→1 for a curveless data.
+- **Gradient** Colour Key to Separate Unity colorKeys) and opacity keys (alphaKeys) re-sampled and merged into Laya by time point `stops` Color Bar (Choose) `[{t, color:{r,g,b,a}}]`），**Internal connection `.laya.vfx`**, do not generate a separate document. Two more reprocessing:HDR Scalories with gradient keys to one and stps to one IDE Gradient Control Format (Circumvention) IDE A bug from the compile machine.
+
+<span id="645-暴露属性"></span>
+
+#### 6.4.5 Exposure
+
+**Exposure (Exposed Products) complete retention**: The exposure parameter on the VFX map will be converted to Laya `properties`, retaining the exposed name, exposure sign, type, default value, and supporting the grouping (`m_Category`) and the range of values (min/ Max). Default value is treated by type - texture / mesh interprets to uid, gradually converted into steps, vector/ color to default value. The exposure parameter will also be involved in the expression chart of the Shacher application.
+
+Two boundaries: **Transform type exposure will skip**; **The parameters that come in from the sub-figures are not exposed to the user.** (not written `properties`).
+
+<span id="646-转换策略与边界"></span>
+
+#### 6.4.6 Conversion strategies and boundaries
+
+The overall strategy for the converter is **Try to convert + Collect Warning + default default default, zero crashing across**. Borders that require attention:
+
+- **colorinate system conversion**: Unity Left Hand: → Laya Right Hand, Position / Speed / Angle equals the counterweight by fraction.
+- **Subgram**: Start with the master map and then transform as a whole.
+- **Downgrade processing**: Masked blue mode unmatched, downgraded to Opaque; Decal unspecialized output, classified as billboard; 4 built-in parameters (Frame Index / Play Rate / Fixed Time Step / Max Delta Time) unmatched, skipped and wrote warnings.
+- **Silent Skip (not crash)**: Unknown blocks / algorithms not found in the map, disabling blocks (disabled/activation=false) and blocks that do not match the context category are all jumped; if the curve is sequenced to an illegal value (Infinity / NaN, the so-called broken tangent), the whole curve is discarded and retreated to the default curve.
+- **Warning is invisible.**: Most of these skipping/ downgradings are entered into the alert list inside the converter, but **These internal warnings are not currently displayed in the converter window log.** — users can only see missing reports from the set dependency in the window. **The conversion is recommended in Laya IDE Open `.laya.vfx` Check Effect** As a result, no key node is confirmed to have been lost in silence.
+
+---
+
+This page is based on plugin source (`Editor/Export/vfx/`) and measured.

@@ -1,0 +1,157 @@
+{
+  "slug": "SpineWholeBuffer",
+  "name": "Laya.SpineWholeBuffer",
+  "shortName": "SpineWholeBuffer",
+  "kind": "类",
+  "signature": "class SpineWholeBuffer",
+  "signatures": [
+    "class SpineWholeBuffer"
+  ],
+  "summary": "统一的 Spine 完整缓冲区，管理顶点和索引缓冲区",
+  "summary-en": "Unified Spine whole buffer that manages both vertex and index buffers",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-vertexBuffer",
+          "name": "vertexBuffer",
+          "signature": "vertexBuffer: IVertexBuffer;",
+          "summary": "GPU 上的顶点缓冲区",
+          "summary-en": "Vertex buffer on GPU",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-indexBuffer",
+          "name": "indexBuffer",
+          "signature": "indexBuffer: IIndexBuffer;",
+          "summary": "GPU 上的索引缓冲区",
+          "summary-en": "Index buffer on GPU",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-bufferState",
+          "name": "bufferState",
+          "signature": "bufferState: IBufferState;",
+          "summary": "用于渲染的缓冲区状态（替代 Mesh2D 包装）",
+          "summary-en": "Buffer state for rendering (replaces Mesh2D wrapper)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-currentVertexCount",
+          "name": "currentVertexCount",
+          "signature": "currentVertexCount: number;",
+          "summary": "当前顶点数，用于 65535 限制跟踪",
+          "summary-en": "Current vertex count for 65535 limit tracking",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(vertexBuffer: IVertexBuffer, indexBuffer: IIndexBuffer);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-resetCapacity",
+          "name": "resetCapacity",
+          "signature": "resetCapacity(vertexFloats: number, indexCount: number): void;",
+          "summary": "重置缓冲区容量",
+          "summary-en": "Reset buffer capacity",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addDataView",
+          "name": "addDataView",
+          "signature": "addDataView(view: SpineBufferView): void;",
+          "summary": "将视图添加到链表中",
+          "summary-en": "Add a view to the linked list",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeDataView",
+          "name": "removeDataView",
+          "signature": "removeDataView(view: SpineBufferView): void;",
+          "summary": "从链表中移除视图",
+          "summary-en": "Remove a view from the linked list",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearDataViews",
+          "name": "clearDataViews",
+          "signature": "clearDataViews(): void;",
+          "summary": "移除全部数据视图，同时保留 GPU 缓冲区分配以便复用。",
+          "summary-en": "Detach every data view while retaining the GPU buffer allocation for reuse.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-canFit",
+          "name": "canFit",
+          "signature": "canFit(vertexCount: number): boolean;",
+          "summary": "检查缓冲区是否有空间容纳更多顶点",
+          "summary-en": "Check if buffer has space for more vertices",
+          "meta": [
+            {
+              "label": "vertexCount",
+              "value": "Number of vertices to add"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "销毁此缓冲区并释放资源",
+          "summary-en": "Destroy this buffer and release resources",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "统一的 Spine 完整缓冲区，管理顶点和索引缓冲区",
+    "summary-en": "Unified Spine whole buffer that manages both vertex and index buffers",
+    "letter": "S",
+    "keywords": "vertexBuffer indexBuffer bufferState currentVertexCount constructor resetCapacity addDataView removeDataView clearDataViews canFit destroy"
+  }
+}

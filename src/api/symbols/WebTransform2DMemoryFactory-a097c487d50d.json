@@ -1,0 +1,61 @@
+{
+  "slug": "WebTransform2DMemoryFactory",
+  "name": "Laya.WebTransform2DMemoryFactory",
+  "shortName": "WebTransform2DMemoryFactory",
+  "kind": "类",
+  "signature": "class WebTransform2DMemoryFactory implements ITransform2DMemoryFactory",
+  "signatures": [
+    "class WebTransform2DMemoryFactory implements ITransform2DMemoryFactory"
+  ],
+  "summary": "Web 后端的内存工厂：每 chunk 的列直接用 JS TypedArray 分配。\n     *\n     * 由 Web 系 driver(WebGL/WebGPU/NoRender)的 `I2DRenderPassFactory.createTransform2DMemoryFactory()` 创建。\n     * native(GLES/LayaX)则给 view over native ArrayBuffer 的 {@link \"./runtime/RTTransform2DStore\".RTTransform2DMemoryFactory}，算法层零改动。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.ITransform2DMemoryFactory",
+      "slug": "ITransform2DMemoryFactory"
+    }
+  ],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-createChunkBuffers",
+          "name": "createChunkBuffers",
+          "signature": "createChunkBuffers(_chunkIndex: number, capacity: number, dirtyWords: number): ITransform2DChunkBuffers;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createControlBuffer",
+          "name": "createControlBuffer",
+          "signature": "createControlBuffer(length: number): Int32Array;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createChangedBuffers",
+          "name": "createChangedBuffers",
+          "signature": "createChangedBuffers(capacity: number): {\n    slots: Int32Array;\n    masks: Int32Array;\n};",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Web 后端的内存工厂：每 chunk 的列直接用 JS TypedArray 分配。 * * 由 Web 系 driver(WebGL/WebGPU/NoRender)的 `I2DRenderPassFactory.createTransform2DMemoryFactory()` 创建。 * native(GLES",
+    "letter": "W",
+    "keywords": "createChunkBuffers createControlBuffer createChangedBuffers"
+  }
+}

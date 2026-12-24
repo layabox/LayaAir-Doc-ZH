@@ -1,0 +1,282 @@
+{
+  "slug": "TextInput",
+  "name": "Laya.TextInput",
+  "shortName": "TextInput",
+  "kind": "类",
+  "signature": "class TextInput extends Label",
+  "signatures": [
+    "class TextInput extends Label"
+  ],
+  "summary": "TextInput 类用于创建显示对象以显示和输入文本。",
+  "meta": [
+    {
+      "label": "事件 Event.INPUT",
+      "value": "输入文本后调度。"
+    },
+    {
+      "label": "事件 Event.ENTER",
+      "value": "在输入框内敲回车键后调度。"
+    },
+    {
+      "label": "事件 Event.FOCUS",
+      "value": "当获得输入焦点后调度。"
+    },
+    {
+      "label": "事件 Event.BLUR",
+      "value": "当失去输入焦点后调度。"
+    },
+    {
+      "label": "示例",
+      "value": "import Stage = laya.display.Stage;\nimport TextInput = laya.ui.TextInput;\nimport Handler = laya.utils.Handler;\nclass TextInput_Example {\n    constructor() {\n        Laya.init(640, 800);//设置游戏画布宽高、渲染模式。\n        Laya.stage.bgColor = \"#efefef\";//设置画布的背景颜色。\n        Laya.loader.load([\"resource/ui/input.png\"], Handler.create(this, this.onLoadComplete));//加载资源。\n    }\n    private onLoadComplete(): void {\n        var textInput: TextInput = new TextInput(\"这是一个TextInput实例。\");//创建一个 TextInput 类的实例对象 textInput 。\n        textInput.skin = \"resource/ui/input.png\";//设置 textInput 的皮肤。\n        textInput.sizeGrid = \"4,4,4,4\";//设置 textInput 的网格信息。\n        textInput.color = \"#008fff\";//设置 textInput 的文本颜色。\n        textInput.font = \"Arial\";//设置 textInput 的文本字体。\n        textInput.bold = true;//设置 textInput 的文本显示为粗体。\n        textInput.fontSize = 30;//设置 textInput 的字体大小。\n        textInput.wordWrap = true;//设置 textInput 的文本自动换行。\n        textInput.x = 100;//设置 textInput 对象的属性 x 的值，用于控制 textInput 对象的显示位置。\n        textInput.y = 100;//设置 textInput 对象的属性 y 的值，用于控制 textInput 对象的显示位置。\n        textInput.width = 300;//设置 textInput 的宽度。\n        textInput.height = 200;//设置 textInput 的高度。\n        Laya.stage.addChild(textInput);//将 textInput 添加到显示列表。\n    }\n}"
+    }
+  ],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Label",
+      "slug": "Label"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(text?: string);",
+          "summary": "创建一个新的 TextInput 类实例。",
+          "meta": [
+            {
+              "label": "text",
+              "value": "文本内容。",
+              "value-en": "Text content."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-skin",
+          "name": "get skin",
+          "signature": "get skin(): string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-skin",
+          "name": "set skin",
+          "signature": "set skin(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sizeGrid",
+          "name": "get sizeGrid",
+          "signature": "get sizeGrid(): string;",
+          "summary": "当前实例的背景图（ AutoBitmap ）实例的有效缩放网格数据。\n\n\n数据格式：\"上边距,右边距,下边距,左边距,是否重复填充(值为0：不重复填充，1：重复填充)\"，以逗号分隔。\n<ul><li>例如：\"4,4,4,4,1\"</li></ul>",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-sizeGrid",
+          "name": "set sizeGrid",
+          "signature": "set sizeGrid(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-multiline",
+          "name": "get multiline",
+          "signature": "get multiline(): boolean;",
+          "summary": "指示当前是否是文本域。\n\n值为true表示当前是文本域，否则不是文本域。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-multiline",
+          "name": "set multiline",
+          "signature": "set multiline(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-editable",
+          "name": "set editable",
+          "signature": "set editable(value: boolean);",
+          "summary": "设置可编辑状态。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-editable",
+          "name": "get editable",
+          "signature": "get editable(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-restrict",
+          "name": "get restrict",
+          "signature": "get restrict(): string;",
+          "summary": "限制输入的字符。",
+          "summary-en": "The pattern that restricts the input.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-restrict",
+          "name": "set restrict",
+          "signature": "set restrict(pattern: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-prompt",
+          "name": "get prompt",
+          "signature": "get prompt(): string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-prompt",
+          "name": "set prompt",
+          "signature": "set prompt(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-promptColor",
+          "name": "get promptColor",
+          "signature": "get promptColor(): string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-promptColor",
+          "name": "set promptColor",
+          "signature": "set promptColor(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-maxChars",
+          "name": "get maxChars",
+          "signature": "get maxChars(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-maxChars",
+          "name": "set maxChars",
+          "signature": "set maxChars(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-focus",
+          "name": "get focus",
+          "signature": "get focus(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-focus",
+          "name": "set focus",
+          "signature": "set focus(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-type",
+          "name": "get type",
+          "signature": "get type(): string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-type",
+          "name": "set type",
+          "signature": "set type(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-select",
+          "name": "select",
+          "signature": "select(): void;",
+          "summary": "选中输入框内的文本。",
+          "summary-en": "Select the text in the input box",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setSelection",
+          "name": "setSelection",
+          "signature": "setSelection(startIndex: number, endIndex: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "TextInput 类用于创建显示对象以显示和输入文本。",
+    "letter": "T",
+    "keywords": "constructor skin sizeGrid multiline editable select restrict prompt promptColor maxChars focus type setSelection"
+  }
+}

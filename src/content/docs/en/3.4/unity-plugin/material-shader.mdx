@@ -1,0 +1,120 @@
+---
+title: "Material and Shader Export"
+description: "The core of the export is mapd by a shadow name: render state, texture cap, colour (HDR decomposition to color enhancement), float condition rules and defines macros map to. lmat, with the sky box being exported separately as an exception. cubemap, authenticated by 3D Game Kit."
+slug: "unity-plugin/material-shader"
+---
+
+- **Entrance**：`MaterialFile` → `MetarialUitls.WriteMetarial`
+- **Format**：`LAYAMATERIAL:04`（`.lmat`）
+- **Check Configuration**：`MetarialPropData.json`
+
+:::note[This chapter's thinking]
+The core of the export is the map by the Shader name: 1 The map configuration is first identified by the Shader name, whereby a class-by-class map of the rendering state → 2; 3 texture map; 4 colours (HDR to be broken down); 5 float (conditional rules); 6 defines macros → 7 skybox is exported separately as an exceptional case `.cubemap`.
+:::
+
+:::note[This page's a live one.]
+`Ellen_Body_Mat` (Standard shadower) From Unity Official Free Example [3D Game Kit Lite](https://assetstore.unity.com/packages/templates/tutorials/3d-game-kit-lite-135162);Sky Box is 6 Face Sky Box `6SidedFluffball`。
+:::
+
+<span id="-按-shader-名查表"></span>
+
+## 1 by Shader
+
+**This section is the general outline - the map configuration by the name of the shadow is first determined and the subsequent map is determined.** `WriteMetarial` Use `material.shader.name` Cha. `MaterialPropsConfigs`: Export by configuration when found;**I can't find it.**Time: Custom Shader export is not enabled; skips the machine, and enables the transfer [Custom Shader Export](/unity-plugin/custom-shader/)。
+
+Actual `Ellen_Body_Mat` Yes **Standard**, configure the map of it as Laya **PBR** Type:
+
+![Unity technical checker](/zh/3.4/unity-plugin/material-inspector.png)
+
+**Prior to export:** Standard shadow, reflectivity / metal / merchanical / launch (HDR cyan) etc.
+
+![After Export LayaAir](/zh/3.4/unity-plugin/material-lmat.png)
+
+**After Export... LayaAir：** type variation `PBR`, albedo / meth / self-empowerment / mask / metal texture map, metal / gloss / Alpha test threshold is complete.
+
+:::note
+`Standard` Configure 8 tabs (including 8 texture map slots) `_MainTex→u_AlbedoTexture`、`_BumpMap→u_NormalTexture`、`_MetallicGlossMap`、`_EmissionMap`、`_OcclusionMap`...)+Colour+Float+ Conditional Rule. Configured shader type:`Standard/PBR`、`BlinnPhong`、`Unlit`、`Skybox` Yes.`PARTICLESHURIKEN`。
+:::
+
+<span id="-渲染状态"></span>
+
+## 2 Rendering State
+
+**Maps the rendering state of de-lined / mixed / in-depth etc. to the Laya field.** Write `s_Cull` (crypt),`s_Blend` / `s_BlendSrc` / `s_BlendDst` (mixed factor),`alphaTest` + `alphaTestValue`、`renderQueue`、`materialRenderMode`. Normal (Standard/ on this page theme) PBR ) the mix of factors `GetSrcBlend` / `GetDstBlend` Bring Unity `_SrcBlend` / `_DstBlend` Integer value used **switch** A mixture of entries that are mapd to Laya. (The custom Shader and the particle material walk a different way by the name of the item, not here.)
+
+<span id="-贴图映射"></span>
+
+## 3 texture map map
+
+**Maps the configurations of the tabs to the Laya field and export them.** Past configured texture Map slots,`material.GetTexture(uName)` → Export `TextureFile` → Accession `textures` Arrays (with) layaName）。**built-in resource texture Map Skip**（`unity_builtin_extra` ;normal map `isNormal`. Tiled off. `tillOffset` Write Vector 4.
+
+<span id="-颜色--hdr-分解"></span>
+
+## 4 Colors + HDR Decomposition
+
+**Normal colours are written directly;HDR Superlight colours are broken into colours + strength.** Normal rgba;**HDR Colours**> 1 mass (if spontaneous light) beyond 0-1 range, so `DecomposeHdrColor` Take it apart.**Compress colour + strength**Two parts: colour fractions are first scale, then capped **0.749**（`k_MaxByteForOverexposedColor`), and `LinearToGammaSpace` Go to **Gamma Space**Recapitulation rgba; intensity is**Overruled by maximum weight**From (`1 / scaleFactor`，**Not equal to** Unity Strings Original) `hdrName` (if `u_EmissionIntensity`）。
+
+Conversion indicator: Unity HDR colour RGB (0,143,191) intensity 2 — (`DecomposeHdrColor`) compression colour (~0.749, Gamma space) + counter-intensity = Laya spontaneous light colour + intensity separation.
+
+![Unity HDR Aluminous Colour Selector](/zh/3.4/unity-plugin/material-emission-hdr.png)
+
+**Prior to export:**Emission. HDR Colour Selector - Colours RGB (0,143,191)，**Stringers.** = 2, super bright.
+
+![After export LayaAir spontaneous light color and strength](/zh/3.4/unity-plugin/material-lmat.png)
+
+**After Export... LayaAir：** Open**"Sponsor light" + "Sponsor light strength"**Two separate fields -HDR Decomposition complete.
+
+:::note
+BlinnPhong The default will be added if the color is not high. `u_MaterialSpecular = (0.2,0.2,0.2,1)`。
+:::
+
+<span id="-float--条件规则"></span>
+
+## 5 float + Conditional Rule
+
+**Map the float, partially conditioned to the source of value, where appropriate.** `material.GetFloat(uName)` → Write layaName Support. **rule condition change name**: as if matrinal `_MetallicGlossMap` Glossy when texture Map is changed to `_GlossMapScale` Read (Laya end field remains `u_Smoothness`, the change is just the property name for the unit value.`isGamma` Marked Values `LinearToGammaSpace` Convert.
+
+<span id="-defines宏开关"></span>
+
+## 6 defines (macro switch)
+
+**Adds the macro switch to the actual nature of the material.** The following three sources correspond to a trigger:
+
+| Source | Trigger Condition |
+| --- | --- |
+| floatValue | A float equals the specified value → macro |
+| TextureValue | A texture Map exists → macro (if nomal map → `NORMALTEXTURE`) |
+| keyWorld | A Shacher keyword enabled → macro |
+
+:::note
+Include line macros (in French) `NORMALTEXTURE` / `DETAILNORMAL` / `NORMALMAP` Add automatically when adding `NEEDTBN`。
+:::
+
+<span id="-天空盒--cubemap"></span>
+
+## 7 Sky Box →. coubemap
+
+**The sky box is exported separately as an exception and generates `.cubemap` instead of just `.lmat`.** The scene sky box. `Skybox/6 Sided` Let's go. `WriteSkyMetarial`: Write 6-face texture map to one `.cubemap` File, MATERIAL `.lmat` type is `SkyBox` Quote the cubemap.
+
+| Unity Sky Box | Supported | Export to |
+| --- | --- | --- |
+| `Skybox/6 Sided` | ✓ | `WriteSkyMetarial` → `.cubemap` (6-faced) + SkyBox material |
+| `Skybox/Procedural` | ✓ | General checklist → `SkyProcedural` ( SkyTint / GroundColor) |
+| `Skybox/Panoramic` | ✓ | Normal Checklist |
+| `Skybox/Cubemap` | ✗ | The current version does not support single Cubemap skybox export → Skipping, **Do Not Generate Cubemap** |
+
+![6-Face Sky Box](/zh/3.4/unity-plugin/material-skybox-mat.png)
+
+**Prior to export:** `Skybox/6 Sided` technical, Front / Back / Left / Right / Up / Down six sides texture map.
+
+![LayaAir Sky Box](/zh/3.4/unity-plugin/material-skybox-laya.png)
+
+**After Export... LayaAir：** 6-face composite `.cubemap` rendering the sky in the scene, right side as cubemap compliance.
+
+:::note[Skybox Support Range]
+The current version supports `Skybox/6 Sided` (conducted `.cubemap`), `Skybox/Procedural`, `Skybox/Panoramic`; single`Skybox/Cubemap` sky box is not supported.
+:::
+
+---
+
+This page is based on plugins 1.1.7 source code and actual measurement.

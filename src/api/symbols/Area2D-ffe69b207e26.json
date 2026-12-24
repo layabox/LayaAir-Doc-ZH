@@ -1,0 +1,145 @@
+{
+  "slug": "Area2D",
+  "name": "Laya.Area2D",
+  "shortName": "Area2D",
+  "kind": "类",
+  "signature": "class Area2D extends Sprite",
+  "signatures": [
+    "class Area2D extends Sprite"
+  ],
+  "summary": "",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Sprite",
+      "slug": "Sprite"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-mainCamera",
+          "name": "get mainCamera",
+          "signature": "get mainCamera(): Camera2D;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getSelfBounds",
+          "name": "getSelfBounds",
+          "signature": "getSelfBounds(out?: Rectangle, recursive?: boolean): Rectangle;",
+          "summary": "当存在主相机时，返回覆盖全屏的本地空间 bounds，\n使父级 RT 为屏幕大小，后处理可覆盖相机全视野。",
+          "summary-en": "When a main camera exists, returns screen-sized bounds in Area2D local space,\nso that the parent's RT covers the full screen for correct post-processing.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-localToView",
+          "name": "localToView",
+          "signature": "localToView(x: number, y: number, out?: Point): Point;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-transformPoint",
+          "name": "transformPoint",
+          "signature": "transformPoint(x: number, y: number, out?: Point): Point;",
+          "summary": "将屏幕坐标转换为Area2D内部UI坐标",
+          "summary-en": "Convert screen coordinates to Area2D internal UI coordinates.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "屏幕坐标的x轴.",
+              "value-en": "The x axis of screen coordinates."
+            },
+            {
+              "label": "y",
+              "value": "屏幕坐标的y轴.",
+              "value-en": "The y axis of screen coordinates."
+            },
+            {
+              "label": "out",
+              "value": "输出点，如果不传入，则会创建一个新的点。",
+              "value-en": "The output point. If not passed, a new point will be created."
+            },
+            {
+              "label": "返回值",
+              "value": "输出点。",
+              "value-en": "The output point."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-inverseTransformPoint",
+          "name": "inverseTransformPoint",
+          "signature": "inverseTransformPoint(x: number, y: number, out?: Point): Point;",
+          "summary": "将 Area2D 内部坐标转换为 Stage 逻辑坐标，是 `transformPoint` 的逆运算。",
+          "summary-en": "Converts Area2D internal coordinates to Stage logical coordinates. This is the inverse operation of `transformPoint`.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "Area2D 内部坐标系中的 x 坐标。",
+              "value-en": "The x coordinate in the Area2D internal coordinate system."
+            },
+            {
+              "label": "y",
+              "value": "Area2D 内部坐标系中的 y 坐标。",
+              "value-en": "The y coordinate in the Area2D internal coordinate system."
+            },
+            {
+              "label": "out",
+              "value": "输出点，如果不传入，则会创建一个新的点。",
+              "value-en": "The output point. If not passed, a new point will be created."
+            },
+            {
+              "label": "返回值",
+              "value": "输出点。",
+              "value-en": "The output point."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "",
+    "letter": "A",
+    "keywords": "constructor mainCamera getSelfBounds localToView transformPoint inverseTransformPoint"
+  }
+}

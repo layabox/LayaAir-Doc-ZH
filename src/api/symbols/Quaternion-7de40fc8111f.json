@@ -1,0 +1,823 @@
+{
+  "slug": "Quaternion",
+  "name": "Laya.Quaternion",
+  "shortName": "Quaternion",
+  "kind": "类",
+  "signature": "class Quaternion implements IClone",
+  "signatures": [
+    "class Quaternion implements IClone"
+  ],
+  "summary": "`Quaternion` 类用于创建四元数。",
+  "summary-en": "The `Quaternion` class is used to create quaternions.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-DEFAULT",
+          "name": "DEFAULT",
+          "signature": "static readonly DEFAULT: Readonly<Quaternion>;",
+          "summary": "默认四元数，只读。",
+          "summary-en": "Default quaternion, read-only.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-NAN",
+          "name": "NAN",
+          "signature": "static readonly NAN: Readonly<Quaternion>;",
+          "summary": "无效四元数，只读。",
+          "summary-en": "Invalid quaternion, read-only.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-x",
+          "name": "x",
+          "signature": "x: number;",
+          "summary": "X轴坐标。",
+          "summary-en": "X-axis coordinate.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-y",
+          "name": "y",
+          "signature": "y: number;",
+          "summary": "Y轴坐标。",
+          "summary-en": "Y-axis coordinate.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-z",
+          "name": "z",
+          "signature": "z: number;",
+          "summary": "Z轴坐标。",
+          "summary-en": "Z-axis coordinate.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-w",
+          "name": "w",
+          "signature": "w: number;",
+          "summary": "W轴坐标。",
+          "summary-en": "W-axis coordinate.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-createFromYawPitchRoll",
+          "name": "createFromYawPitchRoll",
+          "signature": "static createFromYawPitchRoll(yaw: number, pitch: number, roll: number, out: Quaternion): void;",
+          "summary": "从欧拉角生成四元数（顺序为Yaw、Pitch、Roll）",
+          "summary-en": "Generate a quaternion from Euler angles (order is Yaw, Pitch, Roll)",
+          "meta": [
+            {
+              "label": "yaw",
+              "value": "yaw值",
+              "value-en": "The yaw value"
+            },
+            {
+              "label": "pitch",
+              "value": "pitch值",
+              "value-en": "The pitch value"
+            },
+            {
+              "label": "roll",
+              "value": "roll值",
+              "value-en": "The roll value"
+            },
+            {
+              "label": "out",
+              "value": "输出四元数",
+              "value-en": "The output quaternion"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-multiply",
+          "name": "multiply",
+          "signature": "static multiply(left: Quaternion, right: Quaternion, out: Quaternion): void;",
+          "summary": "计算两个四元数相乘",
+          "summary-en": "Multiply two quaternions",
+          "meta": [
+            {
+              "label": "left",
+              "value": "left四元数",
+              "value-en": "The left quaternion"
+            },
+            {
+              "label": "right",
+              "value": "right四元数",
+              "value-en": "The right quaternion"
+            },
+            {
+              "label": "out",
+              "value": "输出四元数",
+              "value-en": "The output quaternion"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-rotationAxisAngle",
+          "name": "rotationAxisAngle",
+          "signature": "static rotationAxisAngle(axis: Vector3, rad: number, out: Quaternion): void;",
+          "summary": "计算绕任意轴旋转的四元数。",
+          "summary-en": "Calculate a quaternion that rotates around an arbitrary axis.",
+          "meta": [
+            {
+              "label": "axis",
+              "value": "旋转轴",
+              "value-en": "The rotation axis"
+            },
+            {
+              "label": "rad",
+              "value": "旋转角度（以弧度为单位）",
+              "value-en": "The rotation angle in radians"
+            },
+            {
+              "label": "out",
+              "value": "旋转后的输出四元数",
+              "value-en": "The output quaternion after rotation"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createFromAxisAngle",
+          "name": "createFromAxisAngle",
+          "signature": "static createFromAxisAngle(axis: Vector3, rad: number, out: Quaternion): void;",
+          "summary": "从指定的轴和角度计算四元数。",
+          "summary-en": "Calculate a quaternion from the specified axis and angle.",
+          "meta": [
+            {
+              "label": "axis",
+              "value": "轴向量。",
+              "value-en": "The axis vector."
+            },
+            {
+              "label": "rad",
+              "value": "角度（以弧度为单位）。",
+              "value-en": "The angle in radians."
+            },
+            {
+              "label": "out",
+              "value": "输出的四元数。",
+              "value-en": "The output quaternion."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createFromMatrix4x4",
+          "name": "createFromMatrix4x4",
+          "signature": "static createFromMatrix4x4(mat: Matrix4x4, out: Quaternion): void;",
+          "summary": "从旋转矩阵计算四元数。",
+          "summary-en": "Calculate a quaternion from a rotation matrix.",
+          "meta": [
+            {
+              "label": "mat",
+              "value": "旋转矩阵。",
+              "value-en": "The rotation matrix."
+            },
+            {
+              "label": "out",
+              "value": "输出的四元数。",
+              "value-en": "The output quaternion."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-slerp",
+          "name": "slerp",
+          "signature": "static slerp(left: Quaternion, right: Quaternion, t: number, out: Quaternion): Quaternion;",
+          "summary": "两个四元数之间的球面线性插值。",
+          "summary-en": "Spherical linear interpolation between two quaternions.",
+          "meta": [
+            {
+              "label": "left",
+              "value": "左侧四元数。",
+              "value-en": "The left quaternion."
+            },
+            {
+              "label": "right",
+              "value": "右侧四元数。",
+              "value-en": "The right quaternion."
+            },
+            {
+              "label": "t",
+              "value": "插值因子，范围从0到1。",
+              "value-en": "The interpolation factor, ranging from 0 to 1."
+            },
+            {
+              "label": "out",
+              "value": "输出的四元数。",
+              "value-en": "The output quaternion."
+            },
+            {
+              "label": "返回值",
+              "value": "输出的四元数。",
+              "value-en": "The output quaternion."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-lerp",
+          "name": "lerp",
+          "signature": "static lerp(left: Quaternion, right: Quaternion, amount: number, out: Quaternion): void;",
+          "summary": "计算两个四元数的线性插值。",
+          "summary-en": "Calculate the linear interpolation between two quaternions.",
+          "meta": [
+            {
+              "label": "left",
+              "value": "左侧四元数。",
+              "value-en": "The left quaternion."
+            },
+            {
+              "label": "right",
+              "value": "右侧四元数。",
+              "value-en": "The right quaternion."
+            },
+            {
+              "label": "amount",
+              "value": "插值因子，范围从0到1。",
+              "value-en": "The interpolation factor, ranging from 0 to 1."
+            },
+            {
+              "label": "out",
+              "value": "输出的四元数。",
+              "value-en": "The output quaternion."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-add",
+          "name": "add",
+          "signature": "static add(left: Quaternion, right: Quaternion, out: Quaternion): void;",
+          "summary": "计算两个四元数的和。",
+          "summary-en": "Calculate the sum of two quaternions.",
+          "meta": [
+            {
+              "label": "left",
+              "value": "左侧四元数。",
+              "value-en": "The left quaternion."
+            },
+            {
+              "label": "right",
+              "value": "右侧四元数。",
+              "value-en": "The right quaternion."
+            },
+            {
+              "label": "out",
+              "value": "输出的四元数。",
+              "value-en": "The output quaternion."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-dot",
+          "name": "dot",
+          "signature": "static dot(left: Quaternion, right: Quaternion): number;",
+          "summary": "计算两个四元数的点积。",
+          "summary-en": "Calculate the dot product of two quaternions.",
+          "meta": [
+            {
+              "label": "left",
+              "value": "左侧四元数。",
+              "value-en": "The left quaternion."
+            },
+            {
+              "label": "right",
+              "value": "右侧四元数。",
+              "value-en": "The right quaternion."
+            },
+            {
+              "label": "返回值",
+              "value": "点积结果。",
+              "value-en": "The dot product."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setValue",
+          "name": "setValue",
+          "signature": "setValue(x: number, y: number, z: number, w: number): void;",
+          "summary": "设置四元数的值。",
+          "summary-en": "Set the values of the quaternion.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "X值。",
+              "value-en": "The X value."
+            },
+            {
+              "label": "y",
+              "value": "Y值。",
+              "value-en": "The Y value."
+            },
+            {
+              "label": "z",
+              "value": "Z值。",
+              "value-en": "The Z value."
+            },
+            {
+              "label": "w",
+              "value": "W值。",
+              "value-en": "The W value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set",
+          "name": "set",
+          "signature": "set(x: number, y: number, z: number, w: number): this;",
+          "summary": "设置四元数的值并返回自身。",
+          "summary-en": "Set the values of the quaternion and return itself.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "X值。",
+              "value-en": "The X value."
+            },
+            {
+              "label": "y",
+              "value": "Y值。",
+              "value-en": "The Y value."
+            },
+            {
+              "label": "z",
+              "value": "Z值。",
+              "value-en": "The Z value."
+            },
+            {
+              "label": "w",
+              "value": "W值。",
+              "value-en": "The W value."
+            },
+            {
+              "label": "返回值",
+              "value": "四元数自身。",
+              "value-en": "The quaternion itself."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-scaling",
+          "name": "scaling",
+          "signature": "scaling(scaling: number, out: Quaternion): void;",
+          "summary": "根据缩放值缩放四元数。",
+          "summary-en": "Scale the quaternion by a scalar value.",
+          "meta": [
+            {
+              "label": "scaling",
+              "value": "缩放值。",
+              "value-en": "The scalar value to scale by."
+            },
+            {
+              "label": "out",
+              "value": "输出的四元数。",
+              "value-en": "The output quaternion."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-normalize",
+          "name": "normalize",
+          "signature": "normalize(out: Quaternion): void;",
+          "summary": "归一化四元数。",
+          "summary-en": "Normalize the quaternion.",
+          "meta": [
+            {
+              "label": "out",
+              "value": "输出的归一化四元数。",
+              "value-en": "The output normalized quaternion."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-length",
+          "name": "length",
+          "signature": "length(): number;",
+          "summary": "计算四元数的长度。",
+          "summary-en": "Calculate the length of the quaternion.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "四元数的长度。",
+              "value-en": "The length of the quaternion."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-rotateX",
+          "name": "rotateX",
+          "signature": "rotateX(rad: number, out: Quaternion): void;",
+          "summary": "根据绕X轴的角度旋转四元数。",
+          "summary-en": "Rotate the quaternion around the X axis.",
+          "meta": [
+            {
+              "label": "rad",
+              "value": "旋转角度。",
+              "value-en": "The angle of rotation."
+            },
+            {
+              "label": "out",
+              "value": "输出的旋转后的四元数。",
+              "value-en": "The output rotated quaternion."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-rotateY",
+          "name": "rotateY",
+          "signature": "rotateY(rad: number, out: Quaternion): void;",
+          "summary": "根据绕Y轴的指定角度旋转四元数。",
+          "summary-en": "Rotate the quaternion around the Y axis by a specified angle.",
+          "meta": [
+            {
+              "label": "rad",
+              "value": "旋转角度。",
+              "value-en": "The angle of rotation."
+            },
+            {
+              "label": "out",
+              "value": "输出的旋转后的四元数。",
+              "value-en": "The output rotated quaternion."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-rotateZ",
+          "name": "rotateZ",
+          "signature": "rotateZ(rad: number, out: Quaternion): void;",
+          "summary": "根据绕Z轴的指定角度旋转四元数。",
+          "summary-en": "Rotate the quaternion around the Z axis by a specified angle.",
+          "meta": [
+            {
+              "label": "rad",
+              "value": "旋转角度。",
+              "value-en": "The angle of rotation."
+            },
+            {
+              "label": "out",
+              "value": "输出的旋转后的四元数。",
+              "value-en": "The output rotated quaternion."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getYawPitchRoll",
+          "name": "getYawPitchRoll",
+          "signature": "getYawPitchRoll(out: Vector3): void;",
+          "summary": "将四元数分解为欧拉角（按Yaw、Pitch、Roll的顺序）。\n注意：当绕X轴旋转超过±90度时，此方法可能会产生突然的翻转。",
+          "summary-en": "Decompose the quaternion into Euler angles (in the order of Yaw, Pitch, Roll).\nNote: This method may produce sudden flips when rotating around the X axis beyond ±90 degrees.",
+          "meta": [
+            {
+              "label": "out",
+              "value": "用于存储欧拉角的输出Vector3。",
+              "value-en": "The output Vector3 to store the Euler angles."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-invert",
+          "name": "invert",
+          "signature": "invert(out: Quaternion): void;",
+          "summary": "计算四元数的逆。",
+          "summary-en": "Calculate the inverse of the quaternion.",
+          "meta": [
+            {
+              "label": "out",
+              "value": "输出的逆四元数。",
+              "value-en": "The output inverted quaternion."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-identity",
+          "name": "identity",
+          "signature": "identity(): void;",
+          "summary": "将四元数设置为单位四元数。",
+          "summary-en": "Set the quaternion to identity quaternion.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-fromArray",
+          "name": "fromArray",
+          "signature": "fromArray(array: any[], offset?: number): void;",
+          "summary": "从数组中拷贝值。",
+          "summary-en": "Copy values from an array.",
+          "meta": [
+            {
+              "label": "array",
+              "value": "源数组。",
+              "value-en": "The source array."
+            },
+            {
+              "label": "offset",
+              "value": "数组中的起始偏移量。默认为0。",
+              "value-en": "The start offset in the array. Default is 0."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cloneTo",
+          "name": "cloneTo",
+          "signature": "cloneTo(destObject: Quaternion): void;",
+          "summary": "克隆四元数到目标对象。",
+          "summary-en": "Clone the quaternion to a destination object.",
+          "meta": [
+            {
+              "label": "destObject",
+              "value": "目标对象。",
+              "value-en": "The destination object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clone",
+          "name": "clone",
+          "signature": "clone(): any;",
+          "summary": "克隆四元数。",
+          "summary-en": "Clone the quaternion.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "一个与当前四元数值相同的新四元数。",
+              "value-en": "A new quaternion with the same values as this one."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-equals",
+          "name": "equals",
+          "signature": "equals(b: Quaternion): boolean;",
+          "summary": "如果四元数相等则返回true，否则返回false。",
+          "summary-en": "Determines if two quaternions are equal.",
+          "meta": [
+            {
+              "label": "b",
+              "value": "对比四元数",
+              "value-en": "The quaternion to compare with."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-rotationLookAt",
+          "name": "rotationLookAt",
+          "signature": "static rotationLookAt(forward: Vector3, up: Vector3, out: Quaternion): void;",
+          "summary": "计算旋转观察四元数。",
+          "summary-en": "Calculates a rotation quaternion to look at a direction.",
+          "meta": [
+            {
+              "label": "forward",
+              "value": "方向",
+              "value-en": "The forward direction."
+            },
+            {
+              "label": "up",
+              "value": "上向量",
+              "value-en": "The up vector."
+            },
+            {
+              "label": "out",
+              "value": "输出四元数",
+              "value-en": "The output quaternion."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-lookAt",
+          "name": "lookAt",
+          "signature": "static lookAt(eye: Vector3, target: Vector3, up: Vector3, out: Quaternion): void;",
+          "summary": "计算观察四元数（适用于相机和灯光）。",
+          "summary-en": "Calculates a look-at quaternion (suitable for Camera and Light).",
+          "meta": [
+            {
+              "label": "eye",
+              "value": "观察者位置",
+              "value-en": "The position of the observer."
+            },
+            {
+              "label": "target",
+              "value": "目标位置",
+              "value-en": "The target position to look at."
+            },
+            {
+              "label": "up",
+              "value": "上向量",
+              "value-en": "The up vector."
+            },
+            {
+              "label": "out",
+              "value": "输出四元数",
+              "value-en": "The output quaternion."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-forwardLookAt",
+          "name": "forwardLookAt",
+          "signature": "static forwardLookAt(eye: Vector3, target: Vector3, up: Vector3, out: Quaternion): void;",
+          "summary": "计算观察四元数（适用于游戏对象）。",
+          "summary-en": "Calculates a look-at quaternion (suitable for GameObject).",
+          "meta": [
+            {
+              "label": "eye",
+              "value": "观察者位置",
+              "value-en": "The position of the observer."
+            },
+            {
+              "label": "target",
+              "value": "目标位置",
+              "value-en": "The target position to look at."
+            },
+            {
+              "label": "up",
+              "value": "上向量",
+              "value-en": "The up vector."
+            },
+            {
+              "label": "out",
+              "value": "输出四元数",
+              "value-en": "The output quaternion."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-lengthSquared",
+          "name": "lengthSquared",
+          "signature": "lengthSquared(): number;",
+          "summary": "计算四元数长度的平方。",
+          "summary-en": "Calculates the squared length of the quaternion.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "四元数长度的平方。",
+              "value-en": "The squared length of the quaternion."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-invert-2",
+          "name": "invert",
+          "signature": "static invert(value: Quaternion, out: Quaternion): void;",
+          "summary": "计算四元数的逆四元数。",
+          "summary-en": "Calculates the inverse of a quaternion.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "四元数。",
+              "value-en": "The input quaternion."
+            },
+            {
+              "label": "out",
+              "value": "逆四元数。",
+              "value-en": "The output inverse quaternion."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-rotationMatrix",
+          "name": "rotationMatrix",
+          "signature": "static rotationMatrix(matrix3x3: Matrix3x3, out: Quaternion): void;",
+          "summary": "通过一个3x3旋转矩阵创建一个四元数。",
+          "summary-en": "Creates a quaternion from a 3x3 rotation matrix.",
+          "meta": [
+            {
+              "label": "matrix3x3",
+              "value": "3x3矩阵",
+              "value-en": "The 3x3 rotation matrix."
+            },
+            {
+              "label": "out",
+              "value": "四元数",
+              "value-en": "The output quaternion."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(x?: number, y?: number, z?: number, w?: number);",
+          "summary": "构造方法,初始化为默认值。",
+          "summary-en": "Constructor method, initializes the default value.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "四元数的x值。默认为0。",
+              "value-en": "The x value of the quaternion. Default is 0."
+            },
+            {
+              "label": "y",
+              "value": "四元数的y值。默认为0。",
+              "value-en": "The y value of the quaternion. Default is 0."
+            },
+            {
+              "label": "z",
+              "value": "四元数的z值。默认为0。",
+              "value-en": "The z value of the quaternion. Default is 0."
+            },
+            {
+              "label": "w",
+              "value": "四元数的w值。默认为1。",
+              "value-en": "The w value of the quaternion. Default is 1."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "`Quaternion` 类用于创建四元数。",
+    "summary-en": "The `Quaternion` class is used to create quaternions.",
+    "letter": "Q",
+    "keywords": "DEFAULT NAN createFromYawPitchRoll multiply rotationAxisAngle createFromAxisAngle createFromMatrix4x4 slerp lerp add dot x y z w constructor setValue set scaling normalize length rotateX rotateY rotateZ getYawPitchRoll invert identity fromArray cloneTo clone equals rotationLookAt lookAt forwardLookAt lengthSquared rotationMatrix"
+  }
+}

@@ -1,0 +1,524 @@
+{
+  "slug": "GTextInput",
+  "name": "Laya.GTextInput",
+  "shortName": "GTextInput",
+  "kind": "类",
+  "signature": "class GTextInput extends GWidget",
+  "signatures": [
+    "class GTextInput extends GWidget"
+  ],
+  "summary": "GTextInput 是一个提供文本输入字段的小部件，支持多种格式选项。",
+  "summary-en": "GTextInput is a widget that provides a text input field with various formatting options.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.GWidget",
+      "slug": "GWidget"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-textIns",
+          "name": "textIns",
+          "signature": "readonly textIns: Input;",
+          "summary": "用于渲染文本的 Text 组件。",
+          "summary-en": "The Text component used for rendering the text.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-text",
+          "name": "get text",
+          "signature": "get text(): string;",
+          "summary": "当前文本的内容字符串。",
+          "summary-en": "The current content string of the text.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-text",
+          "name": "set text",
+          "signature": "set text(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-font",
+          "name": "get font",
+          "signature": "get font(): string;",
+          "summary": "文本的字体名称，以字符串形式表示。\n默认值为：\"Arial\"，可以通过Config.defaultFont设置默认字体。\n如果运行时系统找不到设定的字体，则用系统默认的字体渲染文字，从而导致显示异常。(通常电脑上显示正常，在一些移动端因缺少设置的字体而显示异常)。",
+          "summary-en": "The font name of the text, represented as a string.\nThe default value is \"Arial\", which can be set through Config.defaultFont.\nIf the runtime system cannot find the specified font, it will render the text with the system default font, which may cause display anomalies. (Usually, it displays normally on computers, but may display abnormally on some mobile devices due to the lack of the set font.)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-font",
+          "name": "set font",
+          "signature": "set font(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-fontSize",
+          "name": "get fontSize",
+          "signature": "get fontSize(): number;",
+          "summary": "指定文本的字体大小（以像素为单位）。\n默认为20像素，可以通过 Config.defaultFontSize 设置默认大小。",
+          "summary-en": "Specifies the font size of the text in pixels.\nThe default is 20 pixels, which can be set through Config.defaultFontSize.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-fontSize",
+          "name": "set fontSize",
+          "signature": "set fontSize(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-color",
+          "name": "get color",
+          "signature": "get color(): string;",
+          "summary": "表示文本的颜色值。可以通过 Text.defaultColor 设置默认颜色。\n默认值为黑色。",
+          "summary-en": "Represents the color value of the text. The default color can be set through Text.defaultColor.\nThe default value is black.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-color",
+          "name": "set color",
+          "signature": "set color(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-bold",
+          "name": "get bold",
+          "signature": "get bold(): boolean;",
+          "summary": "指定文本是否为粗体字。\n默认值为 false，这意味着不使用粗体字。如果值为 true，则文本为粗体字。",
+          "summary-en": "Specifies whether the text is bold.\nThe default value is false, which means bold is not used. If the value is true, the text is bold.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-bold",
+          "name": "set bold",
+          "signature": "set bold(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-italic",
+          "name": "get italic",
+          "signature": "get italic(): boolean;",
+          "summary": "表示使用此文本格式的文本是否为斜体。\n默认值为 false，这意味着不使用斜体。如果值为 true，则文本为斜体。",
+          "summary-en": "Indicates whether the text using this text format is italic.\nThe default value is false, which means italic is not used. If the value is true, the text is italic.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-italic",
+          "name": "set italic",
+          "signature": "set italic(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-align",
+          "name": "get align",
+          "signature": "get align(): string;",
+          "summary": "表示文本的水平显示方式。\n取值：\n- \"left\"： 居左对齐显示。\n- \"center\"： 居中对齐显示。\n- \"right\"： 居右对齐显示。",
+          "summary-en": "Represents the horizontal alignment of the text.\nPossible values:\n- \"left\": Left-aligned.\n- \"center\": Center-aligned.\n- \"right\": Right-aligned.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-align",
+          "name": "set align",
+          "signature": "set align(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-valign",
+          "name": "get valign",
+          "signature": "get valign(): string;",
+          "summary": "表示文本的垂直显示方式。\n取值：\n- \"top\"： 居顶部对齐显示。\n- \"middle\"： 居中对齐显示。\n- \"bottom\"： 居底部对齐显示。",
+          "summary-en": "Represents the vertical alignment of the text.\nPossible values:\n- \"top\": Top-aligned.\n- \"middle\": Middle-aligned.\n- \"bottom\": Bottom-aligned.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-valign",
+          "name": "set valign",
+          "signature": "set valign(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-leading",
+          "name": "get leading",
+          "signature": "get leading(): number;",
+          "summary": "垂直行间距（以像素为单位）。",
+          "summary-en": "Vertical line spacing in pixels.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-leading",
+          "name": "set leading",
+          "signature": "set leading(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-padding",
+          "name": "get padding",
+          "signature": "get padding(): number[];",
+          "summary": "边距信息。\n数据格式：[上边距，右边距，下边距，左边距]（边距以像素为单位）。",
+          "summary-en": "Margin information.\nData format: [top margin, right margin, bottom margin, left margin] (margins in pixels).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-padding",
+          "name": "set padding",
+          "signature": "set padding(value: number[]);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-underline",
+          "name": "get underline",
+          "signature": "get underline(): boolean;",
+          "summary": "是否显示下划线。",
+          "summary-en": "Whether to display underline.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-underline",
+          "name": "set underline",
+          "signature": "set underline(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-underlineColor",
+          "name": "get underlineColor",
+          "signature": "get underlineColor(): string;",
+          "summary": "下划线的颜色。如果为null，则使用字体颜色。",
+          "summary-en": "The color of the underline. If null, it uses the font color.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-underlineColor",
+          "name": "set underlineColor",
+          "signature": "set underlineColor(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-strikethrough",
+          "name": "get strikethrough",
+          "signature": "get strikethrough(): boolean;",
+          "summary": "是否显示删除线。",
+          "summary-en": "Whether to display strikethrough.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-strikethrough",
+          "name": "set strikethrough",
+          "signature": "set strikethrough(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-strikethroughColor",
+          "name": "get strikethroughColor",
+          "signature": "get strikethroughColor(): string;",
+          "summary": "删除线的颜色。如果为null，则使用字体颜色。",
+          "summary-en": "The color of the strikethrough. If null, it uses the font color.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-strikethroughColor",
+          "name": "set strikethroughColor",
+          "signature": "set strikethroughColor(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-stroke",
+          "name": "get stroke",
+          "signature": "get stroke(): number;",
+          "summary": "描边宽度（以像素为单位）。\n默认值0，表示不描边。",
+          "summary-en": "Stroke width in pixels.\nThe default value is 0, which means no stroke.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-stroke",
+          "name": "set stroke",
+          "signature": "set stroke(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-strokeColor",
+          "name": "get strokeColor",
+          "signature": "get strokeColor(): string;",
+          "summary": "描边颜色，以字符串表示。\n默认值为 \"#000000\"（黑色）。",
+          "summary-en": "Stroke color, represented as a string.\nThe default value is \"#000000\" (black).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-strokeColor",
+          "name": "set strokeColor",
+          "signature": "set strokeColor(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-multiline",
+          "name": "get multiline",
+          "signature": "get multiline(): boolean;",
+          "summary": "是否是文本域。\n值为true表示当前是文本域，否则不是文本域。",
+          "summary-en": "Whether it is a text area.\nTrue means it is a text area, otherwise it is not.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-multiline",
+          "name": "set multiline",
+          "signature": "set multiline(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-editable",
+          "name": "get editable",
+          "signature": "get editable(): boolean;",
+          "summary": "是否可编辑。",
+          "summary-en": "whether it is editable.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-editable",
+          "name": "set editable",
+          "signature": "set editable(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-restrict",
+          "name": "get restrict",
+          "signature": "get restrict(): string;",
+          "summary": "限制输入的字符。",
+          "summary-en": "The pattern that restricts the input.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-restrict",
+          "name": "set restrict",
+          "signature": "set restrict(pattern: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-prompt",
+          "name": "get prompt",
+          "signature": "get prompt(): string;",
+          "summary": "输入框的提示文本。",
+          "summary-en": "The prompt text of the input.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-prompt",
+          "name": "set prompt",
+          "signature": "set prompt(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-promptColor",
+          "name": "get promptColor",
+          "signature": "get promptColor(): string;",
+          "summary": "输入框的提示文字颜色。",
+          "summary-en": "The prompt color of the input.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-promptColor",
+          "name": "set promptColor",
+          "signature": "set promptColor(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-maxChars",
+          "name": "get maxChars",
+          "signature": "get maxChars(): number;",
+          "summary": "输入框允许的最大字符数。",
+          "summary-en": "The maximum number of characters allowed in the input.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-maxChars",
+          "name": "set maxChars",
+          "signature": "set maxChars(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-type",
+          "name": "get type",
+          "signature": "get type(): string;",
+          "summary": "输入框的类型。可参照HTML5的input标签。\n常用标签例如：\n- text\n- password\n- email\n- number\n- date\n- time",
+          "summary-en": "The type of the input box. Refer to the HTML5 input tag for types.\nCommon types include:\n- text\n- password\n- email\n- number\n- date\n- time",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-type",
+          "name": "set type",
+          "signature": "set type(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-focus",
+          "name": "focus",
+          "signature": "focus(): void;",
+          "summary": "激活输入框。",
+          "summary-en": "Activates the input box.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-blur",
+          "name": "blur",
+          "signature": "blur(): void;",
+          "summary": "取消激活输入框。",
+          "summary-en": "Deactivates the input box.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "GTextInput 是一个提供文本输入字段的小部件，支持多种格式选项。",
+    "summary-en": "GTextInput is a widget that provides a text input field with various formatting options.",
+    "letter": "G",
+    "keywords": "textIns constructor text font fontSize color bold italic align valign leading padding underline underlineColor strikethrough strikethroughColor stroke strokeColor multiline editable restrict prompt promptColor maxChars type focus blur"
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "slug": "LayaXBridge3DRenderProcess",
+  "name": "Laya.LayaXBridge3DRenderProcess",
+  "shortName": "LayaXBridge3DRenderProcess",
+  "kind": "类",
+  "signature": "class LayaXBridge3DRenderProcess implements IBridge3DRenderProcess",
+  "signatures": [
+    "class LayaXBridge3DRenderProcess implements IBridge3DRenderProcess"
+  ],
+  "summary": "LayaXBridge3DRenderProcess - modernAPIs (wgpu) native Bridge3D统一渲染流程\n\n遵循 LayaXRender3DProcess 的模式：声明式属性配置 → 单次C++执行调用\n阴影阶段使用 LayaXDirCascadeShadowRP/LayaXBaseSpotRP (LayaX variants)\n前向阶段委托C++ conchLayaXBridge3DProcess 处理",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IBridge3DRenderProcess",
+      "slug": "IBridge3DRenderProcess"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-render3DManager",
+          "name": "get render3DManager",
+          "signature": "get render3DManager(): ISceneRenderManager;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-render3DManager",
+          "name": "set render3DManager",
+          "signature": "set render3DManager(value: ISceneRenderManager);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-addBridgeElement",
+          "name": "addBridgeElement",
+          "signature": "addBridgeElement(element: IBridgeRenderElement): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeBridgeElement",
+          "name": "removeBridgeElement",
+          "signature": "removeBridgeElement(element: IBridgeRenderElement): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-fowardRender",
+          "name": "fowardRender",
+          "signature": "fowardRender(context3d: IRenderContext3D, camera: Camera): void;",
+          "summary": "统一渲染入口（对标 LayaXRender3DProcess.fowardRender）\n由 Bridge3DCamera.render() 调用，编排完整流程：\n  1. syncProjection (同步相机参数到 C++ ECS)\n  2. Bridge3D context 准备（单次 C++ 调用）\n  3. 元素 context3d 设置\n  4. 阴影渲染（条件）",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-renderShadows",
+          "name": "renderShadows",
+          "signature": "renderShadows(context: IRenderContext3D, camera: Camera): void;",
+          "summary": "阴影渲染（由 fowardRender 内部调用）\n遵循 LayaXRender3DProcess.initRenderpass 的声明式模式：\n  TS 端配置属性 → 单次 C++ renderShadows 执行\n\n使用 LayaX shadow RP 类（LayaXDirCascadeShadowRP/LayaXBaseSpotRP）\n和 LayaX uniform map 管理（conchLayaXRT3DRenderProcess._addPreDrawUniformMap）",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-render",
+          "name": "render",
+          "signature": "render(element: IBridgeRenderElement, context2d: IRenderContext2D, context3d: IRenderContext3D): void;",
+          "summary": "完整前向渲染流程 (单次C++调用)\nC++ 端执行 3-phase pipeline:\n  initBridge3DRenderPass → prepareProjectionCorrection → renderBridge3DForward",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "LayaXBridge3DRenderProcess - modernAPIs (wgpu) native Bridge3D统一渲染流程 遵循 LayaXRender3DProcess 的模式：声明式属性配置 → 单次C++执行调用 阴影阶段使用 LayaXDirCascadeShadowRP/LayaXBaseSpo",
+    "letter": "L",
+    "keywords": "render3DManager constructor addBridgeElement removeBridgeElement fowardRender renderShadows render destroy"
+  }
+}

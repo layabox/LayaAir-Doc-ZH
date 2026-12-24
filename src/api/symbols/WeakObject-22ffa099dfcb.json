@@ -1,0 +1,136 @@
+{
+  "slug": "WeakObject",
+  "name": "Laya.WeakObject",
+  "shortName": "WeakObject",
+  "kind": "类",
+  "signature": "class WeakObject",
+  "signatures": [
+    "class WeakObject"
+  ],
+  "summary": "封装弱引用WeakMap\n如果支持WeakMap，则使用WeakMap，如果不支持，则用Object代替\n注意：如果采用Object，为了防止内存泄漏，则采用定时清理缓存策略\n\n这里的设计是错误的，为了兼容，先不删掉这个类，直接采用Object",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-supportWeakMap",
+          "name": "supportWeakMap",
+          "signature": "static supportWeakMap: boolean;",
+          "summary": "是否支持WeakMap",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-delInterval",
+          "name": "delInterval",
+          "signature": "static delInterval: number;",
+          "summary": "如果不支持WeakMap，则多少时间清理一次缓存，默认10分钟清理一次",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-I",
+          "name": "I",
+          "signature": "static I: WeakObject;",
+          "summary": "全局WeakObject单例",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-clearCache",
+          "name": "clearCache",
+          "signature": "static clearCache(): void;",
+          "summary": "清理缓存，回收内存",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set",
+          "name": "set",
+          "signature": "set(key: any, value: any): void;",
+          "summary": "设置缓存",
+          "meta": [
+            {
+              "label": "key",
+              "value": "kye对象，可被回收"
+            },
+            {
+              "label": "value",
+              "value": "object对象，可被回收"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get",
+          "name": "get",
+          "signature": "get(key: any): any;",
+          "summary": "获取缓存",
+          "meta": [
+            {
+              "label": "key",
+              "value": "kye对象，可被回收"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-del",
+          "name": "del",
+          "signature": "del(key: any): void;",
+          "summary": "删除缓存",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-has",
+          "name": "has",
+          "signature": "has(key: any): boolean;",
+          "summary": "是否有缓存",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "封装弱引用WeakMap 如果支持WeakMap，则使用WeakMap，如果不支持，则用Object代替 注意：如果采用Object，为了防止内存泄漏，则采用定时清理缓存策略 这里的设计是错误的，为了兼容，先不删掉这个类，直接采用Object",
+    "letter": "W",
+    "keywords": "supportWeakMap delInterval I clearCache constructor set get del has"
+  }
+}

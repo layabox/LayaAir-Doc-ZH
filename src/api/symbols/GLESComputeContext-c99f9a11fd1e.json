@@ -1,0 +1,275 @@
+{
+  "slug": "GLESComputeContext",
+  "name": "Laya.GLESComputeContext",
+  "shortName": "GLESComputeContext",
+  "kind": "类",
+  "signature": "class GLESComputeContext implements IComputeContext",
+  "signatures": [
+    "class GLESComputeContext implements IComputeContext"
+  ],
+  "summary": "OpenGL ES计算上下文，用于缓存和管理一系列计算命令",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IComputeContext",
+      "slug": "IComputeContext"
+    }
+  ],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-clearCMDs",
+          "name": "clearCMDs",
+          "signature": "clearCMDs(): void;",
+          "summary": "清空所有命令",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addDispatchCommand",
+          "name": "addDispatchCommand",
+          "signature": "addDispatchCommand(cmd: IComputeCMD_Dispatch): void;",
+          "summary": "添加计算调度命令",
+          "meta": [
+            {
+              "label": "cmd",
+              "value": "计算调度命令信息"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addSetShaderDataCommand",
+          "name": "addSetShaderDataCommand",
+          "signature": "addSetShaderDataCommand(shaderData: ShaderData, propertyID: number, shaderDataType: ShaderDataType, value: ShaderDataItem): void;",
+          "summary": "添加设置着色器数据命令",
+          "meta": [
+            {
+              "label": "shaderData",
+              "value": "着色器数据"
+            },
+            {
+              "label": "propertyID",
+              "value": "属性ID"
+            },
+            {
+              "label": "shaderDataType",
+              "value": "着色器数据类型"
+            },
+            {
+              "label": "value",
+              "value": "数据值"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addBufferToBufferCommand",
+          "name": "addBufferToBufferCommand",
+          "signature": "addBufferToBufferCommand(src: IGPUBuffer, dest: IGPUBuffer, sourceOffset?: number, destinationOffset?: number, size?: number): void;",
+          "summary": "添加缓冲区到缓冲区的复制命令",
+          "meta": [
+            {
+              "label": "src",
+              "value": "源缓冲区"
+            },
+            {
+              "label": "dest",
+              "value": "目标缓冲区"
+            },
+            {
+              "label": "sourceOffset",
+              "value": "源缓冲区偏移量"
+            },
+            {
+              "label": "destinationOffset",
+              "value": "目标缓冲区偏移量"
+            },
+            {
+              "label": "size",
+              "value": "复制大小"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addBufferToTextureCommand",
+          "name": "addBufferToTextureCommand",
+          "signature": "addBufferToTextureCommand(src: IGPUBuffer, srcTextureInfo: any, destTextureInfo: any, copySize: any): void;",
+          "summary": "添加缓冲区到纹理的复制命令",
+          "meta": [
+            {
+              "label": "src",
+              "value": "源缓冲区"
+            },
+            {
+              "label": "srcTextureInfo",
+              "value": "源纹理信息"
+            },
+            {
+              "label": "destTextureInfo",
+              "value": "目标纹理信息"
+            },
+            {
+              "label": "copySize",
+              "value": "复制大小"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addTextureToBufferCommand",
+          "name": "addTextureToBufferCommand",
+          "signature": "addTextureToBufferCommand(srcTextureInfo: any, dest: IGPUBuffer, destTextureInfo: any, copySize: any): void;",
+          "summary": "添加纹理到缓冲区的复制命令",
+          "meta": [
+            {
+              "label": "srcTextureInfo",
+              "value": "源纹理信息"
+            },
+            {
+              "label": "dest",
+              "value": "目标缓冲区"
+            },
+            {
+              "label": "destTextureInfo",
+              "value": "目标纹理信息"
+            },
+            {
+              "label": "copySize",
+              "value": "复制大小"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addTextureToTextureCommand",
+          "name": "addTextureToTextureCommand",
+          "signature": "addTextureToTextureCommand(srcTextureInfo: any, destTextureInfo: any, copySize: any): void;",
+          "summary": "添加纹理到纹理的复制命令",
+          "meta": [
+            {
+              "label": "srcTextureInfo",
+              "value": "源纹理信息"
+            },
+            {
+              "label": "destTextureInfo",
+              "value": "目标纹理信息"
+            },
+            {
+              "label": "copySize",
+              "value": "复制大小"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addClearBufferCommand",
+          "name": "addClearBufferCommand",
+          "signature": "addClearBufferCommand(dest: GLESDeviceBuffer, destOffset: number, destCount: number): void;",
+          "summary": "清理buffer数据",
+          "meta": [
+            {
+              "label": "dest",
+              "value": "清理数据的buffer"
+            },
+            {
+              "label": "destOffset",
+              "value": "位置"
+            },
+            {
+              "label": "destCount",
+              "value": "长度"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-executeCMDs",
+          "name": "executeCMDs",
+          "signature": "executeCMDs(): void;",
+          "summary": "执行所有缓存的命令",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-executeAndWait",
+          "name": "executeAndWait",
+          "signature": "executeAndWait(): Promise<void>;",
+          "summary": "同步执行命令并等待完成",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "销毁计算上下文，清空所有命令",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-isExecuting",
+          "name": "get isExecuting",
+          "signature": "get isExecuting(): boolean;",
+          "summary": "检查是否正在执行命令",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-currentShader",
+          "name": "get currentShader",
+          "signature": "get currentShader(): GLESComputeShader | null;",
+          "summary": "获取当前绑定的着色器",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "OpenGL ES计算上下文，用于缓存和管理一系列计算命令",
+    "letter": "G",
+    "keywords": "constructor clearCMDs addDispatchCommand addSetShaderDataCommand addBufferToBufferCommand addBufferToTextureCommand addTextureToBufferCommand addTextureToTextureCommand addClearBufferCommand executeCMDs executeAndWait isExecuting currentShader destroy"
+  }
+}

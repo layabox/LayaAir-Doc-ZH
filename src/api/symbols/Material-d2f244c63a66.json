@@ -1,0 +1,470 @@
+{
+  "slug": "Material",
+  "name": "Laya.Material",
+  "shortName": "Material",
+  "kind": "类",
+  "signature": "class Material extends Resource implements IClone",
+  "signatures": [
+    "class Material extends Resource implements IClone"
+  ],
+  "summary": "Material 类用于创建材质。",
+  "summary-en": "The Material class is used to create materials.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Resource",
+      "slug": "Resource"
+    }
+  ],
+  "implements": [
+    {
+      "name": "Laya.IClone",
+      "slug": "IClone"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-MATERIAL",
+          "name": "MATERIAL",
+          "signature": "static MATERIAL: string;",
+          "summary": "Material资源。",
+          "summary-en": "Material resources.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-RENDERQUEUE_OPAQUE",
+          "name": "RENDERQUEUE_OPAQUE",
+          "signature": "static RENDERQUEUE_OPAQUE: number;",
+          "summary": "渲染队列_不透明。",
+          "summary-en": "Rendering queue_implicit.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-RENDERQUEUE_ALPHATEST",
+          "name": "RENDERQUEUE_ALPHATEST",
+          "signature": "static RENDERQUEUE_ALPHATEST: number;",
+          "summary": "渲染队列_阿尔法裁剪。",
+          "summary-en": "Rendering queue_Alfa tailoring.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-RENDERQUEUE_TRANSPARENT",
+          "name": "RENDERQUEUE_TRANSPARENT",
+          "signature": "static RENDERQUEUE_TRANSPARENT: number;",
+          "summary": "渲染队列_透明。",
+          "summary-en": "Render queue_Transparent.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ALPHATESTVALUE",
+          "name": "ALPHATESTVALUE",
+          "signature": "static ALPHATESTVALUE: number;",
+          "summary": "着色器变量,透明测试值。",
+          "summary-en": "Shader variables, transparent test values.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-renderQueue",
+          "name": "renderQueue",
+          "signature": "renderQueue: number;",
+          "summary": "所属渲染队列.",
+          "summary-en": "The rendering queue of the material.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-shaderData",
+          "name": "get shaderData",
+          "signature": "get shaderData(): ShaderData;",
+          "summary": "着色器数据。",
+          "summary-en": "The shader data.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-alphaTestValue",
+          "name": "get alphaTestValue",
+          "signature": "get alphaTestValue(): number;",
+          "summary": "透明测试模式裁剪值。",
+          "summary-en": "Transparency test mode cut values.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-alphaTestValue",
+          "name": "set alphaTestValue",
+          "signature": "set alphaTestValue(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-alphaTest",
+          "name": "get alphaTest",
+          "signature": "get alphaTest(): boolean;",
+          "summary": "是否透明裁剪。",
+          "summary-en": "Whether to trim.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-alphaTest",
+          "name": "set alphaTest",
+          "signature": "set alphaTest(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-depthWrite",
+          "name": "get depthWrite",
+          "signature": "get depthWrite(): boolean;",
+          "summary": "是否写入深度。",
+          "summary-en": "Whether to write depth.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-depthWrite",
+          "name": "set depthWrite",
+          "signature": "set depthWrite(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-cull",
+          "name": "get cull",
+          "signature": "get cull(): number;",
+          "summary": "剔除方式。",
+          "summary-en": "Cut the way out.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-cull",
+          "name": "set cull",
+          "signature": "set cull(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-blend",
+          "name": "get blend",
+          "signature": "get blend(): number;",
+          "summary": "混合方式。",
+          "summary-en": "Combining the way.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-blend",
+          "name": "set blend",
+          "signature": "set blend(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-blendSrc",
+          "name": "get blendSrc",
+          "signature": "get blendSrc(): number;",
+          "summary": "混合源。",
+          "summary-en": "Mixed source.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-blendSrc",
+          "name": "set blendSrc",
+          "signature": "set blendSrc(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-blendDst",
+          "name": "get blendDst",
+          "signature": "get blendDst(): number;",
+          "summary": "混合目标。",
+          "summary-en": "Mixed target.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-blendDst",
+          "name": "set blendDst",
+          "signature": "set blendDst(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-depthTest",
+          "name": "get depthTest",
+          "signature": "get depthTest(): number;",
+          "summary": "深度测试方式。",
+          "summary-en": "The depth test mode.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-depthTest",
+          "name": "set depthTest",
+          "signature": "set depthTest(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-stencilTest",
+          "name": "get stencilTest",
+          "signature": "get stencilTest(): number;",
+          "summary": "模板测试方式",
+          "summary-en": "The stencil test mode.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-stencilTest",
+          "name": "set stencilTest",
+          "signature": "set stencilTest(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-stencilWrite",
+          "name": "get stencilWrite",
+          "signature": "get stencilWrite(): boolean;",
+          "summary": "是否写入模板。",
+          "summary-en": "Whether to write it into the stencil",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-stencilWrite",
+          "name": "set stencilWrite",
+          "signature": "set stencilWrite(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-stencilRef",
+          "name": "set stencilRef",
+          "signature": "set stencilRef(value: number);",
+          "summary": "写入模板值",
+          "summary-en": "Write template value",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-stencilRef",
+          "name": "get stencilRef",
+          "signature": "get stencilRef(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-stencilOp",
+          "name": "set stencilOp",
+          "signature": "set stencilOp(value: Vector3);",
+          "summary": "写入模板测试设置\r\nvector(fail, zfail, zpass)",
+          "summary-en": "Writing template test settings\nvector(fail, zfail, zpass)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-stencilOp",
+          "name": "get stencilOp",
+          "signature": "get stencilOp(): Vector3;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-MaterialProperty",
+          "name": "get MaterialProperty",
+          "signature": "get MaterialProperty(): any;",
+          "summary": "获得材质属性",
+          "summary-en": "Get Material Properties",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-MaterialDefine",
+          "name": "get MaterialDefine",
+          "signature": "get MaterialDefine(): Array<string>;",
+          "summary": "获得材质宏",
+          "summary-en": "Obtain material macros",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-load",
+          "name": "load",
+          "signature": "static load(url: string, complete: Handler): void;",
+          "summary": "加载材质。",
+          "summary-en": "Load the material.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "材质地址。",
+              "value-en": "Material address."
+            },
+            {
+              "label": "complete",
+              "value": "完成回掉。",
+              "value-en": "Finish the fall."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setShaderName",
+          "name": "setShaderName",
+          "signature": "setShaderName(name: string): void;",
+          "summary": "设置使用Shader名字。",
+          "summary-en": "Set up with Shader name.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "名称。",
+              "value-en": "Name."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setShaderPropertyValue",
+          "name": "setShaderPropertyValue",
+          "signature": "setShaderPropertyValue(name: string, value: any): void;",
+          "summary": "设置属性值",
+          "summary-en": "Set property values",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getShaderPropertyValue",
+          "name": "getShaderPropertyValue",
+          "signature": "getShaderPropertyValue(name: string): any;",
+          "summary": "获取属性值",
+          "summary-en": "Get attribute value",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cloneTo",
+          "name": "cloneTo",
+          "signature": "cloneTo(destObject: any): void;",
+          "summary": "克隆。",
+          "summary-en": "Cloning.",
+          "meta": [
+            {
+              "label": "destObject",
+              "value": "克隆源。",
+              "value-en": "Cloning source."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clone",
+          "name": "clone",
+          "signature": "clone(): any;",
+          "summary": "克隆。",
+          "summary-en": "Cloning.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "克隆副本。",
+              "value-en": "Copy of clone."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "创建一个 BaseMaterial 实例。",
+          "summary-en": "Creates a BaseMaterial instance.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Material 类用于创建材质。",
+    "summary-en": "The Material class is used to create materials.",
+    "letter": "M",
+    "keywords": "MATERIAL RENDERQUEUE_OPAQUE RENDERQUEUE_ALPHATEST RENDERQUEUE_TRANSPARENT ALPHATESTVALUE load renderQueue shaderData alphaTestValue alphaTest depthWrite cull blend blendSrc blendDst depthTest stencilTest stencilWrite stencilRef stencilOp MaterialProperty MaterialDefine constructor setShaderName setShaderPropertyValue getShaderPropertyValue cloneTo clone"
+  }
+}

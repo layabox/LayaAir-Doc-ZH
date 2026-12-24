@@ -1,0 +1,204 @@
+{
+  "slug": "AnimationTemplet",
+  "name": "Laya.AnimationTemplet",
+  "shortName": "AnimationTemplet",
+  "kind": "类",
+  "signature": "class AnimationTemplet extends Resource",
+  "signatures": [
+    "class AnimationTemplet extends Resource"
+  ],
+  "summary": "AnimationTemplet 类用于动画模板资源。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Resource",
+      "slug": "Resource"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-interpolation",
+          "name": "interpolation",
+          "signature": "static interpolation: any[];",
+          "summary": "插值函数",
+          "summary-en": "Interpolation function",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getAnimationCount",
+          "name": "getAnimationCount",
+          "signature": "getAnimationCount(): number;",
+          "summary": "获取动画数量",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getAnimation",
+          "name": "getAnimation",
+          "signature": "getAnimation(aniIndex: number): any;",
+          "summary": "通过索引获取动画",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getAniDuration",
+          "name": "getAniDuration",
+          "signature": "getAniDuration(aniIndex: number): number;",
+          "summary": "获取动画时长",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getNodes",
+          "name": "getNodes",
+          "signature": "getNodes(aniIndex: number): any;",
+          "summary": "获取动画nodes信息",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getNodeIndexWithName",
+          "name": "getNodeIndexWithName",
+          "signature": "getNodeIndexWithName(aniIndex: number, name: string): number;",
+          "summary": "获取动画骨骼信息",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getNodeCount",
+          "name": "getNodeCount",
+          "signature": "getNodeCount(aniIndex: number): number;",
+          "summary": "获取nodes长度",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getTotalkeyframesLength",
+          "name": "getTotalkeyframesLength",
+          "signature": "getTotalkeyframesLength(aniIndex: number): number;",
+          "summary": "获取keyframes长度",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getPublicExtData",
+          "name": "getPublicExtData",
+          "signature": "getPublicExtData(): ArrayBuffer;",
+          "summary": "获取附加数据",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getAnimationDataWithCache",
+          "name": "getAnimationDataWithCache",
+          "signature": "getAnimationDataWithCache(key: any, cacheDatas: any, aniIndex: number, frameIndex: number): Float32Array;",
+          "summary": "获取动画信息数据",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setAnimationDataWithCache",
+          "name": "setAnimationDataWithCache",
+          "signature": "setAnimationDataWithCache(key: any, cacheDatas: any[], aniIndex: number, frameIndex: number, data: any): void;",
+          "summary": "设置动画信息数据",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getNodeKeyFrame",
+          "name": "getNodeKeyFrame",
+          "signature": "getNodeKeyFrame(nodeframes: KeyFramesContent[], nodeid: number, tm: number): number;",
+          "summary": "计算当前时间应该对应关键帧的哪一帧",
+          "meta": [
+            {
+              "label": "nodeframes",
+              "value": "当前骨骼的关键帧数据"
+            },
+            {
+              "label": "nodeid",
+              "value": "骨骼id，因为要使用和更新 _boneCurKeyFrm"
+            },
+            {
+              "label": "返回值",
+              "value": "问题\n\t最后一帧有问题，例如倒数第二帧时间是0.033ms,则后两帧非常靠近，当实际给最后一帧的时候，根据帧数计算出的时间实际上落在倒数第二帧\n \t使用与AnimationPlayer一致的累积时间就行"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getOriginalData",
+          "name": "getOriginalData",
+          "signature": "getOriginalData(aniIndex: number, originalData: Float32Array, nodesFrameIndices: any[], frameIndex: number, playCurTime: number): void;",
+          "summary": "获取原始数据",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getNodesCurrentFrameIndex",
+          "name": "getNodesCurrentFrameIndex",
+          "signature": "getNodesCurrentFrameIndex(aniIndex: number, playCurTime: number): Uint32Array;",
+          "summary": "获取nodes信息",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getOriginalDataUnfixedRate",
+          "name": "getOriginalDataUnfixedRate",
+          "signature": "getOriginalDataUnfixedRate(aniIndex: number, originalData: Float32Array, playCurTime: number): void;",
+          "summary": "获取原始数据",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "AnimationTemplet 类用于动画模板资源。",
+    "letter": "A",
+    "keywords": "interpolation constructor getAnimationCount getAnimation getAniDuration getNodes getNodeIndexWithName getNodeCount getTotalkeyframesLength getPublicExtData getAnimationDataWithCache setAnimationDataWithCache getNodeKeyFrame getOriginalData getNodesCurrentFrameIndex getOriginalDataUnfixedRate"
+  }
+}

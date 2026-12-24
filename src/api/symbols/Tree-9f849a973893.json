@@ -1,0 +1,424 @@
+{
+  "slug": "Tree",
+  "name": "Laya.Tree",
+  "shortName": "Tree",
+  "kind": "类",
+  "signature": "class Tree extends Box implements IRender",
+  "signatures": [
+    "class Tree extends Box implements IRender"
+  ],
+  "summary": "Tree 控件使用户可以查看排列为可扩展树的层次结构数据。",
+  "summary-en": "The Tree control allows users to view hierarchical data that are arranged as scalable trees.",
+  "meta": [
+    {
+      "label": "事件 laya.events.Event",
+      "value": "节点打开关闭时触发。",
+      "value-en": "Trigger when the node opens off."
+    },
+    {
+      "label": "示例",
+      "value": "import Tree = laya.ui.Tree;\rimport Browser = laya.utils.Browser;\rimport Handler = laya.utils.Handler;\rclass Tree_Example {\rconstructor() {\rLaya.init(640, 800);\rLaya.stage.bgColor = \"#efefef\";//设置画布的背景颜色。\rLaya.loader.load([\"resource/ui/vscroll.png\", \"resource/ui/vscroll$bar.png\", \"resource/ui/vscroll$down.png\", \"resource/ui/vscroll$up.png\", \"resource/ui/vscroll$up.png\", \"resource/ui/clip_selectBox.png\", \"resource/ui/clip_tree_folder * . * png\", \"resource/ui/clip_tree_arrow.png\"], Handler.create(this, this.onLoadComplete));\r}\rprivate onLoadComplete(): void {\rvar xmlString: String;//创建一个xml字符串，用于存储树结构数据。\rxmlString = \"&lt;root&gt;&lt;item label='box1'&gt;&lt;abc label='child1'/&gt;&lt;abc label='child2'/&gt;&lt;abc label='child3'/&gt;&lt;abc label='child4'/&gt;&lt;abc label='child5'/&gt;&lt;/item&gt;&lt;item label='box2'&gt;&lt;abc  * label='child1'/&gt;&lt;abc label='child2'/&gt;&lt;abc label='child3'/&gt;&lt;abc label='child4'/&gt;&lt;/item&gt;&lt;/root&gt;\";\rvar domParser: any = new Browser.window.DOMParser();//创建一个DOMParser实例domParser。\rvar xml: any = domParser.parseFromString(xmlString, \"text/xml\");//解析xml字符。\rvar tree: Tree = new Tree();//创建一个 Tree 类的实例对象 tree 。\rtree.scrollBarSkin = \"resource/ui/vscroll.png\";//设置 tree 的皮肤。\rtree.itemRender = Item;//设置 tree 的项渲染器。\rtree.xml = xml;//设置 tree 的树结构数据。\rtree.x = 100;//设置 tree 对象的属性 x 的值，用于控制 tree 对象的显示位置。\rtree.y = 100;//设置 tree 对象的属性 y 的值，用于控制 tree 对象的显示位置。\rtree.width = 200;//设置 tree 的宽度。\rtree.height = 100;//设置 tree 的高度。\rLaya.stage.addChild(tree);//将 tree 添加到显示列表。\r}\r}\rimport Box = laya.ui.Box;\rimport Clip = laya.ui.Clip;\rimport Label = laya.ui.Label;\rclass Item extends Box {\rconstructor() {\rsuper();\rthis.name = \"render\";\rthis.right = 0;\rthis.left = 0;\rvar selectBox: Clip = new Clip(\"resource/ui/clip_selectBox.png\", 1, 2);\rselectBox.name = \"selectBox\";\rselectBox.height = 24;\rselectBox.x = 13;\rselectBox.y = 0;\rselectBox.left = 12;\rthis.addChild(selectBox);\rvar folder: Clip = new Clip(\"resource/ui/clip_tree_folder.png\", 1, 3);\rfolder.name = \"folder\";\rfolder.x = 14;\rfolder.y = 4;\rthis.addChild(folder);\rvar label: Label = new Label(\"treeItem\");\rlabel.name = \"label\";\rlabel.color = \"#ffff00\";\rlabel.width = 150;\rlabel.height = 22;\rlabel.x = 33;\rlabel.y = 1;\rlabel.left = 33;\rlabel.right = 0;\rthis.addChild(label);\rvar arrow: Clip = new Clip(\"resource/ui/clip_tree_arrow.png\", 1, 2);\rarrow.name = \"arrow\";\rarrow.x = 0;\rarrow.y = 5;\rthis.addChild(arrow);\r}\r}",
+      "value-en": "import Tree = laya.ui.Tree;\nimport Browser = laya.utils.Browser;\nimport Handler = laya.utils.Handler;\nclass Tree_Example {\nconstructor() {\nLaya.init(640, 800);\nLaya.stage.bgColor = \"#efefef\";// Sets the background colour for the canvas.\nLaya.loader.load([\"resource/ui/vscroll.png\", \"resource/ui/vscroll$bar.png\", \"resource/ui/vscroll$down.png\", \"resource/ui/vscroll$up.png\", \"resource/ui/vscroll$up.png\", \"resource/ui/clip_selectBox.png\", \"resource/ui/clip_tree_folder *. * png\", \"resource/ui/clip_tree_arrow.png\"], Handler.create(this, this.onLoadComplete));\n}\nprivate onLoadComplete(): void {\nvar xmlString: String;// Create xml string to store tree structure data.\nxmlString = \"&lt;root&gt;&lt;item label='box1'&gt;&lt;abc label='child1'/&gt;&lt;abc label='child2'/&gt;&lt;abc label='child3'/&gt;&lt;abc label='child4'/&gt;&lt;abc label='child5'/&gt;&lt;/item&gt;&lt;item label='box2'&gt;&lt;abc * label='child1'/&gt;&lt;abc label='child2'/&gt;&lt;abc label='child3'/&gt;&lt;abc label='child4'/&gt;&lt;/item&gt;&lt;/root&gt;\";\nvar domParser: any = new Browser.window.DOMParser();// Create DOMParser Example domParser。\nvar xml: any = domParser.parseFromString(xmlString, \"text/xml\");// Parsing xml character.\nvar tree: Tree = new Tree();// Create Tree Type of example object tree 。\ntree.scrollBarSkin = \"resource/ui/vscroll.png\";// Settings tree Skin.\ntree.itemRender = Item;// Settings tree The item renderer.\ntree.xml = xml;// Settings tree, the tree structure data.\ntree.x = 100;// Settings tree Properties of the object x value, for control tree displays the position of the object.\ntree.y = 100;// Settings tree Properties of the object y value, for control tree displays the position of the object.\ntree.width = 200;// Settings tree The width.\ntree.height = 100;// Settings tree The height.\nLaya.stage.addChild(tree);// Will tree Adds to the display list.\n}\n}\nimport Box = laya.ui.Box;\nimport Clip = laya.ui.Clip;\nimport Label = laya.ui.Label;\nclass Item extends Box {\nconstructor() {\nsuper();\nthis.name = \"render\";\nthis.right = 0;\nthis.left = 0;\nvar selectBox: Clip = new Clip(\"resource/ui/clip_selectBox.png\", 1, 2);\nselectBox.name = \"selectBox\";\nselectBox.height = 24;\nselectBox.x = 13;\nselectBox.y = 0;\nselectBox.left = 12;\nthis.addChild(selectBox);\nvar folder: Clip = new Clip(\"resource/ui/clip_tree_folder.png\", 1, 3);\nfolder.name = \"folder\";\nfolder.x = 14;\nfolder.y = 4;\nthis.addChild(folder);\nvar label: Label = new Label(\"treeItem\");\nlabel.name = \"label\";\nlabel.color = \"#ffff00\";\nlabel.width = 150;\nlabel.height = 22;\nlabel.x = 33;\nlabel.y = 1;\nlabel.left = 33;\nlabel.right = 0;\nthis.addChild(label);\nvar arrow: Clip = new Clip(\"resource/ui/clip_tree_arrow.png\", 1, 2);\narrow.name = \"arrow\";\narrow.x = 0;\narrow.y = 5;\nthis.addChild(arrow);\n}\n}"
+    }
+  ],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Box",
+      "slug": "Box"
+    }
+  ],
+  "implements": [
+    {
+      "name": "Laya.IRender",
+      "slug": "IRender"
+    }
+  ],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "创建一个新的 Tree 类实例。\r\n\n在 Tree 构造函数中设置属性width、height的值都为200。",
+          "summary-en": "Creates a new Trie class example.\n\nSets the properties width in the Tree Constructive Function, with a value of 200 for height.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(destroyChild?: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setItemState",
+          "name": "setItemState",
+          "signature": "setItemState(index: number, isOpen: boolean): void;",
+          "summary": "设置指定项索引的项对象的打开状态。",
+          "summary-en": "Set the open state of an item object by index.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "项索引。",
+              "value-en": "The item index."
+            },
+            {
+              "label": "isOpen",
+              "value": "是否处于打开状态。",
+              "value-en": "Whether the item is open."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-fresh",
+          "name": "fresh",
+          "signature": "fresh(): void;",
+          "summary": "刷新项列表。",
+          "summary-en": "Refresh the list.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-filter",
+          "name": "filter",
+          "signature": "filter(key: string): void;",
+          "summary": "更新项列表，显示指定键名的数据项。",
+          "summary-en": "Update the list to show items with the specified key name.",
+          "meta": [
+            {
+              "label": "key",
+              "value": "键名。",
+              "value-en": "The key name."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-keepStatus",
+          "name": "get keepStatus",
+          "signature": "get keepStatus(): boolean;",
+          "summary": "数据源发生变化后，是否保持之前打开状态，默认为true。\r\n\n取值：\r\n<li>true：保持之前打开状态。</li>\r\n<li>false：不保持之前打开状态。</li>",
+          "summary-en": "Whether to open the previous status when the data source changes, defaults to True.\n\nValue taken:\n<li>true: Open status before maintaining. </li>\n<li>false: Do not open status before. </li>",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-keepStatus",
+          "name": "set keepStatus",
+          "signature": "set keepStatus(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-array",
+          "name": "get array",
+          "signature": "get array(): any[];",
+          "summary": "列表数据源，只包含当前可视节点数据。",
+          "summary-en": "The list data source, including only the data of currently visible nodes.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-array",
+          "name": "set array",
+          "signature": "set array(value: any[]);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-source",
+          "name": "get source",
+          "signature": "get source(): any[];",
+          "summary": "数据源，全部节点数据。",
+          "summary-en": "The data source containing all node data.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-list",
+          "name": "get list",
+          "signature": "get list(): List;",
+          "summary": "此对象包含的List实例对象。",
+          "summary-en": "This object contains the list example object.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-itemRender",
+          "name": "get itemRender",
+          "signature": "get itemRender(): any;",
+          "summary": "此对象包含的List实例的单元格渲染器。\r\n\n取值：\r\n<ol>\r\n<li>单元格类对象。</li>\r\n<li> UI 的 JSON 描述。</li>\r\n</ol>",
+          "summary-en": "The cell renderer that contains the list example of this object.\n\nValue taken:\n<ol>\r\n<li> Cell class objects. </li>\nJPON description for <li>UI. </li>\n</ol>",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-itemRender",
+          "name": "set itemRender",
+          "signature": "set itemRender(value: any);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-scrollBarSkin",
+          "name": "get scrollBarSkin",
+          "signature": "get scrollBarSkin(): string;",
+          "summary": "滚动条皮肤。",
+          "summary-en": "The skin of the scroll bar.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-scrollBarSkin",
+          "name": "set scrollBarSkin",
+          "signature": "set scrollBarSkin(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-scrollBar",
+          "name": "get scrollBar",
+          "signature": "get scrollBar(): ScrollBar;",
+          "summary": "滚动条",
+          "summary-en": "Scrollbar",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-mouseHandler",
+          "name": "get mouseHandler",
+          "signature": "get mouseHandler(): Handler;",
+          "summary": "单元格鼠标事件处理器。\r\n\n默认返回参数（e:Event,index:int）。",
+          "summary-en": "Cell Mouse Event Processor.\n\nDefault returns parameters (e:Event, index:int).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-mouseHandler",
+          "name": "set mouseHandler",
+          "signature": "set mouseHandler(value: Handler);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-renderHandler",
+          "name": "get renderHandler",
+          "signature": "get renderHandler(): Handler;",
+          "summary": "Tree 实例的渲染处理器。",
+          "summary-en": "Tree An example of a renderer processor.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-renderHandler",
+          "name": "set renderHandler",
+          "signature": "set renderHandler(value: Handler);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-spaceLeft",
+          "name": "get spaceLeft",
+          "signature": "get spaceLeft(): number;",
+          "summary": "左侧缩进距离（以像素为单位）。",
+          "summary-en": "The left indentation distance in pixels.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-spaceLeft",
+          "name": "set spaceLeft",
+          "signature": "set spaceLeft(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-spaceBottom",
+          "name": "get spaceBottom",
+          "signature": "get spaceBottom(): number;",
+          "summary": "每一项之间的间隔距离（以像素为单位）。",
+          "summary-en": "The space between each item in pixels.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-spaceBottom",
+          "name": "set spaceBottom",
+          "signature": "set spaceBottom(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-selectedIndex",
+          "name": "get selectedIndex",
+          "signature": "get selectedIndex(): number;",
+          "summary": "表示当前选择的项索引。",
+          "summary-en": "The index of the currently selected item.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-selectedIndex",
+          "name": "set selectedIndex",
+          "signature": "set selectedIndex(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-selectedItem",
+          "name": "get selectedItem",
+          "signature": "get selectedItem(): any;",
+          "summary": "当前选中的项对象的数据源。",
+          "summary-en": "The data source of the currently selected item.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-selectedItem",
+          "name": "set selectedItem",
+          "signature": "set selectedItem(value: any);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-width",
+          "name": "set width",
+          "signature": "set width(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-width",
+          "name": "get width",
+          "signature": "get width(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-height",
+          "name": "set height",
+          "signature": "set height(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-height",
+          "name": "get height",
+          "signature": "get height(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-dataSource",
+          "name": "set dataSource",
+          "signature": "set dataSource(value: any);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-dataSource",
+          "name": "get dataSource",
+          "signature": "get dataSource(): any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-xml",
+          "name": "set xml",
+          "signature": "set xml(value: XMLDocument);",
+          "summary": "xml结构的数据源。",
+          "summary-en": "Data sources for xml structures.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-selectedPath",
+          "name": "get selectedPath",
+          "signature": "get selectedPath(): string;",
+          "summary": "表示选择的树节点项的path属性值。",
+          "summary-en": "is the path attribute value for the selected tree node.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Tree 控件使用户可以查看排列为可扩展树的层次结构数据。",
+    "summary-en": "The Tree control allows users to view hierarchical data that are arranged as scalable trees.",
+    "letter": "T",
+    "keywords": "constructor destroy keepStatus array source list itemRender scrollBarSkin scrollBar mouseHandler renderHandler spaceLeft spaceBottom selectedIndex selectedItem width height setItemState fresh dataSource xml selectedPath filter"
+  }
+}

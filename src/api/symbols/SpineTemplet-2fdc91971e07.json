@@ -1,0 +1,327 @@
+{
+  "slug": "SpineTemplet",
+  "name": "Laya.SpineTemplet",
+  "shortName": "SpineTemplet",
+  "kind": "类",
+  "signature": "class SpineTemplet extends Resource",
+  "signatures": [
+    "class SpineTemplet extends Resource"
+  ],
+  "summary": "Spine动画模板基类",
+  "summary-en": "Base class for Spine animation template",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Resource",
+      "slug": "Resource"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-RuntimeVersion",
+          "name": "RuntimeVersion",
+          "signature": "static RuntimeVersion: string;",
+          "summary": "Spine运行时版本",
+          "summary-en": "Runtime version of Spine",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-VersionFirst",
+          "name": "VersionFirst",
+          "signature": "static VersionFirst: number;",
+          "summary": "Spine版本号",
+          "summary-en": "Version first of Spine",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-VersionSecond",
+          "name": "VersionSecond",
+          "signature": "static VersionSecond: number;",
+          "summary": "Spine版本号小数位",
+          "summary-en": "Version second of Spine",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-skeletonData",
+          "name": "skeletonData",
+          "signature": "skeletonData: spine.SkeletonData;",
+          "summary": "Spine动画的骨骼数据",
+          "summary-en": "Skeleton data for the Spine animation",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-materialMap",
+          "name": "materialMap",
+          "signature": "materialMap: Map<string, Material>;",
+          "summary": "Spine动画中使用的材质映射",
+          "summary-en": "Map of materials used in the Spine animation",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-width",
+          "name": "width",
+          "signature": "width: number;",
+          "summary": "spine 动画基础宽度",
+          "summary-en": "Base width of spine animation",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-height",
+          "name": "height",
+          "signature": "height: number;",
+          "summary": "spine 动画基础高度",
+          "summary-en": "Base height of spine animation",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-offsetX",
+          "name": "offsetX",
+          "signature": "offsetX: number;",
+          "summary": "spine 动画X轴偏移",
+          "summary-en": "X-axis offset of spine animation",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-offsetY",
+          "name": "offsetY",
+          "signature": "offsetY: number;",
+          "summary": "spine 动画Y轴偏移",
+          "summary-en": "Y-axis offset of spine animation",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-needSlot",
+          "name": "needSlot",
+          "signature": "needSlot: boolean;",
+          "summary": "是否需要插槽",
+          "summary-en": "Indicates if slot is needed",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sketonOptimise",
+          "name": "sketonOptimise",
+          "signature": "sketonOptimise: SketonOptimise;",
+          "summary": "骨骼优化对象",
+          "summary-en": "Skeleton optimization object",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-hasPhysics",
+          "name": "hasPhysics",
+          "signature": "hasPhysics: boolean;",
+          "summary": "是否需要物理",
+          "summary-en": "Indicates if physics is needed",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-mainTexture",
+          "name": "mainTexture",
+          "signature": "mainTexture: Texture2D;",
+          "summary": "Spine动画的主纹理",
+          "summary-en": "The main texture of the Spine animation",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-mainBlendMode",
+          "name": "mainBlendMode",
+          "signature": "mainBlendMode: number;",
+          "summary": "Spine动画的主混合模式",
+          "summary-en": "The main blend mode of the Spine animation",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-premultipliedAlpha",
+          "name": "get premultipliedAlpha",
+          "signature": "get premultipliedAlpha(): boolean;",
+          "summary": "透明预乘的开关。",
+          "summary-en": "Switch for premultipliedAlpha.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-basePath",
+          "name": "get basePath",
+          "signature": "get basePath(): string;",
+          "summary": "Spine动画资源的基础路径",
+          "summary-en": "The base path of the Spine animation resources",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getMaterial",
+          "name": "getMaterial",
+          "signature": "getMaterial(texture: Texture2D, blendMode: number, premultipliedAlpha: boolean): Material;",
+          "summary": "获取或创建给定纹理和混合模式的材质",
+          "summary-en": "Get or create a material for the given texture and blend mode",
+          "meta": [
+            {
+              "label": "texture",
+              "value": "要使用的纹理",
+              "value-en": "The texture to use"
+            },
+            {
+              "label": "blendMode",
+              "value": "要使用的混合模式",
+              "value-en": "The blend mode to use"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getTexture",
+          "name": "getTexture",
+          "signature": "getTexture(name: string): Texture2D;",
+          "summary": "通过名称获取纹理",
+          "summary-en": "Get a texture by its name",
+          "meta": [
+            {
+              "label": "name",
+              "value": "纹理的名称",
+              "value-en": "The name of the texture"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setTexture",
+          "name": "setTexture",
+          "signature": "setTexture(name: string, tex: Texture2D): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-registerTexture",
+          "name": "registerTexture",
+          "signature": "registerTexture(texture: any): spine.TextureAtlasRegion;",
+          "summary": "注册纹理，将 Texture 对象与 Spine 的 TextureRegion 和 AtlasPage 建立对应关系",
+          "summary-en": "Register texture, establish correspondence between Texture object and Spine's TextureRegion and AtlasPage",
+          "meta": [
+            {
+              "label": "texture",
+              "value": "Texture 对象，对应 TextureRegion",
+              "value-en": "Texture object, corresponding to TextureRegion"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-checkPremultipliedAlpha",
+          "name": "checkPremultipliedAlpha",
+          "signature": "checkPremultipliedAlpha(): boolean;",
+          "summary": "检查Templet是否需要透明预乘",
+          "summary-en": "Check if Templet needs transparent premultiplied",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getAniNameByIndex",
+          "name": "getAniNameByIndex",
+          "signature": "getAniNameByIndex(index: number): string;",
+          "summary": "通过索引获取动画名称",
+          "summary-en": "Get the animation name by its index",
+          "meta": [
+            {
+              "label": "index",
+              "value": "动画的索引",
+              "value-en": "The index of the animation"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-findAnimation",
+          "name": "findAnimation",
+          "signature": "findAnimation(name: string): spine.Animation;",
+          "summary": "通过动画名称查找动画",
+          "summary-en": "Find the animation by its name",
+          "meta": [
+            {
+              "label": "name",
+              "value": "要查找的动画名称",
+              "value-en": "The name of the animation to find"
+            },
+            {
+              "label": "返回值",
+              "value": "找到的动画索引，如果未找到则返回-1",
+              "value-en": "The found animation index, or -1 if not found"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getSkinIndexByName",
+          "name": "getSkinIndexByName",
+          "signature": "getSkinIndexByName(skinName: string): number;",
+          "summary": "通过皮肤名称获取皮肤索引",
+          "summary-en": "Get the skin index by its name",
+          "meta": [
+            {
+              "label": "skinName",
+              "value": "皮肤名称",
+              "value-en": "The name of the skin"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Spine动画模板基类",
+    "summary-en": "Base class for Spine animation template",
+    "letter": "S",
+    "keywords": "RuntimeVersion VersionFirst VersionSecond skeletonData materialMap width height offsetX offsetY needSlot sketonOptimise hasPhysics mainTexture mainBlendMode premultipliedAlpha basePath getMaterial getTexture setTexture registerTexture checkPremultipliedAlpha getAniNameByIndex findAnimation getSkinIndexByName"
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "slug": "GlslangCompiler",
+  "name": "Laya.GlslangCompiler",
+  "shortName": "GlslangCompiler",
+  "kind": "接口",
+  "signature": "interface GlslangCompiler",
+  "signatures": [
+    "interface GlslangCompiler"
+  ],
+  "summary": "",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getVersion",
+          "name": "getVersion",
+          "signature": "getVersion(): string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-glsl450_to_spirv",
+          "name": "glsl450_to_spirv",
+          "signature": "glsl450_to_spirv(glslSource: string, stage: \"vertex\" | \"fragment\" | \"compute\"): {\n    spirv: Uint32Array;\n    info_log: string;\n    success: boolean;\n};",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-glsl300es_preprocess",
+          "name": "glsl300es_preprocess",
+          "signature": "glsl300es_preprocess(glslSource: string, stage: \"vertex\" | \"fragment\" | \"compute\"): {\n    preprocessed_code: string;\n    info_log: string;\n    success: boolean;\n};",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-preprocess_compute",
+          "name": "preprocess_compute",
+          "signature": "preprocess_compute(glslSource: string, stage: \"compute\"): {\n    success: boolean;\n    preprocessed_code: string;\n    info_log: string;\n    uniforms: Map<string, {\n        type: string;\n        format?: string;\n        access?: \"readonly\" | \"writeonly\" | \"readwrite\";\n    }>;\n    ssbos: Map<string, \"readonly\" | \"writeonly\" | \"readwrite\">;\n    ubos: Map<string, string>;\n    samplers: Map<string, {\n        type: string;\n    }>;\n};",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-glsl450_combine_to_spirv",
+          "name": "glsl450_combine_to_spirv",
+          "signature": "glsl450_combine_to_spirv(glslSource: string, stage: \"vertex\" | \"fragment\" | \"compute\", splitSampler: boolean): {\n    spirv: Uint32Array;\n    info_log: string;\n    success: boolean;\n};",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getVersion-2",
+          "name": "getVersion",
+          "signature": "getVersion(): string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-glsl450_to_spirv-2",
+          "name": "glsl450_to_spirv",
+          "signature": "glsl450_to_spirv(glslSource: string, stage: \"vertex\" | \"fragment\" | \"compute\"): {\n    spirv: Uint32Array;\n    info_log: string;\n    success: boolean;\n};",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-glsl300es_preprocess-2",
+          "name": "glsl300es_preprocess",
+          "signature": "glsl300es_preprocess(glslSource: string, stage: \"vertex\" | \"fragment\" | \"compute\"): {\n    preprocessed_code: string;\n    info_log: string;\n    success: boolean;\n};",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-preprocess_compute-2",
+          "name": "preprocess_compute",
+          "signature": "preprocess_compute(glslSource: string, stage: \"compute\"): {\n    success: boolean;\n    preprocessed_code: string;\n    info_log: string;\n    uniforms: Map<string, {\n        type: string;\n        format?: string;\n        access?: \"readonly\" | \"writeonly\" | \"readwrite\";\n    }>;\n    ssbos: Map<string, \"readonly\" | \"writeonly\" | \"readwrite\">;\n    ubos: Map<string, string>;\n    samplers: Map<string, {\n        type: string;\n    }>;\n};",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-glsl450_combine_to_spirv-2",
+          "name": "glsl450_combine_to_spirv",
+          "signature": "glsl450_combine_to_spirv(glslSource: string, stage: \"vertex\" | \"fragment\" | \"compute\", splitSampler: boolean): {\n    spirv: Uint32Array;\n    info_log: string;\n    success: boolean;\n};",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "",
+    "letter": "G",
+    "keywords": "getVersion glsl450_to_spirv glsl300es_preprocess preprocess_compute glsl450_combine_to_spirv"
+  }
+}

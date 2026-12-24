@@ -1,0 +1,272 @@
+{
+  "slug": "BaseRender",
+  "name": "Laya.BaseRender",
+  "shortName": "BaseRender",
+  "kind": "类",
+  "signature": "class BaseRender extends EventDispatcher implements IDestroy",
+  "signatures": [
+    "class BaseRender extends EventDispatcher implements IDestroy"
+  ],
+  "summary": "Render 类用于渲染器的父类，抽象类不允许实例。",
+  "summary-en": "The Render class is a parent for a recoder, and the abstract class does not allow an example.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.EventDispatcher",
+      "slug": "EventDispatcher"
+    }
+  ],
+  "implements": [
+    {
+      "name": "Laya.IDestroy",
+      "slug": "IDestroy"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-sortingFudge",
+          "name": "sortingFudge",
+          "signature": "sortingFudge: number;",
+          "summary": "排序矫正值。",
+          "summary-en": "The sorting fudge value.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-castShadow",
+          "name": "castShadow",
+          "signature": "castShadow: boolean;",
+          "summary": "是否产生阴影。",
+          "summary-en": "Whether the object casts shadows.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-id",
+          "name": "id",
+          "signature": "readonly id: number;",
+          "summary": "获取唯一标识ID,通常用于识别。",
+          "summary-en": "Get a unique identifier ID, which is usually used for identification.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-lightmapIndex",
+          "name": "lightmapIndex",
+          "signature": "lightmapIndex: number;",
+          "summary": "设置光照贴图的索引。",
+          "summary-en": "Sets the index of the light image.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "光照贴图的索引。",
+              "value-en": "The lightmap index."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-lightmapScaleOffset",
+          "name": "lightmapScaleOffset",
+          "signature": "lightmapScaleOffset: Vector4;",
+          "summary": "设置光照贴图的缩放和偏移。",
+          "summary-en": "Sets the zoom and offset of the light image.",
+          "meta": [
+            {
+              "label": "光照贴图的缩放和偏移",
+              "value": "。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-enable",
+          "name": "enable",
+          "signature": "enable: boolean;",
+          "summary": "设置是否可用。",
+          "summary-en": "Whether the settings are available.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "是否可用。",
+              "value-en": "Available."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-material",
+          "name": "material",
+          "signature": "material: BaseMaterial;",
+          "summary": "设置第一个实例材质。",
+          "summary-en": "Sets the first example material.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "第一个实例材质。",
+              "value-en": "The first example material."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-materials",
+          "name": "materials",
+          "signature": "materials: Array<any>;",
+          "summary": "设置实例材质列表。",
+          "summary-en": "Sets the list of material for example.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "实例材质列表。",
+              "value-en": "Example material list."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sharedMaterial",
+          "name": "sharedMaterial",
+          "signature": "sharedMaterial: BaseMaterial;",
+          "summary": "设置第一个材质。",
+          "summary-en": "Set the first material.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "第一个材质。",
+              "value-en": "The first material."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sharedMaterials",
+          "name": "sharedMaterials",
+          "signature": "sharedMaterials: Array<any>;",
+          "summary": "设置材质列表。",
+          "summary-en": "Sets the material list.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "材质列表。",
+              "value-en": "List of materials."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-boundingSphere",
+          "name": "boundingSphere",
+          "signature": "readonly boundingSphere: BoundSphere;",
+          "summary": "获取包围球,只读,不允许修改其值。",
+          "summary-en": "Get the surrounded ball, read only, and do not allow the value to be changed.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "包围球。",
+              "value-en": "The bounding sphere."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-boundingBox",
+          "name": "boundingBox",
+          "signature": "readonly boundingBox: BoundBox;",
+          "summary": "获取包围盒,只读,不允许修改其值。",
+          "summary-en": "Get a wrap box, read only, and do not allow the value to be modified.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "包围盒。",
+              "value-en": "The bounding box."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-boundingBoxCenter",
+          "name": "boundingBoxCenter",
+          "signature": "readonly boundingBoxCenter: Vector3;",
+          "summary": "获取包围盒中心,不允许修改其值。",
+          "summary-en": "Retrieve the centre of the box and the value is not allowed to change.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "包围盒中心。",
+              "value-en": "Surround the box center."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-receiveShadow",
+          "name": "receiveShadow",
+          "signature": "receiveShadow: boolean;",
+          "summary": "设置是否接收阴影属性",
+          "summary-en": "Set whether to accept shadow properties",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroyed",
+          "name": "destroyed",
+          "signature": "readonly destroyed: boolean;",
+          "summary": "获取是否已销毁。",
+          "summary-en": "Acquisitions have been destroyed.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "是否已销毁。",
+              "value-en": "Has it been destroyed."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(owner: RenderableSprite3D);",
+          "summary": "创建一个新的 BaseRender 实例。",
+          "summary-en": "Creates a new BaseRender instance.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Render 类用于渲染器的父类，抽象类不允许实例。",
+    "summary-en": "The Render class is a parent for a recoder, and the abstract class does not allow an example.",
+    "letter": "B",
+    "keywords": "sortingFudge castShadow id lightmapIndex lightmapScaleOffset enable material materials sharedMaterial sharedMaterials boundingSphere boundingBox boundingBoxCenter receiveShadow destroyed constructor"
+  }
+}

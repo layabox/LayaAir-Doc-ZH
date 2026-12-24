@@ -1,0 +1,57 @@
+{
+  "slug": "LayaXReadbackDispatcher",
+  "name": "Laya.LayaXReadbackDispatcher",
+  "shortName": "LayaXReadbackDispatcher",
+  "kind": "类",
+  "signature": "class LayaXReadbackDispatcher",
+  "signatures": [
+    "class LayaXReadbackDispatcher"
+  ],
+  "summary": "LayaX 异步回读事件分发。\n\n流程：\n1. `LayaXDeviceBuffer.readData` 调 FFI 拿到 requestId，用 `register` 登记 Promise\n2. `LayaXRenderEngine.startFrame` 每帧调 `pump(device)` 拉底层 DeviceEvent\n3. 按 requestId 找到登记的 Promise 完成/失败\n\nDeviceEventType 与 C++ 保持一致：\n  0=DeviceLost, 1=SwapchainOutOfDate, 2=OutOfMemory, 3=BackendError,\n  4=ReadbackCompleted, 5=ReadbackFailed",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-register",
+          "name": "register",
+          "signature": "static register(id: number, resolve: () => void, reject: (e: Error) => void): void;",
+          "summary": "登记一次待完成的回读请求。",
+          "meta": [
+            {
+              "label": "id",
+              "value": "FFI 返回的 request_id（>0）"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-pump",
+          "name": "pump",
+          "signature": "static pump(device: any): void;",
+          "summary": "主循环每帧调：拉底层 DeviceEvent 并派发 Readback 完成事件。",
+          "meta": [
+            {
+              "label": "device",
+              "value": "conchLayaXDevice 实例"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "LayaX 异步回读事件分发。 流程： 1. `LayaXDeviceBuffer.readData` 调 FFI 拿到 requestId，用 `register` 登记 Promise 2. `LayaXRenderEngine.startFrame` 每帧调 `pump(device)` 拉底层 DeviceEv",
+    "letter": "L",
+    "keywords": "register pump"
+  }
+}

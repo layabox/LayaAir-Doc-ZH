@@ -1,0 +1,605 @@
+{
+  "slug": "VisualEffect",
+  "name": "Laya.VisualEffect",
+  "shortName": "VisualEffect",
+  "kind": "类",
+  "signature": "class VisualEffect extends Script",
+  "signatures": [
+    "class VisualEffect extends Script"
+  ],
+  "summary": "",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Script",
+      "slug": "Script"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-PER_PARTICLE_AGE_CURVE_UNIFORMS",
+          "name": "PER_PARTICLE_AGE_CURVE_UNIFORMS",
+          "signature": "static readonly PER_PARTICLE_AGE_CURVE_UNIFORMS: ReadonlySet<string>;",
+          "summary": "需要走「真·per-particle 随年龄曲线」的 shader uniform 名集合。\n这些 uniform 的 age 曲线会拆成 times/vals 两个 vec4 传给 render shader 做分段采样，\n而非用全局常量近似。新增 age 驱动属性时往这里加名字即可，不必改下面的求值逻辑。\n⚠ 必须与转换器 unity-shader-to-laya.js 的 `_injectPerParticleAgeCurve` 中\n  `PER_PARTICLE_AGE_PROPS` 列表保持一致：转换器据此在 .bps 注入曲线节点，运行时据此填\n  times/vals uniform。只改一边 → 节点生成了但 uniform 不填（或反之），曲线不生效。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-AGE_CURVE_SAMPLE_TIMES",
+          "name": "AGE_CURVE_SAMPLE_TIMES",
+          "signature": "static readonly AGE_CURVE_SAMPLE_TIMES: ReadonlyArray<number>;",
+          "summary": "曲线采样的归一化时间点。长度必须为 4 且与 render shader 里 vec4 分段采样的点位一一对应，\ntimes/vals 都按此数组生成。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-AGE_CURVE_UNIFORM_PREFIX",
+          "name": "AGE_CURVE_UNIFORM_PREFIX",
+          "signature": "static readonly AGE_CURVE_UNIFORM_PREFIX = \"u\";",
+          "summary": "派生 uniform 名的前缀，与转换器 _injectPerParticleAgeCurve 生成的命名一致：u + Base + 后缀。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-AGE_CURVE_TIMES_SUFFIX",
+          "name": "AGE_CURVE_TIMES_SUFFIX",
+          "signature": "static readonly AGE_CURVE_TIMES_SUFFIX = \"CurveTimes\";",
+          "summary": "采样时间点 uniform 名后缀。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-AGE_CURVE_VALS_SUFFIX",
+          "name": "AGE_CURVE_VALS_SUFFIX",
+          "signature": "static readonly AGE_CURVE_VALS_SUFFIX = \"CurveVals\";",
+          "summary": "采样值 uniform 名后缀。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-PER_PARTICLE_COLOR_GRADIENT_UNIFORMS",
+          "name": "PER_PARTICLE_COLOR_GRADIENT_UNIFORMS",
+          "signature": "static readonly PER_PARTICLE_COLOR_GRADIENT_UNIFORMS: ReadonlySet<string>;",
+          "summary": "per-particle 颜色渐变 uniform 集合（.laya.vfx shaderPropertyExpressions 的 key）。\nUnity SG 里这些 uniform = SampleGradient(gradient, age) 按【每粒子年龄】采样；Laya material uniform\n是 per-system 一份（evaluator 用 ageMedian=0.5 固定采样）→ 所有粒子同色（单色锐丝/顶环不亮/无混色层次）。\n这里把 gradient 烘成 4-stop uniform（u_VfxColorGradTimes/C0..C3 + Enable），render shader（ShaderBuild\nsupportVFX 注入的 vfxSampleColorGradient）按 v_NormalizedAge 分段采样还原 per-particle 颜色。\n⚠ 必须与 LayaPro ShaderBuild.ts 的 per-particle color gradient 注入段 uniform 命名保持一致。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-COLOR_GRAD_ENABLE_UNIFORM",
+          "name": "COLOR_GRAD_ENABLE_UNIFORM",
+          "signature": "static readonly COLOR_GRAD_ENABLE_UNIFORM = \"u_VfxColorGradEnable\";",
+          "summary": "per-particle 颜色渐变 uniform 名（与 ShaderBuild 注入的 shader 端一致）。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-COLOR_GRAD_TIMES_UNIFORM",
+          "name": "COLOR_GRAD_TIMES_UNIFORM",
+          "signature": "static readonly COLOR_GRAD_TIMES_UNIFORM = \"u_VfxColorGradTimes\";",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-COLOR_GRAD_COLOR_UNIFORMS",
+          "name": "COLOR_GRAD_COLOR_UNIFORMS",
+          "signature": "static readonly COLOR_GRAD_COLOR_UNIFORMS: ReadonlyArray<string>;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-owner",
+          "name": "owner",
+          "signature": "owner: Sprite3D;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-asset",
+          "name": "get asset",
+          "signature": "get asset(): VFXAsset;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-asset",
+          "name": "set asset",
+          "signature": "set asset(value: VFXAsset);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-randomSeed",
+          "name": "randomSeed",
+          "signature": "randomSeed: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-propertyOverrides",
+          "name": "propertyOverrides",
+          "signature": "propertyOverrides: string;",
+          "summary": "Inspector 设置的 property override 值，存为 JSON string（LayaPro 序列化层 type=object 不识别会 fallback null，必须用 string 类型字段）。\n解码后 shape：{ name: number[] }，对应 Float/Vec2/Vec3/Vec4/Color 类型。\nGradient override 暂不支持。在 initAssetData 完成后由 _applyPropertyOverrides 解码应用。",
+          "summary-en": "Property override values from Inspector. Stored as JSON string (LayaPro 序列化层不识别 plain object dynamic key map，必须 string 序列化).\nDecoded shape: { [name: string]: number[] } per type Float [v] / Vec2 [x,y] / Vec3 [x,y,z] / Vec4 / Color [x,y,z,w].\nGradient override not supported in MVP. Applied after initAssetData when _propertyValues is ready.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-resetSeedOnPlay",
+          "name": "resetSeedOnPlay",
+          "signature": "resetSeedOnPlay: boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-initialEvent",
+          "name": "get initialEvent",
+          "signature": "get initialEvent(): string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-initialEvent",
+          "name": "set initialEvent",
+          "signature": "set initialEvent(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-playRate",
+          "name": "playRate",
+          "signature": "playRate: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-mainCamera",
+          "name": "get mainCamera",
+          "signature": "get mainCamera(): Camera;",
+          "summary": "主相机，用于模拟阶段的相机相关计算\n默认自动获取场景主相机，也可手动指定",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-mainCamera",
+          "name": "set mainCamera",
+          "signature": "set mainCamera(value: Camera);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-state",
+          "name": "state",
+          "signature": "state: VFXState;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-outputEventReceived",
+          "name": "outputEventReceived",
+          "signature": "outputEventReceived: ((args: {\n    eventName: string;\n    particleId: number;\n    position: number[];\n    velocity: number[];\n    age: number;\n    lifetime: number;\n    color: number[];\n    size: number;\n}) => void) | null;",
+          "summary": "Output Event 回调（对齐 Unity VFXOutputEventArgs）\n\n当 triggerEvent block 路由到 outputEvent context 且触发条件满足时，\n每一条触发都会异步回调一次（typically 1-2 帧延迟 due to GPU readback）。\n\nargs 字段：\n  eventName   — outputEvent context 的 eventName prop\n  particleId  — 源粒子 id（uint）\n  position    — vec3 世界/本地坐标（按 simulateSpace）\n  velocity    — vec3\n  age/lifetime — float\n  color       — vec4 rgba\n  size        — float\n\n用法：\n  vfx.outputEventReceived = (args) => {\n      if (args.eventName === \"OnDie\") spawnExplosion(args.position);\n  };",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-pause",
+          "name": "get pause",
+          "signature": "get pause(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-pause",
+          "name": "set pause",
+          "signature": "set pause(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-setSkinnedMeshSource",
+          "name": "setSkinnedMeshSource",
+          "signature": "setSkinnedMeshSource(name: string, renderer: any): void;",
+          "summary": "注册 SkinnedMesh source — sampleSkinnedMeshXxx operator 通过 sourceName 引用",
+          "meta": [
+            {
+              "label": "name",
+              "value": "与 .vfx 中 sampleSkinnedMeshXxx operator 的 Source Name 一致"
+            },
+            {
+              "label": "renderer",
+              "value": "场景里现有的 SkinnedMeshRenderer 组件"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearSkinnedMeshSource",
+          "name": "clearSkinnedMeshSource",
+          "signature": "clearSkinnedMeshSource(name: string): void;",
+          "summary": "移除 SkinnedMesh source 注册",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setTransformSource",
+          "name": "setTransformSource",
+          "signature": "setTransformSource(name: string, node: any): void;",
+          "summary": "注册 SkinnedMeshTransform/VFXTransform source — transformPosition block 通过 transformSource 引用。",
+          "meta": [
+            {
+              "label": "name",
+              "value": "与 .vfx 中 Transform 暴露属性名一致（如 \"SkinnedMeshTransform\"）"
+            },
+            {
+              "label": "node",
+              "value": "场景节点（骨骼/Transform），其世界矩阵每帧驱动粒子位置变换"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearTransformSource",
+          "name": "clearTransformSource",
+          "signature": "clearTransformSource(name: string): void;",
+          "summary": "移除 TransformSource 注册",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setCustomSpawnCallback",
+          "name": "setCustomSpawnCallback",
+          "signature": "setCustomSpawnCallback(name: string, callback: IVFXCustomSpawnCallback): void;",
+          "summary": "注册 customSpawn block 的 spawn 数量回调。",
+          "meta": [
+            {
+              "label": "name",
+              "value": "与 .vfx 中 customSpawn block 的 Callback Name 一致"
+            },
+            {
+              "label": "callback",
+              "value": "签名 (state, dt) => spawnCount，返回本帧要 spawn 的粒子数（>=0；可为分数）"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearCustomSpawnCallback",
+          "name": "clearCustomSpawnCallback",
+          "signature": "clearCustomSpawnCallback(name: string): void;",
+          "summary": "移除指定 name 的 customSpawn 回调",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getCustomSpawnCallback",
+          "name": "getCustomSpawnCallback",
+          "signature": "getCustomSpawnCallback(name: string): IVFXCustomSpawnCallback | undefined;",
+          "summary": "runtime 内部调用，根据 name 取回调",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onStart",
+          "name": "onStart",
+          "signature": "onStart(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onAwake",
+          "name": "onAwake",
+          "signature": "onAwake(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onEnable",
+          "name": "onEnable",
+          "signature": "onEnable(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onUpdate",
+          "name": "onUpdate",
+          "signature": "onUpdate(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onDestroy",
+          "name": "onDestroy",
+          "signature": "onDestroy(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sendEvent",
+          "name": "sendEvent",
+          "signature": "sendEvent(id: number, attribute?: VFXEventAttribute): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sendEventByName",
+          "name": "sendEventByName",
+          "signature": "sendEventByName(name: string, attribute?: VFXEventAttribute): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-processEvent",
+          "name": "processEvent",
+          "signature": "processEvent(evt: VFXEvent, state: VFXState): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-processInitialize",
+          "name": "processInitialize",
+          "signature": "processInitialize(evt: VFXEvent, state: VFXState): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-execudeEvents",
+          "name": "execudeEvents",
+          "signature": "execudeEvents(state: VFXState): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateVFX",
+          "name": "updateVFX",
+          "signature": "updateVFX(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-simulateVFX",
+          "name": "simulateVFX",
+          "signature": "simulateVFX(): void;",
+          "summary": "模拟阶段：事件处理 + Spawner 更新 + 粒子 Update/Initialize\n每帧调用一次",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-outputVFX",
+          "name": "outputVFX",
+          "signature": "outputVFX(context3D: IRenderContext3D): void;",
+          "summary": "输出阶段：生成 RenderBuffer + IndirectBuffer + BoundsBuffer\n可逐相机调用，为后续传入相机数据做准备",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-play",
+          "name": "play",
+          "signature": "play(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-stop",
+          "name": "stop",
+          "signature": "stop(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-advanceOneFrame",
+          "name": "advanceOneFrame",
+          "signature": "advanceOneFrame(): void;",
+          "summary": "单步前进一帧",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createEventAttribute",
+          "name": "createEventAttribute",
+          "signature": "createEventAttribute(): VFXEventAttribute;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-reset",
+          "name": "reset",
+          "signature": "reset(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setPropertyFloat",
+          "name": "setPropertyFloat",
+          "signature": "setPropertyFloat(name: string, value: number): void;",
+          "summary": "设置 property 值（按 property name）",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setPropertyVec2",
+          "name": "setPropertyVec2",
+          "signature": "setPropertyVec2(name: string, x: number, y: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setPropertyVec3",
+          "name": "setPropertyVec3",
+          "signature": "setPropertyVec3(name: string, x: number, y: number, z: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setPropertyVec4",
+          "name": "setPropertyVec4",
+          "signature": "setPropertyVec4(name: string, x: number, y: number, z: number, w: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setPropertyTexture",
+          "name": "setPropertyTexture",
+          "signature": "setPropertyTexture(name: string, url: string): void;",
+          "summary": "Texture2D 属性 override：异步加载资源 → 解包 → 更新 cached + 绑定。\n(applyProperties 不处理 Texture2D，必须在此显式重绑)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setPropertyMesh",
+          "name": "setPropertyMesh",
+          "signature": "setPropertyMesh(name: string, url: string): void;",
+          "summary": "Mesh 属性 override：load mesh → 换所有 mesh 输出系统的 mesh（particle VFXGeometry 重绑 GPU 几何 + static mesh 换 sharedMesh）。\n系统的 setMesh 内部已判类型（仅 mesh 输出生效），故这里对所有 system 调用即可。\n⚠ 当前对【所有】mesh 输出应用（一个 Mesh 属性 → 一个 mesh 输出的常见情形成立）；\n   多 mesh 输出需精确区分时要靠转换器 mesh-property 绑定（后续）。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setPropertyGradient",
+          "name": "setPropertyGradient",
+          "signature": "setPropertyGradient(name: string, stops: any[]): void;",
+          "summary": "Gradient 属性 override：重烘 HDR 渐变纹理 → 更新 cached/rawGradientStops + 绑定。\nstops 接受 color 为 {r,g,b,a} 对象(面板/资产格式)或 [r,g,b,a] 数组(引擎内部)，统一归一成数组喂 bakeGradientTexture。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setBuffer",
+          "name": "setBuffer",
+          "signature": "setBuffer(name: string, buffer: DeviceBuffer): void;",
+          "summary": "绑定外部 DeviceBuffer 到 VFX 系统（供 sampleGraphicsBuffer operator 使用）",
+          "meta": [
+            {
+              "label": "name",
+              "value": "bufferUniforms 中的 propertyName"
+            },
+            {
+              "label": "buffer",
+              "value": "要绑定的 DeviceBuffer"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "",
+    "letter": "V",
+    "keywords": "PER_PARTICLE_AGE_CURVE_UNIFORMS AGE_CURVE_SAMPLE_TIMES AGE_CURVE_UNIFORM_PREFIX AGE_CURVE_TIMES_SUFFIX AGE_CURVE_VALS_SUFFIX PER_PARTICLE_COLOR_GRADIENT_UNIFORMS COLOR_GRAD_ENABLE_UNIFORM COLOR_GRAD_TIMES_UNIFORM COLOR_GRAD_COLOR_UNIFORMS owner asset randomSeed propertyOverrides resetSeedOnPlay initialEvent playRate mainCamera state outputEventReceived setSkinnedMeshSource clearSkinnedMeshSource setTransformSource clearTransformSource setCustomSpawnCallback clearCustomSpawnCallback getCustomSpawnCallback constructor onStart onAwake onEnable onUpdate onDestroy sendEvent sendEventByName processEvent processInitialize execudeEvents updateVFX simulateVFX outputVFX play stop pause advanceOneFrame createEventAttribute reset setPropertyFloat setPropertyVec2 setPropertyVec3 setPropertyVec4 setPropertyTexture setPropertyMesh setPropertyGradient setBuffer"
+  }
+}

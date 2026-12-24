@@ -1,0 +1,832 @@
+{
+  "slug": "Vector3",
+  "name": "Laya.Vector3",
+  "shortName": "Vector3",
+  "kind": "类",
+  "signature": "class Vector3 implements IClone",
+  "signatures": [
+    "class Vector3 implements IClone"
+  ],
+  "summary": "Vector3 类用于创建三维向量。",
+  "summary-en": "Vector3 class is used to create a three-dimensional vector.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IClone",
+      "slug": "IClone"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-ZERO",
+          "name": "ZERO",
+          "signature": "static ZERO: Vector3;",
+          "summary": "零向量，禁止修改",
+          "summary-en": "Zero vector, no changes allowed",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ONE",
+          "name": "ONE",
+          "signature": "static ONE: Vector3;",
+          "summary": "一向量，禁止修改",
+          "summary-en": "Always measure. Ban modification.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-NegativeUnitX",
+          "name": "NegativeUnitX",
+          "signature": "static NegativeUnitX: Vector3;",
+          "summary": "X轴单位向量，禁止修改",
+          "summary-en": "X Axis Unit Vector, Disable Changes",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-UnitX",
+          "name": "UnitX",
+          "signature": "static UnitX: Vector3;",
+          "summary": "X轴单位向量，禁止修改",
+          "summary-en": "X Axis Unit Vector, Disable Changes",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-UnitY",
+          "name": "UnitY",
+          "signature": "static UnitY: Vector3;",
+          "summary": "Y轴单位向量，禁止修改",
+          "summary-en": "Y-axis unit vector, forbidden to modify",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-UnitZ",
+          "name": "UnitZ",
+          "signature": "static UnitZ: Vector3;",
+          "summary": "Z轴单位向量，禁止修改",
+          "summary-en": "Z Axis Unit Vector, forbidden to modify",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ForwardRH",
+          "name": "ForwardRH",
+          "signature": "static ForwardRH: Vector3;",
+          "summary": "右手坐标系统前向量，禁止修改",
+          "summary-en": "Right-hand coordinate system forward vector, forbidden to modify",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ForwardLH",
+          "name": "ForwardLH",
+          "signature": "static ForwardLH: Vector3;",
+          "summary": "左手坐标系统前向量,禁止修改",
+          "summary-en": "Left coordinate system forward vector, no changes allowed",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-Up",
+          "name": "Up",
+          "signature": "static Up: Vector3;",
+          "summary": "上向量,禁止修改",
+          "summary-en": "Up vector, forbidden to modify",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-NAN",
+          "name": "NAN",
+          "signature": "static NAN: Vector3;",
+          "summary": "无效矩阵,禁止修改",
+          "summary-en": "Invalid Matrix, Disable Changes",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-elements",
+          "name": "elements",
+          "signature": "elements: Float32Array;",
+          "summary": "三维向量元素数组",
+          "summary-en": "Three-dimensional arrays of elements",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-x",
+          "name": "x",
+          "signature": "x: number;",
+          "summary": "设置X轴坐标。",
+          "summary-en": "Sets the X-axis coordinates.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "X轴坐标。",
+              "value-en": "X-axis coordinates."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-y",
+          "name": "y",
+          "signature": "y: number;",
+          "summary": "设置Y轴坐标。",
+          "summary-en": "Sets the Y-axis coordinates.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "Y轴坐标。",
+              "value-en": "Y-axis coordinates."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-z",
+          "name": "z",
+          "signature": "z: number;",
+          "summary": "设置Z轴坐标。",
+          "summary-en": "Sets the Z axis coordinates.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "Z轴坐标。",
+              "value-en": "Z-axis coordinate."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-distanceSquared",
+          "name": "distanceSquared",
+          "signature": "static distanceSquared(value1: Vector3, value2: Vector3): number;",
+          "summary": "两个三维向量距离的平方。",
+          "summary-en": "Square of two three-dimensional vector distances.",
+          "meta": [
+            {
+              "label": "value1",
+              "value": "向量1。",
+              "value-en": "Vector 1."
+            },
+            {
+              "label": "value2",
+              "value": "向量2。",
+              "value-en": "Vector 2."
+            },
+            {
+              "label": "返回值",
+              "value": "距离的平方。",
+              "value-en": "The squared distance."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-distance",
+          "name": "distance",
+          "signature": "static distance(value1: Vector3, value2: Vector3): number;",
+          "summary": "两个三维向量距离。",
+          "summary-en": "Two three-dimensional vectors of distance.",
+          "meta": [
+            {
+              "label": "value1",
+              "value": "向量1。",
+              "value-en": "Vector 1."
+            },
+            {
+              "label": "value2",
+              "value": "向量2。",
+              "value-en": "Vector 2."
+            },
+            {
+              "label": "返回值",
+              "value": "距离。",
+              "value-en": "The distance."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-min",
+          "name": "min",
+          "signature": "static min(a: Vector3, b: Vector3, out: Vector3): void;",
+          "summary": "分别取两个三维向量x、y、z的最小值计算新的三维向量。",
+          "summary-en": "Calculates the new three-dimensional vector by taking the minimum values of two three-dimensional vectors x, y and z, respectively.",
+          "meta": [
+            {
+              "label": "a",
+              "value": "。"
+            },
+            {
+              "label": "b",
+              "value": "。"
+            },
+            {
+              "label": "out",
+              "value": "。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-max",
+          "name": "max",
+          "signature": "static max(a: Vector3, b: Vector3, out: Vector3): void;",
+          "summary": "分别取两个三维向量x、y、z的最大值计算新的三维向量。",
+          "summary-en": "Calculates a new three-dimensional vector by taking the maximum of two three-dimensional vectors x, y and z, respectively.",
+          "meta": [
+            {
+              "label": "a",
+              "value": "a三维向量。",
+              "value-en": "a Three-dimensional vector."
+            },
+            {
+              "label": "b",
+              "value": "b三维向量。",
+              "value-en": "b Three-dimensional vectors."
+            },
+            {
+              "label": "out",
+              "value": "结果三维向量。",
+              "value-en": "The resulting Vector3."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-transformQuat",
+          "name": "transformQuat",
+          "signature": "static transformQuat(source: Vector3, rotation: Quaternion, out: Vector3): void;",
+          "summary": "根据四元数旋转三维向量。",
+          "summary-en": "Rotates a three-dimensional vector by a quaternion.",
+          "meta": [
+            {
+              "label": "source",
+              "value": "源三维向量。",
+              "value-en": "Source 3D vector."
+            },
+            {
+              "label": "rotation",
+              "value": "旋转四元数。",
+              "value-en": "The rotation quaternion."
+            },
+            {
+              "label": "out",
+              "value": "输出三维向量。",
+              "value-en": "The output vector3."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-scalarLength",
+          "name": "scalarLength",
+          "signature": "static scalarLength(a: Vector3): number;",
+          "summary": "计算标量长度。",
+          "summary-en": "Calculates the length of the mark.",
+          "meta": [
+            {
+              "label": "a",
+              "value": "源三维向量。",
+              "value-en": "Source 3D vector."
+            },
+            {
+              "label": "返回值",
+              "value": "标量长度。",
+              "value-en": "The scalar length."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-scalarLengthSquared",
+          "name": "scalarLengthSquared",
+          "signature": "static scalarLengthSquared(a: Vector3): number;",
+          "summary": "计算标量长度。",
+          "summary-en": "Calculates the length of the mark.",
+          "meta": [
+            {
+              "label": "a",
+              "value": "源三维向量。",
+              "value-en": "The source three-dimensional vector."
+            },
+            {
+              "label": "返回值",
+              "value": "标量长度的平方。",
+              "value-en": "The squared scalar length."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-normalize",
+          "name": "normalize",
+          "signature": "static normalize(s: Vector3, out: Vector3): void;",
+          "summary": "归一化三维向量。",
+          "summary-en": "Normalizes a three-dimensional vector.",
+          "meta": [
+            {
+              "label": "s",
+              "value": "源三维向量。",
+              "value-en": "Source 3D vector."
+            },
+            {
+              "label": "out",
+              "value": "输出三维向量。",
+              "value-en": "Output of a 3-dimensional vector."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-multiply",
+          "name": "multiply",
+          "signature": "static multiply(a: Vector3, b: Vector3, out: Vector3): void;",
+          "summary": "计算两个三维向量的乘积。",
+          "summary-en": "Calculates the product of two three-dimensional vectors.",
+          "meta": [
+            {
+              "label": "a",
+              "value": "left三维向量。",
+              "value-en": "Left 3-dimensional vector."
+            },
+            {
+              "label": "b",
+              "value": "right三维向量。",
+              "value-en": "Right three-dimensional vector."
+            },
+            {
+              "label": "out",
+              "value": "输出三维向量。",
+              "value-en": "The output vector3."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-scale",
+          "name": "scale",
+          "signature": "static scale(a: Vector3, b: number, out: Vector3): void;",
+          "summary": "缩放三维向量。",
+          "summary-en": "Scales a three-dimensional vector.",
+          "meta": [
+            {
+              "label": "a",
+              "value": "源三维向量。",
+              "value-en": "Source 3D vector."
+            },
+            {
+              "label": "b",
+              "value": "缩放值。",
+              "value-en": "Scale value."
+            },
+            {
+              "label": "out",
+              "value": "输出三维向量。",
+              "value-en": "Output of a 3-dimensional vector."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-lerp",
+          "name": "lerp",
+          "signature": "static lerp(a: Vector3, b: Vector3, t: number, out: Vector3): void;",
+          "summary": "插值三维向量。",
+          "summary-en": "Plug value 3-D vectors.",
+          "meta": [
+            {
+              "label": "a",
+              "value": "left向量。",
+              "value-en": "Left vector."
+            },
+            {
+              "label": "b",
+              "value": "right向量。",
+              "value-en": "Right vector."
+            },
+            {
+              "label": "t",
+              "value": "插值比例。",
+              "value-en": "Plug-in ratio."
+            },
+            {
+              "label": "out",
+              "value": "输出向量。",
+              "value-en": "Output vector."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-transformV3ToV3",
+          "name": "transformV3ToV3",
+          "signature": "static transformV3ToV3(vector: Vector3, transform: Matrix4x4, result: Vector3): void;",
+          "summary": "通过矩阵转换一个三维向量到另外一个三维向量。",
+          "summary-en": "Converts a three-dimensional vector to another three-dimensional vector through a matrix.",
+          "meta": [
+            {
+              "label": "vector",
+              "value": "源三维向量。",
+              "value-en": "The source vector3."
+            },
+            {
+              "label": "transform",
+              "value": "变换矩阵。",
+              "value-en": "The transformation matrix."
+            },
+            {
+              "label": "result",
+              "value": "输出三维向量。",
+              "value-en": "Output of a 3-dimensional vector."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-transformV3ToV4",
+          "name": "transformV3ToV4",
+          "signature": "static transformV3ToV4(vector: Vector3, transform: Matrix4x4, result: Vector4): void;",
+          "summary": "通过矩阵转换一个三维向量到另外一个四维向量。",
+          "summary-en": "Converts a three-dimensional vector through a matrix to another four-dimensional vector.",
+          "meta": [
+            {
+              "label": "vector",
+              "value": "源三维向量。",
+              "value-en": "The source vector3."
+            },
+            {
+              "label": "transform",
+              "value": "变换矩阵。",
+              "value-en": "The transformation matrix."
+            },
+            {
+              "label": "result",
+              "value": "输出四维向量。",
+              "value-en": "Output vector4."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TransformNormal",
+          "name": "TransformNormal",
+          "signature": "static TransformNormal(normal: Vector3, transform: Matrix4x4, result: Vector3): void;",
+          "summary": "通过法线矩阵转换一个法线三维向量到另外一个三维向量。",
+          "summary-en": "Converts a three-dimensional vector of a line to another three-dimensional vector through a curve matrix.",
+          "meta": [
+            {
+              "label": "normal",
+              "value": "源法线三维向量。",
+              "value-en": "The source normal vector3."
+            },
+            {
+              "label": "transform",
+              "value": "法线变换矩阵。",
+              "value-en": "The normal transformation matrix."
+            },
+            {
+              "label": "result",
+              "value": "输出法线三维向量。",
+              "value-en": "Output 3-D vector of the line."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-transformCoordinate",
+          "name": "transformCoordinate",
+          "signature": "static transformCoordinate(coordinate: Vector3, transform: Matrix4x4, result: Vector3): void;",
+          "summary": "通过矩阵转换一个三维向量到另外一个归一化的三维向量。",
+          "summary-en": "Converts a three-dimensional vector through a matrix to another one that is homogenized.",
+          "meta": [
+            {
+              "label": "vector",
+              "value": "源三维向量。",
+              "value-en": "Source 3D vector."
+            },
+            {
+              "label": "transform",
+              "value": "变换矩阵。",
+              "value-en": "The transformation matrix."
+            },
+            {
+              "label": "result",
+              "value": "输出三维向量。",
+              "value-en": "Output of a 3-dimensional vector."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-Clamp",
+          "name": "Clamp",
+          "signature": "static Clamp(value: Vector3, min: Vector3, max: Vector3, out: Vector3): void;",
+          "summary": "求一个指定范围的向量",
+          "summary-en": "Find a vector for a specified range",
+          "meta": [
+            {
+              "label": "value",
+              "value": "clamp向量",
+              "value-en": "Clamp Vector"
+            },
+            {
+              "label": "min",
+              "value": "最小",
+              "value-en": "Min"
+            },
+            {
+              "label": "max",
+              "value": "最大",
+              "value-en": "Max"
+            },
+            {
+              "label": "out",
+              "value": "输出向量",
+              "value-en": "Output vector"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-add",
+          "name": "add",
+          "signature": "static add(a: Vector3, b: Vector3, out: Vector3): void;",
+          "summary": "求两个三维向量的和。",
+          "summary-en": "Make a sum of two three-dimensional vectors.",
+          "meta": [
+            {
+              "label": "a",
+              "value": "left三维向量。",
+              "value-en": "Left 3-dimensional vector."
+            },
+            {
+              "label": "b",
+              "value": "right三维向量。",
+              "value-en": "Right three-dimensional vector."
+            },
+            {
+              "label": "out",
+              "value": "输出向量。",
+              "value-en": "The output vector3."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-subtract",
+          "name": "subtract",
+          "signature": "static subtract(a: Vector3, b: Vector3, o: Vector3): void;",
+          "summary": "求两个三维向量的差。",
+          "summary-en": "Make two three-dimensional differences.",
+          "meta": [
+            {
+              "label": "a",
+              "value": "left三维向量。",
+              "value-en": "Left 3-dimensional vector."
+            },
+            {
+              "label": "b",
+              "value": "right三维向量。",
+              "value-en": "Right three-dimensional vector."
+            },
+            {
+              "label": "o",
+              "value": "out 输出向量。",
+              "value-en": "out output vector."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cross",
+          "name": "cross",
+          "signature": "static cross(a: Vector3, b: Vector3, o: Vector3): void;",
+          "summary": "求两个三维向量的叉乘。",
+          "summary-en": "Take two three-dimensional forks.",
+          "meta": [
+            {
+              "label": "a",
+              "value": "left向量。",
+              "value-en": "Left vector."
+            },
+            {
+              "label": "b",
+              "value": "right向量。",
+              "value-en": "Right vector."
+            },
+            {
+              "label": "o",
+              "value": "输出向量。",
+              "value-en": "Output vector."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-dot",
+          "name": "dot",
+          "signature": "static dot(a: Vector3, b: Vector3): number;",
+          "summary": "求两个三维向量的点积。",
+          "summary-en": "Makes a point of two three-dimensional vectors.",
+          "meta": [
+            {
+              "label": "a",
+              "value": "left向量。",
+              "value-en": "Left vector."
+            },
+            {
+              "label": "b",
+              "value": "right向量。",
+              "value-en": "Right vector."
+            },
+            {
+              "label": "返回值",
+              "value": "点积。",
+              "value-en": "The dot product."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-equals",
+          "name": "equals",
+          "signature": "static equals(a: Vector3, b: Vector3): boolean;",
+          "summary": "判断两个三维向量是否相等。",
+          "summary-en": "Determines whether two three-dimensional vectors are equal.",
+          "meta": [
+            {
+              "label": "a",
+              "value": "三维向量。",
+              "value-en": "vector3."
+            },
+            {
+              "label": "b",
+              "value": "三维向量。",
+              "value-en": "vector3."
+            },
+            {
+              "label": "返回值",
+              "value": "是否相等。",
+              "value-en": "Whether the vectors are equal."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-fromArray",
+          "name": "fromArray",
+          "signature": "fromArray(array: Array<any>, offset?: number): void;",
+          "summary": "从Array数组拷贝值。",
+          "summary-en": "Convert from Array to color.",
+          "meta": [
+            {
+              "label": "array",
+              "value": "数组。",
+              "value-en": "The source array."
+            },
+            {
+              "label": "offset",
+              "value": "数组偏移。",
+              "value-en": "The offset of the array."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cloneTo",
+          "name": "cloneTo",
+          "signature": "cloneTo(destObject: any): void;",
+          "summary": "克隆。",
+          "summary-en": "Cloning.",
+          "meta": [
+            {
+              "label": "destObject",
+              "value": "克隆源。",
+              "value-en": "Cloning source."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clone",
+          "name": "clone",
+          "signature": "clone(): any;",
+          "summary": "克隆。",
+          "summary-en": "Cloning.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "克隆副本。",
+              "value-en": "Copy of clone."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-toDefault",
+          "name": "toDefault",
+          "signature": "toDefault(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(x?: number, y?: number, z?: number);",
+          "summary": "创建一个 Vector3 实例。",
+          "summary-en": "Creates a Vector3 instance.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "X轴坐标。",
+              "value-en": "X-axis coordinate."
+            },
+            {
+              "label": "y",
+              "value": "Y轴坐标。",
+              "value-en": "Y-axis coordinate."
+            },
+            {
+              "label": "z",
+              "value": "Z轴坐标。",
+              "value-en": "Z-axis coordinate."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Vector3 类用于创建三维向量。",
+    "summary-en": "Vector3 class is used to create a three-dimensional vector.",
+    "letter": "V",
+    "keywords": "ZERO ONE NegativeUnitX UnitX UnitY UnitZ ForwardRH ForwardLH Up NAN distanceSquared distance min max transformQuat scalarLength scalarLengthSquared normalize multiply scale lerp transformV3ToV3 transformV3ToV4 TransformNormal transformCoordinate Clamp add subtract cross dot equals elements x y z constructor fromArray cloneTo clone toDefault"
+  }
+}

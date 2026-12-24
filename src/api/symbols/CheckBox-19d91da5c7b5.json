@@ -1,0 +1,78 @@
+{
+  "slug": "CheckBox",
+  "name": "Laya.CheckBox",
+  "shortName": "CheckBox",
+  "kind": "类",
+  "signature": "class CheckBox extends Button",
+  "signatures": [
+    "class CheckBox extends Button"
+  ],
+  "summary": "CheckBox 组件显示一个小方框，该方框内可以有选中标记。\nCheckBox 组件还可以显示可选的文本标签，默认该标签位于 CheckBox 右侧。\n\nCheckBox 使用 dataSource赋值时的的默认属性是：selected。",
+  "summary-en": "The CheckBox component shows a small box in which you can have the selected mark.\nThe CheckBox component also displays optional text labels, which are defaulting on the right side of the CheckBox.\n\nThe default attribute for the checkBox when using datasource is: secured.",
+  "meta": [
+    {
+      "label": "示例",
+      "value": "import CheckBox= laya.ui.CheckBox;\nimport Handler=laya.utils.Handler;\nclass CheckBox_Example{\n    constructor()\n    {\n        Laya.init(640, 800);\n        Laya.stage.bgColor = \"#efefef\";//设置画布的背景颜色。\n        Laya.loader.load(\"resource/ui/check.png\", Handler.create(this,this.onLoadComplete));//加载资源。\n    }\n    private onLoadComplete()\n    {\n        var checkBox:CheckBox = new CheckBox(\"resource/ui/check.png\", \"这个是一个CheckBox组件。\");//创建一个 CheckBox 类的实例对象 checkBox ,传入它的皮肤skin和标签label。\n        checkBox.x = 100;//设置 checkBox 对象的属性 x 的值，用于控制 checkBox 对象的显示位置。\n        checkBox.y = 100;//设置 checkBox 对象的属性 y 的值，用于控制 checkBox 对象的显示位置。\n        checkBox.clickHandler = new Handler(this, this.onClick,[checkBox]);//设置 checkBox 的点击事件处理器。\n        Laya.stage.addChild(checkBox);//将此 checkBox 对象添加到显示列表。\n    }\n    private onClick(checkBox:CheckBox):void\n    {\n        console.log(\"输出选中状态: checkBox.selected = \" + checkBox.selected);\n    }\n}",
+      "value-en": "import CheckBox= laya.ui.CheckBox;\nimport Handler=laya.utils.Handler;\nclass CheckBox_Example{\n    constructor()\n    {\n        Laya.init(640, 800);\nLaya.staage. bgColor = \"#efefef\";// set the background color for the canvas.\nLaya.loader.load (\"resource/ui/check.png\", Handler.create (this,this.onLoadComplete));//loading resources.\n    }\n    private onLoadComplete()\n    {\nvar checkBox: CheckBox = new CheckBox (\"resource/ui/check.png\"), \"This is a CheckBox component.\" // Create a checkBox example object for the CheckBox class, and send it skin skin and label label.\nCheckBox.x = 100;/ sets the value x of the properties of the checkBox object to control the display position of the checkBox object.\nCheckBox.y = 100;/ sets the value of the properties y of the checkBox object to control the display position of the checkBox object.\nCheckBox.clickHandler = new Handler (this, this.onClick, [checkBox]; / set the clickBox processor.\nLaya.staage.adchild(checkBox);/Add this checkBox object to the display list.\n    }\n    private onClick(checkBox:CheckBox):void\n    {\n(\"out selection status: checkBox.selected = \"+ checkBox.selected);\n    }\n}"
+    }
+  ],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Button",
+      "slug": "Button"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(skin?: string, label?: string);",
+          "summary": "创建一个新的 CheckBox 组件实例。",
+          "summary-en": "Creates a new example of the CheckBox component.",
+          "meta": [
+            {
+              "label": "skin",
+              "value": "皮肤资源地址。",
+              "value-en": "The skin resource address."
+            },
+            {
+              "label": "label",
+              "value": "文本标签的内容。",
+              "value-en": "The content of the text label."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-dataSource",
+          "name": "dataSource",
+          "signature": "dataSource: any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "CheckBox 组件显示一个小方框，该方框内可以有选中标记。 CheckBox 组件还可以显示可选的文本标签，默认该标签位于 CheckBox 右侧。 CheckBox 使用 dataSource赋值时的的默认属性是：selected。",
+    "summary-en": "The CheckBox component shows a small box in which you can have the selected mark. The CheckBox component also displays optional text labels, which are defaultin",
+    "letter": "C",
+    "keywords": "constructor dataSource"
+  }
+}

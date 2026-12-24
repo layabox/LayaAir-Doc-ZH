@@ -1,0 +1,141 @@
+{
+  "slug": "Mesh2D",
+  "name": "Laya.Mesh2D",
+  "shortName": "Mesh2D",
+  "kind": "类",
+  "signature": "class Mesh2D",
+  "signatures": [
+    "class Mesh2D"
+  ],
+  "summary": "Mesh2d只是保存数据。描述attribute用的。本身不具有渲染功能。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-vertNum",
+          "name": "vertNum",
+          "signature": "vertNum: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-indexNum",
+          "name": "indexNum",
+          "signature": "indexNum: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-canReuse",
+          "name": "canReuse",
+          "signature": "canReuse: boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(stride: number, vballoc: number, iballoc: number);",
+          "summary": "",
+          "meta": [
+            {
+              "label": "vballoc",
+              "value": "vb预分配的大小。主要是用来提高效率。防止不断的resizebfufer"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-createQuadIB",
+          "name": "createQuadIB",
+          "signature": "createQuadIB(QuadNum: number): void;",
+          "summary": "直接创建一个固定的ib。按照固定四边形的索引。",
+          "meta": [
+            {
+              "label": "var",
+              "value": "QuadNum"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setAttributes",
+          "name": "setAttributes",
+          "signature": "setAttributes(attribs: any[]): void;",
+          "summary": "设置mesh的属性。每3个一组，对应的location分别是0,1,2...\n含义是：type,size,offset\n不允许多流。因此stride是固定的，offset只是在一个vertex之内。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-useMesh",
+          "name": "useMesh",
+          "signature": "useMesh(): void;",
+          "summary": "应用这个mesh",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-releaseMesh",
+          "name": "releaseMesh",
+          "signature": "releaseMesh(): void;",
+          "summary": "子类实现。用来把自己放到对应的回收池中，以便复用。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "释放资源。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearVB",
+          "name": "clearVB",
+          "signature": "clearVB(): void;",
+          "summary": "清理vb数据",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Mesh2d只是保存数据。描述attribute用的。本身不具有渲染功能。",
+    "letter": "M",
+    "keywords": "vertNum indexNum canReuse constructor createQuadIB setAttributes useMesh releaseMesh destroy clearVB"
+  }
+}

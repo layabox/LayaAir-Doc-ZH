@@ -1,0 +1,320 @@
+{
+  "slug": "WebXRSessionManager",
+  "name": "Laya.WebXRSessionManager",
+  "shortName": "WebXRSessionManager",
+  "kind": "类",
+  "signature": "class WebXRSessionManager extends EventDispatcher",
+  "signatures": [
+    "class WebXRSessionManager extends EventDispatcher"
+  ],
+  "summary": "Manages an XRSession to work with layaAir engine",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.EventDispatcher",
+      "slug": "EventDispatcher"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-EVENT_MANAGER_END",
+          "name": "EVENT_MANAGER_END",
+          "signature": "static EVENT_MANAGER_END: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-EVENT_FRAME_LOOP",
+          "name": "EVENT_FRAME_LOOP",
+          "signature": "static EVENT_FRAME_LOOP: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-session",
+          "name": "session",
+          "signature": "session: any;",
+          "summary": "Underlying xr session",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-viewerReferenceSpace",
+          "name": "viewerReferenceSpace",
+          "signature": "viewerReferenceSpace: any;",
+          "summary": "XRReferenceSpace TODO",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-baseReferenceSpace",
+          "name": "baseReferenceSpace",
+          "signature": "baseReferenceSpace: any;",
+          "summary": "baseRefernceSpace",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-currentFrame",
+          "name": "currentFrame",
+          "signature": "currentFrame: any;",
+          "summary": "Current XR  XRFrame",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-currentTimestamp",
+          "name": "currentTimestamp",
+          "signature": "currentTimestamp: number;",
+          "summary": "WebXR timestamp updated every frame",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-defaultHeightCompensation",
+          "name": "defaultHeightCompensation",
+          "signature": "defaultHeightCompensation: number;",
+          "summary": "默认高度补偿,在init失败后使用",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-referenceSpace",
+          "name": "get referenceSpace",
+          "signature": "get referenceSpace(): any;",
+          "summary": "The current reference space used in this session.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "XRReferenceSpace;"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-referenceSpace",
+          "name": "set referenceSpace",
+          "signature": "set referenceSpace(newReferenceSpace: any);",
+          "summary": "set 参考空间",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sessionMode",
+          "name": "get sessionMode",
+          "signature": "get sessionMode(): any;",
+          "summary": "The mode for the managed XR session",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-currentFrameRate",
+          "name": "get currentFrameRate",
+          "signature": "get currentFrameRate(): number | undefined;",
+          "summary": "The current frame rate as reported by the device",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-supportedFrameRates",
+          "name": "get supportedFrameRates",
+          "signature": "get supportedFrameRates(): Float32Array | undefined;",
+          "summary": "A list of supported frame rates (only available in-session!",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-exitXR",
+          "name": "exitXR",
+          "signature": "exitXR(): void;",
+          "summary": "Stops the xrSession and restores the render loop",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-initializeXRGL",
+          "name": "initializeXRGL",
+          "signature": "initializeXRGL(xrSession: any, gl: WebGLRenderingContext): Promise<boolean>;",
+          "summary": "Initializes the xr layer for the session",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-initializeAsync",
+          "name": "initializeAsync",
+          "signature": "initializeAsync(): Promise<void>;",
+          "summary": "浏览器是否支持WebXR",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "WebXR"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isSessionSupportedAsync",
+          "name": "isSessionSupportedAsync",
+          "signature": "isSessionSupportedAsync(sessionMode: string): Promise<boolean>;",
+          "summary": "Sessiopn模式是否支持",
+          "meta": [
+            {
+              "label": "sessionMode",
+              "value": "\"inline\" | \"immersive-vr\" | \"immersive-ar\""
+            },
+            {
+              "label": "返回值",
+              "value": "A Promise that resolves to true if supported and false if not"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-initializeSessionAsync",
+          "name": "initializeSessionAsync",
+          "signature": "initializeSessionAsync(xrSessionMode?: string, xrSessionInit?: {}): Promise<any>;",
+          "summary": "初始化Session",
+          "meta": [
+            {
+              "label": "xrSessionMode",
+              "value": "xrsessionMode"
+            },
+            {
+              "label": "xrSessionInit",
+              "value": "any initInfo"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-resetReferenceSpace",
+          "name": "resetReferenceSpace",
+          "signature": "resetReferenceSpace(): void;",
+          "summary": "Resets the reference space to the one started the session",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-runXRRenderLoop",
+          "name": "runXRRenderLoop",
+          "signature": "runXRRenderLoop(): void;",
+          "summary": "Starts rendering to the xr layer",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-endXRRenderLoop",
+          "name": "endXRRenderLoop",
+          "signature": "endXRRenderLoop(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setReferenceSpaceTypeAsync",
+          "name": "setReferenceSpaceTypeAsync",
+          "signature": "setReferenceSpaceTypeAsync(referenceSpaceType?: string): Promise<any>;",
+          "summary": "Sets the reference space on the xr session",
+          "meta": [
+            {
+              "label": "referenceSpaceType",
+              "value": "space to set"
+            },
+            {
+              "label": "返回值",
+              "value": "a promise that will resolve once the reference space has been set"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateRenderStateAsync",
+          "name": "updateRenderStateAsync",
+          "signature": "updateRenderStateAsync(state: any): any;",
+          "summary": "Updates the render state of the session",
+          "meta": [
+            {
+              "label": "state",
+              "value": "state to set"
+            },
+            {
+              "label": "返回值",
+              "value": "a promise that resolves once the render state has been updated"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateTargetFrameRate",
+          "name": "updateTargetFrameRate",
+          "signature": "updateTargetFrameRate(rate: number): Promise<void>;",
+          "summary": "Set the framerate of the session.",
+          "meta": [
+            {
+              "label": "rate",
+              "value": "the new framerate. This value needs to be in the supportedFrameRates array"
+            },
+            {
+              "label": "返回值",
+              "value": "a promise that resolves once the framerate has been set"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Manages an XRSession to work with layaAir engine",
+    "letter": "W",
+    "keywords": "EVENT_MANAGER_END EVENT_FRAME_LOOP session viewerReferenceSpace baseReferenceSpace currentFrame currentTimestamp defaultHeightCompensation referenceSpace sessionMode exitXR initializeXRGL initializeAsync isSessionSupportedAsync initializeSessionAsync resetReferenceSpace runXRRenderLoop endXRRenderLoop setReferenceSpaceTypeAsync updateRenderStateAsync currentFrameRate supportedFrameRates updateTargetFrameRate destroy"
+  }
+}

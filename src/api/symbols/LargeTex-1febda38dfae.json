@@ -1,0 +1,215 @@
+{
+  "slug": "LargeTex",
+  "name": "Laya.LargeTex",
+  "shortName": "LargeTex",
+  "kind": "类",
+  "signature": "class LargeTex extends RenderTexture",
+  "signatures": [
+    "class LargeTex extends RenderTexture"
+  ],
+  "summary": "",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.RenderTexture",
+      "slug": "RenderTexture"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-cmdBuffer",
+          "name": "cmdBuffer",
+          "signature": "cmdBuffer: CommandBuffer2D;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-immediately",
+          "name": "immediately",
+          "signature": "immediately: boolean;",
+          "summary": "是否立即执行合并",
+          "summary-en": "Whether to immediately execute the merge",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-commands",
+          "name": "commands",
+          "signature": "commands: Set<Blit2DCMD>;",
+          "summary": "命令",
+          "summary-en": "Commands",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(width: number, height: number, format?: RenderTargetFormat, depthStencilFormat?: RenderTargetFormat, mipmap?: boolean, limitMipmap?: number, sRGB?: boolean, gammaCorrection?: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-onUpdate",
+          "name": "onUpdate",
+          "signature": "onUpdate(force?: boolean): number[];",
+          "summary": "分帧调用的Update函数",
+          "meta": [
+            {
+              "label": "force",
+              "value": "是否强制更新"
+            },
+            {
+              "label": "返回值",
+              "value": "完成绘制的纹理ID列表"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-hasWaitMerge",
+          "name": "hasWaitMerge",
+          "signature": "hasWaitMerge(id: number): boolean;",
+          "summary": "是否等待合并",
+          "meta": [
+            {
+              "label": "id",
+              "value": "纹理ID"
+            },
+            {
+              "label": "返回值",
+              "value": "是否等待合并"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addTexture",
+          "name": "addTexture",
+          "signature": "addTexture(x: number, y: number, w: number, h: number, expand: number, smallTex: Texture2D, needRemove: boolean): Blit2DCMD;",
+          "summary": "绘制小贴图到大贴图上，带扩边功能",
+          "meta": [
+            {
+              "label": "x",
+              "value": "绘制到大贴图的位置x"
+            },
+            {
+              "label": "y",
+              "value": "绘制到大贴图的位置y"
+            },
+            {
+              "label": "w",
+              "value": "绘制到大贴图的宽度"
+            },
+            {
+              "label": "h",
+              "value": "绘制到大贴图的高度"
+            },
+            {
+              "label": "expand",
+              "value": "扩边像素数"
+            },
+            {
+              "label": "smallTex",
+              "value": "小贴图"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addColor",
+          "name": "addColor",
+          "signature": "addColor(x: number, y: number, w: number, h: number, color: Vector4, format: number): Blit2DCMD;",
+          "summary": "向大贴图指定的位置和尺寸填充颜色",
+          "meta": [
+            {
+              "label": "x",
+              "value": "填充的位置x"
+            },
+            {
+              "label": "y",
+              "value": "填充的位置y"
+            },
+            {
+              "label": "w",
+              "value": "填充的宽度"
+            },
+            {
+              "label": "h",
+              "value": "填充的高度"
+            },
+            {
+              "label": "color",
+              "value": "填充的颜色"
+            },
+            {
+              "label": "format",
+              "value": "贴图格式"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-fillColor",
+          "name": "fillColor",
+          "signature": "fillColor(color: Vector4, format: number): void;",
+          "summary": "向大贴图填充颜色",
+          "meta": [
+            {
+              "label": "color",
+              "value": "填充的颜色"
+            },
+            {
+              "label": "format",
+              "value": "贴图格式"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "销毁对象，清理内存",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "",
+    "letter": "L",
+    "keywords": "cmdBuffer immediately commands constructor onUpdate hasWaitMerge addTexture addColor fillColor destroy"
+  }
+}

@@ -1,0 +1,259 @@
+{
+  "slug": "InputManager",
+  "name": "Laya.InputManager",
+  "shortName": "InputManager",
+  "kind": "类",
+  "signature": "class InputManager",
+  "signatures": [
+    "class InputManager"
+  ],
+  "summary": "",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-multiTouchEnabled",
+          "name": "multiTouchEnabled",
+          "signature": "static multiTouchEnabled: boolean;",
+          "summary": "是否开启多点触控",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-mouseEventsEnabled",
+          "name": "mouseEventsEnabled",
+          "signature": "static mouseEventsEnabled: boolean;",
+          "summary": "是否开启鼠标/触摸事件，默认为true",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-keyEventsEnabled",
+          "name": "keyEventsEnabled",
+          "signature": "static keyEventsEnabled: boolean;",
+          "summary": "是否开启键盘事件，默认为true",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clickTestThreshold",
+          "name": "clickTestThreshold",
+          "signature": "static clickTestThreshold: number;",
+          "summary": "如果鼠标按下的位置和弹起的位置距离超过这个阀值，则不视为一次点击",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-mouseX",
+          "name": "mouseX",
+          "signature": "static mouseX: number;",
+          "summary": "canvas 上的鼠标X坐标。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-mouseY",
+          "name": "mouseY",
+          "signature": "static mouseY: number;",
+          "summary": "canvas 上的鼠标Y坐标。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isTextInputting",
+          "name": "isTextInputting",
+          "signature": "static isTextInputting: boolean;",
+          "summary": "当前是否正在输入文字",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isiOSWKwebView",
+          "name": "isiOSWKwebView",
+          "signature": "static isiOSWKwebView: boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-inst",
+          "name": "get inst",
+          "signature": "static get inst(): InputManager;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-touchTarget",
+          "name": "get touchTarget",
+          "signature": "static get touchTarget(): Node;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-touches",
+          "name": "get touches",
+          "signature": "static get touches(): ReadonlyArray<Readonly<ITouchInfo>>;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-touchCount",
+          "name": "get touchCount",
+          "signature": "static get touchCount(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getTouchPos",
+          "name": "getTouchPos",
+          "signature": "static getTouchPos(touchId?: number): Readonly<Point>;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cancelClick",
+          "name": "cancelClick",
+          "signature": "static cancelClick(touchId?: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-hasKeyDown",
+          "name": "hasKeyDown",
+          "signature": "static hasKeyDown(key: string | number): boolean;",
+          "summary": "返回指定键是否被按下。",
+          "summary-en": "Check if a specific key is pressed.",
+          "meta": [
+            {
+              "label": "key",
+              "value": "键值。参考：https://developer.mozilla.org/en-US/docs/Web/API/UI_Events/Keyboard_event_key_values"
+            },
+            {
+              "label": "返回值",
+              "value": "是否被按下。",
+              "value-en": "Whether the key is pressed."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-handleMouse",
+          "name": "handleMouse",
+          "signature": "handleMouse(ev: MouseEvent | WheelEvent, type: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-handleTouch",
+          "name": "handleTouch",
+          "signature": "handleTouch(ev: TouchEvent, type: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-handleKeys",
+          "name": "handleKeys",
+          "signature": "handleKeys(ev: KeyboardEvent): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getNodeUnderPoint",
+          "name": "getNodeUnderPoint",
+          "signature": "getNodeUnderPoint(x: number, y: number): Node;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getSpriteUnderPoint",
+          "name": "getSpriteUnderPoint",
+          "signature": "getSpriteUnderPoint(sp: Sprite, x: number, y: number): Sprite;",
+          "summary": "获取指定坐标下的sprite。x/y值是sp的本地坐标",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getSprite3DUnderPoint",
+          "name": "getSprite3DUnderPoint",
+          "signature": "getSprite3DUnderPoint(x: number, y: number): Node;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-hitTest",
+          "name": "hitTest",
+          "signature": "hitTest(sp: Sprite, x: number, y: number, editing?: boolean): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "",
+    "letter": "I",
+    "keywords": "multiTouchEnabled mouseEventsEnabled keyEventsEnabled clickTestThreshold mouseX mouseY isTextInputting isiOSWKwebView constructor inst getTouchPos touchTarget touches touchCount cancelClick hasKeyDown handleMouse handleTouch handleKeys getNodeUnderPoint getSpriteUnderPoint getSprite3DUnderPoint hitTest"
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "slug": "Laya",
+  "name": "Laya",
+  "shortName": "Laya",
+  "kind": "类",
+  "signature": "declare class Laya",
+  "signatures": [
+    "declare class Laya"
+  ],
+  "summary": "Laya 是全局对象的引用入口集。\r\nLaya类引用了一些常用的全局对象，比如Laya.stage：舞台，Laya.timer：时间管理器，Laya.loader：加载管理器，使用时注意大小写。",
+  "summary-en": "Laya provides access to commonly used global objects, including Laya.stage (the stage), Laya.timer (the time manager), and Laya.loader (the loading manager). These identifiers are case-sensitive.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-stage",
+          "name": "stage",
+          "signature": "static stage: Laya.Stage;",
+          "summary": "舞台对象的引用。",
+          "summary-en": "Reference to the stage object.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-timer",
+          "name": "timer",
+          "signature": "static timer: Laya.Timer;",
+          "summary": "游戏主时针，同时也是管理场景，动画，缓动等效果时钟，通过控制本时针缩放，达到快进慢播效果",
+          "summary-en": "The game's main timewise, it's also managing scenes, animations, slow-down clocks, by controlling the current timewise scaling, and it's fast-forward slow-blowing.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-loader",
+          "name": "loader",
+          "signature": "static loader: Laya.LoaderManager;",
+          "summary": "加载管理器的引用。",
+          "summary-en": "Reference to the loading manager.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-version",
+          "name": "version",
+          "signature": "static version: string;",
+          "summary": "当前引擎版本。",
+          "summary-en": "Current engine version.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isWXOpenDataContext",
+          "name": "isWXOpenDataContext",
+          "signature": "static isWXOpenDataContext: boolean;",
+          "summary": "是否是微信小游戏子域，默认为false*",
+          "summary-en": "Whether or not to be a micro-game sub-area by default is False*",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isWXPosMsg",
+          "name": "isWXPosMsg",
+          "signature": "static isWXPosMsg: boolean;",
+          "summary": "微信小游戏是否需要在主域中自动将加载的文本数据自动传递到子域，默认 false*",
+          "summary-en": "Whether automatically the loaded text data should be automatically transferred to the sub-domain in the main field for the micro-game by default",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-init",
+          "name": "init",
+          "signature": "static init(width: number, height: number, ...plugins: any[]): any;",
+          "summary": "初始化引擎。使用引擎需要先初始化引擎，否则可能会报错。",
+          "summary-en": "Initializes the engine. The engine needs to be initialized before it can be misreported.",
+          "meta": [
+            {
+              "label": "width",
+              "value": "初始化的游戏窗口宽度，又称设计宽度。",
+              "value-en": "The width of the initialized game window, also known as design width."
+            },
+            {
+              "label": "height",
+              "value": "初始化的游戏窗口高度，又称设计高度。",
+              "value-en": "The height of the initialized game window, also known as design height."
+            },
+            {
+              "label": "plugins",
+              "value": "插件列表，比如 WebGL（使用WebGL方式渲染）。",
+              "value-en": "Plugin list, e.g. WebGL (rew with WebGL)."
+            },
+            {
+              "label": "返回值",
+              "value": "返回原生canvas引用，方便对canvas属性进行修改",
+              "value-en": "Return to original Canvas reference to facilitate modification of Canvas properties"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createRender",
+          "name": "createRender",
+          "signature": "static createRender(): any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-alertGlobalError",
+          "name": "alertGlobalError",
+          "signature": "static alertGlobalError(value: boolean): void;",
+          "summary": "表示是否捕获全局错误并弹出提示。默认为false。\r\n适用于移动设备等不方便调试的时候，设置为true后，如有未知错误，可以弹窗抛出详细错误堆栈。",
+          "summary-en": "indicates whether to capture the global error and pop up the hint. Default is False.\nWhen this is not easy to debug, such as mobile devices, it is set to true and, if there is an unknown error, the window can be thrown out with a detailed error stack.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-enableDebugPanel",
+          "name": "enableDebugPanel",
+          "signature": "static enableDebugPanel(debugJsPath?: string): void;",
+          "summary": "开启DebugPanel",
+          "summary-en": "Start DebugPanel.",
+          "meta": [
+            {
+              "label": "debugJsPath",
+              "value": "laya.debugtool.js文件路径",
+              "value-en": "laya.debugtool.js file path"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Laya 是全局对象的引用入口集。 Laya类引用了一些常用的全局对象，比如Laya.stage：舞台，Laya.timer：时间管理器，Laya.loader：加载管理器，使用时注意大小写。",
+    "summary-en": "Laya provides access to commonly used global objects, including Laya.stage (the stage), Laya.timer (the time manager), and Laya.loader (the loading manager). Th",
+    "letter": "L",
+    "keywords": "stage timer loader version isWXOpenDataContext isWXPosMsg init createRender alertGlobalError enableDebugPanel"
+  }
+}

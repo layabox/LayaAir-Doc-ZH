@@ -1,0 +1,145 @@
+{
+  "slug": "Bridge3DSceneInternal",
+  "name": "Laya.Bridge3DSceneInternal",
+  "shortName": "Bridge3DSceneInternal",
+  "kind": "类",
+  "signature": "class Bridge3DSceneInternal implements IBridge3DSceneInternal",
+  "signatures": [
+    "class Bridge3DSceneInternal implements IBridge3DSceneInternal"
+  ],
+  "summary": "Bridge3DSceneInternal manages the runtime lifecycle of Bridge3DScene3D and registered Bridge3DSprites.\nThis is an internal class held by Scene._bridge3DInternal, NOT serialized.\n\nIt reads configuration from Scene.bridge3D (the data holder).",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IBridge3DSceneInternal",
+      "slug": "IBridge3DSceneInternal"
+    }
+  ],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(scene: Scene);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-scene3d",
+          "name": "get scene3d",
+          "signature": "get scene3d(): Bridge3DScene3D | null;",
+          "summary": "获取 Bridge3DScene3D 实例（可能为 null）",
+          "summary-en": "Get the Bridge3DScene3D instance (nullable)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sharedCamera",
+          "name": "get sharedCamera",
+          "signature": "get sharedCamera(): any;",
+          "summary": "获取共享 Bridge3D 相机（scene3d 未创建时返回 null）",
+          "summary-en": "Get the shared Bridge3D camera (null if scene3d not yet created)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-bridge3DList",
+          "name": "get bridge3DList",
+          "signature": "get bridge3DList(): readonly Bridge3DSprite[];",
+          "summary": "获取已注册的 Bridge3DSprite 列表",
+          "summary-en": "Get the registered Bridge3DSprite list",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-initScene3D",
+          "name": "initScene3D",
+          "signature": "initScene3D(): Bridge3DScene3D;",
+          "summary": "创建 Bridge3DScene3D 并套用 holder 的初始配置（幂等）。\n相机内参已在 Bridge3DScene3D 构造中完成，此处仅下发数据层的 scene3dSettings / cameraSettings。",
+          "summary-en": "Create Bridge3DScene3D and apply initial settings from the holder (idempotent).\nCamera intrinsics are set inside Bridge3DScene3D's constructor; here we only\nforward the data-driven scene3dSettings / cameraSettings.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-registerBridge3D",
+          "name": "registerBridge3D",
+          "signature": "registerBridge3D(bridge: Bridge3DSprite): void;",
+          "summary": "注册 Bridge3DSprite。内部调用 initScene3D() 确保 scene3d 已创建。",
+          "summary-en": "Register a Bridge3DSprite. Internally calls initScene3D() to ensure scene3d exists.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-unregisterBridge3D",
+          "name": "unregisterBridge3D",
+          "signature": "unregisterBridge3D(bridge: Bridge3DSprite): void;",
+          "summary": "取消注册 Bridge3DSprite。",
+          "summary-en": "Unregister a Bridge3DSprite.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-applyData",
+          "name": "applyData",
+          "signature": "applyData(data: any): void;",
+          "summary": "将 bridge3D 数据应用到运行时。bridge3D 赋值/替换时调用。\ndata 为 null 时恢复默认值。",
+          "summary-en": "Apply data from bridge3D holder to runtime. Called when bridge3D is set/replaced.\nIf data is null, resets to defaults.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-finalizeSetup",
+          "name": "finalizeSetup",
+          "signature": "finalizeSetup(): void;",
+          "summary": "反序列化完成、holder 数据就绪后重新套用一次配置。\nscene3d 创建、相机内参、bridge 注册都已在 registerBridge3D / initScene3D 中完成，\n此处仅做一次最终的数据 apply，覆盖 holder 数据晚于 bridge 到位的情况。",
+          "summary-en": "Re-apply holder settings after deserialization, once bridge3D data is fully populated.\nCalled by Scene.onAfterDeserialize. Scene3D creation, camera intrinsics and bridge\nregistration already happened inside registerBridge3D / initScene3D — this is only a\nfinal data-apply pass to cover the case where holder data arrives after the bridges.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "销毁 scene3d 并清空列表。",
+          "summary-en": "Destroy scene3d and clear the list.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Bridge3DSceneInternal manages the runtime lifecycle of Bridge3DScene3D and registered Bridge3DSprites. This is an internal class held by Scene._bridge3DInternal",
+    "letter": "B",
+    "keywords": "constructor scene3d sharedCamera bridge3DList initScene3D registerBridge3D unregisterBridge3D applyData finalizeSetup destroy"
+  }
+}

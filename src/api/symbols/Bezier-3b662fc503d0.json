@@ -1,0 +1,103 @@
+{
+  "slug": "Bezier",
+  "name": "Laya.Bezier",
+  "shortName": "Bezier",
+  "kind": "类",
+  "signature": "class Bezier",
+  "signatures": [
+    "class Bezier"
+  ],
+  "summary": "计算贝塞尔曲线的工具类。",
+  "summary-en": "Utility class for calculating Bezier curves.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getPoints",
+          "name": "getPoints",
+          "signature": "static getPoints(pList: number[], inSertCount?: number, count?: number, out?: number[]): number[];",
+          "summary": "获取贝塞尔曲线上的点。",
+          "summary-en": "Get points on the Bezier curve.",
+          "meta": [
+            {
+              "label": "pList",
+              "value": "控制点[x0,y0,x1,y1...]",
+              "value-en": "Control points [x0,y0,x1,y1...]"
+            },
+            {
+              "label": "inSertCount",
+              "value": "每次曲线的插值数量",
+              "value-en": "The number of interpolation points for each curve segment"
+            },
+            {
+              "label": "count",
+              "value": "贝塞尔曲线的阶数（2表示二次曲线，3表示三次曲线）",
+              "value-en": "The order of the Bezier curve (2 for quadratic, 3 for cubic)"
+            },
+            {
+              "label": "返回值",
+              "value": "贝塞尔曲线上的点组成的数组",
+              "value-en": "An array of points on the Bezier curve"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getRate",
+          "name": "getRate",
+          "signature": "static getRate(t: number, px0: number, py0: number, px1: number, py1: number): number;",
+          "summary": "获取特殊三次贝塞尔曲线在给定进度 t 的插值 y 值。\n这条曲线的起点 P0 固定为 (0,0)，终点 P3 固定为 (1,1)，通常用于定义动画的缓动函数。",
+          "summary-en": "Get the interpolated y-value on a special cubic Bezier curve at a given progress t.\nThis curve is defined with fixed start point P0(0,0) and end point P3(1,1), commonly used for easing functions in animations.",
+          "meta": [
+            {
+              "label": "t",
+              "value": "进度参数，在 0 到 1 之间，其中 0 表示曲线的起点，1 表示曲线的终点。",
+              "value-en": "The progress parameter, between 0 and 1, where 0 represents the start of the curve and 1 represents the end."
+            },
+            {
+              "label": "px0",
+              "value": "第一个控制点 P1 的 X 坐标。",
+              "value-en": "X-coordinate of the first control point P1."
+            },
+            {
+              "label": "py0",
+              "value": "第一个控制点 P1 的 Y 坐标。",
+              "value-en": "Y-coordinate of the first control point P1."
+            },
+            {
+              "label": "px1",
+              "value": "第二个控制点 P2 的 X 坐标。",
+              "value-en": "X-coordinate of the second control point P2."
+            },
+            {
+              "label": "py1",
+              "value": "第二个控制点 P2 的 Y 坐标。",
+              "value-en": "Y-coordinate of the second control point P2."
+            },
+            {
+              "label": "返回值",
+              "value": "在给定进度 t 的插值 y 值。这个值表示动画属性在动画过程中的某个状态。\n如果 t 大于所有采样点的 x 坐标，则返回 1。",
+              "value-en": "The interpolated y-value at the given progress t. This value represents the state of an animated property at that point in the animation.\nIf t is greater than the x-coordinate of all sampled points, it returns 1."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "计算贝塞尔曲线的工具类。",
+    "summary-en": "Utility class for calculating Bezier curves.",
+    "letter": "B",
+    "keywords": "getPoints getRate"
+  }
+}

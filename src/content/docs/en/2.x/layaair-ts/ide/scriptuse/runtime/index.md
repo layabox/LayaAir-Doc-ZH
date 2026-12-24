@@ -1,0 +1,176 @@
+---
+title: "RunTime uses"
+description: "LayaAir 2.x tutorial on RunTime uses."
+slug: "layaair-ts/ide/scriptuse/runtime"
+---
+
+In LayaAirIDE, all components under the resource panel have runtime attributes, and runtime is the logical class of runtime when the component runs; the same component can use the same runtime class to achieve the same function, for example, the same component needs to achieve the same function on different pages.**It should be noted that if the runtime logic class of a component does not inherit the component itself and there are no attributes of the component in the inherited object, this attribute will fail.**
+
+**RunTime script is similar to script script, but different from runtime script, it inherits pages, scenarios or component classes and implements logic. Setting the Runtime property of the scene in the IDE can associate with the scene or object.**
+
+## -**Compared with script mode, inherited page class can directly use page defined attributes (defined by VAR attribute in IDE), such as this.tiplbll, this.scorelbl, with code prompt effect. The script script can only get nodes by this. owner. getChildByName ("xxx") and so on.** **Suggestion: If it is page-level logic, it needs frequent access to multiple elements in the page, using runtime inheritance writing, and if it is a small independent module with single function, it is recommended to use script scripting method. See IDE for new 2D sample project.**
+
+**This article will set up the same runtime logic class for the image component in two different pages to achieve the same function. The effect is shown in Motion Figure 0.**
+
+![0](/zh/2.x/layaair-ts/ide-scriptuse-runtime-0-b1fed31f.gif)(Fig. 0)
+
+### Setting up runtime classes for components on the page
+
+Create two UI pages in the page management directory called MonkeyPage and BGPage. As follows,
+
+Be careful!! The export type of this example is split mode, non-file mode can generate UI class scripts, default is file mode, file mode will not generate page class.
+
+![1](/zh/2.x/layaair-ts/ide-scriptuse-runtime-ide1-96fda8e1.png)
+
+Drag an Image component into each of the two UI pages and set the runtime attribute to game. ImageRunTime. Drag the script onto the script icon of runtime. Figure 1, 2, 3 shows: (Note! The export type of this example is split mode, which generates scenario code files. The default mode is file mode. File mode does not generate code classes. If it is not a non-file mode, it can not generate new page classes.) As shown in Figure 1 and Figure 2, this example shows that:
+
+![1](/zh/2.x/layaair-ts/ide-scriptuse-runtime-ide3-d2ffce6c.png)(Fig. 1)
+
+![2](/zh/2.x/layaair-ts/ide-scriptuse-runtime-ide2-6a1d6cce.png)(Fig. 2)
+
+After setting up, save the exported UI according to F12 and start writing logic code.
+
+
+
+### 2. Code Logic Processing
+
+Switch to code mode.
+
+Then we write the effect we want to achieve in the ImageRunTime class, such as a click-and-zoom (button-like) function. The whole code is as follows:
+
+
+```typescript
+
+
+    /*
+    ImageRunTime逻辑类 
+    */
+    export default class ImageRunTime extends Laya.Image{
+        public scaleTime:number = 100;
+        constructor() {
+            super();
+            //Set the central point of the component
+			this.anchorX = this.anchorY = 0.5;
+			//Adds the mouse to the event listening. Zooms in on time.
+			this.on(Laya.Event.MOUSE_DOWN,this,this.scaleSmall);
+			//Adds the mouse to lift the event listening. Resume the button when you lift.
+			this.on(Laya.Event.MOUSE_UP,this, this.scaleBig);
+			//Adds the mouse to leave the event bug. Return the button when you leave.
+			this.on(Laya.Event.MOUSE_OUT,this, this.scaleBig);
+        }
+        private scaleBig():void
+		{
+			//The slow-down effect of the Greater Recovery
+			Laya.Tween.to(this, {scaleX:1,scaleY:1},this.scaleTime);
+		}
+		private scaleSmall():void
+		{
+			//Slow effect to decrease to 0.8
+			Laya.Tween.to(this,{scaleX:0.8,scaleY:0.8},this.scaleTime);
+		}
+    }
+
+```
+
+
+Instantiate these two UI interfaces in the main runtime class with the following code:
+
+
+```typescript
+
+import GameConfig from "./GameConfig";
+import { ui } from "./ui/layaMaxUI";
+class Main {
+	constructor() {
+		//Initialize engines based on IDE
+		if (window["Laya3D"]) Laya3D.init(GameConfig.width, GameConfig.height);
+		else Laya.init(GameConfig.width, GameConfig.height, Laya["WebGL"]);
+		Laya["Physics"] && Laya["Physics"].enable();
+		Laya["DebugPanel"] && Laya["DebugPanel"].enable();
+		Laya.stage.scaleMode = GameConfig.scaleMode;
+		Laya.stage.screenMode = GameConfig.screenMode;
+
+		//Open debug panel (debug panel can be opened by setting debug mode through IDE, or by adding debug=true parameters to the URL)
+		if (GameConfig.debug || Laya.Utils.getQueryString("debug") == "true") Laya.enableDebugPanel();
+		if (GameConfig.stat) Laya.Stat.show();
+		Laya.alertGlobalError = true;
+
+		//Activate resource version control, automatically generated by the IDE release function, without or without impacting the follow-up process
+		Laya.ResourceVersion.enable("version.json", Laya.Handler.create(this, this.onVersionLoaded), Laya.ResourceVersion.FILENAME_VERSION);
+	}
+
+	onVersionLoaded(): void {
+		//When the size map is activated and the small picture is loaded, if the small picture is found in the large set, the large set is preferred instead of the small one.
+		Laya.AtlasInfoManager.enable("fileconfig.json", Laya.Handler.create(this, this.onConfigLoaded));
+	}
+
+	onConfigLoaded(): void {
+		//Loading the IDE scenes, and if you create the scene in the editor, open the next line of comment and eject the code for the example page
+		//GameConfig.startScene && Laya.Scene.open(GameConfig.startScene);
+
+		 //Example BGPageUI page
+		 var bgPage: ui.BGPageUI = new ui.BGPageUI();
+		 //Set here a background color to see clearly where this page is located
+		 bgPage.graphics.drawRect(0, 0, 300, 300, "#ffcccc");
+		 //Add to Stage
+		 Laya.stage.addChild(bgPage);
+		 //Example MonkeyPageUI page
+		 var monkeyPage: ui.MonkeyPageUI = new ui.MonkeyPageUI();
+		 //Set here a background color to see clearly where this page is located
+		 monkeyPage.graphics.drawRect(0, 0, 300, 300, "#ffcccc");
+		 //Add to Stage
+		 Laya.stage.addChild(monkeyPage);
+		 //Set the coordinates of the second page
+		 monkeyPage.x = 350;
+
+	}
+}
+//Activate start class
+new Main();
+```
+
+
+The above code is compatible with 1.0.
+
+2.0 can also create a mainscene, drag two pages into the scene, and set the background color, as shown below.
+
+Note: Setting the background color of the page scene is only a reference when designing the scene. Actual operation is not effective, and rect drawing on the page is required to be effective.
+
+This method can be used in any four export modes.
+
+![2](/zh/2.x/layaair-ts/ide-scriptuse-runtime-ide4-057f733a.png)
+
+Then run the project using scenario management as described in the code comment
+
+The final operation effect is shown in Figure 0.
+
+
+
+### 3. If the object inherited by the runtime logic class is not its own component
+
+In the above code, we demonstrate the effect of inheriting our own component image. What happens if we inherit a Button component class? Let's see how it works. The code and implementation effect are as follows:
+
+
+```typescript
+
+module game {
+    /*
+    ImageRunTime逻辑类 
+    */
+    export class ImageRunTime extends Laya.Button{
+        public scaleTime:number = 100;
+        constructor() {
+            super();
+            //Set the central point of the component
+			this.anchorX = this.anchorY = 0.5;
+			......
+        }
+        ......
+    }
+}
+```
+
+
+![5](/zh/2.x/layaair-ts/ide-scriptuse-runtime-5-ab694d84.gif)(Fig. 5)
+
+At this point, we will find that the resources on the UI page display very strange, because the skin of the button defaults to three-state, when the Runtime logic class of Image inherits from the Button component, it is no longer an Image component, but a Button component.

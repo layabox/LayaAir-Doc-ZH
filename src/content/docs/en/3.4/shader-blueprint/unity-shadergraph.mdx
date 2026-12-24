@@ -1,0 +1,262 @@
+---
+title: "Unity Shader Graph Compatibility"
+description: "For users migrating from Unity: 162ShaderGraph node to LayaAir blueprint node, list of nodes not yet covered, and known differences and circumvention methods such as type deduction, noise Hash, spatial semantics, etc."
+slug: "shader-blueprint/unity-shadergraph"
+---
+
+LayaAir Shader Blueprint has been associated with Unity on node ShaderGraph Altitude aligned and provided
+[Unity Resource Export Plugin](/unity-plugin/) Convert the `.shadergraph` batch to `.bps`. This page gives **_Node comparison**,
+It serves both manual reconstruction and describes where the automatic conversion will vary.
+
+:::note[Source of comparison table]
+The table below is based on a map built into the converter. **162 Articles**. The same line indicates: this node in Unity, used in the Laya blueprint
+The path's node is realized and is automatically mapped as such.
+:::
+
+<span id="输入与坐标"></span>
+
+## Input and Coordinates
+
+| Unity  node | LayaAir Blueprint node | Remarks |
+|---|---|---|
+| `PositionNode` | `inputdata/vertex/positionOS` | Autoselect with node Space Settings OS / WS |
+| `NormalVectorNode` | `inputdata/vertex/normalOS` | Ibid. |
+| `TangentVectorNode` | `inputdata/vertex/tangentOS` | Ibid. |
+| `BitangentVectorNode` | `inputdata/geometry/biNormalWS` | |
+| `UVNode` | `inputdata/vertex/uv` | |
+| `VertexColorNode` | `inputdata/vertex/VertexColor` | |
+| `ViewDirectionNode` | `inputdata/camera/viewDirection` | |
+| `ViewVectorNode` | `inputdata/camera/viewVector` | Not normalized |
+| `CameraNode` | `inputdata/camera/cameraPosition` | Picking Posic Output Only |
+| `ScreenNode` | `inputdata/camera/viewport` | Split output with x/ y/ width / head |
+| `ScreenPositionNode` | `uv/screenTexcoord` | |
+| `ObjectNode` | `inputdata/object/objectPosition` | |
+| `TimeNode` | `inputdata/scene/Time` | **Time output only**, see explanation of variances below |
+| `FogNode` | `inputdata/scene/fog` | Three output: RGBA / Col/ Density |
+| `SceneColorNode` | `inputdata/scene/sceneColor` | Open Opaque with Camera |
+| `SceneDepthNode` | `inputdata/scene/sceneDepth` | Camera is required to open depth |
+| `MainLightDirectionNode` | `inputdata/light/mainLightDirection` | |
+| `BooleanNode` | `basic/Boolean` | |
+| `IntegerNode` | `basic/Int` | |
+| `Vector1Node` / `SliderNode` | `basic/Float` | Slider's min/max editor only, converted to constant |
+| `Vector2Node` / `Vector3Node` / `Vector4Node` | `basic/Vector2` / `Vector3` / `Vector4` | |
+| `ColorNode` | `basic/Vector4` | |
+| `ConstantNode` | `inputdata/basic/constant` | PI / TAU / PHI / E / SQRT2 |
+| `BlackbodyNode` | `inputdata/basic/blackbody` | |
+| `DielectricSpecularNode` | `inputdata/pbr/dielectricSpecular` | |
+| `MetalReflectanceNode` | `inputdata/pbr/metalReflectance` | |
+
+<span id="纹理与-uv"></span>
+
+## Texture with UV
+
+| Unity  node | LayaAir Blueprint node | Remarks |
+|---|---|---|
+| `SampleTexture2DNode` | `texture/sampler2D` | Including RGBA / R/ G/ B/ A 5-way output |
+| `Texture2DAssetNode` | `texture/texture2D` | |
+| `SampleCubemapNode` / `SampleRawCubemapNode` | `texture/samplerCube` | |
+| `CubemapAssetNode` | `texture/textureCube` | |
+| `SampleTexture2DArrayNode` | `texture/sample2DArray` | **UV vec3 with Index to spell manually**, see explanation of variances |
+| `Texture2DArrayAssetNode` | `texture/texture2DArray` | |
+| `SampleTexture3DNode` | `texture/sample3D` | |
+| `Texture3DAssetNode` | `texture/texture3D` | |
+| `NormalFromTextureNode` | `color/normalFromTexture` | |
+| `TilingAndOffsetNode` | `uv/Tiling And Offset` | |
+| `RotateNode` | `uv/rotate` | Unit mode (radians/ angles) |
+| `TwirlNode` | `uv/twirl` | |
+| `SpherizeNode` | `uv/spherize` | |
+| `RadialShearNode` | `uv/radialShear` | |
+| `PolarCoordinatesNode` | `uv/polarCoordinates` | |
+| `FlipbookNode` | `uv/flipbook` | InvertX / InvertY Switch retained |
+
+<span id="程序化图形与噪声"></span>
+
+## Programmatic Graphics and Noise
+
+| Unity  node | LayaAir Blueprint node | Remarks |
+|---|---|---|
+| `EllipseNode` | `procedural/ellipse` | |
+| `RectangleNode` | `procedural/rectangle` | Fastest / Nicest mode retention |
+| `RoundedRectangleNode` | `procedural/roundedRectangle` | |
+| `PolygonNode` | `procedural/polygon` | |
+| `RoundedPolygonNode` | `procedural/roundedPolygon` | |
+| `CheckerboardNode` | `procedural/checkerboard` | |
+| `GradientNoiseNode` | `function/GradientNoiseFloat` | Hashi's algorithm is different. |
+| `NoiseNode` / `SimpleNoiseNode` | `function/SimpleNoiseFloat` | Hashi's algorithm is different. |
+| `VoronoiNode` | `function/VoronoiFloat` | Hashi's algorithm is different. |
+
+<span id="数学"></span>
+
+## Math
+
+| Unity  node | LayaAir Blueprint node |
+|---|---|
+| `AddNode` / `SubtractNode` / `MultiplyNode` / `DivideNode` | `math/basic/add` / `minus` / `multiply` / `divide` |
+| `OneMinusNode` | `math/basic/oneMinus` |
+| `AbsoluteNode` / `SignNode` | `math/common/abs` / `sign` |
+| `FloorNode` / `CeilingNode` / `FractionNode` | `math/common/floor` / `ceil` / `fract` |
+| `ModuloNode` | `math/common/mod` |
+| `MinimumNode` / `MaximumNode` | `math/common/min` / `max` |
+| `ClampNode` / `SaturateNode` | `math/common/clamp` |
+| `LerpNode` | `math/common/mix` |
+| `StepNode` / `SmoothstepNode` | `math/common/step` / `smoothstep` |
+| `NegateNode` | `math/advanced/negate` |
+| `PosterizeNode` | `math/advanced/posterize` |
+| `ReciprocalNode` / `ReciprocalSquareRootNode` | `math/advanced/reciprocal` / `reciprocalSqrt` |
+| `RoundNode` / `TruncateNode` | `math/round/round` / `truncate` |
+| `PowerNode` / `SquareRootNode` | `math/exponential/pow` / `sqrt` |
+| `ExponentialNode` / `LogNode` | `math/exponential/exp` / `log` |
+| `SineNode` / `CosineNode` / `TangentNode` | `math/trigonometry/sin` / `cos` / `tan` |
+| `ArcsineNode` / `ArccosineNode` / `ArctangentNode` | `math/trigonometry/asin` / `acos` / `atan` |
+| `Arctangent2Node` | `math/trigonometry/atan2` |
+| `DegreesToRadiansNode` / `RadiansToDegreesNode` | `math/trigonometry/radians` / `degrees` |
+| `HyperbolicSineNode` / `HyperbolicCosineNode` / `HyperbolicTangentNode` | `math/trigonometry/hyperbolicSine` / `hyperbolicCosine` / `hyperbolicTangent` |
+| `LengthNode` / `DistanceNode` | `math/geometric/length` / `distance` |
+| `DotProductNode` / `CrossProductNode` | `math/geometric/dot` / `cross` |
+| `NormalizeNode` | `math/geometric/normalize` |
+| `ReflectionNode` | `math/geometric/reflect` |
+| `RefractNode` | `math/vector/refract` |
+| `ProjectionNode` / `RejectionNode` | `math/vector/projection` / `rejection` |
+| `SphereMaskNode` | `math/vector/sphereMask` |
+| `RotateAboutAxisNode` | `math/vector/rotateAboutAxis` |
+| `InverseLerpNode` | `math/interpolation/inverseLerp` |
+| `RemapNode` | `math/range/remap` |
+| `RandomRangeNode` | `math/range/randomRange` |
+| `SawtoothWaveNode` / `SquareWaveNode` / `TriangleWaveNode` / `NoiseSineWaveNode` | `math/wave/` Same name. |
+| `FresnelNode` / `FresnelEffectNode` | `math/effect/fresnel` |
+| `CombineNode` | `math/expression/append` |
+| `DDXNode` / `DDYNode` / `DDXYNode` | `math/derivative/DDX` / `DDY` / `DDXY` |
+| `MatrixTransposeNode` / `MatrixDeterminantNode` | `math/matrix/matrixTranspose` / `matrixDeterminant` |
+| `MatrixSplitNode` / `MatrixConstructionNode` | `math/matrix/matrixSplit` / `matrixConstruction` |
+| `TransformNode` / `TransformationMatrixNode` | `math/matrix/transform` / `transformationMatrix` |
+
+<span id="逻辑与通道"></span>
+
+## Logic and Channels
+
+| Unity  node | LayaAir Blueprint node | Remarks |
+|---|---|---|
+| `AndNode` / `OrNode` / `NandNode` / `NotNode` | `logic/and` / `or` / `nand` / `not` | |
+| `AllNode` / `AnyNode` | `logic/all` / `any` | |
+| `BranchNode` / `BranchOnInputConnectionNode` | `logic/branch` | |
+| `ComparisonNode` | `logic/comparison` | Six comparison models retained |
+| `IsNanNode` / `IsInfiniteNode` | `logic/isNaN` / `isInfinite` | |
+| `SwizzleNode` | `channel/swizzle` | |
+| `FlipNode` / `ChannelMaskNode` | `channel/flip` / `channelMask` | |
+| `SplitNode` | Converter Special Process | I'm going to open up the ingredients and then I'm going to go down. |
+
+<span id="颜色与艺术效果"></span>
+
+## Colours and Artistic Effects
+
+| Unity  node | LayaAir Blueprint node | Remarks |
+|---|---|---|
+| `BlendNode` | `color/blend` | 22 Models aligned |
+| `SaturationNode` / `HueNode` / `ContrastNode` | `color/saturation` / `hue` / `contrast` | |
+| `WhiteBalanceNode` | `color/whiteBalance` | |
+| `ReplaceColorNode` / `ColorMaskNode` | `color/replaceColor` / `colorMask` | |
+| `InvertColorsNode` | `color/invertColors` | |
+| `ColorspaceConversionNode` | `color/colorspaceConversion` | 9 combinations |
+| `ChannelMixerNode` | `color/channelMixer` | |
+| `FadeTransitionNode` | `color/fadeTransition` | |
+| `NormalBlendNode` | `color/normalBlend` | Default / Reoriented |
+| `NormalStrengthNode` | `function/normalScale` | |
+| `NormalUnpackNode` | `color/normalUnpack` | |
+| `NormalReconstructZNode` | `color/normalReconstructZ` | |
+| `NormalFromHeightNode` | `color/normalFromHeight` | |
+| `DitherNode` | `utility/dither` | |
+
+<span id="走-custom-兜底的节点"></span>
+
+## Come on, cautom node.
+
+Here's Unity Node, no Laya native node, generated at conversion `function/custom` Embedded GLSL。
+Function is available, but in the blueprint is a code block instead of visualize none:
+
+| Unity  node | illustrate |
+|---|---|
+| `CustomFunctionNode` | Unity is a custom code, and it's the right thing to translate. |
+| `GradientNode` / `SampleGradient` | Gradient data is known during the compile period, and the converter connects the sample to the sample. `mix` Chains |
+| `TriplanarNode` | 3-square map |
+| `KeywordNode` | Keyword branch |
+| `IsFrontFaceNode` | Laya has `logic/isFrontFace`, but output type semanticly differs, cstom |
+
+<span id="尚未覆盖的节点"></span>
+
+## Uncovered none
+
+The following unit node is currently not mapd and will be skipped during automatic conversions.
+
+| Unity  node | Situation | Alternatives |
+|---|---|---|
+| `SamplerStateNode` | Laya No Independent Samplinger State Concept | Sampler set in texture resource import settings |
+| `ParallaxOcclusionMappingNode` | Reciprocal sampling required in loop, **Unable to achieve by blueprint framework constraints** | Use `uv/parallax` One-step view approximate |
+| `ParallaxMappingNode` | Semantic mismatch (Unity internal height drawing and automatic line-to-line view; Laya display scalar and view) | Use `uv/parallax` to connect yourself to height and vision. |
+| `SplitTextureTransformNode` | Dismantling tiling / exfset metadata from texture | Use Params to upload / share |
+| `Texture2DPropertiesNode` | Texture size metadata not exposed | Enter the size constant with Params |
+| `CalculateLevelOfDetailTexture2DNode` | Texture LOD Queries undisclosed | — |
+| `GatherTexture2DNode` | Additional for need ES 3.1 | Manual simulation with four adjacent sampling sessions |
+| `SceneDepthDifferenceNode` | Location input required | Use `sceneDepth` to reduce yourself |
+| `EyeIndexNode` | VR Eye index | — |
+| `SubGraphNode` | Unity subcharter does not expand | Rebuild on the Laya side [Blueprint Function `.bpsf`](/shader-blueprint/ide-workflow/#八蓝图函数bpsf) |
+
+<span id="已知语义差异"></span>
+
+## Known semantic differences
+
+Even if node has been mapped, the following are not fully consistent and require inspection after migration:
+
+<span id="没有动态维度推导"></span>
+
+### No dynamic dimension decomposition
+
+The Unity mass node is a "vector" that automatically broadcasts for different dimensions. **Laya's multi-state node can only lock one type**
+All inputs are harmonized to the same dimension. Unity, where you rely on invisible broadcasting, needs to be visible. `append` / `mask` /
+`swizzle` Altitude. This is the most important structural difference on both sides.
+
+<span id="timenode-只有一路输出"></span>
+
+### TimeNode Only one way out.
+
+Time node of Unity has a five-way output of Time / Sine Time / Cosine Time / Delta Time / Smooth Delta;
+Laya's. `Time` Yes**Single scallar**. Only Time is taken at conversion, and the rest of the output is degraded. If you need Sine Time, please pick up. `sin`；
+The Delta Time category requires a frame-by-frame increment of the engine, which is currently not matched.
+
+<span id="空间语义"></span>
+
+### Space syntax
+
+Unity `Position` / `Normal Vector` / `Tangent Vector` with Space Options (Object / View / World /)
+Tangent/AbsoluteWorld. The converter will read the setup and select the Haya version OS / WS; but **View and Tangent
+The space does not correspond **, it returns and gives warning. `math/matrix/transform` or
+`TBNMatrix` Fill it up.
+
+<span id="纹理数组的-index"></span>
+
+### Index of texture array
+
+Unity `SampleTexture2DArray` is UV (vec2) + Index (float); Laya `sample2DArray`
+It's a single coord(vec3). After conversion **Index will be lost.**, it's a manual set of `append` words `vec3(uv, layer)` to be inserted.
+
+<span id="噪声图案不同"></span>
+
+### Noise patterns are different.
+
+The three noise nodes have the same overall characteristics, but the Hashi algorithms are different, **It's not the same for pixels.**. Reliance on the effects of the noise precise pattern
+The migration (e.g. the dissolved edge of a particular shape) requires a re-alignment of the Scale and the threshold values.
+
+<span id="其他细项"></span>
+
+### Other details
+
+- **Matrix Masters**: The main order of Unity (HLSL), the Laya (GLSL main order.
+- **Green Map**: Unity agreed with DirectX that the Laya selection `sampler2DNormal(DX)` is consistent.
+- **Normal mode for `transform`** According to Direction approximation, non-equal scale object is inaccurate.
+- **`ObjectNode`** No case-by-case data can be obtained when opening GPU instantia.
+
+<span id="相关文档"></span>
+
+## Relevant documents
+
+- [Unity Resource Export Plugin. Custom Shader Export](/unity-plugin/custom-shader/) - Batch Conversion Operating Process `.shadergraph`
+- [Node Handbook](/shader-blueprint/nodes-input/) - map target node detailed parameters

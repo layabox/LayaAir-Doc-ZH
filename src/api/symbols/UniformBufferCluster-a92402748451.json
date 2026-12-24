@@ -1,0 +1,244 @@
+{
+  "slug": "UniformBufferCluster",
+  "name": "Laya.UniformBufferCluster",
+  "shortName": "UniformBufferCluster",
+  "kind": "类",
+  "signature": "class UniformBufferCluster",
+  "signatures": [
+    "class UniformBufferCluster"
+  ],
+  "summary": "Uniform内存块（大内存块）",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-sn",
+          "name": "sn",
+          "signature": "sn: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-totalSize",
+          "name": "totalSize",
+          "signature": "totalSize: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-blockSize",
+          "name": "blockSize",
+          "signature": "blockSize: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-blockNum",
+          "name": "blockNum",
+          "signature": "blockNum: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-needUpload",
+          "name": "needUpload",
+          "signature": "needUpload: boolean[];",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroyed",
+          "name": "destroyed",
+          "signature": "destroyed: boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-buffer",
+          "name": "buffer",
+          "signature": "buffer: any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-blocks",
+          "name": "blocks",
+          "signature": "blocks: UniformBufferBlock[];",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-expand",
+          "name": "expand",
+          "signature": "expand: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-data",
+          "name": "data",
+          "signature": "data: ArrayBuffer;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-move",
+          "name": "move",
+          "signature": "move: Uint8Array;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-manager",
+          "name": "manager",
+          "signature": "manager: UniformBufferManager;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-usedNum",
+          "name": "get usedNum",
+          "signature": "get usedNum(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(blockSize: number, blockNum: number, manager: UniformBufferManager);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getBlock",
+          "name": "getBlock",
+          "signature": "getBlock(size: number, user: IUniformBufferUser): UniformBufferBlock;",
+          "summary": "获取内存块",
+          "meta": [
+            {
+              "label": "size",
+              "value": "需求尺寸"
+            },
+            {
+              "label": "user",
+              "value": "使用者"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-freeBlock",
+          "name": "freeBlock",
+          "signature": "freeBlock(bb: UniformBufferBlock): boolean;",
+          "summary": "释放内存块",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-upload",
+          "name": "upload",
+          "signature": "upload(): void;",
+          "summary": "将数据上传到GPU内存，合并相邻块，尽可能减少上传次数",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-optimize",
+          "name": "optimize",
+          "signature": "optimize(): void;",
+          "summary": "优化块顺序，上传频繁的块排前面",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeHole",
+          "name": "removeHole",
+          "signature": "removeHole(): void;",
+          "summary": "移除空洞",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clear",
+          "name": "clear",
+          "signature": "clear(blockNum?: number): void;",
+          "summary": "清理，释放所有内存块，回到内存未占用状态",
+          "meta": [
+            {
+              "label": "blockNum",
+              "value": "保留多少小块"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): boolean;",
+          "summary": "销毁",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Uniform内存块（大内存块）",
+    "letter": "U",
+    "keywords": "sn totalSize blockSize blockNum needUpload destroyed buffer blocks expand data move manager constructor usedNum getBlock freeBlock upload optimize removeHole clear destroy"
+  }
+}

@@ -1,0 +1,306 @@
+{
+  "slug": "Light2DRenderRes",
+  "name": "Laya.Light2DRenderRes",
+  "shortName": "Light2DRenderRes",
+  "kind": "类",
+  "signature": "class Light2DRenderRes",
+  "signatures": [
+    "class Light2DRenderRes"
+  ],
+  "summary": "每一层用于渲染光影图的资源",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-lights",
+          "name": "lights",
+          "signature": "lights: BaseLight2D[];",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-textures",
+          "name": "textures",
+          "signature": "textures: BaseTexture[];",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-material",
+          "name": "material",
+          "signature": "material: Material[];",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-materialShadow",
+          "name": "materialShadow",
+          "signature": "materialShadow: Material[];",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-lightMeshs",
+          "name": "lightMeshs",
+          "signature": "lightMeshs: Mesh2D[][];",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-shadowMeshs",
+          "name": "shadowMeshs",
+          "signature": "shadowMeshs: Mesh2D[];",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-needShadowMesh",
+          "name": "needShadowMesh",
+          "signature": "needShadowMesh: boolean[];",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sceneModeNum",
+          "name": "sceneModeNum",
+          "signature": "sceneModeNum: number[];",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sceneModeList",
+          "name": "sceneModeList",
+          "signature": "sceneModeList: Light2DMode[];",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(scene: Scene, layer: number, invertY: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-setMaterialData",
+          "name": "setMaterialData",
+          "signature": "setMaterialData(light: BaseLight2D, material: Material, shadow: boolean): void;",
+          "summary": "设置材质参数",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addLights",
+          "name": "addLights",
+          "signature": "addLights(lights: BaseLight2D[], recover?: any[]): void;",
+          "summary": "添加灯光组",
+          "summary-en": "add lights group",
+          "meta": [
+            {
+              "label": "lights",
+              "value": "灯光对象数组",
+              "value-en": "the lights object array"
+            },
+            {
+              "label": "recover",
+              "value": "回收队列",
+              "value-en": "the queue for recovery"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateLightPCF",
+          "name": "updateLightPCF",
+          "signature": "updateLightPCF(light: BaseLight2D): void;",
+          "summary": "更新灯光组PCF",
+          "summary-en": "update lights group PCF",
+          "meta": [
+            {
+              "label": "light",
+              "value": "灯光对象",
+              "value-en": "the lights object"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setRenderTargetCMD",
+          "name": "setRenderTargetCMD",
+          "signature": "setRenderTargetCMD(rt: RenderTexture, rtAdd?: RenderTexture, rtSub?: RenderTexture): void;",
+          "summary": "设置渲染目标命令",
+          "summary-en": "set render target command",
+          "meta": [
+            {
+              "label": "rt",
+              "value": "渲染目标",
+              "value-en": "render target"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-buildRenderMeshCMD",
+          "name": "buildRenderMeshCMD",
+          "signature": "buildRenderMeshCMD(): void;",
+          "summary": "建立渲染网格命令缓存",
+          "summary-en": "build render mesh command cache",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateMaterial",
+          "name": "updateMaterial",
+          "signature": "updateMaterial(): void;",
+          "summary": "更新命令缓存中的渲染材质",
+          "summary-en": "update command cache's render material",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateLightMesh",
+          "name": "updateLightMesh",
+          "signature": "updateLightMesh(mesh: Mesh2D, i: number, j: number): void;",
+          "summary": "更新命令缓存中的网格",
+          "summary-en": "update command cache's mesh",
+          "meta": [
+            {
+              "label": "mesh",
+              "value": "网格对象",
+              "value-en": "mesh object"
+            },
+            {
+              "label": "i",
+              "value": "数组索引",
+              "value-en": "array index"
+            },
+            {
+              "label": "j",
+              "value": "数组索引",
+              "value-en": "array index"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateShadowMesh",
+          "name": "updateShadowMesh",
+          "signature": "updateShadowMesh(mesh: Mesh2D, i: number): void;",
+          "summary": "更新命令缓存中的网格",
+          "summary-en": "update command cache's mesh",
+          "meta": [
+            {
+              "label": "mesh",
+              "value": "网格对象",
+              "value-en": "mesh object"
+            },
+            {
+              "label": "i",
+              "value": "数组索引",
+              "value-en": "array index"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-enableShadow",
+          "name": "enableShadow",
+          "signature": "enableShadow(light: BaseLight2D, recover: any[]): void;",
+          "summary": "启用阴影",
+          "summary-en": "enable shadow",
+          "meta": [
+            {
+              "label": "light",
+              "value": "光源对象",
+              "value-en": "light object"
+            },
+            {
+              "label": "recover",
+              "value": "回收队列",
+              "value-en": "revert array"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-render",
+          "name": "render",
+          "signature": "render(rt?: RenderTexture, rtAdd?: RenderTexture, rtSub?: RenderTexture): void;",
+          "summary": "渲染光影图",
+          "summary-en": "Render light and shadow",
+          "meta": [
+            {
+              "label": "rt",
+              "value": "渲染目标（相乘模式）",
+              "value-en": "Render target (mulitply mode)"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "每一层用于渲染光影图的资源",
+    "letter": "L",
+    "keywords": "lights textures material materialShadow lightMeshs shadowMeshs needShadowMesh sceneModeNum sceneModeList constructor setMaterialData addLights updateLightPCF setRenderTargetCMD buildRenderMeshCMD updateMaterial updateLightMesh updateShadowMesh enableShadow render destroy"
+  }
+}

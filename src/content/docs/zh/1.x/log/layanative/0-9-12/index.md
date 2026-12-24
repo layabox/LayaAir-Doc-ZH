@@ -1,0 +1,13 @@
+---
+title: "修复Bug"
+description: "LayaAir 1.x 文档，介绍修复Bug。"
+slug: "log/layanative/0-9-12"
+draft: true
+---
+
+1. 解决了Android输入框切换成密码模式的时候，仍然可以看见明文的bug。
+2. 解决了部分粒子特效显示和网页版本不一致的bug。
+
+### 新特性
+1. 支持Android-X86、Android-arm64架构。注意:为了优化APK的大小，开发者需要根据自己的需求删除多余的架构文件目录。
+2. 通过getDeviceInfo，可以获得设备型号。详见文档：https://github.com/layabox/layaair-doc/tree/master/Chinese/LayaNative/Other_settings

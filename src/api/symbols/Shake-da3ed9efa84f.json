@@ -1,0 +1,83 @@
+{
+  "slug": "Shake",
+  "name": "Laya.Shake",
+  "shortName": "Shake",
+  "kind": "类",
+  "signature": "class Shake extends EventDispatcher",
+  "signatures": [
+    "class Shake extends EventDispatcher"
+  ],
+  "summary": "摇动通常是通过手机内置的加速度计和陀螺仪传感器来实现，只能在支持此操作的设备环境上有效。",
+  "summary-en": "Shake is usually achieved through the built-in accelerometer and gyroscope sensors in a mobile phone, and it only works on devices that support this operation.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.EventDispatcher",
+      "slug": "EventDispatcher"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-instance",
+          "name": "get instance",
+          "signature": "static get instance(): Shake;",
+          "summary": "Shake 的单例实例。",
+          "summary-en": "The singleton instance of Shake.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-start",
+          "name": "start",
+          "signature": "start(threshold: number, interval: number): void;",
+          "summary": "开始响应设备摇晃。",
+          "summary-en": "Starts responding to device shaking.\nThe response is based on the threshold of instantaneous velocity and the interval between shakes.",
+          "meta": [
+            {
+              "label": "threshold",
+              "value": "响应瞬时速度的阈值，轻度摇晃的值约在 5 到 10 之间。",
+              "value-en": "The threshold for the instantaneous velocity for a shake response, which is approximately between 5 to 10 for a mild shake."
+            },
+            {
+              "label": "interval",
+              "value": "设备摇晃的响应间隔时间。",
+              "value-en": "The interval time for responding to device shakes."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-stop",
+          "name": "stop",
+          "signature": "stop(): void;",
+          "summary": "停止响应设备摇晃。",
+          "summary-en": "Stops responding to device shaking.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "摇动通常是通过手机内置的加速度计和陀螺仪传感器来实现，只能在支持此操作的设备环境上有效。",
+    "summary-en": "Shake is usually achieved through the built-in accelerometer and gyroscope sensors in a mobile phone, and it only works on devices that support this operation.",
+    "letter": "S",
+    "keywords": "instance start stop"
+  }
+}

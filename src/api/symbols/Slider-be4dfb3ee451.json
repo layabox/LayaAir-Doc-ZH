@@ -1,0 +1,320 @@
+{
+  "slug": "Slider",
+  "name": "Laya.Slider",
+  "shortName": "Slider",
+  "kind": "类",
+  "signature": "class Slider extends UIComponent",
+  "signatures": [
+    "class Slider extends UIComponent"
+  ],
+  "summary": "使用 Slider 控件，用户可以通过在滑块轨道的终点之间移动滑块来选择值。\n滑块的当前值由滑块端点（对应于滑块的最小值和最大值）之间滑块的相对位置确定。\n滑块允许最小值和最大值之间特定间隔内的值。滑块还可以使用数据提示显示其当前值。\n- `changed`事件用于移动滑块位置完成（用户鼠标抬起）后调度。\n- `change`事件用于移动滑块位置时调度。",
+  "summary-en": "The Slider control allows users to select a value by moving a slider between the end points of the track.\nThe current value of the slider is determined by the relative position of the slider between the end points of the slider (corresponding to the minimum and maximum values of the slider).\nThe slider allows values at specific intervals between the minimum and maximum values. The slider can also display its current value using a data tip.\n- `changed` event is dispatched when the movement of the slider is completed (when the user releases the mouse).\n- `change` event is dispatched when the movement of the slider.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.UIComponent",
+      "slug": "UIComponent"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-label",
+          "name": "label",
+          "signature": "static label: Label;",
+          "summary": "获取 Slider 组件所包含的 Label 组件的引用。",
+          "summary-en": "Get a reference to the Label component contained within the Slider component.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-changeHandler",
+          "name": "changeHandler",
+          "signature": "changeHandler: Handler;",
+          "summary": "数据变化处理器。\n默认回调参数为滑块位置属性 value 的属性值：Number。",
+          "summary-en": "Data change handler.\nThe default callback parameter is the slider position property value: Number.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isVertical",
+          "name": "isVertical",
+          "signature": "isVertical: boolean;",
+          "summary": "是否为垂直滑动。默认值为true，表示垂直方向，false为水平方向。",
+          "summary-en": "Whether it is vertical sliding. The default value is true, indicating vertical direction; false indicates horizontal direction.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-showLabel",
+          "name": "showLabel",
+          "signature": "showLabel: boolean;",
+          "summary": "是否显示标签。默认值为true。",
+          "summary-en": "A Boolean value that indicates whether to display labels.defalut value is true.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-skin",
+          "name": "get skin",
+          "signature": "get skin(): string;",
+          "summary": "滑块的皮肤纹理。",
+          "summary-en": "The skin of the slider.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-skin",
+          "name": "set skin",
+          "signature": "set skin(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-showProgress",
+          "name": "get showProgress",
+          "signature": "get showProgress(): boolean;",
+          "summary": "是否显示进度条。",
+          "summary-en": "A Boolean value that indicates whether to display the progress bar.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-showProgress",
+          "name": "set showProgress",
+          "signature": "set showProgress(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sizeGrid",
+          "name": "get sizeGrid",
+          "signature": "get sizeGrid(): string;",
+          "summary": "纹理的九宫格数据。\n九宫格是一种将纹理分成3x3格的方式，使得纹理缩放时保持角和边缘不失真。\n数组包含五个值，分别代表上边距、右边距、下边距、左边距以及是否重复填充（0：不重复填充，1：重复填充）。\n值以逗号分隔。例如：\"6,6,6,6,1\"。",
+          "summary-en": "The size grid of the texture.\nThe size grid is a 3x3 division of the texture, allowing it to be scaled without distorting the corners and edges.\nThe array contains five values representing the top, right, bottom, and left margins, and whether to repeat the fill (0: no repeat, 1: repeat).\nThe values are separated by commas. For example: \"6,6,6,6,1\".",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-sizeGrid",
+          "name": "set sizeGrid",
+          "signature": "set sizeGrid(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-tick",
+          "name": "get tick",
+          "signature": "get tick(): number;",
+          "summary": "滑滑动条刻度值每次最小变动的单位。默认值为1",
+          "summary-en": "The minimum increment unit for each change in the slider tick value. The default value is 1.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-tick",
+          "name": "set tick",
+          "signature": "set tick(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-max",
+          "name": "get max",
+          "signature": "get max(): number;",
+          "summary": "滑动条最高位置的数字。默认值为 100。",
+          "summary-en": "The number indicating the highest position of slider. The default value is 100.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-max",
+          "name": "set max",
+          "signature": "set max(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-min",
+          "name": "get min",
+          "signature": "get min(): number;",
+          "summary": "滑动条最低位置的数字。默认值为 0。",
+          "summary-en": "The number indicating the lowest position of slider. The default value is 0.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-min",
+          "name": "set min",
+          "signature": "set min(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-value",
+          "name": "get value",
+          "signature": "get value(): number;",
+          "summary": "滑动条当前滑块位置的数字。",
+          "summary-en": "The number indicating the current slider position.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-value",
+          "name": "set value",
+          "signature": "set value(num: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-allowClickBack",
+          "name": "get allowClickBack",
+          "signature": "get allowClickBack(): boolean;",
+          "summary": "是否允许通过点击滑动条改变 Slider 的 value 属性值。",
+          "summary-en": "A Boolean value that specifies whether to allow changing the value property of the Slider by clicking the slider.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-allowClickBack",
+          "name": "set allowClickBack",
+          "signature": "set allowClickBack(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-bar",
+          "name": "get bar",
+          "signature": "get bar(): Button;",
+          "summary": "滑块按钮的引用。",
+          "summary-en": "The reference of the slider button.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(skin?: string);",
+          "summary": "创建一个Silder实例。",
+          "summary-en": "Creates an instance of Slider.",
+          "meta": [
+            {
+              "label": "skin",
+              "value": "皮肤纹理。",
+              "value-en": "The skin."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(destroyChild?: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setSlider",
+          "name": "setSlider",
+          "signature": "setSlider(min: number, max: number, value?: number): void;",
+          "summary": "设置滑动条的信息。",
+          "summary-en": "Set the information of the slider.",
+          "meta": [
+            {
+              "label": "min",
+              "value": "滑块的最小值。",
+              "value-en": "The minimum value of the slider."
+            },
+            {
+              "label": "max",
+              "value": "滑块的最大值。",
+              "value-en": "The maximum value of the slider."
+            },
+            {
+              "label": "value",
+              "value": "滑块的当前值。",
+              "value-en": "The current value of the slider."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-changeValue",
+          "name": "changeValue",
+          "signature": "changeValue(): void;",
+          "summary": "改变滑块的位置值。",
+          "summary-en": "Change the position value of the slider.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_dataSource",
+          "name": "set_dataSource",
+          "signature": "set_dataSource(value: any): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "使用 Slider 控件，用户可以通过在滑块轨道的终点之间移动滑块来选择值。 滑块的当前值由滑块端点（对应于滑块的最小值和最大值）之间滑块的相对位置确定。 滑块允许最小值和最大值之间特定间隔内的值。滑块还可以使用数据提示显示其当前值。 - `changed`事件用于移动滑块位置完成（用户鼠标抬起）后调度。 - `cha",
+    "summary-en": "The Slider control allows users to select a value by moving a slider between the end points of the track. The current value of the slider is determined by the r",
+    "letter": "S",
+    "keywords": "label changeHandler isVertical showLabel constructor destroy skin showProgress sizeGrid setSlider tick changeValue max min value allowClickBack set_dataSource bar"
+  }
+}

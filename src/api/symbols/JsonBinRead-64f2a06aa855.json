@@ -1,0 +1,124 @@
+{
+  "slug": "JsonBinRead",
+  "name": "Laya.JsonBinRead",
+  "shortName": "JsonBinRead",
+  "kind": "类",
+  "signature": "class JsonBinRead",
+  "signatures": [
+    "class JsonBinRead"
+  ],
+  "summary": "",
+  "meta": [
+    {
+      "label": "已弃用",
+      "value": "Uses JsonBin"
+    }
+  ],
+  "deprecated": true,
+  "deprecatedReason": "Uses JsonBin",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-instance",
+          "name": "get instance",
+          "signature": "static get instance(): JsonBinRead;",
+          "summary": "获取JsonBinRead类的单例实例。如果不存在，则创建一个新的实例。",
+          "summary-en": "Gets the singleton instance of the JsonBinRead class. If it doesn't exist, creates a new one.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "JsonBinRead类的单例实例。",
+              "value-en": "The singleton instance of the JsonBinRead class."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-IsJsonbin",
+          "name": "IsJsonbin",
+          "signature": "static IsJsonbin(data: ArrayBuffer): boolean;",
+          "summary": "检查给定的ArrayBuffer是否包含JsonBin数据。",
+          "summary-en": "Checks if the given ArrayBuffer contains JSONBin data.",
+          "meta": [
+            {
+              "label": "data",
+              "value": "要检查的ArrayBuffer。",
+              "value-en": "The ArrayBuffer to be checked."
+            },
+            {
+              "label": "返回值",
+              "value": "如果数据被识别为JsonBin数据则返回true，否则返回false。",
+              "value-en": "True if the data is identified as JSONBin data, false otherwise."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-parse",
+          "name": "parse",
+          "signature": "static parse(value: ArrayBuffer): any;",
+          "summary": "将给定的ArrayBuffer解析为JsonBin数据。如果不是预期的JsonBin格式，\n 则尝试将其作为常规JSON字符串进行解析。",
+          "summary-en": "Parses the given ArrayBuffer as JSONBin data. If it's not in the expected JSONBin format,\n tries to parse it as a regular JSON string.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "要解析的ArrayBuffer。",
+              "value-en": "The ArrayBuffer to be parsed."
+            },
+            {
+              "label": "返回值",
+              "value": "解析后的数据作为一个对象。如果解析失败，则返回null。",
+              "value-en": "The parsed data as an object. If parsing fails, returns null."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-read",
+          "name": "read",
+          "signature": "read(data: ArrayBuffer, createObjWithClass?: Function): any;",
+          "summary": "从给定的ArrayBuffer中读取二进制JSON数据并将其解析为对象。\n 它首先初始化一些内部状态，根据缓冲区中的标记确定格式，创建用于解码的键映射，然后使用_readOne方法开始解析数据。如果解析时间超过一定阈值，它还会测量并可能记录解析时间。",
+          "summary-en": "Reads binary JSON data from the given ArrayBuffer and parses it into an object.\n It first initializes some internal state, determines the format based on a marker in the buffer, creates a keyMap for decoding, and then uses the _readOne method to start parsing the data. It also measures and may log the parsing time if it exceeds a certain threshold.",
+          "meta": [
+            {
+              "label": "data",
+              "value": "包含要读取的二进制JSON数据的ArrayBuffer。",
+              "value-en": "The ArrayBuffer containing the binary JSON data to be read."
+            },
+            {
+              "label": "createObjWithClass",
+              "value": "在解析过程中用于创建具有特定类的对象的函数（可选）。",
+              "value-en": "A function used to create objects with specific classes during the parsing process (optional)."
+            },
+            {
+              "label": "返回值",
+              "value": "解析后的对象。如果数据格式无法识别，则返回null。",
+              "value-en": "The parsed object. If the data format is not recognized, it returns null."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "",
+    "letter": "J",
+    "keywords": "instance IsJsonbin parse read"
+  }
+}

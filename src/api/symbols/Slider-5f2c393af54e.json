@@ -1,0 +1,226 @@
+{
+  "slug": "Slider",
+  "name": "Laya.Slider",
+  "shortName": "Slider",
+  "kind": "类",
+  "signature": "class Slider extends Component",
+  "signatures": [
+    "class Slider extends Component"
+  ],
+  "summary": "使用 Slider 控件，用户可以通过在滑块轨道的终点之间移动滑块来选择值。\n\n滑块的当前值由滑块端点（对应于滑块的最小值和最大值）之间滑块的相对位置确定。\n\n\n滑块允许最小值和最大值之间特定间隔内的值。滑块还可以使用数据提示显示其当前值。",
+  "summary-en": "With Slider controls, the user selects the value by moving the slider between the end of the slide track.\n\nThe current value of a slider is determined by the relative position of the slider between the slider endpoint (which corresponds to the minimum and maximum value of the slider).\n\n\nSlider allows a value within a specified interval between the minimum and the maximum value. The slider also uses data tips to show its current value.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Component",
+      "slug": "Component"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-label",
+          "name": "label",
+          "signature": "static label: Label;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-changeHandler",
+          "name": "changeHandler",
+          "signature": "changeHandler: Handler;",
+          "summary": "数据变化处理器。\n\n默认回调参数为滑块位置属性 value属性值：Number 。",
+          "summary-en": "Data change processor.\n\nDefault echo parameters are slide position properties value: Number.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isVertical",
+          "name": "isVertical",
+          "signature": "isVertical: boolean;",
+          "summary": "一个布尔值，指示是否为垂直滚动。如果值为true，则为垂直方向，否则为水平方向。\n\n默认值为：true。",
+          "summary-en": "A boolean value indicates whether to scroll vertically. If the value is True, it is vertical, or horizontally.\n\nThe default value is: True.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-showLabel",
+          "name": "showLabel",
+          "signature": "showLabel: boolean;",
+          "summary": "一个布尔值，指示是否显示标签。",
+          "summary-en": "A boolean value indicates whether to display a label.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-skin",
+          "name": "skin",
+          "signature": "skin: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sizeGrid",
+          "name": "sizeGrid",
+          "signature": "sizeGrid: string;",
+          "summary": "当前实例的背景图（ Image ）和滑块按钮（ Button ）实例的有效缩放网格数据。\n\n\n数据格式：\"上边距,右边距,下边距,左边距,是否重复填充(值为0：不重复填充，1：重复填充)\"，以逗号分隔。\n<ul><li>例如：\"4,4,4,4,1\"</li></ul>",
+          "summary-en": "The current instance background diagram (Image) and the slide button example are validly scaled grid data.\n\n\nData format: \"Up margin, right margin, lower margin, left margin, whether to double fill (value 0: no repeat fill, 1: repeated fill)\", separated by comma.\nLike: \"4,4,4,1,\" </li> </ul>",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-tick",
+          "name": "tick",
+          "signature": "tick: number;",
+          "summary": "滑动的刻度值，滑动数值为tick的整数倍。默认值为1。",
+          "summary-en": "Sliding tic value, which slides to the integer number of ticks. The default value is 1.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-max",
+          "name": "max",
+          "signature": "max: number;",
+          "summary": "获取或设置表示最高位置的数字。 默认值为100。",
+          "summary-en": "Gets or sets the number for the highest position. The default is 100.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-min",
+          "name": "min",
+          "signature": "min: number;",
+          "summary": "获取或设置表示最低位置的数字。 默认值为0。",
+          "summary-en": "Gets or sets the number for the lowest position. Default is 0.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-value",
+          "name": "value",
+          "signature": "value: number;",
+          "summary": "获取或设置表示当前滑块位置的数字。",
+          "summary-en": "Fetchs or sets the number that indicates the current slider position.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-allowClickBack",
+          "name": "allowClickBack",
+          "signature": "allowClickBack: boolean;",
+          "summary": "一个布尔值，指定是否允许通过点击滑动条改变 Slider 的 value 属性值。",
+          "summary-en": "A boolean value specifies whether the value value of Slider 's property is allowed to change by clicking on the slider.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-dataSource",
+          "name": "dataSource",
+          "signature": "dataSource: any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-bar",
+          "name": "bar",
+          "signature": "readonly bar: Button;",
+          "summary": "表示滑块按钮的引用。",
+          "summary-en": "is the reference to the slide button.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(skin?: string);",
+          "summary": "创建一个新的 Slider 类示例。",
+          "summary-en": "Creates a new Slider class example.",
+          "meta": [
+            {
+              "label": "skin",
+              "value": "皮肤。",
+              "value-en": "The skin."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(destroyChild?: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setSlider",
+          "name": "setSlider",
+          "signature": "setSlider(min: number, max: number, value: number): void;",
+          "summary": "设置滑动条的信息。",
+          "summary-en": "Set the information of the slider.",
+          "meta": [
+            {
+              "label": "min",
+              "value": "滑块的最小值。",
+              "value-en": "Minimum value for slider."
+            },
+            {
+              "label": "max",
+              "value": "滑块的最小值。",
+              "value-en": "Minimum value for slider."
+            },
+            {
+              "label": "value",
+              "value": "滑块的当前值。",
+              "value-en": "The current value of the slider."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "使用 Slider 控件，用户可以通过在滑块轨道的终点之间移动滑块来选择值。 滑块的当前值由滑块端点（对应于滑块的最小值和最大值）之间滑块的相对位置确定。 滑块允许最小值和最大值之间特定间隔内的值。滑块还可以使用数据提示显示其当前值。",
+    "summary-en": "With Slider controls, the user selects the value by moving the slider between the end of the slide track. The current value of a slider is determined by the rel",
+    "letter": "S",
+    "keywords": "label changeHandler isVertical showLabel constructor destroy skin sizeGrid setSlider tick max min value allowClickBack dataSource bar"
+  }
+}

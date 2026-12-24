@@ -1,0 +1,179 @@
+{
+  "slug": "ClassUtils",
+  "name": "Laya.ClassUtils",
+  "shortName": "ClassUtils",
+  "kind": "类",
+  "signature": "class ClassUtils",
+  "signatures": [
+    "class ClassUtils"
+  ],
+  "summary": "ClassUtils 是一个类工具类。",
+  "summary-en": "ClassUtils is a class of tools class.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-regClass",
+          "name": "regClass",
+          "signature": "static regClass(className: string, classDef: any): void;",
+          "summary": "注册 Class 映射。",
+          "summary-en": "Registers the Glass map.",
+          "meta": [
+            {
+              "label": "className",
+              "value": "映射的名字，或者类名简写。",
+              "value-en": "Map names, or synonyms."
+            },
+            {
+              "label": "classDef",
+              "value": "类的全名或者类的引用，全名比如:\"laya.display.Sprite\"。",
+              "value-en": "The full name of the class or class reference, like \"laya.display.Sprite.\""
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getRegClass",
+          "name": "getRegClass",
+          "signature": "static getRegClass(className: string): any;",
+          "summary": "返回注册 Class 映射。",
+          "summary-en": "Returns the registered Glass map.",
+          "meta": [
+            {
+              "label": "className",
+              "value": "映射的名字。",
+              "value-en": "Map the name."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getInstance",
+          "name": "getInstance",
+          "signature": "static getInstance(className: string): any;",
+          "summary": "根据名称创建 Class 实例。",
+          "summary-en": "Creates an instance of a class based on the class name.",
+          "meta": [
+            {
+              "label": "className",
+              "value": "类名。",
+              "value-en": "Class name."
+            },
+            {
+              "label": "返回值",
+              "value": "返回类的实例。",
+              "value-en": "An instance of the class."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createByJson",
+          "name": "createByJson",
+          "signature": "static createByJson(json: any, node?: any, root?: Node, customHandler?: Handler, instanceHandler?: Handler): any;",
+          "summary": "根据指定的 json 数据创建节点对象。\n比如:\n\n\t\"type\":\"Sprite\",\n\t\"props\":\n\t\t\"x\":100,\n\t\t\"y\":50,\n\t\t\"name\":\"item1\",\n\t\t\"scale\":[2,2]\n\t},\n\t\"customProps\":\n\t\t\"x\":100,\n\t\t\"y\":50,\n\t\t\"name\":\"item1\",\n\t\t\"scale\":[2,2]\n\t},\n\t\"child\":[\n\n\t\t\t\"type\":\"Text\",\n\t\t\t\"props\":\n\t\t\t\t\"text\":\"this is a test\",\n\t\t\t\t\"var\":\"label\",\n\t\t\t\t\"rumtime\":\"\"\n\t\t\t}\n\t\t}\n\t]\n}",
+          "summary-en": "Creates a node object based on the specified json data.\nFor example:\n\n\t\"type\":\"Sprite\",\n\t\"props\":\n\t\t\"x\":100,\n\t\t\"y\":50,\n\t\t\"name\":\"item1\",\n\t\t\"scale\":[2,2]\n\t},\n\t\"customProps\":\n\t\t\"x\":100,\n\t\t\"y\":50,\n\t\t\"name\":\"item1\",\n\t\t\"scale\":[2,2]\n\t},\n\t\"child\":[\n\n\t\t\t\"type\":\"Text\",\n\t\t\t\"props\":\n\t\t\t\t\"text\":\"this is a test\",\n\t\t\t\t\"var\":\"label\",\n\t\t\t\t\"rumtime\":\"\"\n\t\t\t}\n\t\t}\n\t]\n}",
+          "meta": [
+            {
+              "label": "json",
+              "value": "json字符串或者Object对象。",
+              "value-en": "json string or Object object."
+            },
+            {
+              "label": "node",
+              "value": "node节点，如果为空，则新创建一个。",
+              "value-en": "Node, if empty, create a new node."
+            },
+            {
+              "label": "root",
+              "value": "根节点，用来设置var定义。",
+              "value-en": "root node to set the var definition."
+            },
+            {
+              "label": "返回值",
+              "value": "生成的节点。",
+              "value-en": "The node that is generated."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addGraphicsToSprite",
+          "name": "addGraphicsToSprite",
+          "signature": "static addGraphicsToSprite(graphicO: any, sprite: Sprite): void;",
+          "summary": "将graphic对象添加到Sprite上",
+          "summary-en": "Add Graphic Object to Sprite",
+          "meta": [
+            {
+              "label": "graphicO",
+              "value": "graphic对象描述",
+              "value-en": "Graphic Object Description"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addGraphicToSprite",
+          "name": "addGraphicToSprite",
+          "signature": "static addGraphicToSprite(graphicO: any, sprite: Sprite, isChild?: boolean): void;",
+          "summary": "将graphic绘图指令添加到sprite上",
+          "summary-en": "Add the graphic drawing command to the sprite",
+          "meta": [
+            {
+              "label": "graphicO",
+              "value": "绘图指令描述",
+              "value-en": "Drawing Command Description"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-getClass",
+          "name": "getClass",
+          "signature": "static getClass: Function;",
+          "summary": "根据名字返回类对象。",
+          "summary-en": "Returns a class object by name.",
+          "meta": [
+            {
+              "label": "className",
+              "value": "类名。",
+              "value-en": "Class name."
+            },
+            {
+              "label": "返回值",
+              "value": "类对象",
+              "value-en": "Class Object"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "ClassUtils 是一个类工具类。",
+    "summary-en": "ClassUtils is a class of tools class.",
+    "letter": "C",
+    "keywords": "regClass getRegClass getClass getInstance createByJson addGraphicsToSprite addGraphicToSprite"
+  }
+}

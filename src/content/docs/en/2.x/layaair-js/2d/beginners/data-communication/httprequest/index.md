@@ -1,0 +1,220 @@
+---
+title: "HttpRequest Explanation"
+description: "LayaAir 2.x tutorial on HttpRequest Explanation."
+slug: "layaair-js/2d/beginners/data-communication/httprequest"
+draft: true
+---
+
+In the project, we will inevitably have the need to send http requests. In the LayaAir engine, HttpRequest is the basic class of our requests. Httprequest class actually wraps the native`XMLHttpRequest`To give developers a deeper understanding of this class, let's start with XMLHttpRequest.
+
+## Native XMLHttpRequest
+
+**Sketch**
+
+XMLHttpRequest Chinese can be interpreted as an Extensible HyperText Transfer request. It provides client with the function of transferring data between client and server. It provides a simple way to get data through a URL without refreshing the entire page. This allows the page to update only part of the page without disturbing the user.
+
+**attribute**
+
+| Attribute | Type | Description|
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| onreadystatechange | function | A JavaScript function object is called when the readyState property changes. A kind of
+| ReadyState | unsigned short | Five states of the request|
+| The type of response | varies | response entity is determined by`RespenceType to specify,`Could be`ArrayBuffer`,`Blob`[`Document`] (https://developer.mozilla.org/zh-CN/docs/Web/API/Document), JavaScript objects (that is, "json"), or strings. If the request is incomplete or fails, the value is`null`A kind of
+| ResponsseText | DOMString | The response to this request is text, or when the request is unsuccessful or has not yet been sent.`null`**Read-only.**A kind of
+| ResponsseType | XMLHttpRequestResponseType | Setting this value can change the response type. That's to tell the server what response format you expect. A kind of
+| status|`unsigned short`| The response status code for the request (for example,`Status Code`200 represents a successful request.**Read-only.**A kind of
+A kind of`statusText`A kind of`DOMString`| The response status information of the request contains a status code and a cause phrase (for example“`200 OK`". Read-only.|
+A kind of`upload`A kind of`XMLHttpRequestUpload`Yes, you can.`Adds an event monitor to track the uploading process`A kind of
+A kind of`withCredentials`A kind of`boolean`| Indicates whether authentication information (such as cookies or authorized headers) is used for cross-site access control requests. Default is`false。`A kind of
+| timeout | number | request timeout|
+
+
+ `withCredentials`Generally, this property is not used much. Here we will briefly introduce that in the web, the request browser sending the same domain will`cookie`Automatic addition`request header`However, it will not be carried when sending cross-domain requests. This is because`CORS`The standard stipulates that by default, browsers cannot send any authentication information when sending cross-domain requests.（`credentials`(e.g.)`cookies`"And"`HTTP authentication schemes`". Unless`xhr.withCredentials`by`true`(`xhr`Object has an attribute called`withCredentials`, default is`false`) So if a developer encounters cross-domain sending that cannot carry cookies, please refer to this.
+
+### Method
+
+#### Abort ()
+
+If the request has been sent, the request is terminated immediately.
+
+#### GetAllResponseHeaders ()
+
+Returns all response header information (response header name and value), if the response header has not been accepted, then returns`null`.
+
+#### GetResponseHeader ()
+
+Returns the value of the specified response header, or null if the response header is not accepted or does not exist.
+
+#### Open ()
+
+Initialize a request.
+
+##### Parameters
+
+-`method`
+
+The HTTP method used in the request; for example, "GET", "POST", "PUT", "DELETE". If the next parameter is a non-HTTP (S) URL, the parameter is ignored.
+
+-`url`
+
+The URL to be accessed by the request
+
+-`async`
+
+An optional Boolean parameter, which defaults to true, means whether to perform an asynchronous operation, and if the value is false, the send () method does not return anything until it receives the return data from the server. If the value is true, a transparent notification to the developer is sent to the relevant event listener. This value must be true, otherwise an accident will occur if the multipart attribute is true.
+
+-`user`
+
+User name, optional parameter, for authorization; default parameter is empty string.
+
+-`password`
+Password, optional parameter, for authorization; default parameter is empty string. Password, optional parameter, for authorization; default parameter is empty string.
+
+
+
+  #### OverrideMimeType ()
+
+Rewrite the MIME type returned by the server. This can be used, for example, to force a response flow to be processed and parsed as "text/xml", even if the server does not specify that the data is of this type. Note that this method must be called before sending ().
+
+#### Send ()
+
+Send request. If the request is in asynchronous mode (default), the method will return immediately. On the contrary, if the request is in synchronous mode, the method will not return until the response of the request is fully accepted. The parameter type of send is as follows:
+
+## -`ArrayBuffer` `Blob`
+## -`Document` `DOMString`
+## -`FormData` `null`
+
+#### SetRequestHeader ()
+
+Assign a value to the specified HTTP request header. Before that, you must confirm that the call has been made.[`open()`] (https://developer.mozilla.org/zh-CN/docs/Web/API/XMLHttpRequest#The open method opens a url.
+
+### Event
+
+The basic events are as follows:
+
+-`onloadstart`
+
+-`onprogress`
+
+-`onabort`
+
+-`ontimeout`
+
+-`onerror`
+
+-`onload`
+
+-`onloadend`
+
+The basic things we use are schedule events, completion events, error events, etc.
+
+Every last`XMLHttpRequest`There's one inside.`upload`Properties, and`upload`It is a`XMLHttpRequestUpload`object`XMLHttpRequest`and`XMLHttpRequestUpload`They all inherited the same`XMLHttpRequestEventTarget`So upload also has the aforementioned events.
+
+
+
+
+
+  ## How to use it in LAYA
+
+In laya, XMLHttpRequest is simply encapsulated with HttpRequest. HttpRequest inherits Event Dispatcher and has the function of event dispatch. Let's write a simple example to see the usage:
+
+
+
+  
+```javascript
+
+  //Initialize Engine
+  Laya.init(1136,640);
+  var xhr = new Laya.HttpRequest();
+  xhr.http.timeout = 10000;//Set the timeout;
+  xhr.once(Event.COMPLETE,this,completeHandler);
+  xhr.once(Event.ERROR,this,errorHandler);
+  xhr.on(Event.PROGRESS,this,processHandler);
+  xhr.send("res/data.data","","get","text");
+
+  function processHandler(data){
+      console.log(data);
+  }
+  function errorHandler(data){
+
+  }
+  function completeHandler(e){
+
+  }
+```
+
+
+In the example above, we sent a simple request in the get mode. Used to retrieve a remote file in text format. If we request remote data dynamically, we can change it to the following format:
+
+
+```javascript
+
+ xhr.send("http:xxx.xxx.com?a=xxxx&b=xxx","","get","text");//Sended aget request with parameters a=xxx,b=xx
+```
+
+
+The following is how to request a data with the post method:
+
+
+```javascript
+
+xhr.send("http:xxx.xxx.com","a=xxxx&b=xxx","post","text");
+```
+
+
+The emphasis here is on the send function, which should be distinguished from the send of XMLHttpRequest. Look at the parameters:
+
+##### Parameters
+
+## -`url`Data sent by Remote atress recuested data; generally pot method, to pass this parameter. Get method parameters are combined with url.
+
+## - Method sends data by default to getThe type returned by the responseType message
+- Headers assign a value to the specified HTTP request header
+
+##### Properties
+
+-`http`Reference to native XMLHttpRequest. Setting some attributes of XMLHttpRequest can set this attribute, such as timeout, xhr. http. timeout = 10,000, setting a timeout of 10 seconds.
+
+-`data`Request the returned data.
+
+-`url`The URL requested.
+
+-###Extending HttpRequest
+
+In the development process, HttpRequest may not meet our needs, such as uploading files, setting timeout, manipulating form data, etc. Extending HttpRequest is very simple. You can inherit HttpRequest or simply rewrite the class itself. This depends on the needs of developers. Rewriting HttpRequest suggests directly inheriting EventDispatcher. Rewriting is to repackage the class XMLHttpRequest. Here is a simple example of inheritance:
+
+
+
+   
+```javascript
+
+   var HttpRequestExtension = (function (_super) {
+       function HttpRequestExtension() {
+           HttpRequestExtension.__super.call(this);
+       }
+
+       Laya.class(HttpRequestExtension, 'HttpRequestExtension', _super);
+       var __proto = HttpRequestExtension.prototype;
+       __proto.send = function (url, data, method, responseType, headers) {
+           (method === void 0) && (method = "get");
+           (responseType === void 0) && (responseType = "text");
+           _super.prototype.send.call(this, url, data, method, responseType, headers);
+           this._http.upload.onprogress = function (e) { }
+           this._http.upload.onload = function (e) { }
+           this._http.upload.onerror = function (e) { }
+           this._http.upload.onabort = function (e) { }
+       }
+
+       return HttpRequestExtension;
+   })(Laya.HttpRequest)
+```
+
+
+Above is a demonstration of uploading files, adding some upload events of XMLHttpRequest. Here super. send simply uses the method of parent class, developers can write another set to meet their own needs without using it.
+
+## epilogue
+
+The native class of XMLHttpRequest is very large and powerful. The encapsulation of Laya only meets the basic needs. Some special needs need to be expanded by itself.
+
+## - detailed`XMLHttpRequest`Please look at it.[W3C xhr standard](https://www.w3.org/TR/XMLHttpRequest/); `XMLHttpRequest`Send various types of data, you can refer to[Send Data](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/Sending_and_Receiving_Binary_Data)and[This article on html5rocks](http://www.html5rocks.com/zh/tutorials/file/xhr2/)
+## - Understanding`XMLHttpRequest`The basic usage can be referred to.[XMLHttpRequest by MDN](https://developer.mozilla.org/zh-CN/docs/Web/API/XMLHttpRequest);For cross-domain requests, you can refer to[W3C cors standard](https://www.w3.org/TR/cors/);

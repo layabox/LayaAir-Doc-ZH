@@ -1,0 +1,366 @@
+{
+  "slug": "Transform2DStore",
+  "name": "Laya.Transform2DStore",
+  "shortName": "Transform2DStore",
+  "kind": "类",
+  "signature": "class Transform2DStore",
+  "signatures": [
+    "class Transform2DStore"
+  ],
+  "summary": "2D 节点树透传数据(worldMatrix / globalAlpha / culling)的 SoA 存储 + 批量更新池。\n     *\n     * 设计要点见同目录 `2D节点树SoA透传方案.md`：\n     * - 写入只标自身 O(1)，帧末统一向上冒泡，单次 gating DFS 传播；\n     * - Matrix / Alpha / Culling 三通道独立(各自频率，互不陪跑)；\n     * - 分块存储(256/chunk)，扩容只追加，老 chunk 永不重分配；\n     * - 内存来源可经 {@link memoryFactory}切换(Web TypedArray / 未来 C++ FFI view)。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-sweeper",
+          "name": "sweeper",
+          "signature": "static sweeper: ITransform2DSweep | null;",
+          "summary": "sweep(节点树计算)下沉点 —— 唯一可下沉 native 的部分。null=JS sweep(本类内置);\nRT 在 `Laya.addBeforeInitCallback` 里装上 native sweeper(读共享 buffer 的 local/parent/脏位、写 world、\n产出 changed),见 transform2d/runtime/RTTransform2DStore。chunk 创建 / alloc / setParent / 读写 buffer 仍全在本类(上层)。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-instance",
+          "name": "get instance",
+          "signature": "static get instance(): Transform2DStore;",
+          "summary": "全局单例(所有 2D Sprite 共享一棵 SoA 森林)。accessor 全在此 JS 类;sweep 视 {@link sweeper}走 JS / native。\n         * 列 buffer 来源由当前 2D 渲染后端(`I2DRenderPassFactory.createTransform2DMemoryFactory`)给：\n         * Web=JS TypedArray;GLES/LayaX=native 共享 view(数据创建下沉 native)。首次访问发生在首个 Sprite 创建时,\n         * 此时 render2DRenderPassFactory 已由 driver 设好(与 createRenderStruct2D 同前置条件)。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-dirtyM",
+          "name": "get dirtyM",
+          "signature": "get dirtyM(): boolean;",
+          "summary": "三通道全局脏标志(本帧该通道是否有人动过):读自共享控制 buffer。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-dirtyA",
+          "name": "get dirtyA",
+          "signature": "get dirtyA(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-dirtyC",
+          "name": "get dirtyC",
+          "signature": "get dirtyC(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-changedSlots",
+          "name": "get changedSlots",
+          "signature": "get changedSlots(): Int32Array;",
+          "summary": "sweep 产出:world 真变的 slot 列 / 变化通道掩码列 / 条数。共享 buffer,Stage flush 据此回写。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-changedMasks",
+          "name": "get changedMasks",
+          "signature": "get changedMasks(): Int32Array;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-changedCount",
+          "name": "get changedCount",
+          "signature": "get changedCount(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(mem: ITransform2DMemoryFactory);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-alloc",
+          "name": "alloc",
+          "signature": "alloc(): number;",
+          "summary": "分配一个 slot(局部恒等变换、alpha=1、无父)，标记 All 脏让首帧计算 world。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-free",
+          "name": "free",
+          "signature": "free(slot: number): void;",
+          "summary": "释放 slot(从父的孩子列表摘除、清自身脏位、代数自增)。调用方需先释放/转移其子节点。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-genOf",
+          "name": "genOf",
+          "signature": "genOf(slot: number): number;",
+          "summary": "slot 的复用代数(用于 Sprite 句柄防 use-after-free 断言)。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setOwner",
+          "name": "setOwner",
+          "signature": "setOwner(slot: number, owner: any): void;",
+          "summary": "绑定 slot 的业务对象(Sprite)，供 flush 映射回。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getOwner",
+          "name": "getOwner",
+          "signature": "getOwner(slot: number): any;",
+          "summary": "取 slot 的业务对象。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getParent",
+          "name": "getParent",
+          "signature": "getParent(slot: number): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setParent",
+          "name": "setParent",
+          "signature": "setParent(slot: number, newParent: number): void;",
+          "summary": "设父(同时维护双方孩子列表)，并标 All 脏 —— 子树由 sweep 的 parentChanged 自动重算。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-writeTRS",
+          "name": "writeTRS",
+          "signature": "writeTRS(slot: number, field: number, value: number): void;",
+          "summary": "写一个 TRS 字段(field = LocalTrs 偏移)，标 Matrix 脏。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-writeTRSAll",
+          "name": "writeTRSAll",
+          "signature": "writeTRSAll(slot: number, x: number, y: number, sx: number, sy: number, rotation: number, skewX: number, skewY: number, pivotX: number, pivotY: number): void;",
+          "summary": "批量写全部 TRS(用于 pos()/scale() 等组合 setter)，标 Matrix 脏。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-readTRS",
+          "name": "readTRS",
+          "signature": "readTRS(slot: number, field: number): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-writeAlpha",
+          "name": "writeAlpha",
+          "signature": "writeAlpha(slot: number, value: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-readAlpha",
+          "name": "readAlpha",
+          "signature": "readAlpha(slot: number): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-writeCulling",
+          "name": "writeCulling",
+          "signature": "writeCulling(slot: number, value: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-readCulling",
+          "name": "readCulling",
+          "signature": "readCulling(slot: number): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-markDirty",
+          "name": "markDirty",
+          "signature": "markDirty(slot: number, ch: Channel): void;",
+          "summary": "标脏(可组合多通道)，供 setParent / 集成层使用。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-update",
+          "name": "update",
+          "signature": "update(frameId: number): void;",
+          "summary": "帧末统一更新(节点树计算)。这是唯一可下沉 native 的部分：\n         * 装了 {@link Transform2DStore.sweeper}走 native(读共享 buffer、写 world、产出 changed)；否则走本类内置 JS sweep。\n         *",
+          "meta": [
+            {
+              "label": "frameId",
+              "value": "当前帧号。sweep 中某通道 world 真正变化时盖到该 slot 的 *Frame 列，渲染层据此判断是否重传。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-readWorldMatrix",
+          "name": "readWorldMatrix",
+          "signature": "readWorldMatrix(slot: number, out: Float32Array | number[]): void;",
+          "summary": "把 world 矩阵的 6 个分量拷进 out[0..5]。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getWorldAlpha",
+          "name": "getWorldAlpha",
+          "signature": "getWorldAlpha(slot: number): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getRelativeWorldAlpha",
+          "name": "getRelativeWorldAlpha",
+          "signature": "getRelativeWorldAlpha(slot: number, base: number, dirty: boolean): number;",
+          "summary": "slot 相对祖先 base 的\"相对 worldAlpha\"(cacheAs/RT/mask 内容隔离)：slot→base(不含 base) 的 localAlpha 乘积。\n不能用 worldAlpha(slot)×(1/worldAlpha(base))：base 为 0(cacheRoot.alpha=0)时会塌成 0，内容 RT 渲透明、回升拿旧缓存。\nbase===slot 返回 1；base 非 slot 祖先时退化为 worldAlpha(slot)。",
+          "meta": [
+            {
+              "label": "dirty",
+              "value": "true 或 base≈0 时沿父链现算乘积；否则用已结账 world 列做除法(O(1))。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getWorldCulling",
+          "name": "getWorldCulling",
+          "signature": "getWorldCulling(slot: number): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getMatrixFrame",
+          "name": "getMatrixFrame",
+          "signature": "getMatrixFrame(slot: number): number;",
+          "summary": "各通道\"world 真正变化\"的帧号。渲染层用自己上次处理的帧号与之比较：不同(更大)则需重传。\n注意：只有 world 结果真变才更新，故 alpha 变不会触发 matrixFrame 变化，三通道互不误触。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getAlphaFrame",
+          "name": "getAlphaFrame",
+          "signature": "getAlphaFrame(slot: number): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getCullingFrame",
+          "name": "getCullingFrame",
+          "signature": "getCullingFrame(slot: number): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-computeWorldMatrix",
+          "name": "computeWorldMatrix",
+          "signature": "computeWorldMatrix(slot: number, out: Float32Array | number[]): void;",
+          "summary": "沿父链现算 world 矩阵 → out[0..5]。用于该通道仍 dirty 时的帧中读取。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-computeWorldAlpha",
+          "name": "computeWorldAlpha",
+          "signature": "computeWorldAlpha(slot: number): number;",
+          "summary": "沿父链现算 worldAlpha(每级按 f32 取整)。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-computeWorldCulling",
+          "name": "computeWorldCulling",
+          "signature": "computeWorldCulling(slot: number): boolean;",
+          "summary": "沿父链现算 culling(OR)。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "2D 节点树透传数据(worldMatrix / globalAlpha / culling)的 SoA 存储 + 批量更新池。 * * 设计要点见同目录 `2D节点树SoA透传方案.md`： * - 写入只标自身 O(1)，帧末统一向上冒泡，单次 gating DFS 传播； * - Matrix / Alpha /",
+    "letter": "T",
+    "keywords": "sweeper instance constructor dirtyM dirtyA dirtyC changedSlots changedMasks changedCount alloc free genOf setOwner getOwner getParent setParent writeTRS writeTRSAll readTRS writeAlpha readAlpha writeCulling readCulling markDirty update readWorldMatrix getWorldAlpha getRelativeWorldAlpha getWorldCulling getMatrixFrame getAlphaFrame getCullingFrame computeWorldMatrix computeWorldAlpha computeWorldCulling"
+  }
+}

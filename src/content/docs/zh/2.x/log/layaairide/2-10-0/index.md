@@ -1,0 +1,80 @@
+---
+title: "LayaAirIDE 2.10.0 更新日志"
+description: "LayaAirIDE 2.10.0 更新日志"
+slug: "log/layaairide/2-10-0"
+draft: true
+---
+
+本次版本更新对应的公众号文章详细说明：
+
+https://mp.weixin.qq.com/s/kvoazE-pD2fFSGRvo8rJMA
+
+## 3D：
+
+   支持动态切换shaderPass
+
+   增加camera中的drawRenderTextureByScene接口用来截取非场景节点相机的渲染结果
+
+   图片限制从8修改为设备支持最大图片
+
+   增加光照贴图DirectLightMap贴图，配合法线贴图可以获得更加细腻的烘培效果。
+
+   增加深度贴图管线Depth、DepthNormal。
+
+   增加后期处理Enable参数，优化后期处理流程
+
+   拖尾reset方法导致stat面板memory统计错误的问题
+
+   支持加载使用gltf模型，
+
+   支持手机QQ厘米秀gltf模型的加载使用，使用文档为：https://ldc2.layabox.com/doc/?nav=zh-ts-5-5-1
+
+   animator动画增加属性保护，修复属性为null报的bug
+
+   修复Script3D在destroy的时候会调用两次onDisable的bug
+
+   修复在某些小平台touch的Id是一个无序值造成3DInput的bug
+
+   修复Animator调用play方法的时候normalizedTime  normalizedPlayTime的值显示前一帧时间的bug
+
+   修复Camera.enableBuiltInRenderTexture为true的时候 DrawMesh的绑定shader错位的bug
+
+   修复Camera.enableBuiltInRenderTexture为true的时候DrawRender绘制两遍的bug
+
+   修复TrailSprite3D的View模式下的渲染bug
+
+   修复物理碰撞精度的bug
+
+   修复多灯光阴影时聚光灯软阴影贴图采样bug
+
+   优化gltf文件加载
+
+
+## 2D:
+
+   修复2D物理motorjoint.angularOffset初始化问题
+
+   修复Loader加载图集开启纹理压缩时加载的类型错误问题
+
+   去掉了Loader.load执行时对textureMap的缓存检测
+
+   修复了debugtool 属性无法更新的问题
+
+## Unity插件:
+   修复已知bug
+
+   烘培光照贴图添加透明物体阴影， AO， 自发光效果
+
+   修复 预烘培骨骼动画，渲染节点层级路径可能导出错误的bug
+
+## IDE:
+
+   更新淘宝adapter
+
+   更新3D物理demo
+
+   修复OPPO打包推送rpk bug
+
+   修复微信开放域项目bug
+
+   修复as项目没有删除无用的laya.js bug

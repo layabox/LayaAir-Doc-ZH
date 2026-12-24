@@ -1,0 +1,486 @@
+{
+  "slug": "Utils3D",
+  "name": "Laya.Utils3D",
+  "shortName": "Utils3D",
+  "kind": "类",
+  "signature": "class Utils3D",
+  "signatures": [
+    "class Utils3D"
+  ],
+  "summary": "Utils3D 类用于创建3D工具。",
+  "summary-en": "Utils3D is a class used to create 3D tools.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-billboardTrans",
+          "name": "billboardTrans",
+          "signature": "static billboardTrans(v0: Vector3, cameraDir: Vector3, cameraUp: Vector3, out: Vector3): void;",
+          "summary": "将顶点进行广告牌转换",
+          "summary-en": "Convert vertices to a billboard",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-PointinTriangle",
+          "name": "PointinTriangle",
+          "signature": "static PointinTriangle(A: Vector3, B: Vector3, C: Vector3, P: Vector3): boolean;",
+          "summary": "判断点P是否在由点A、B、C组成的三角形内。https://mathworld.wolfram.com/BarycentricCoordinates.html",
+          "summary-en": "Determines if point P is within the triangle formed by points A, B, and C. https://mathworld.wolfram.com/BarycentricCoordinates.html",
+          "meta": [
+            {
+              "label": "A",
+              "value": "三角形的第一个顶点。",
+              "value-en": "The first vertex of the triangle."
+            },
+            {
+              "label": "B",
+              "value": "三角形的第二个顶点。",
+              "value-en": "The second vertex of the triangle."
+            },
+            {
+              "label": "C",
+              "value": "三角形的第三个顶点。",
+              "value-en": "The third vertex of the triangle."
+            },
+            {
+              "label": "P",
+              "value": "需要判断的点。",
+              "value-en": "The point to check."
+            },
+            {
+              "label": "返回值",
+              "value": "若P在三角形内，返回true，否则返回false。",
+              "value-en": "True if P is inside the triangle, false otherwise."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-transformVector3ArrayByQuat",
+          "name": "transformVector3ArrayByQuat",
+          "signature": "static transformVector3ArrayByQuat(sourceArray: Float32Array, sourceOffset: number, rotation: Quaternion, outArray: Float32Array, outOffset: number): void;",
+          "summary": "使用四元数旋转三维向量。",
+          "summary-en": "Rotates a 3D vector using a quaternion.",
+          "meta": [
+            {
+              "label": "sourceArray",
+              "value": "源三维向量的数组。",
+              "value-en": "The source vector components in a Float32Array."
+            },
+            {
+              "label": "sourceOffset",
+              "value": "源三维向量的偏移。",
+              "value-en": "The offset in the source array where the source vector starts."
+            },
+            {
+              "label": "rotation",
+              "value": "四元数。",
+              "value-en": "The quaternion representing the rotation."
+            },
+            {
+              "label": "outArray",
+              "value": "输出数组。",
+              "value-en": "The array to store the result of the rotation."
+            },
+            {
+              "label": "outOffset",
+              "value": "输出数组的偏移。",
+              "value-en": "The offset in the output array where the result will be stored."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-mulMatrixByArray",
+          "name": "mulMatrixByArray",
+          "signature": "static mulMatrixByArray(leftArray: Float32Array, leftOffset: number, rightArray: Float32Array, rightOffset: number, outArray: Float32Array, outOffset: number): void;",
+          "summary": "通过数组数据计算矩阵乘法。",
+          "summary-en": "Multiplies two matrices using array data.",
+          "meta": [
+            {
+              "label": "leftArray",
+              "value": "左矩阵数组。",
+              "value-en": "The left-hand side matrix array."
+            },
+            {
+              "label": "leftOffset",
+              "value": "左矩阵数组的偏移。",
+              "value-en": "The offset in the left-hand side array."
+            },
+            {
+              "label": "rightArray",
+              "value": "右矩阵数组。",
+              "value-en": "The right-hand side matrix array."
+            },
+            {
+              "label": "rightOffset",
+              "value": "右矩阵数组的偏移。",
+              "value-en": "The offset in the right-hand side array."
+            },
+            {
+              "label": "outArray",
+              "value": "输出矩阵数组。",
+              "value-en": "The output matrix array where the result will be stored."
+            },
+            {
+              "label": "outOffset",
+              "value": "输出矩阵数组的偏移。",
+              "value-en": "The offset in the output array."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-mulMatrixByArrayFast",
+          "name": "mulMatrixByArrayFast",
+          "signature": "static mulMatrixByArrayFast(leftArray: Float32Array, leftOffset: number, rightArray: Float32Array, rightOffset: number, outArray: Float32Array, outOffset: number): void;",
+          "summary": "通过数组数据计算矩阵乘法，注意 rightArray 和 outArray 不能是同一个数组引用。",
+          "summary-en": "Multiplies two matrices using array data, with the restriction that rightArray and outArray cannot be the same array reference.",
+          "meta": [
+            {
+              "label": "leftArray",
+              "value": "左矩阵数组。",
+              "value-en": "The left-hand side matrix array."
+            },
+            {
+              "label": "leftOffset",
+              "value": "左矩阵数组的偏移。",
+              "value-en": "The offset in the left-hand side array."
+            },
+            {
+              "label": "rightArray",
+              "value": "右矩阵数组。",
+              "value-en": "The right-hand side matrix array."
+            },
+            {
+              "label": "rightOffset",
+              "value": "右矩阵数组的偏移。",
+              "value-en": "The offset in the right-hand side array."
+            },
+            {
+              "label": "outArray",
+              "value": "输出矩阵数组。",
+              "value-en": "The output matrix array where the result will be stored."
+            },
+            {
+              "label": "outOffset",
+              "value": "输出矩阵数组的偏移。",
+              "value-en": "The offset in the output array."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-mulMatrixByArrayAndMatrixFast",
+          "name": "mulMatrixByArrayAndMatrixFast",
+          "signature": "static mulMatrixByArrayAndMatrixFast(leftArray: Float32Array, leftOffset: number, rightMatrix: Matrix4x4, outArray: Float32Array, outOffset: number): void;",
+          "summary": "通过数组数据和一个矩阵计算矩阵乘法，注意 rightArray 和 outArray 不能是同一个数组引用。",
+          "summary-en": "Multiplies a matrix by an array and another matrix, with the restriction that rightArray and outArray cannot be the same array reference.",
+          "meta": [
+            {
+              "label": "leftArray",
+              "value": "左矩阵数组。",
+              "value-en": "The left-hand side matrix array."
+            },
+            {
+              "label": "leftOffset",
+              "value": "左矩阵数组的偏移。",
+              "value-en": "The offset in the left-hand side array."
+            },
+            {
+              "label": "rightMatrix",
+              "value": "右矩阵。",
+              "value-en": "The right-hand side matrix."
+            },
+            {
+              "label": "outArray",
+              "value": "输出矩阵数组。",
+              "value-en": "The output matrix array where the result will be stored."
+            },
+            {
+              "label": "outOffset",
+              "value": "输出矩阵数组的偏移。",
+              "value-en": "The offset in the output array."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createAffineTransformationArray",
+          "name": "createAffineTransformationArray",
+          "signature": "static createAffineTransformationArray(tX: number, tY: number, tZ: number, rX: number, rY: number, rZ: number, rW: number, sX: number, sY: number, sZ: number, outArray: Float32Array, outOffset: number): void;",
+          "summary": "通过数平移、旋转、缩放值计算到结果矩阵数组。",
+          "summary-en": "Calculates the result matrix array by the given translation, rotation, and scale values.",
+          "meta": [
+            {
+              "label": "tX",
+              "value": "X轴的平移量。",
+              "value-en": "X axis translation."
+            },
+            {
+              "label": "tY",
+              "value": "Y轴的平移量。",
+              "value-en": "Y axis translation."
+            },
+            {
+              "label": "tZ",
+              "value": "Z轴的平移量。",
+              "value-en": "Z axis translation."
+            },
+            {
+              "label": "rX",
+              "value": "旋转四元数的X分量。",
+              "value-en": "X axis rotation."
+            },
+            {
+              "label": "rY",
+              "value": "旋转四元数的Y分量。",
+              "value-en": "Y axis rotation."
+            },
+            {
+              "label": "rZ",
+              "value": "旋转四元数的Z分量。",
+              "value-en": "Z axis rotation."
+            },
+            {
+              "label": "rW",
+              "value": "旋转四元数的实部（W分量）。",
+              "value-en": "W component of the rotation quaternion."
+            },
+            {
+              "label": "sX",
+              "value": "X轴的缩放因子。",
+              "value-en": "X axis scale."
+            },
+            {
+              "label": "sY",
+              "value": "Y轴的缩放因子。",
+              "value-en": "Y axis scale."
+            },
+            {
+              "label": "sZ",
+              "value": "Z轴的缩放因子。",
+              "value-en": "Z axis scale."
+            },
+            {
+              "label": "outArray",
+              "value": "输出矩阵数组。",
+              "value-en": "Output matrix array."
+            },
+            {
+              "label": "outOffset",
+              "value": "输出矩阵数组的偏移。",
+              "value-en": "Output matrix array offset."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-transformVector3ArrayToVector3ArrayCoordinate",
+          "name": "transformVector3ArrayToVector3ArrayCoordinate",
+          "signature": "static transformVector3ArrayToVector3ArrayCoordinate(source: Float32Array, sourceOffset: number, transform: Matrix4x4, result: Float32Array, resultOffset: number): void;",
+          "summary": "使用变换矩阵将一个三维向量从一个数组转换到另一个数组。",
+          "summary-en": "Transforms a 3D vector from one array to another using a transformation matrix.",
+          "meta": [
+            {
+              "label": "source",
+              "value": "源三维向量所在数组。",
+              "value-en": "The source vector array."
+            },
+            {
+              "label": "sourceOffset",
+              "value": "源三维向量数组偏移。",
+              "value-en": "The offset in the source array."
+            },
+            {
+              "label": "transform",
+              "value": "变换矩阵。",
+              "value-en": "The transformation matrix."
+            },
+            {
+              "label": "result",
+              "value": "输出三维向量所在数组。",
+              "value-en": "The resulting vector array."
+            },
+            {
+              "label": "resultOffset",
+              "value": "输出三维向量数组偏移。",
+              "value-en": "The offset in the resulting array."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-transformVector3ArrayToVector3ArrayNormal",
+          "name": "transformVector3ArrayToVector3ArrayNormal",
+          "signature": "static transformVector3ArrayToVector3ArrayNormal(source: Float32Array, sourceOffset: number, transform: Matrix4x4, result: Float32Array, resultOffset: number): void;",
+          "summary": "通过矩阵转换一个三维向量数组到另外一个归一化的三维向量数组。",
+          "summary-en": "Transforms a 3D vector array from one array to another using a transformation matrix, and normalizes the resulting vector array.",
+          "meta": [
+            {
+              "label": "source",
+              "value": "源三维向量法线所在数组。",
+              "value-en": "The source normal vector array."
+            },
+            {
+              "label": "sourceOffset",
+              "value": "源三维向量法线数组偏移。",
+              "value-en": "The offset in the source array."
+            },
+            {
+              "label": "transform",
+              "value": "变换矩阵。",
+              "value-en": "The transformation matrix."
+            },
+            {
+              "label": "result",
+              "value": "输出三维向量法线所在数组。",
+              "value-en": "The resulting normal vector array."
+            },
+            {
+              "label": "resultOffset",
+              "value": "输出三维向量法线数组偏移。",
+              "value-en": "The offset in the resulting array."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getURLVerion",
+          "name": "getURLVerion",
+          "signature": "static getURLVerion(url: string): string;",
+          "summary": "从URL中获取版本字符串。",
+          "summary-en": "Retrieves the version string from a URL.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "要提取版本的URL。",
+              "value-en": "The URL to extract the version from."
+            },
+            {
+              "label": "返回值",
+              "value": "版本字符串或null。",
+              "value-en": "The version string or null if not found."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-transformQuat",
+          "name": "transformQuat",
+          "signature": "static transformQuat(source: Vector3, rotation: Float32Array, out: Vector3): void;",
+          "summary": "使用四元数对三维向量应用旋转。",
+          "summary-en": "Applies a rotation to a 3D vector using a quaternion.",
+          "meta": [
+            {
+              "label": "source",
+              "value": "原始三维向量。",
+              "value-en": "The original 3D vector."
+            },
+            {
+              "label": "rotation",
+              "value": "旋转四元数数组。",
+              "value-en": "The quaternion array representing the rotation."
+            },
+            {
+              "label": "out",
+              "value": "结果旋转后的向量。",
+              "value-en": "The resulting rotated vector."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-quaternionWeight",
+          "name": "quaternionWeight",
+          "signature": "static quaternionWeight(f: Quaternion, weight: number, e: Quaternion): void;",
+          "summary": "修改四元数的权重。",
+          "summary-en": "Modifies the weight of a quaternion.",
+          "meta": [
+            {
+              "label": "f",
+              "value": "元数据",
+              "value-en": "The original quaternion."
+            },
+            {
+              "label": "weight",
+              "value": "要应用于四元数的权重。",
+              "value-en": "The weight to apply to the quaternion."
+            },
+            {
+              "label": "e",
+              "value": "目标数据。",
+              "value-en": "The target data."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-uint8ArrayToArrayBuffer",
+          "name": "uint8ArrayToArrayBuffer",
+          "signature": "static uint8ArrayToArrayBuffer(rendertexture: RenderTexture): string;",
+          "summary": "",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "请使用uint8ArrayToArrayBufferAsync函数代替\n将RenderTexture转换为Base64"
+            },
+            {
+              "label": "rendertexture",
+              "value": "渲染Buffer"
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "请使用uint8ArrayToArrayBufferAsync函数代替\n将RenderTexture转换为Base64"
+        },
+        {
+          "id": "m-uint8ArrayToArrayBufferAsync",
+          "name": "uint8ArrayToArrayBufferAsync",
+          "signature": "static uint8ArrayToArrayBufferAsync(rendertexture: RenderTexture): Promise<String>;",
+          "summary": "将 RenderTexture 转换为 Base64 编码的字符串。",
+          "summary-en": "Converts a RenderTexture to a Base64 encoded string.",
+          "meta": [
+            {
+              "label": "rendertexture",
+              "value": "要转换的 RenderTexture。",
+              "value-en": "The RenderTexture to convert."
+            },
+            {
+              "label": "返回值",
+              "value": "一个 Promise，该 Promise 将解析为表示 RenderTexture 的 Base64 字符串。",
+              "value-en": "A promise that resolves to a Base64 string representing the RenderTexture."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Utils3D 类用于创建3D工具。",
+    "summary-en": "Utils3D is a class used to create 3D tools.",
+    "letter": "U",
+    "keywords": "billboardTrans PointinTriangle transformVector3ArrayByQuat mulMatrixByArray mulMatrixByArrayFast mulMatrixByArrayAndMatrixFast createAffineTransformationArray transformVector3ArrayToVector3ArrayCoordinate transformVector3ArrayToVector3ArrayNormal getURLVerion transformQuat quaternionWeight uint8ArrayToArrayBuffer uint8ArrayToArrayBufferAsync"
+  }
+}

@@ -1,0 +1,262 @@
+{
+  "slug": "BVHSpatialBox",
+  "name": "Laya.BVHSpatialBox",
+  "shortName": "BVHSpatialBox",
+  "kind": "类",
+  "signature": "class BVHSpatialBox<T>",
+  "signatures": [
+    "class BVHSpatialBox<T>"
+  ],
+  "summary": "BVH子空间",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-sciContainsBox",
+          "name": "sciContainsBox",
+          "signature": "static sciContainsBox(box: Bounds, cullInfo: IShadowCullInfo): number;",
+          "summary": "包围盒和阴影相机的关系",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "0: 不相交，1：包含， 2：相交"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sciIntersectsBox",
+          "name": "sciIntersectsBox",
+          "signature": "static sciIntersectsBox(box: Bounds, cullInfo: IShadowCullInfo): boolean;",
+          "summary": "包围盒是否和阴影相机相交",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getList",
+          "name": "getList",
+          "signature": "getList(): IBoundsCell[];",
+          "summary": "获得渲染list",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getchild0",
+          "name": "getchild0",
+          "signature": "getchild0(): BVHSpatialBox<T>;",
+          "summary": "获得child0",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getchild1",
+          "name": "getchild1",
+          "signature": "getchild1(): BVHSpatialBox<T>;",
+          "summary": "获得child1",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-fillCell",
+          "name": "fillCell",
+          "signature": "fillCell(cell: IBoundsCell): void;",
+          "summary": "fill one Cell\nadd but dont Split immediately",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-fillRemove",
+          "name": "fillRemove",
+          "signature": "fillRemove(cell: IBoundsCell): void;",
+          "summary": "fill remove one cell\nremove but dont split imediately",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addCell",
+          "name": "addCell",
+          "signature": "addCell(cell: IBoundsCell): void;",
+          "summary": "add one Cell",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeCell",
+          "name": "removeCell",
+          "signature": "removeCell(cell: IBoundsCell): void;",
+          "summary": "remove one Cell",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-splitBox",
+          "name": "splitBox",
+          "signature": "splitBox(): void;",
+          "summary": "构建BVHBox",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getNearlist",
+          "name": "getNearlist",
+          "signature": "getNearlist(checkPos: Vector3): BVHSpatialBox<T>;",
+          "summary": "获得最近的Content BVHBox",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-traverseBoundsCell",
+          "name": "traverseBoundsCell",
+          "signature": "traverseBoundsCell(out: SingletonList<IBoundsCell>): void;",
+          "summary": "获得这个节点包含的所有content",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getItemByCameraCullInfo",
+          "name": "getItemByCameraCullInfo",
+          "signature": "getItemByCameraCullInfo(cameraCullInfo: ICameraCullInfo, out: SingletonList<IBoundsCell>): void;",
+          "summary": "通过CameraCull查找逻辑对象",
+          "meta": [
+            {
+              "label": "frustum",
+              "value": "视锥"
+            },
+            {
+              "label": "out",
+              "value": "输出逻辑对象组"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getItemByFrustum",
+          "name": "getItemByFrustum",
+          "signature": "getItemByFrustum(frustum: BoundFrustum, out: SingletonList<IBoundsCell>): void;",
+          "summary": "通过视锥查找逻辑对象",
+          "meta": [
+            {
+              "label": "frustum",
+              "value": "视锥"
+            },
+            {
+              "label": "out",
+              "value": "输出逻辑对象组"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getItemBySCI",
+          "name": "getItemBySCI",
+          "signature": "getItemBySCI(sci: IShadowCullInfo, out: SingletonList<IBoundsCell>): void;",
+          "summary": "通过阴影裁剪信息查找逻辑对象",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-recaculateBox",
+          "name": "recaculateBox",
+          "signature": "recaculateBox(): void;",
+          "summary": "重算包围盒\nnull need Update by child\ncontents need Update by List",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isRoot",
+          "name": "isRoot",
+          "signature": "isRoot(): boolean;",
+          "summary": "是否是根节点",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isContentBox",
+          "name": "isContentBox",
+          "signature": "isContentBox(): boolean;",
+          "summary": "是否是叶节点",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "删除box",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(bvhmanager: BVHSpatialManager, config: BVHSpatialConfig);",
+          "summary": "创建BVHSpaticalBox实例",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-set-parent",
+          "name": "set parent",
+          "signature": "set parent(value: BVHSpatialBox<IBoundsCell>);",
+          "summary": "父节点",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-parent",
+          "name": "get parent",
+          "signature": "get parent(): BVHSpatialBox<IBoundsCell>;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "BVH子空间",
+    "letter": "B",
+    "keywords": "sciContainsBox sciIntersectsBox constructor parent getList getchild0 getchild1 fillCell fillRemove addCell removeCell splitBox getNearlist traverseBoundsCell getItemByCameraCullInfo getItemByFrustum getItemBySCI recaculateBox isRoot isContentBox destroy"
+  }
+}

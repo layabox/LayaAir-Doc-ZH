@@ -1,0 +1,217 @@
+---
+title: "Workflow in the IDE"
+description: "Runs a Shader Blueprint from scratch: create resources, recognize the editor's five partitions, add node and connections, use Params to expose adjustable parameters, save compile, use in material and code, and re-enable blueprint functions."
+slug: "shader-blueprint/ide-workflow"
+---
+
+This page will be repeated in a practical order: **Create → Edit → Exposure Parameter → Compile → to use on model**.
+
+<span id="一创建蓝图资源"></span>
+
+## I. Creating blueprint resources
+
+Point in the resource panel **＋** or right-click on the directory, select:
+
+- **Shader Blueprint** -- create `ShaderBlueprint.bps`, a complete Shader
+- **Shader Blueprint function** - Create `ShaderFunction.bpsf`, which can be called by blueprints
+
+{/* To be completed: Resource Panel Creates Menu with two "Shader Blueprint / Shader Blueprint Function" →./img/create.png */}
+
+:::note[Turn it on to generate Shader]
+Newly created `.bps` in **No matching Shader file created before opening**. Double-click opens it, IDE to create blueprints and Shader
+This is why the blueprints used to ensure that they were opened (see [Concept](/shader-blueprint/concepts/).
+:::
+
+Double-click `.bps` can enter Blueprint Editor.
+
+<span id="二编辑器分区"></span>
+
+## II. Editor partitions
+
+{/* To be completed: Blueprint Editor, overall screenshot, 1 to 5 Divisions → /img/ panels.png */}
+
+| Division | Role |
+|---|---|
+| **Chart Editor Area** | Main canvas: set node, connect, box, drag and scal |
+| **Params Panel** | Declares external exposure variables (modifiable property on the panel), and macroDefine |
+| **Innocent Panel** | Blueprint whole setup: type, mix, double, instantiate, shadow projection, etc. (for further details [Type and Terminal](/shader-blueprint/terminals/)) |
+| **Preview Panel** | Real-time preview of ball/model. I'll refresh it as soon as the connection changes. |
+| **Pass district** | The area where the cap terminal and the meta terminal are located is the final exit of the entire map. |
+
+Editor General Operation (Save, Undo, Redo, Copy, Paste, Delete, Full Selection, Reposition View, Compile) IDE Global
+Shortcut key settings, which can be viewed and modified in the preferences set in IDE.
+
+<span id="三添加节点"></span>
+
+## iii. Add none
+
+<span id="右键菜单"></span>
+
+### context menu
+
+Popup of node menu at the right corner of the canvas, where the menu hierarchy is consistent with node 's **Menu Path**, for example:
+
+```
+math → basic → add
+color → blend
+inputdata → vertex → uv
+```
+
+Every node in [Node Handbook](/shader-blueprint/nodes-input/) marked the menu path, and the path was found.
+
+<span id="快捷键快速生成"></span>
+
+### Shortcuts Rapid Generation
+
+**Long Alphabet/numeric key, then left mouse click on canvas position**, you can generate node directly at this location, without going through the menu:
+
+| Press the key. | Generate none | Press the key. | Generate none |
+|---|---|---|---|
+| `1` | Float | `a` | Add |
+| `2` | Vector2 | `M` | Minus (decrease) |
+| `3` | Vector3 | `m` | Multiply |
+| `4` | Vector4 | `d` | Diviide(except) |
+| `b` | Boolean | `o` | oneMinus（1 − x） |
+| `I` | Int | `l` | mix（ interpolation ） |
+| `i` | if (triple branch) | `e` | ♪ And I'm gonna get you ♪ |
+| `t` | sampler2D (2D sample) | `n` | ♪ NORMAIZE |
+| `u` | uv1 (2nd set UV) | `p` | Panner (movement UV) |
+
+:::note[Several keys are registered by multiple node]
+`t`, `u`, `2`/ `3`/ `4` More than one node declaration was made as a shortcut, and the actual entry into force was the node table **Get back in the register.**:
+`t` → `sampler2D` No, Time,`u` → `uv1` (not uv);`2` and `4` Generate**Heavy version with input `in`**，
+`3` Generates a three-point version. Go when another version is needed.
+:::
+
+<span id="四连线"></span>
+
+## IV. LINKING
+
+- The connection can be connected by holding a drag from **output port （ node  right side ）** to **input port （ node  left side ）**.
+- An input port can only be connected to one line; another will automatically disconnect the old one. An output port can be distributed to more than one input.
+- Port colours represent the type of colour that can be connected only if the type is compatible. See rule [Autotype conversion table for concept articles](/shader-blueprint/concepts/#自动类型转换).
+- Input port uses its own **Inner Union** (direct edit numbers, colours, ticks on node) when not connected.
+
+{/* To be completed: an input/ output port close-up with an internal link default value edit box./img/ ports.png */}
+
+<span id="五params暴露可调参数"></span>
+
+## V. Params: exposure adjustable parameters
+
+The variables declared in the Params panel will become Shader's unit, **Displays as moderable on material Inspector**,
+You can also read and write in the code. Point Params panel **＋** select type:
+
+| Type | Performance on the material panel |
+|---|---|
+| Float | Value Input Box |
+| Vector2 / Vector3 / Vector4 | 2~4 weight input box |
+| Color | Colourmarker |
+| Boolean | Check box |
+| Mat3 / Mat4 | matrix (generally assigned by code) |
+| Texture2D | 2D texture Map slot |
+| TextureCube | Cube texture Map Slot |
+| Texture2DArray | 2D array slot |
+| Texture3D | 3D Texture slot |
+| Define | Macro switch: Checking for different components is more efficient than the `if` branch |
+
+Drag this variable from the Params panel into the canvas after the declaration, and get a node that produces the value.
+
+:::note[Colour constant and texture assets can only come from here.]
+`Color` constant nodes and the four texture asset nodes (Texture2D, TextureCube, Texture2DArray, and Texture3D)
+**Not in the context menu.** — They represent external exposure variables that must be dragged into canvass before they are declared on the Params panel.
+It's a little bit of a context menu. `texture/` Classification only**Sample**Node, take node's texture input and take these assets.
+:::
+
+:::tip[Devine is more than branch]
+Use `Define` Do "Is there snow or not?"**Total Switch**, the period of compile removes the entire segment of the non-departure and runs at zero cost;
+`logic/branch` is a pixel-by-pixel judgement at run time, adapted to the changes in the value with the pixel.
+:::
+
+<span id="六保存与编译"></span>
+
+## VI. PUSH AND COMPILE
+
+Saves the blueprints,IDE the copile comes out of the Shader product. If there is an error in the chart (type mismatches, slots must be suspended, etc.), the control table will output
+`[ShaderCompile]Error` The preview ball is usually presented as **Pure white** or not displayed.
+
+:::caution[The preview "seems right" doesn't fit right.]
+The sighting of the preview ball will make a clear and dark change in the image, and it is easy to think that "data is moving and the effect is working."
+It really works. Pick it.**It's not like I can't do anything.**: hard border, UV Cracking error, channel-level color invertion, etc.
+The more reliable way to check is to see which surface your node was given out of the compile GLSL.
+:::
+
+<span id="七用到模型上"></span>
+
+## VII. USE TO MODEL
+
+**In IDE**: New material, selected blueprints for Shader, Params, under Shader, matricor
+Variables appear on the material panel; it is sufficient to assign the material to the model 's renderer of component.
+
+**In the code.**：
+
+```typescript
+// Mode I: Direct loading IDE It's configured.
+Laya.loader.load("res/matDissolve.lmat").then((mat: Laya.Material) => {
+    sprite.getComponent(Laya.MeshRenderer).material = mat;
+    // Variables stated in Params, read and write with the same name Key
+    mat.setFloat("u_Progress", 0.35);
+    mat.setColor("u_EdgeColor", new Laya.Color(1, 0.5, 0, 1));
+    mat.setTexture("u_NoiseMap", noiseTexture);
+});
+
+// Mode two: create new matrix and specify Shader name for blueprints generated
+let mat = new Laya.Material();
+mat.setShaderName("MyBlueprintShader");
+```
+
+Macro Switches (Define type Params) are controlled by macro interfaces:
+
+```typescript
+mat.addDefine(Laya.Shader3D.getDefineByName("SNOW"));    // Open
+mat.removeDefine(Laya.Shader3D.getDefineByName("SNOW")); // Disable
+```
+
+:::note[Property is based on the name declared in Params.]
+The key in the code is the name of the variable in the Params panel. Changing the name will lead to the name in the code. `setFloat` When the call fails,
+Make sure you keep it up.
+:::
+
+<span id="八蓝图函数bpsf"></span>
+
+## VIII. Blueprint Functions (.bpsf)
+
+When a string of calculations is to be reused in multiple blueprints, encapsulate it into a blueprint function:
+
+1. Resource Panel created **Shader Blueprint function**, double-click opened.
+2. In the canvas right key → `ShaderFunction` → **Input In**, add input parameters and set the argument name and type in the Infoctor.
+3. Good luck calculating logic, getting results up on **Default Output Result** node -- **The function 's return type is automatically determined by the data type that is entered**.
+4. Saves. The function (listed by filename) can be found under the arbitrary `.bps` right button → `CustomFun` group as normal node.
+
+The blueprint function also calls for other blueprint functions.
+
+:::caution[No vertex and camera data in the blueprint function]
+When editing `.bpsf`, vertex (positionOS / normalOS / uv / uv1 / tangentOS / VertexColor),
+World Space Geometry (WAS) positionWS / normalWS / tangentWS / biNormalWS and camera class**Not in the menu.**——
+function is a pure operating unit with no vertex context. When you need these data, you pass them on as **Input Parameters** from the caller.
+:::
+
+{/* To be completed: . bpsf edits interface with Input and Default Output Result → /img/ bpsf.png */}
+
+<span id="九常见问题"></span>
+
+## IX. Qualified problems
+
+| Phenomenon | Mostly for what reason? |
+|---|---|
+| The preview ball is white and white. It doesn't work. | The connection did not reach the chip terminal's colour slot; or there was a copile error in the diagram, but look at the control table first. |
+| Changed node parameters but the picture hasn't changed. | The map in the editor's memory is not synchronized with the disk,**Turn off tabs and reopen**Look again. |
+| The effect is... IDE Normal, postpublish Shader 404 | The blueprint has never been opened/ previewed, there is no product of compile; open again and again |
+| Two values multiplied in dimension. | Multi-state node, no dimension broadcast. Use. `append` / `mask` / `swizzle` Visible alignr |
+| Programmatic graphic node received a vertex | Here, node. `fwidth` It's anti-sawing. It's only for a fragment. |
+
+<span id="下一步"></span>
+
+## Next
+
+- Determines what to export:[Type and Terminal](/shader-blueprint/terminals/)
+- Find out exactly what node is using:[Node Handbook](/shader-blueprint/nodes-input/)

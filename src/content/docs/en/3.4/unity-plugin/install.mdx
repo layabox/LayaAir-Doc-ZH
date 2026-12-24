@@ -1,0 +1,98 @@
+---
+title: "Installation and Export Window"
+description: "From installation to the first successful export: Introduction to the Environmental Requirements of Unity Export Plugins, Installation Steps, menu overviews, and the meaning and typical export processes of Export Tool export controls."
+slug: "unity-plugin/install"
+---
+
+From installation to the first successful export, this page describes the environmental requirements of the plugin, the installation steps, the menu overview and the meaning of the export window controls.
+
+- **Package Name**：`com.layaair.export-tool`
+- **Version**：1.1.7
+- **Application**: Unity 2019.4 and above
+
+<span id="-环境要求"></span>
+
+## 1 Environmental requirements
+
+| Item | Request |
+| --- | --- |
+| Unity Version | 2019.4 LTS+ |
+| Export Target | LayaAir 3.x |
+| Run Platform | Windows(HDR Export Dependent msvcrt.dll) |
+| External dependence | None (package.json dependencies) |
+
+:::tip[Optional enhancement]
+The repository `LayaShader/` provides a set of Unity authors (`Laya/BlinnPhong`, `Laya/Unlit`, etc.) matching Laya. For the mader, these Shaders can be used to obtain the best level of authenticity for exporting; for the high quality mesh simplification, a separate UnityMeshSimplifier package and open `UNITY_MESH_SIMPLIFIER` copile macro.
+:::
+
+<span id="-安装步骤"></span>
+
+## 2 Installation Steps
+
+Recommendation: Put it directly into the Assets directory.
+
+1. **Get Plugins**: Repository of cloned or downloaded plugins (including `Editor/`, `Runtime/`, `LayaShader/`, `package.json`).
+2. **Assets**_Other Organiser `Assets/LayaAir3.0UnityPlugin/` Down. Unity will automatically compile `Editor/` The editor in the editor.
+3. **Waiting for completion**: After the Console has made no mistake, the top menu bar will appear on two menus: `LayaAir3D 3.0` and `LayaAir`.
+4. **Open Export Window**: The menu `LayaAir3D 3.0 / Export Tool` opens the main window and starts to configure the export.
+
+:::caution[Why put it in Assets instead of Package Manager?]
+Most files in plugins `AssetDatabase.FindAssets("LanguageConfig")` Dynamic positioning itself, theoretically available; but**Script Inject when running**（`Animator2DSync.ts` and**Component map file**Hard Encoding to `Assets/LayaAir3.0UnityPlugin/…`............... UPM Install to read-only `Packages/` Directory, these functions will fail.**Therefore please install to `Assets/LayaAir3.0UnityPlugin/`.**
+:::
+
+:::caution[Avoiding a conflict of names]
+The only thing that exists in the self-location dependent project is `LanguageConfig.cs`. If you have a file of the same name in the project, the plugin will report "File name crash" and stop -- please make sure there is no repetition of the import.
+:::
+
+:::note
+If using official public `.unitypackage` Install package, import by [Unity resource export plug-in](/3d/advanced/unity/)。
+:::
+
+<span id="-菜单总览"></span>
+
+## 3 Menu Overview
+
+| Menu Path | Role | illustrate |
+| --- | --- | --- |
+| `LayaAir3D 3.0 / Export Tool` | Open Export Main Window | Core entrance, all export configurations and export buttons are here |
+| `LayaAir3D 3.0 / Setting` | Language Switch | English/ Chinese; default Chinese, switch export window refreshs in real time |
+| `LayaAir3D 3.0 / Help / Study` | Open the tutorial link | Remote configuration URL (Note: URL Checkpoint suspected to have been exchanged in the source code is a small known problem) |
+| `LayaAir3D 3.0 / Help / Answsers` | Open question and answer link | The original menu is "Answsers". |
+| `LayaAir / Component Script Export Configuration` | map panel for component script UUID | Configure the map of Unity custom → LayaAir TS script UUID (note that it is under the top menu `LayaAir`) |
+
+<span id="-导出窗口界面"></span>
+
+## 4 Export Window
+
+Export Tool windows from top down:**Top mode switch (Scene scene / Sprite3D prefab)**and**Game Object Settings, Mesh Settings, Other Settings, Custom Shader Settings, Export Configuration for Conpont Script**Five folding areas, the bottom of which is the saving path and the export button.
+
+![Export Window Expand All Settings](/zh/3.4/unity-plugin/overview-window-expanded.png)
+
+The controls mean that:
+
+| Controls | illustrate |
+| --- | --- |
+| **A • Top mode switch: Scene / Sprite3D** | Select the source: the entire current scenario, or prefab/ Sprite3D hierarchy. The "Batch Export First" option (each level node is exported as a stand-alone file) appears when the Sprite3D mode is selected. |
+| **B. Game Object Settings** | **Ignore inactive GameObject**: Skip inactive objects. **Batch Export Level 1**: Disassemble each stage of the root into an independent output. |
+| **C. Mesh Settings** | Four stripes (UV / vertex colour / / mesh / cut) can reduce the volume of the mesh;**Auto-generated UV1** is automatically generated when missing lightmap UV. |
+| **D. Other settings. Customize directory & particle mode** | **Custom Export Root Directory Name**: Add subfolders to save paths. **The particle export default mode**: global default GPU (Shuriken) or CPU; individual particles can be hung up `LayaParticleExportSetting` component overlay, and modules such as Trails/Noise are automatically rotated when enabled CPU. |
+| **• Customize Shader Settings** | After ticking, Shader, which is not in the map, is converted to Laya GLSL (default closes, conversions are damaging, complex Shader needs to be adjusted manually). `ENABLE_PARTICLE_MESH_OPTIMIZATION` The particle Mesh optimisation option is also shown here when the macro is opened. |
+| **F. Component export configuration** | Click on the button to open the map panel UUID to map the Unity custom map to LayaAir TS map. Unmaped custom is not exported. |
+| **G. Save Paths + Brownse** | The output directory of the export product is default `Assets`. Leaves empty red word hints " Save path cannot be empty ". |
+| **H.. LayaAir Export Export Button** | Execute export (call `LayaAir3Export.ExportScene()`. Console print failed information and stacks when an error occurs. |
+
+<span id="-典型导出流程"></span>
+
+## 5 Typical Export Process
+
+1. **Select Export Mode**: Scene for the whole scene; guide individual players/ props prefab for Sprite3D.
+2. **Adjust settings as required**: Mesh stripping, particle default mode, whether to enable custom Shader export, custom script map, etc.
+3. **Set Save Path**: Specifies the output directory (which can be matched with a custom root directory name).
+4. **Click Export**: Generates LayaAir resources (scenarios hirarchy, `.lm` mesh, `.lmat` technical, `.lani` animation, texture, `_src_` cript, etc.).
+5. **Import Project LayaAir**: Tocuff the product into the LayaAir 3.x project resource directory; unsupported components are listed in the Console and Completion dialogue box and need to be completed at the Laya end.
+
+Full process is detailed in [Whole Export Process](/unity-plugin/overview/).
+
+---
+
+This page is based on plugins 1.1.7 source code.

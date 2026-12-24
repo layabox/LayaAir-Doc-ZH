@@ -1,0 +1,428 @@
+{
+  "slug": "Script",
+  "name": "Laya.Script",
+  "shortName": "Script",
+  "kind": "类",
+  "signature": "class Script extends Component",
+  "signatures": [
+    "class Script extends Component"
+  ],
+  "summary": "Script 类用于创建脚本的父类，该类为抽象类，不允许实例。",
+  "summary-en": "The Script class is used to create the parent class of a script, which is an abstract class and does not allow instances.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Component",
+      "slug": "Component"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-owner",
+          "name": "owner",
+          "signature": "readonly owner: Sprite | Sprite3D;",
+          "summary": "脚本所属精灵",
+          "summary-en": "Script belonging to sprite",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-onTriggerEnter",
+          "name": "onTriggerEnter",
+          "signature": "onTriggerEnter?(other: PhysicsColliderComponent | ColliderBase, self?: ColliderBase, contact?: any): void;",
+          "summary": "开始碰撞时执行的3D物理触发器事件或2D物理碰撞事件。",
+          "summary-en": "Called when a 3D physics trigger event or a 2D physics collision event begins.",
+          "meta": [
+            {
+              "label": "other",
+              "value": "其他对象的碰撞器组件。",
+              "value-en": "The collider component or base of the other object in the collision."
+            },
+            {
+              "label": "self",
+              "value": "自身的碰撞器组件。",
+              "value-en": "The collider component or base of the object itself."
+            },
+            {
+              "label": "contact",
+              "value": "接触点信息。",
+              "value-en": "The contact point information."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onTriggerStay",
+          "name": "onTriggerStay",
+          "signature": "onTriggerStay?(other: PhysicsColliderComponent | ColliderBase, self?: ColliderBase, contact?: any): void;",
+          "summary": "持续碰撞时执行的3D物理触发器事件或2D物理碰撞事件。",
+          "summary-en": "Called during the frame a 3D physics trigger event or a 2D physics collision event stays collided.",
+          "meta": [
+            {
+              "label": "other",
+              "value": "其他对象的碰撞器组件。",
+              "value-en": "The collider component or base of the other object in the collision."
+            },
+            {
+              "label": "self",
+              "value": "自身的碰撞器组件。",
+              "value-en": "The collider component or base of the object itself, if not provided it's assumed to be the owner of the script."
+            },
+            {
+              "label": "contact",
+              "value": "接触点信息。",
+              "value-en": "The contact point information, can be any type depending on the physics engine used."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onTriggerExit",
+          "name": "onTriggerExit",
+          "signature": "onTriggerExit?(other: PhysicsColliderComponent | ColliderBase, self?: ColliderBase, contact?: any): void;",
+          "summary": "结束碰撞时执行的3D物理触发器事件或2D物理碰撞事件。",
+          "summary-en": "Called when a 3D physics trigger event or a 2D physics collision event ends.",
+          "meta": [
+            {
+              "label": "other",
+              "value": "其他对象的碰撞器组件或基类。",
+              "value-en": "The collider component or base of the other object in the collision."
+            },
+            {
+              "label": "self",
+              "value": "自身的碰撞器组件或基类。",
+              "value-en": "The collider component or base of the object itself."
+            },
+            {
+              "label": "contact",
+              "value": "接触点信息。",
+              "value-en": "The contact point information."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onCollisionEnter",
+          "name": "onCollisionEnter",
+          "signature": "onCollisionEnter?(collision: Collision): void;",
+          "summary": "3D物理碰撞器事件开始时调用（不适用于2D）。",
+          "summary-en": "Called when a 3D physics collider event begins (not applicable to 2D).",
+          "meta": [
+            {
+              "label": "collision",
+              "value": "碰撞器。",
+              "value-en": "The collision."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onCollisionStay",
+          "name": "onCollisionStay",
+          "signature": "onCollisionStay?(collision: Collision): void;",
+          "summary": "3D物理碰撞器事件持续碰撞时调用（不适用于2D）。",
+          "summary-en": "Called during the frame a 3D physics collider event stays collided (not applicable to 2D).",
+          "meta": [
+            {
+              "label": "collision",
+              "value": "碰撞器。",
+              "value-en": "The collision."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onCollisionExit",
+          "name": "onCollisionExit",
+          "signature": "onCollisionExit?(collision: Collision): void;",
+          "summary": "3D物理碰撞器事件结束碰撞时调用（不适用于2D）。",
+          "summary-en": "Called when a 3D physics collider event ends (not applicable to 2D).",
+          "meta": [
+            {
+              "label": "collision",
+              "value": "碰撞器。",
+              "value-en": "The collision."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onJointBreak",
+          "name": "onJointBreak",
+          "signature": "onJointBreak?(): void;",
+          "summary": "物理模拟中关节断裂时调用。",
+          "summary-en": "Called when a joint is broken in the physics simulation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onMouseDown",
+          "name": "onMouseDown",
+          "signature": "onMouseDown?(evt: Event): void;",
+          "summary": "鼠标按下时执行。",
+          "summary-en": "Called when the mouse button is pressed down on the node.",
+          "meta": [
+            {
+              "label": "evt",
+              "value": "鼠标事件。",
+              "value-en": "The mouse event."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onMouseUp",
+          "name": "onMouseUp",
+          "signature": "onMouseUp?(evt: Event): void;",
+          "summary": "鼠标抬起时执行。",
+          "summary-en": "Called when the mouse button is released from the node.",
+          "meta": [
+            {
+              "label": "evt",
+              "value": "鼠标事件。",
+              "value-en": "The mouse event."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onRightMouseDown",
+          "name": "onRightMouseDown",
+          "signature": "onRightMouseDown?(evt: Event): void;",
+          "summary": "鼠标右键或中键按下时执行。",
+          "summary-en": "Called when the right or middle mouse button is pressed down.",
+          "meta": [
+            {
+              "label": "evt",
+              "value": "鼠标事件。",
+              "value-en": "The mouse event."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onRightMouseUp",
+          "name": "onRightMouseUp",
+          "signature": "onRightMouseUp?(evt: Event): void;",
+          "summary": "鼠标右键或中键抬起时执行。",
+          "summary-en": "Called when the right or middle mouse button is released.",
+          "meta": [
+            {
+              "label": "evt",
+              "value": "鼠标事件。",
+              "value-en": "The mouse event."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onMouseMove",
+          "name": "onMouseMove",
+          "signature": "onMouseMove?(evt: Event): void;",
+          "summary": "鼠标在节点上移动时执行。",
+          "summary-en": "Called when the mouse moves over the node.",
+          "meta": [
+            {
+              "label": "evt",
+              "value": "鼠标事件。",
+              "value-en": "The mouse event."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onMouseOver",
+          "name": "onMouseOver",
+          "signature": "onMouseOver?(evt: Event): void;",
+          "summary": "鼠标进入节点时执行。",
+          "summary-en": "Called when the mouse enters the node boundaries.",
+          "meta": [
+            {
+              "label": "evt",
+              "value": "鼠标事件。",
+              "value-en": "The mouse event."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onMouseOut",
+          "name": "onMouseOut",
+          "signature": "onMouseOut?(evt: Event): void;",
+          "summary": "鼠标离开节点时执行。",
+          "summary-en": "Called when the mouse leaves the node boundaries.",
+          "meta": [
+            {
+              "label": "evt",
+              "value": "鼠标事件。",
+              "value-en": "The mouse event."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onMouseDrag",
+          "name": "onMouseDrag",
+          "signature": "onMouseDrag?(evt: Event): void;",
+          "summary": "鼠标按住一个物体后，拖拽时执行。",
+          "summary-en": "Called when the mouse is held down and an object is dragged.",
+          "meta": [
+            {
+              "label": "evt",
+              "value": "鼠标事件。",
+              "value-en": "The mouse event."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onMouseDragEnd",
+          "name": "onMouseDragEnd",
+          "signature": "onMouseDragEnd?(evt: Event): void;",
+          "summary": "鼠标按住一个物体，拖拽一定距离，释放鼠标按键后执行。",
+          "summary-en": "Called when the mouse button is released after dragging an object.",
+          "meta": [
+            {
+              "label": "evt",
+              "value": "鼠标事件。",
+              "value-en": "The mouse event."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onMouseClick",
+          "name": "onMouseClick",
+          "signature": "onMouseClick?(evt: Event): void;",
+          "summary": "鼠标点击时执行。",
+          "summary-en": "Called when the mouse button is clicked (pressed and released) on the node.",
+          "meta": [
+            {
+              "label": "evt",
+              "value": "鼠标事件。",
+              "value-en": "The mouse event."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onMouseDoubleClick",
+          "name": "onMouseDoubleClick",
+          "signature": "onMouseDoubleClick?(evt: Event): void;",
+          "summary": "鼠标双击时执行。",
+          "summary-en": "Called when the mouse button is double-clicked on the node.",
+          "meta": [
+            {
+              "label": "evt",
+              "value": "鼠标事件。",
+              "value-en": "The mouse event."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onMouseRightClick",
+          "name": "onMouseRightClick",
+          "signature": "onMouseRightClick?(evt: Event): void;",
+          "summary": "鼠标右键点击时执行。",
+          "summary-en": "Called when the right mouse button is clicked on the node.",
+          "meta": [
+            {
+              "label": "evt",
+              "value": "鼠标事件。",
+              "value-en": "The mouse event."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onKeyDown",
+          "name": "onKeyDown",
+          "signature": "onKeyDown?(evt: Event): void;",
+          "summary": "键盘按下时执行。",
+          "summary-en": "Called when a key is pressed down.",
+          "meta": [
+            {
+              "label": "evt",
+              "value": "键盘事件。",
+              "value-en": "The keyboard event."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onKeyPress",
+          "name": "onKeyPress",
+          "signature": "onKeyPress?(evt: Event): void;",
+          "summary": "键盘产生一个字符时执行。",
+          "summary-en": "Called when a key is pressed and holds long enough to generate a character.",
+          "meta": [
+            {
+              "label": "evt",
+              "value": "键盘事件。",
+              "value-en": "The keyboard event."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onKeyUp",
+          "name": "onKeyUp",
+          "signature": "onKeyUp?(evt: Event): void;",
+          "summary": "键盘抬起时执行。",
+          "summary-en": "Called when a key is released.",
+          "meta": [
+            {
+              "label": "evt",
+              "value": "键盘事件。",
+              "value-en": "The keyboard event."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Script 类用于创建脚本的父类，该类为抽象类，不允许实例。",
+    "summary-en": "The Script class is used to create the parent class of a script, which is an abstract class and does not allow instances.",
+    "letter": "S",
+    "keywords": "owner onTriggerEnter onTriggerStay onTriggerExit onCollisionEnter onCollisionStay onCollisionExit onJointBreak onMouseDown onMouseUp onRightMouseDown onRightMouseUp onMouseMove onMouseOver onMouseOut onMouseDrag onMouseDragEnd onMouseClick onMouseDoubleClick onMouseRightClick onKeyDown onKeyPress onKeyUp"
+  }
+}

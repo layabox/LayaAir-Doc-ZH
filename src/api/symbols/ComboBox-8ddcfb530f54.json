@@ -1,0 +1,571 @@
+{
+  "slug": "ComboBox",
+  "name": "Laya.ComboBox",
+  "shortName": "ComboBox",
+  "kind": "类",
+  "signature": "class ComboBox extends UIComponent",
+  "signatures": [
+    "class ComboBox extends UIComponent"
+  ],
+  "summary": "ComboBox 组件包含一个下拉列表，用户可以从该列表中选择单个值。",
+  "summary-en": "ComboBox contains a drop-down list from which the user can select one value.",
+  "meta": [
+    {
+      "label": "事件 laya.events.Event\rselectedIndex属性变化时调度。",
+      "value": "当用户更改 ComboBox 组件中的选定内容时调度。",
+      "value-en": "Schedule when the user changes the selected contents of the ComboBox component."
+    },
+    {
+      "label": "示例",
+      "value": "import ComboBox = laya.ui.ComboBox;\rimport Handler = laya.utils.Handler;\rclass ComboBox_Example {\rconstructor() {\rLaya.init(640, 800);//设置游戏画布宽高。\rLaya.stage.bgColor = \"#efefef\";//设置画布的背景颜色。\rLaya.loader.load(\"resource/ui/button.png\", Handler.create(this, this.onLoadComplete));//加载资源。\r}\rprivate onLoadComplete(): void {\rconsole.log(\"资源加载完成！\");\rvar comboBox: ComboBox = new ComboBox(\"resource/ui/button.png\", \"item0,item1,item2,item3,item4,item5\");//创建一个 ComboBox 类的实例对象 comboBox ,传入它的皮肤和标签集。\rcomboBox.x = 100;//设置 comboBox 对象的属性 x 的值，用于控制 comboBox 对象的显示位置。\rcomboBox.y = 100;//设置 comboBox 对象的属性 x 的值，用于控制 comboBox 对象的显示位置。\rcomboBox.selectHandler = new Handler(this, this.onSelect);//设置 comboBox 选择项改变时执行的处理器。\rLaya.stage.addChild(comboBox);//将此 comboBox 对象添加到显示列表。\r}\rprivate onSelect(index: number): void {\rconsole.log(\"当前选中的项对象索引： \", index);\r}\r}",
+      "value-en": "import ComboBox = laya.ui.ComboBox;\nimport Handler = laya.utils.Handler;\nclass ComboBox_Example {\nconstructor() {\nLaya.init(640, 800);// Sets the layout width of the game.\nLaya.stage.bgColor = \"#efefef\";// Sets the background colour for the canvas.\nLaya.loader.load(\"resource/ui/button.png\", Handler.create(this, this.onLoadComplete));// Load resources.\n}\nprivate onLoadComplete(): void {\nconsole.log(\" Resource loading complete!\");\nvar comboBox: ComboBox = new ComboBox(\"resource/ui/button.png\", \"item0,item1,item2,item3,item4,item5\");// Create ComboBox Type of example object comboBox, Enter its skin and label set.\ncomboBox.x = 100;// Settings comboBox Properties of the object x value, for control comboBox displays the position of the object.\ncomboBox.y = 100;// Settings comboBox Properties of the object x value, for control comboBox displays the position of the object.\ncomboBox.selectHandler = new Handler(this, this.onSelect);// Settings comboBox Select the processor to perform when the item is changed.\nLaya.stage.addChild(comboBox);// Take this comboBox object is added to the display list.\n}\nprivate onSelect(index: number): void {\nconsole.log(\" Currently selected object index: \", index);\n}\n}"
+    }
+  ],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.UIComponent",
+      "slug": "UIComponent"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-itemRender",
+          "name": "itemRender",
+          "signature": "itemRender: any;",
+          "summary": "渲染项，用来显示下拉列表展示对象",
+          "summary-en": "Rendering item, used to display a dropdown list to display objects",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-skin",
+          "name": "get skin",
+          "signature": "get skin(): string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-skin",
+          "name": "set skin",
+          "signature": "set skin(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-width",
+          "name": "set width",
+          "signature": "set width(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-width",
+          "name": "get width",
+          "signature": "get width(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-height",
+          "name": "set height",
+          "signature": "set height(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-height",
+          "name": "get height",
+          "signature": "get height(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-labels",
+          "name": "get labels",
+          "signature": "get labels(): string;",
+          "summary": "标签集合字符串。",
+          "summary-en": "The string of label collection.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-labels",
+          "name": "set labels",
+          "signature": "set labels(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-selectedIndex",
+          "name": "get selectedIndex",
+          "signature": "get selectedIndex(): number;",
+          "summary": "表示选择的下拉列表项的索引。",
+          "summary-en": "Indicates the index of the selected drop-down list item.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-selectedIndex",
+          "name": "set selectedIndex",
+          "signature": "set selectedIndex(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-defaultLabel",
+          "name": "get defaultLabel",
+          "signature": "get defaultLabel(): string;",
+          "summary": "默认的下拉提示文本。",
+          "summary-en": "The default drop-down prompt text.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-defaultLabel",
+          "name": "set defaultLabel",
+          "signature": "set defaultLabel(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-selectHandler",
+          "name": "get selectHandler",
+          "signature": "get selectHandler(): Handler;",
+          "summary": "改变下拉列表的选择项时执行的处理器(默认返回参数index:int)。",
+          "summary-en": "The handler to be executed when changing the selection of the drop-down list (default returns parameter index:int).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-selectHandler",
+          "name": "set selectHandler",
+          "signature": "set selectHandler(value: Handler);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-selectedLabel",
+          "name": "get selectedLabel",
+          "signature": "get selectedLabel(): string;",
+          "summary": "表示选择的下拉列表项的的标签。",
+          "summary-en": "Indicates the label of the selected drop-down list item.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-selectedLabel",
+          "name": "set selectedLabel",
+          "signature": "set selectedLabel(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-visibleNum",
+          "name": "get visibleNum",
+          "signature": "get visibleNum(): number;",
+          "summary": "获取或设置没有滚动条的下拉列表中可显示的最大行数。",
+          "summary-en": "Gets or sets the maximum number of rows that can be displayed in the drop-down list without a scrollbar.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-visibleNum",
+          "name": "set visibleNum",
+          "signature": "set visibleNum(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-itemColors",
+          "name": "get itemColors",
+          "signature": "get itemColors(): string;",
+          "summary": "下拉列表项颜色。\r\n\n格式：\"悬停或被选中时背景颜色,悬停或被选中时标签颜色,标签颜色,边框颜色,背景颜色\"",
+          "summary-en": "drops the list entry color.\n\nFormat: \"Face color when suspended or selected, tab color when suspended or selected, tab color, border color, background color\"",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-itemColors",
+          "name": "set itemColors",
+          "signature": "set itemColors(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-itemPadding",
+          "name": "get itemPadding",
+          "signature": "get itemPadding(): string;",
+          "summary": "下拉列表文本的边距Padding",
+          "summary-en": "Dropdown List Text Margin Padding",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-itemPadding",
+          "name": "set itemPadding",
+          "signature": "set itemPadding(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-itemSize",
+          "name": "get itemSize",
+          "signature": "get itemSize(): number;",
+          "summary": "下拉列表项标签的字体大小。",
+          "summary-en": "The font size of the drop-down list item label.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-itemSize",
+          "name": "set itemSize",
+          "signature": "set itemSize(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-itemHeight",
+          "name": "get itemHeight",
+          "signature": "get itemHeight(): number;",
+          "summary": "下拉列表项的高度",
+          "summary-en": "Drop down the height of the list entry",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-itemHeight",
+          "name": "set itemHeight",
+          "signature": "set itemHeight(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-isOpen",
+          "name": "get isOpen",
+          "signature": "get isOpen(): boolean;",
+          "summary": "表示下拉列表的打开状态。",
+          "summary-en": "Indicates the open state of the drop-down list.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-isOpen",
+          "name": "set isOpen",
+          "signature": "set isOpen(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-scrollBarSkin",
+          "name": "get scrollBarSkin",
+          "signature": "get scrollBarSkin(): string;",
+          "summary": "滚动条皮肤。",
+          "summary-en": "The scrollbar skin.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-scrollBarSkin",
+          "name": "set scrollBarSkin",
+          "signature": "set scrollBarSkin(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sizeGrid",
+          "name": "get sizeGrid",
+          "signature": "get sizeGrid(): string;",
+          "summary": "当前实例的位图 AutoImage 实例的有效缩放网格数据。\n\r\n\n数据格式：\"上边距,右边距,下边距,左边距,是否重复填充(值为0：不重复填充，1：重复填充)\"，以逗号分隔。\r\n<ul><li>例如：\"4,4,4,4,1\"</li></ul>",
+          "summary-en": "A valid scaling grid data for the AutoImage example of the current example.\n\r\n\nData format: \"Up margin, right margin, lower margin, left margin, whether to double fill (value 0: no repeat fill, 1: repeated fill)\", separated by comma.\nLike: \"4,4,4,1,\" </li> </ul>",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-sizeGrid",
+          "name": "set sizeGrid",
+          "signature": "set sizeGrid(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-scrollBar",
+          "name": "get scrollBar",
+          "signature": "get scrollBar(): VScrollBar;",
+          "summary": "获取对 ComboBox 组件所包含的 VScrollBar 滚动条组件的引用。",
+          "summary-en": "Gets references to the VScrollbar scrollbar component contained in the ComboBox component.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-button",
+          "name": "get button",
+          "signature": "get button(): Button;",
+          "summary": "获取对 ComboBox 组件所包含的 Button 组件的引用。",
+          "summary-en": "Gets a reference to the Button component contained in the ComboBox component.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-list",
+          "name": "get list",
+          "signature": "get list(): List;",
+          "summary": "获取对 ComboBox 组件所包含的 List 列表组件的引用。",
+          "summary-en": "Gets a reference to the list of components contained in the ComboBox component.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-list",
+          "name": "set list",
+          "signature": "set list(value: List);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-dataSource",
+          "name": "set dataSource",
+          "signature": "set dataSource(value: any);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-dataSource",
+          "name": "get dataSource",
+          "signature": "get dataSource(): any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-labelColors",
+          "name": "get labelColors",
+          "signature": "get labelColors(): string;",
+          "summary": "获取或设置对 ComboBox 组件所包含的 Button 组件的文本标签颜色。\r\n\n格式：upColor,overColor,downColor,disableColor",
+          "summary-en": "Gets or sets the text label color for the Button component contained in the ComboBox component.\n\nFormat: upColor, overColor, DownColor, DisableColor",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-labelColors",
+          "name": "set labelColors",
+          "signature": "set labelColors(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-labelPadding",
+          "name": "get labelPadding",
+          "signature": "get labelPadding(): string;",
+          "summary": "获取或设置对 ComboBox 组件所包含的 Button 组件的文本边距。\r\n\n格式：上边距,右边距,下边距,左边距",
+          "summary-en": "Gets or sets the text margins of the Button component that is contained in the ComboBox component.\n\nFormat: Top margin, right margin, lower margin, left margin",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-labelPadding",
+          "name": "set labelPadding",
+          "signature": "set labelPadding(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-labelSize",
+          "name": "get labelSize",
+          "signature": "get labelSize(): number;",
+          "summary": "获取或设置对 ComboBox 组件所包含的 Button 组件的标签字体大小。",
+          "summary-en": "Gets or sets the label font size for the Button component contained in the ComboBox component.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-labelSize",
+          "name": "set labelSize",
+          "signature": "set labelSize(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-labelBold",
+          "name": "get labelBold",
+          "signature": "get labelBold(): boolean;",
+          "summary": "表示按钮文本标签是否为粗体字。",
+          "summary-en": "Indicates whether the button text label is bold.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-labelBold",
+          "name": "set labelBold",
+          "signature": "set labelBold(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-labelFont",
+          "name": "get labelFont",
+          "signature": "get labelFont(): string;",
+          "summary": "表示按钮文本标签的字体名称，以字符串形式表示。",
+          "summary-en": "Indicates the font name of the button text label, expressed as a string.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-labelFont",
+          "name": "set labelFont",
+          "signature": "set labelFont(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-stateNum",
+          "name": "get stateNum",
+          "signature": "get stateNum(): number;",
+          "summary": "表示按钮的状态值。",
+          "summary-en": "Indicates the state value of the button.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-stateNum",
+          "name": "set stateNum",
+          "signature": "set stateNum(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(skin?: string, labels?: string);",
+          "summary": "创建一个新的 ComboBox 组件实例。",
+          "summary-en": "Creates an example of a new ComboBox component.",
+          "meta": [
+            {
+              "label": "skin",
+              "value": "皮肤资源地址。",
+              "value-en": "The skin resource address."
+            },
+            {
+              "label": "labels",
+              "value": "下拉列表的标签集字符串。以逗号做分割，如\"item0,item1,item2,item3,item4,item5\"。",
+              "value-en": "The string of the label collection in the drop-down list. Separated by commas, such as \"item0,item1,item2,item3,item4,item5\"."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(destroyChild?: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "ComboBox 组件包含一个下拉列表，用户可以从该列表中选择单个值。",
+    "summary-en": "ComboBox contains a drop-down list from which the user can select one value.",
+    "letter": "C",
+    "keywords": "itemRender constructor destroy skin width height labels selectedIndex defaultLabel selectHandler selectedLabel visibleNum itemColors itemPadding itemSize itemHeight isOpen scrollBarSkin sizeGrid scrollBar button list dataSource labelColors labelPadding labelSize labelBold labelFont stateNum"
+  }
+}

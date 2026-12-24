@@ -1,0 +1,300 @@
+{
+  "slug": "Translations",
+  "name": "Laya.Translations",
+  "shortName": "Translations",
+  "kind": "类",
+  "signature": "class Translations extends Resource",
+  "signatures": [
+    "class Translations extends Resource"
+  ],
+  "summary": "Translations 是一个为应用程序提供国际化 (i18n) 支持的类。",
+  "summary-en": "Translations is a class that provides internationalization (i18n) support for applications.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Resource",
+      "slug": "Resource"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-provider",
+          "name": "provider",
+          "signature": "static provider: i18n;",
+          "summary": "获取或设置当前的国际化提供者。默认是一个简单的实现，如果需要高级功能，可以安装i18next，并设置到此属性。",
+          "summary-en": "Gets or sets the current i18n provider. The default is a simple implementation. If you need advanced features, you can install i18next and set it to this property.",
+          "meta": [
+            {
+              "label": "示例",
+              "value": "```typescript\nimport i18next from \"i18next\";\n\nawait i18next.init({...});\n\nLaya.Translations.provider = i18next;\n```"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-id",
+          "name": "get id",
+          "signature": "get id(): number;",
+          "summary": "获取此 Translations 实例的 ID。",
+          "summary-en": "Gets the ID of this Translations instance.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getById",
+          "name": "getById",
+          "signature": "static getById(id: string): Translations | null;",
+          "summary": "通过 ID 获取 Translations 实例。",
+          "summary-en": "Gets the Translations instance by its ID.",
+          "meta": [
+            {
+              "label": "id",
+              "value": "The ID of the Translations instance."
+            },
+            {
+              "label": "返回值",
+              "value": "与给定 ID 关联的 Translations 实例，如果未找到则返回 null。",
+              "value-en": "The Translations instance associated with the given ID, or null if not found."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-create",
+          "name": "create",
+          "signature": "static create(id: string, fallbackLng?: string): Translations;",
+          "summary": "创建一个新的 Translations 实例，指定 ID 和可选的回退语言。",
+          "summary-en": "Creates a new Translations instance with the specified ID and optional fallback language.",
+          "meta": [
+            {
+              "label": "id",
+              "value": "新 Translations 实例的 ID。",
+              "value-en": "The ID for the new Translations instance."
+            },
+            {
+              "label": "fallbackLng",
+              "value": "如果指定的语言不可用，则使用的回退语言。",
+              "value-en": "The fallback language to use if the specified language is not available."
+            },
+            {
+              "label": "返回值",
+              "value": "一个新的 Translations 实例。",
+              "value-en": "A new Translations instance."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-translate",
+          "name": "translate",
+          "signature": "static translate(text: string, options?: Record<string, any>): string;",
+          "summary": "翻译给定的文本。",
+          "summary-en": "Translates the given text.",
+          "meta": [
+            {
+              "label": "text",
+              "value": "要翻译的文本，可以是 \"i18n:sid:key|text\" 或 \"i18n:key|text\" 格式。",
+              "value-en": "The text to translate, which can be in the format \"i18n:sid:key|text\" or \"i18n:key|text\"."
+            },
+            {
+              "label": "options",
+              "value": "可选的翻译参数，例如要替换文本中的变量。",
+              "value-en": "Optional parameters for translation, such as variables to replace in the text."
+            },
+            {
+              "label": "返回值",
+              "value": "翻译后的文本。",
+              "value-en": "The translated text."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-decodeI18nText",
+          "name": "decodeI18nText",
+          "signature": "static decodeI18nText(text: string, out?: I18nTextInfo): I18nTextInfo;",
+          "summary": "将 i18n 文本字符串解码为其组件。",
+          "summary-en": "Decodes an i18n text string into its components.",
+          "meta": [
+            {
+              "label": "text",
+              "value": "要解码的 i18n 文本字符串，应该是 \"i18n:sid:key|text\" 或 \"i18n:key|text\" 格式。",
+              "value-en": "The i18n text string to decode, which should be in the format \"i18n:sid:key|text\" or \"i18n:key|text\"."
+            },
+            {
+              "label": "out",
+              "value": "可选的输出对象，用于存储解码的信息。如果未提供，将创建一个新对象。",
+              "value-en": "Optional output object to store the decoded information. If not provided, a new object will be created."
+            },
+            {
+              "label": "返回值",
+              "value": "包含解码信息的对象，具有 `sid`、`key` 和 `text` 属性。",
+              "value-en": "An object containing the decoded information, with properties `sid`, `key`, and `text`."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-encodeI18nText",
+          "name": "encodeI18nText",
+          "signature": "static encodeI18nText(info: I18nTextInfo, newText?: string): string;",
+          "summary": "将 i18n 文本对象编码为字符串。",
+          "summary-en": "Encodes an i18n text object into a string.",
+          "meta": [
+            {
+              "label": "info",
+              "value": "包含 `sid`、`key` 和 `text` 属性的 i18n 文本信息对象。",
+              "value-en": "The i18n text information object containing `sid`, `key`, and `text` properties."
+            },
+            {
+              "label": "newText",
+              "value": "可选的新文本，用于替换 i18n 文本对象中的现有文本。如果未提供，将使用现有文本。",
+              "value-en": "Optional new text to replace the existing text in the i18n text object. If not provided, the existing text will be used."
+            },
+            {
+              "label": "返回值",
+              "value": "格式为 \"i18n:sid:key|text\" 或 \"i18n:key|text\" 的字符串，具体取决于是否存在 `sid`。",
+              "value-en": "A string in the format \"i18n:sid:key|text\" or \"i18n:key|text\", depending on whether `sid` is present."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setContent",
+          "name": "setContent",
+          "signature": "setContent(lng: string, content: any): this;",
+          "summary": "为此 Translations 实例设置特定语言的内容。",
+          "summary-en": "Sets the content for a specific language in this Translations instance.",
+          "meta": [
+            {
+              "label": "lng",
+              "value": "要设置内容的语言代码。如果未提供，将使用 i18n 提供者的当前语言。",
+              "value-en": "The language code for which the content is being set. If not provided, the current language of the i18n provider will be used."
+            },
+            {
+              "label": "content",
+              "value": "要为指定语言设置的内容，应该是一个包含翻译键值对的对象。",
+              "value-en": "The content to set for the specified language, which should be an object containing key-value pairs for translations."
+            },
+            {
+              "label": "返回值",
+              "value": "Translations 实例本身，以便进行方法链调用。",
+              "value-en": "The Translations instance itself for method chaining."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-t",
+          "name": "t",
+          "signature": "t(name: string, defaultValue?: string): string;",
+          "summary": "使用当前语言和选项翻译给定的名称。",
+          "summary-en": "Translates the given name using the current language and options.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "要查找的翻译键的名称。可以是简单键或格式为 \"namespace:key\" 的命名空间键。",
+              "value-en": "The name of the translation key to look up. It can be a simple key or a namespaced key in the format \"namespace:key\"."
+            },
+            {
+              "label": "defaultValue",
+              "value": "可选的默认值，如果未找到翻译键，将返回该默认值。如果提供，将作为后备返回。",
+              "value-en": "Optional default value to return if the translation key is not found. If provided, it will be returned as a fallback."
+            },
+            {
+              "label": "返回值",
+              "value": "翻译后的字符串。如果未找到翻译键，将返回默认值（如果提供），否则返回键本身",
+              "value-en": "The translated string. If the translation key is not found, the default value will be returned if provided, otherwise the key itself will be returned."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-t-2",
+          "name": "t",
+          "signature": "t(name: string, options: Record<string, any>): string;",
+          "summary": "使用当前语言和选项翻译给定的名称。",
+          "summary-en": "Translates the given name using the current language and options.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "要查找的翻译键的名称。可以是简单键或格式为 \"namespace:key\" 的命名空间键。",
+              "value-en": "The name of the translation key to look up. It can be a simple key or a namespaced key in the format \"namespace:key\"."
+            },
+            {
+              "label": "options",
+              "value": "可选的翻译参数，例如要替换文本中的变量。",
+              "value-en": "Optional parameters for translation, such as variables to replace in the text."
+            },
+            {
+              "label": "返回值",
+              "value": "翻译后的字符串。如果未找到翻译键，将返回默认值（如果提供），否则返回键本身。",
+              "value-en": "The translated string. If the translation key is not found, the default value will be returned if provided, otherwise the key itself will be returned."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-t-3",
+          "name": "t",
+          "signature": "t(name: string, defaultValue: string, options: Record<string, any>): string;",
+          "summary": "使用当前语言和选项翻译给定的名称。",
+          "summary-en": "Translates the given name using the current language and options.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "要查找的翻译键的名称。可以是简单键或格式为 \"namespace:key\" 的命名空间键。",
+              "value-en": "The name of the translation key to look up. It can be a simple key or a namespaced key in the format \"namespace:key\"."
+            },
+            {
+              "label": "defaultValue",
+              "value": "可选的默认值，如果未找到翻译键，将返回该默认值。如果提供，将作为后备返回。",
+              "value-en": "Optional default value to return if the translation key is not found. If provided, it will be returned as a fallback."
+            },
+            {
+              "label": "options",
+              "value": "可选的翻译参数，例如要替换文本中的变量。",
+              "value-en": "Optional parameters for translation, such as variables to replace in the text."
+            },
+            {
+              "label": "返回值",
+              "value": "翻译后的字符串。如果未找到翻译键，将返回默认值（如果提供），否则返回键本身。",
+              "value-en": "The translated string. If the translation key is not found, the default value will be returned if provided, otherwise the key itself will be returned."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Translations 是一个为应用程序提供国际化 (i18n) 支持的类。",
+    "summary-en": "Translations is a class that provides internationalization (i18n) support for applications.",
+    "letter": "T",
+    "keywords": "provider getById create translate decodeI18nText encodeI18nText id setContent t"
+  }
+}

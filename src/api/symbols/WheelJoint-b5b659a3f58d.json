@@ -1,0 +1,223 @@
+{
+  "slug": "WheelJoint",
+  "name": "Laya.WheelJoint",
+  "shortName": "WheelJoint",
+  "kind": "类",
+  "signature": "class WheelJoint extends JointBase",
+  "signatures": [
+    "class WheelJoint extends JointBase"
+  ],
+  "summary": "轮子关节：围绕节点旋转，包含弹性属性，使得刚体在节点位置发生弹性偏移",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.JointBase",
+      "slug": "JointBase"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-selfBody",
+          "name": "selfBody",
+          "signature": "selfBody: RigidBody;",
+          "summary": "[首次设置有效]关节的自身刚体",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-otherBody",
+          "name": "otherBody",
+          "signature": "otherBody: RigidBody;",
+          "summary": "[首次设置有效]关节的连接刚体",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-anchor",
+          "name": "anchor",
+          "signature": "anchor: any[];",
+          "summary": "[首次设置有效]关节的链接点，是相对于自身刚体的左上角位置偏移",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-collideConnected",
+          "name": "collideConnected",
+          "signature": "collideConnected: boolean;",
+          "summary": "[首次设置有效]两个刚体是否可以发生碰撞，默认为false",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-axis",
+          "name": "axis",
+          "signature": "axis: any[];",
+          "summary": "[首次设置有效]一个向量值，描述运动方向，比如1,0是沿X轴向右",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-frequency",
+          "name": "get frequency",
+          "signature": "get frequency(): number;",
+          "summary": "弹簧系统的震动频率，可以视为弹簧的弹性系数，通常频率应该小于时间步长频率的一半",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-frequency",
+          "name": "set frequency",
+          "signature": "set frequency(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-damping",
+          "name": "get damping",
+          "signature": "get damping(): number;",
+          "summary": "刚体在回归到节点过程中受到的阻尼比，建议取值0~1",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-damping",
+          "name": "set damping",
+          "signature": "set damping(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-enableMotor",
+          "name": "get enableMotor",
+          "signature": "get enableMotor(): boolean;",
+          "summary": "是否开启马达，开启马达可使目标刚体运动",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-enableMotor",
+          "name": "set enableMotor",
+          "signature": "set enableMotor(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-motorSpeed",
+          "name": "get motorSpeed",
+          "signature": "get motorSpeed(): number;",
+          "summary": "启用马达后，可以达到的最大旋转速度",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-motorSpeed",
+          "name": "set motorSpeed",
+          "signature": "set motorSpeed(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-maxMotorTorque",
+          "name": "get maxMotorTorque",
+          "signature": "get maxMotorTorque(): number;",
+          "summary": "启用马达后，可以施加的最大扭距，如果最大扭矩太小，会导致不旋转",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-maxMotorTorque",
+          "name": "set maxMotorTorque",
+          "signature": "set maxMotorTorque(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-enableLimit",
+          "name": "get enableLimit",
+          "signature": "get enableLimit(): boolean;",
+          "summary": "是否对刚体的移动范围加以约束",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-enableLimit",
+          "name": "set enableLimit",
+          "signature": "set enableLimit(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-lowerTranslation",
+          "name": "get lowerTranslation",
+          "signature": "get lowerTranslation(): number;",
+          "summary": "启用约束后，刚体移动范围的下限，是距离anchor的偏移量",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-lowerTranslation",
+          "name": "set lowerTranslation",
+          "signature": "set lowerTranslation(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-upperTranslation",
+          "name": "get upperTranslation",
+          "signature": "get upperTranslation(): number;",
+          "summary": "启用约束后，刚体移动范围的上限，是距离anchor的偏移量",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-upperTranslation",
+          "name": "set upperTranslation",
+          "signature": "set upperTranslation(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "轮子关节：围绕节点旋转，包含弹性属性，使得刚体在节点位置发生弹性偏移",
+    "letter": "W",
+    "keywords": "selfBody otherBody anchor collideConnected axis frequency damping enableMotor motorSpeed maxMotorTorque enableLimit lowerTranslation upperTranslation"
+  }
+}

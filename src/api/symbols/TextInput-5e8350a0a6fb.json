@@ -1,0 +1,285 @@
+{
+  "slug": "TextInput",
+  "name": "Laya.TextInput",
+  "shortName": "TextInput",
+  "kind": "类",
+  "signature": "class TextInput extends Label",
+  "signatures": [
+    "class TextInput extends Label"
+  ],
+  "summary": "TextInput类用于创建输入文本显示对象。\n- Event.INPUT事件：当输入文本后调度。\n- Event.ENTER事件：当输入框内敲回车键后调度。\n- Event.FOCUS事件：当输入框获得焦点时调度。\n- Event.BLUR事件：当输入框失去焦点时调度。",
+  "summary-en": "The TextInput class is used to create an input text display object.\n- Event.INPUT event: When the input text after dispatching.\n- Event.ENTER event: When the input box presses enter key after dispatching.\n- Event.FOCUS event: When the input box gets focus.\n- Event.BLUR event: When the input box loses focus.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Label",
+      "slug": "Label"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-skin",
+          "name": "get skin",
+          "signature": "get skin(): string;",
+          "summary": "TextInput组件的皮肤地址。",
+          "summary-en": "The URL of the skin for the TextInput UIComponent.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-skin",
+          "name": "set skin",
+          "signature": "set skin(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sizeGrid",
+          "name": "get sizeGrid",
+          "signature": "get sizeGrid(): string;",
+          "summary": "纹理的九宫格数据。\n九宫格是一种将纹理分成3x3格的方式，使得纹理缩放时保持角和边缘不失真。\n数组包含五个值，分别代表上边距、右边距、下边距、左边距以及是否重复填充（0：不重复填充，1：重复填充）。\n值以逗号分隔。例如：\"6,6,6,6,1\"。",
+          "summary-en": "The size grid of the texture.\nThe size grid is a 3x3 division of the texture, allowing it to be scaled without distorting the corners and edges.\nThe array contains five values representing the top, right, bottom, and left margins, and whether to repeat the fill (0: no repeat, 1: repeat).\nThe values are separated by commas. For example: \"6,6,6,6,1\".",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-sizeGrid",
+          "name": "set sizeGrid",
+          "signature": "set sizeGrid(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-multiline",
+          "name": "get multiline",
+          "signature": "get multiline(): boolean;",
+          "summary": "是否是文本域。\n值为true表示当前是文本域，否则不是文本域。",
+          "summary-en": "Whether it is a text area.\nTrue means it is a text area, otherwise it is not.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-multiline",
+          "name": "set multiline",
+          "signature": "set multiline(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-editable",
+          "name": "get editable",
+          "signature": "get editable(): boolean;",
+          "summary": "是否可编辑。",
+          "summary-en": "whether it is editable.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-editable",
+          "name": "set editable",
+          "signature": "set editable(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-restrict",
+          "name": "get restrict",
+          "signature": "get restrict(): string;",
+          "summary": "限制输入的字符。",
+          "summary-en": "The pattern that restricts the input.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-restrict",
+          "name": "set restrict",
+          "signature": "set restrict(pattern: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-prompt",
+          "name": "get prompt",
+          "signature": "get prompt(): string;",
+          "summary": "输入框的提示文本。",
+          "summary-en": "The prompt text of the input.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-prompt",
+          "name": "set prompt",
+          "signature": "set prompt(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-promptColor",
+          "name": "get promptColor",
+          "signature": "get promptColor(): string;",
+          "summary": "输入框的提示文字颜色。",
+          "summary-en": "The prompt color of the input.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-promptColor",
+          "name": "set promptColor",
+          "signature": "set promptColor(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-maxChars",
+          "name": "get maxChars",
+          "signature": "get maxChars(): number;",
+          "summary": "输入框允许的最大字符数。",
+          "summary-en": "The maximum number of characters allowed in the input.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-maxChars",
+          "name": "set maxChars",
+          "signature": "set maxChars(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-focus",
+          "name": "get focus",
+          "signature": "get focus(): boolean;",
+          "summary": "输入框的焦点状态。",
+          "summary-en": "The focus state of the input.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-focus",
+          "name": "set focus",
+          "signature": "set focus(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-type",
+          "name": "get type",
+          "signature": "get type(): string;",
+          "summary": "输入框的类型。可参照HTML5的input标签。\n常用标签例如：\n- text\n- password\n- email\n- number\n- date\n- time",
+          "summary-en": "The type of the input box. Refer to the HTML5 input tag for types.\nCommon types include:\n- text\n- password\n- email\n- number\n- date\n- time",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-type",
+          "name": "set type",
+          "signature": "set type(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(text?: string);",
+          "summary": "构造方法",
+          "summary-en": "Constructor method",
+          "meta": [
+            {
+              "label": "text",
+              "value": "文本内容。",
+              "value-en": "Text content."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-select",
+          "name": "select",
+          "signature": "select(): void;",
+          "summary": "选中输入框内的文本。",
+          "summary-en": "Select the text in the input box",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setSelection",
+          "name": "setSelection",
+          "signature": "setSelection(startIndex: number, endIndex: number): void;",
+          "summary": "在输入字段内设置选中文本的起始和结束索引。",
+          "summary-en": "Sets the start and end index of the selected text within the input field.",
+          "meta": [
+            {
+              "label": "startIndex",
+              "value": "选中文本的光标起始位置。",
+              "value-en": "The index of the first selected character."
+            },
+            {
+              "label": "endIndex",
+              "value": "选中文本的光标结束位置。",
+              "value-en": "The index of the character following the last selected character."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "TextInput类用于创建输入文本显示对象。 - Event.INPUT事件：当输入文本后调度。 - Event.ENTER事件：当输入框内敲回车键后调度。 - Event.FOCUS事件：当输入框获得焦点时调度。 - Event.BLUR事件：当输入框失去焦点时调度。",
+    "summary-en": "The TextInput class is used to create an input text display object. - Event.INPUT event: When the input text after dispatching. - Event.ENTER event: When the in",
+    "letter": "T",
+    "keywords": "skin sizeGrid multiline editable restrict prompt promptColor maxChars focus type constructor select setSelection"
+  }
+}

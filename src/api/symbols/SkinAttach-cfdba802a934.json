@@ -1,0 +1,216 @@
+{
+  "slug": "SkinAttach",
+  "name": "Laya.SkinAttach",
+  "shortName": "SkinAttach",
+  "kind": "类",
+  "signature": "class SkinAttach",
+  "signatures": [
+    "class SkinAttach"
+  ],
+  "summary": "SkinAttach类表示皮肤附件。",
+  "summary-en": "SkinAttach class represents skin attachment.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-index",
+          "name": "index",
+          "signature": "index: number;",
+          "summary": "皮肤附件的索引。",
+          "summary-en": "Index of the skin attachment.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-name",
+          "name": "name",
+          "signature": "name: string;",
+          "summary": "皮肤附件的名称。",
+          "summary-en": "Name of the skin attachment.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-slotAttachMap",
+          "name": "slotAttachMap",
+          "signature": "slotAttachMap: Map<number, Map<string, AttachmentParse>>;",
+          "summary": "每个插槽的附件。",
+          "summary-en": "Attachments for each slot",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-mainAttachMentOrder",
+          "name": "mainAttachMentOrder",
+          "signature": "mainAttachMentOrder: AttachmentParse[];",
+          "summary": "主要附件的顺序。",
+          "summary-en": "Order of main attachments.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isNormalRender",
+          "name": "isNormalRender",
+          "signature": "isNormalRender: boolean;",
+          "summary": "表示是否使用普通渲染。",
+          "summary-en": "Indicates if normal rendering is used.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-mainVB",
+          "name": "mainVB",
+          "signature": "mainVB: VBCreator;",
+          "summary": "主顶点缓冲区创建器。",
+          "summary-en": "Main vertex buffer creator.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-mainIB",
+          "name": "mainIB",
+          "signature": "mainIB: IBCreator;",
+          "summary": "主索引缓冲区创建器。",
+          "summary-en": "Main index buffer creator.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-type",
+          "name": "type",
+          "signature": "type: ESpineRenderType;",
+          "summary": "spine渲染的类型。",
+          "summary-en": "Type of spine rendering.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-vertexBones",
+          "name": "vertexBones",
+          "signature": "vertexBones: number;",
+          "summary": "影响一个顶点的最大骨骼数。",
+          "summary-en": "The number of bones that affect a vertex.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-rbBoneIndex",
+          "name": "rbBoneIndex",
+          "signature": "rbBoneIndex: number;",
+          "summary": "刚体骨骼的索引。",
+          "summary-en": "The index of the rigid body bone.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-twoColorTint",
+          "name": "twoColorTint",
+          "signature": "twoColorTint: boolean;",
+          "summary": "表示是否使用双色着色。",
+          "summary-en": "Indicates if two color tint is used.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-copyFrom",
+          "name": "copyFrom",
+          "signature": "copyFrom(other: SkinAttach): void;",
+          "summary": "从另一个SkinAttach复制数据。",
+          "summary-en": "Copy data from another SkinAttach.",
+          "meta": [
+            {
+              "label": "other",
+              "value": "要复制的SkinAttach。",
+              "value-en": "The SkinAttach to copy from."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-attachMentParse",
+          "name": "attachMentParse",
+          "signature": "attachMentParse(skinData: spine.Skin, slots: spine.SlotData[], boneRegistry: SpineBoneRegistry): void;",
+          "summary": "从皮肤数据解析附件。",
+          "summary-en": "Parse attachments from skin data.",
+          "meta": [
+            {
+              "label": "skinData",
+              "value": "spine皮肤数据。",
+              "value-en": "The spine skin data."
+            },
+            {
+              "label": "slots",
+              "value": "spine插槽数据数组。",
+              "value-en": "Array of spine slot data."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-init",
+          "name": "init",
+          "signature": "init(slots: spine.SlotData[]): void;",
+          "summary": "初始化皮肤附件。",
+          "summary-en": "Initialize the skin attachment.",
+          "meta": [
+            {
+              "label": "slots",
+              "value": "spine插槽数据数组。",
+              "value-en": "Array of spine slot data."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-initAnimator",
+          "name": "initAnimator",
+          "signature": "initAnimator(animator: AnimationRender): SkinAniRenderData;",
+          "summary": "使用此皮肤附件初始化动画器。",
+          "summary-en": "Initialize an animator with this skin attachment.",
+          "meta": [
+            {
+              "label": "animator",
+              "value": "要初始化的动画渲染器。",
+              "value-en": "The animation renderer to initialize."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "SkinAttach类表示皮肤附件。",
+    "summary-en": "SkinAttach class represents skin attachment.",
+    "letter": "S",
+    "keywords": "index name slotAttachMap mainAttachMentOrder isNormalRender mainVB mainIB type vertexBones rbBoneIndex twoColorTint copyFrom attachMentParse init initAnimator"
+  }
+}

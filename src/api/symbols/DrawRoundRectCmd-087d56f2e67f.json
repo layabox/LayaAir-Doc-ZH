@@ -1,0 +1,314 @@
+{
+  "slug": "DrawRoundRectCmd",
+  "name": "Laya.DrawRoundRectCmd",
+  "shortName": "DrawRoundRectCmd",
+  "kind": "类",
+  "signature": "class DrawRoundRectCmd implements IGraphicsCmd",
+  "signatures": [
+    "class DrawRoundRectCmd implements IGraphicsCmd"
+  ],
+  "summary": "绘制圆角矩形",
+  "summary-en": "Draw a rounded rectangle",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IGraphicsCmd",
+      "slug": "IGraphicsCmd"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-ID",
+          "name": "ID",
+          "signature": "static readonly ID: string;",
+          "summary": "绘制圆角矩形命令的标识符",
+          "summary-en": "Identifier for the DrawRoundRectCmd",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-x",
+          "name": "x",
+          "signature": "x: number;",
+          "summary": "圆角矩形的 X 轴位置。",
+          "summary-en": "The X-axis position of the rounded rectangle.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-y",
+          "name": "y",
+          "signature": "y: number;",
+          "summary": "圆角矩形的 Y 轴位置。",
+          "summary-en": "The Y-axis position of the rounded rectangle.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-width",
+          "name": "width",
+          "signature": "width: number;",
+          "summary": "圆角矩形的宽度。",
+          "summary-en": "The width of the rounded rectangle.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-height",
+          "name": "height",
+          "signature": "height: number;",
+          "summary": "圆角矩形的高度。",
+          "summary-en": "The height of the rounded rectangle.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-lt",
+          "name": "lt",
+          "signature": "lt: number;",
+          "summary": "左上圆角的半径。",
+          "summary-en": "The radius of the top-left corner.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-rt",
+          "name": "rt",
+          "signature": "rt: number;",
+          "summary": "右上圆角的半径。",
+          "summary-en": "The radius of the top-right corner.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-lb",
+          "name": "lb",
+          "signature": "lb: number;",
+          "summary": "左下圆角的半径。",
+          "summary-en": "The radius of the bottom-left corner.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-rb",
+          "name": "rb",
+          "signature": "rb: number;",
+          "summary": "右下圆角的半径。",
+          "summary-en": "The radius of the bottom-right corner.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-fillColor",
+          "name": "fillColor",
+          "signature": "fillColor: any;",
+          "summary": "填充颜色",
+          "summary-en": "The fill color.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-lineColor",
+          "name": "lineColor",
+          "signature": "lineColor: any;",
+          "summary": "（可选）边框颜色",
+          "summary-en": "(Optional) The border color.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-lineWidth",
+          "name": "lineWidth",
+          "signature": "lineWidth: number;",
+          "summary": "（可选）边框宽度。",
+          "summary-en": "(Optional) The width of the border.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-percent",
+          "name": "percent",
+          "signature": "percent: boolean;",
+          "summary": "位置和大小是否是百分比。",
+          "summary-en": "Whether the position and size are percentages.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-minNum",
+          "name": "minNum",
+          "signature": "minNum: number;",
+          "summary": "圆弧最小分段数（整圆），控制小半径时的平滑度。",
+          "summary-en": "Minimum number of arc segments for a full circle (controls smoothness at small radii).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-segPixel",
+          "name": "segPixel",
+          "signature": "segPixel: number;",
+          "summary": "圆弧分段的像素步长。值越小分段越多、弧线越平滑。\n实际分段数 = max(周长 / segPixel, minNum)。",
+          "summary-en": "Pixel step for arc segmentation. Smaller value = more segments = smoother arcs.\nThe arc uses `max(circumference / segPixel, minNum)` segments.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-cmdID",
+          "name": "get cmdID",
+          "signature": "get cmdID(): string;",
+          "summary": "绘制圆角矩形命令的标识符",
+          "summary-en": "The identifier for the DrawRoundRectCmd",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-create",
+          "name": "create",
+          "signature": "static create(x: number, y: number, width: number, height: number, lt: number, rt: number, lb: number, rb: number, fillColor: any, lineColor: any, lineWidth: number, percent?: boolean, minNum?: number, segPixel?: number): DrawRoundRectCmd;",
+          "summary": "创建绘制圆角矩形命令的实例",
+          "summary-en": "Create a DrawRoundRectCmd instance",
+          "meta": [
+            {
+              "label": "x",
+              "value": "圆角矩形的 X 轴位置",
+              "value-en": "The X-axis position of the rounded rectangle"
+            },
+            {
+              "label": "y",
+              "value": "圆角矩形的 Y 轴位置",
+              "value-en": "The Y-axis position of the rounded rectangle"
+            },
+            {
+              "label": "width",
+              "value": "圆角矩形的宽度",
+              "value-en": "The width of the rounded rectangle"
+            },
+            {
+              "label": "height",
+              "value": "圆角矩形的高度",
+              "value-en": "The height of the rounded rectangle"
+            },
+            {
+              "label": "lt",
+              "value": "左上圆角的半径",
+              "value-en": "The radius of the top-left corner"
+            },
+            {
+              "label": "rt",
+              "value": "右上圆角的半径",
+              "value-en": "The radius of the top-right corner"
+            },
+            {
+              "label": "lb",
+              "value": "左下圆角的半径",
+              "value-en": "The radius of the bottom-left corner"
+            },
+            {
+              "label": "rb",
+              "value": "右下圆角的半径",
+              "value-en": "The radius of the bottom-right corner"
+            },
+            {
+              "label": "fillColor",
+              "value": "填充颜色",
+              "value-en": "The fill color"
+            },
+            {
+              "label": "lineColor",
+              "value": "边框颜色",
+              "value-en": "The border color"
+            },
+            {
+              "label": "lineWidth",
+              "value": "边框宽度",
+              "value-en": "The width of the border"
+            },
+            {
+              "label": "percent",
+              "value": "位置和大小是否是百分比",
+              "value-en": "Whether the position and size are percentages"
+            },
+            {
+              "label": "返回值",
+              "value": "DrawRoundRectCmd 实例",
+              "value-en": "DrawRoundRectCmd instance"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-recover",
+          "name": "recover",
+          "signature": "recover(): void;",
+          "summary": "回收到对象池",
+          "summary-en": "Recycle to the object pool",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-run",
+          "name": "run",
+          "signature": "run(runner: GraphicsRunner, gx: number, gy: number): void;",
+          "summary": "执行绘制圆角矩形命令",
+          "summary-en": "Execute the drawing rounded rectangle command",
+          "meta": [
+            {
+              "label": "runner",
+              "value": "渲染上下文",
+              "value-en": "The rendering context"
+            },
+            {
+              "label": "gx",
+              "value": "全局X偏移",
+              "value-en": "Global X offset"
+            },
+            {
+              "label": "gy",
+              "value": "全局Y偏移",
+              "value-en": "Global Y offset"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "绘制圆角矩形",
+    "summary-en": "Draw a rounded rectangle",
+    "letter": "D",
+    "keywords": "ID x y width height lt rt lb rb fillColor lineColor lineWidth percent minNum segPixel create recover run cmdID"
+  }
+}

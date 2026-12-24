@@ -1,0 +1,10 @@
+---
+title: "修复Bug"
+description: "LayaAir 1.x 文档，介绍修复Bug。"
+slug: "log/layanative/1-0-1"
+draft: true
+---
+
+1. 解决了因3D资源名称带有空格，导致单机版进不去游戏的问题。
+### 新特性  
+1. 3D项目不再需要手工修改代码，请直接使用LayaAir 1.7.20 beta

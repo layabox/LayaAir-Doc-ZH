@@ -1,0 +1,419 @@
+{
+  "slug": "FrameAnimation",
+  "name": "Laya.FrameAnimation",
+  "shortName": "FrameAnimation",
+  "kind": "类",
+  "signature": "class FrameAnimation extends Component",
+  "signatures": [
+    "class FrameAnimation extends Component"
+  ],
+  "summary": "FrameAnimation 组件，用于播放帧动画。",
+  "summary-en": "The FrameAnimation component is used to play frame animation.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Component",
+      "slug": "Component"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-interval",
+          "name": "interval",
+          "signature": "interval: number;",
+          "summary": "帧改变之间的间隔时间，单位为毫秒。",
+          "summary-en": "The interval between frame changes, in milliseconds.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-repeatDelay",
+          "name": "repeatDelay",
+          "signature": "repeatDelay: number;",
+          "summary": "每次重复之间的延迟，单位为毫秒。",
+          "summary-en": "The delay between each repeat, in milliseconds.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-frameDelaysLoop",
+          "name": "frameDelaysLoop",
+          "signature": "frameDelaysLoop: boolean;",
+          "summary": "是否以 frameDelays 数组长度为周期循环匹配延迟，默认为 false。按绝对延迟索引匹配，不会在 rangeStart 处重新对齐。",
+          "summary-en": "Whether to repeat frameDelays using its array length as the period. Default is false. Matching uses absolute delay indices and does not restart at rangeStart.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-timeScale",
+          "name": "timeScale",
+          "signature": "timeScale: number;",
+          "summary": "播放速率。",
+          "summary-en": "Playback speed.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-owner",
+          "name": "owner",
+          "signature": "readonly owner: Sprite;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-frame",
+          "name": "get frame",
+          "signature": "get frame(): number;",
+          "summary": "当前有效播放区间内的帧索引。",
+          "summary-en": "The index of the current frame within the active playback range.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-frame",
+          "name": "set frame",
+          "signature": "set frame(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-rangeStart",
+          "name": "get rangeStart",
+          "signature": "get rangeStart(): number;",
+          "summary": "完整帧列表中的开始帧索引，包含此帧，默认为 0。修改范围会重置当前帧和累计时间，但不改变播放状态。",
+          "summary-en": "The inclusive start index in the full frame list. Default is 0. Changing the range resets the frame and elapsed time without changing the playing state.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-rangeStart",
+          "name": "set rangeStart",
+          "signature": "set rangeStart(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-rangeEnd",
+          "name": "get rangeEnd",
+          "signature": "get rangeEnd(): number;",
+          "summary": "完整帧列表中的结束帧索引，包含此帧。默认为 -1，表示最后一帧。资源就绪后会限制实际播放边界；结束帧小于开始帧时只播放开始帧。配置值会保留，供后续加载资源时使用。",
+          "summary-en": "The inclusive end index in the full frame list. Default is -1, meaning the last frame. Bounds are clamped when frames are available; an end before the start resolves to a single frame at the start. The configured values are retained for later resource loads.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-rangeEnd",
+          "name": "set rangeEnd",
+          "signature": "set rangeEnd(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-count",
+          "name": "get count",
+          "signature": "get count(): number;",
+          "summary": "当前有效播放区间的帧数。",
+          "summary-en": "The number of frames in the active playback range.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-frames",
+          "name": "get frames",
+          "signature": "get frames(): ReadonlyArray<Texture>;",
+          "summary": "当前动画的帧图像数组。",
+          "summary-en": "The current animation frame image array.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-frames",
+          "name": "set frames",
+          "signature": "set frames(value: ReadonlyArray<Texture>);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-frameDelays",
+          "name": "get frameDelays",
+          "signature": "get frameDelays(): Array<number>;",
+          "summary": "按完整帧列表索引配置的额外切换延迟，单位为毫秒。正序使用当前绝对索引，倒序使用前一绝对索引。可通过 frameDelaysLoop 循环复用此数组。",
+          "summary-en": "Extra transition delays, in milliseconds, indexed in the full frame list. Forward playback uses the current absolute index; reverse playback uses the preceding index. frameDelaysLoop optionally repeats this array.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-isPlaying",
+          "name": "get isPlaying",
+          "signature": "get isPlaying(): boolean;",
+          "summary": "动画是否正在播放。",
+          "summary-en": "Whether the animation is playing.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-autoPlay",
+          "name": "get autoPlay",
+          "signature": "get autoPlay(): boolean;",
+          "summary": "是否在组件激活后自动播放动画。",
+          "summary-en": "Whether to automatically play the animation after the component is activated.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-autoPlay",
+          "name": "set autoPlay",
+          "signature": "set autoPlay(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-wrapMode",
+          "name": "get wrapMode",
+          "signature": "get wrapMode(): AnimationWrapMode;",
+          "summary": "播放顺序类型。",
+          "summary-en": "Playback order type.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-wrapMode",
+          "name": "set wrapMode",
+          "signature": "set wrapMode(value: AnimationWrapMode);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-loop",
+          "name": "get loop",
+          "signature": "get loop(): boolean;",
+          "summary": "是否循环播放。默认为 true。",
+          "summary-en": "Whether to loop playback. The default is true.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-loop",
+          "name": "set loop",
+          "signature": "set loop(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-stretchMode",
+          "name": "get stretchMode",
+          "signature": "get stretchMode(): AnimationStretchMode;",
+          "summary": "动画的拉伸模式。默认为 AnimationStretchMode.None。",
+          "summary-en": "The stretch mode of the animation. The default is AnimationStretchMode.None.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-stretchMode",
+          "name": "set stretchMode",
+          "signature": "set stretchMode(value: AnimationStretchMode);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-offset",
+          "name": "get offset",
+          "signature": "get offset(): Point;",
+          "summary": "动画的偏移量。仅在 stretchMode 为 AnimationStretchMode.None 时生效。",
+          "summary-en": "The offset of the animation. Only applies when the stretch mode is AnimationStretchMode.None.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-offset",
+          "name": "set offset",
+          "signature": "set offset(value: Readonly<Point>);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-color",
+          "name": "get color",
+          "signature": "get color(): Color;",
+          "summary": "对象的颜色。",
+          "summary-en": "The color of the object.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-color",
+          "name": "set color",
+          "signature": "set color(value: Color);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-width",
+          "name": "get width",
+          "signature": "get width(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-height",
+          "name": "get height",
+          "signature": "get height(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-source",
+          "name": "get source",
+          "signature": "get source(): string;",
+          "summary": "图集路径。",
+          "summary-en": "Atlas path.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-source",
+          "name": "set source",
+          "signature": "set source(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-images",
+          "name": "get images",
+          "signature": "get images(): string[];",
+          "summary": "动画的图片路径数组。",
+          "summary-en": "The image path array of the animation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-images",
+          "name": "set images",
+          "signature": "set images(value: string[]);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "动画类的构造方法",
+          "summary-en": "Constructor method of Animation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-play",
+          "name": "play",
+          "signature": "play(): void;",
+          "summary": "播放动画。",
+          "summary-en": "Play the animation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-stop",
+          "name": "stop",
+          "signature": "stop(): void;",
+          "summary": "停止播放动画。",
+          "summary-en": "Stop playing the animation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setAtlas",
+          "name": "setAtlas",
+          "signature": "setAtlas(res: AtlasResource): void;",
+          "summary": "设置帧动画的图集。",
+          "summary-en": "Set the atlas for the frame animation.",
+          "meta": [
+            {
+              "label": "res",
+              "value": "图集。",
+              "value-en": "The atlas."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "FrameAnimation 组件，用于播放帧动画。",
+    "summary-en": "The FrameAnimation component is used to play frame animation.",
+    "letter": "F",
+    "keywords": "interval repeatDelay frameDelaysLoop timeScale owner constructor frame rangeStart rangeEnd count frames frameDelays isPlaying autoPlay wrapMode loop stretchMode offset color width height play stop source images setAtlas"
+  }
+}

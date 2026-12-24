@@ -1,0 +1,225 @@
+{
+  "slug": "SketonOptimise",
+  "name": "Laya.SketonOptimise",
+  "shortName": "SketonOptimise",
+  "kind": "类",
+  "signature": "class SketonOptimise implements IPreRender",
+  "signatures": [
+    "class SketonOptimise implements IPreRender"
+  ],
+  "summary": "SketonOptimise 类用于骨骼优化。",
+  "summary-en": "SketonOptimise class used for skeleton optimization.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IPreRender",
+      "slug": "IPreRender"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-normalRenderSwitch",
+          "name": "normalRenderSwitch",
+          "signature": "static normalRenderSwitch: boolean;",
+          "summary": "普通渲染模式的开关。",
+          "summary-en": "Switch for normal rendering mode.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-MAX_BONES",
+          "name": "MAX_BONES",
+          "signature": "static MAX_BONES: number;",
+          "summary": "optimise render的最大骨骼数",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cacheSwitch",
+          "name": "cacheSwitch",
+          "signature": "static cacheSwitch: boolean;",
+          "summary": "缓存模式的开关。",
+          "summary-en": "Switch for caching mode.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-canCache",
+          "name": "canCache",
+          "signature": "canCache: boolean;",
+          "summary": "表示是否可以缓存。",
+          "summary-en": "Indicates whether caching is possible.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sketon",
+          "name": "sketon",
+          "signature": "sketon: spine.Skeleton;",
+          "summary": "spine骨骼对象。",
+          "summary-en": "The spine skeleton object.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-blendModeMap",
+          "name": "blendModeMap",
+          "signature": "blendModeMap: Map<number, number>;",
+          "summary": "混合模式的映射。",
+          "summary-en": "Map of blend modes.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-animators",
+          "name": "animators",
+          "signature": "animators: AnimationRender[];",
+          "summary": "动画渲染器数组。",
+          "summary-en": "Array of animation renderers.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-skinAttachArray",
+          "name": "skinAttachArray",
+          "signature": "skinAttachArray: SkinAttach[];",
+          "summary": "皮肤附件数组。",
+          "summary-en": "Array of skin attachments.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-defaultSkinAttach",
+          "name": "defaultSkinAttach",
+          "signature": "defaultSkinAttach: SkinAttach;",
+          "summary": "默认皮肤附件。",
+          "summary-en": "Default skin attachment.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-maxBoneNumber",
+          "name": "maxBoneNumber",
+          "signature": "maxBoneNumber: number;",
+          "summary": "最大骨骼数量。",
+          "summary-en": "Maximum number of bones.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-bakeData",
+          "name": "bakeData",
+          "signature": "bakeData: TSpineBakeData;",
+          "summary": "烘焙的spine数据。",
+          "summary-en": "Baked spine data.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-checkMainAttach",
+          "name": "checkMainAttach",
+          "signature": "checkMainAttach(skeletonData: spine.SkeletonData): void;",
+          "summary": "检查并初始化主附件。",
+          "summary-en": "Check and initialize the main attachment.",
+          "meta": [
+            {
+              "label": "skeletonData",
+              "value": "要检查的骨骼数据。",
+              "value-en": "The skeleton data to check."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-attachMentParse",
+          "name": "attachMentParse",
+          "signature": "attachMentParse(skeletonData: spine.SkeletonData): void;",
+          "summary": "从骨骼数据解析附件。",
+          "summary-en": "Parse attachments from skeleton data.",
+          "meta": [
+            {
+              "label": "skeletonData",
+              "value": "要解析的骨骼数据。",
+              "value-en": "The skeleton data to parse."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-initAnimation",
+          "name": "initAnimation",
+          "signature": "initAnimation(animations: spine.Animation[]): void;",
+          "summary": "从骨骼数据初始化动画。",
+          "summary-en": "Initialize animations from the skeleton data.",
+          "meta": [
+            {
+              "label": "animations",
+              "value": "要初始化的动画数组。",
+              "value-en": "Array of animations to initialize."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cacheBone",
+          "name": "cacheBone",
+          "signature": "cacheBone(): void;",
+          "summary": "缓存骨骼数据以进行优化。",
+          "summary-en": "Cache bone data for optimization.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-init",
+          "name": "init",
+          "signature": "init(slots: spine.Slot[]): void;",
+          "summary": "使用给定的插槽初始化骨骼。",
+          "summary-en": "Initialize the skeleton with given slots.",
+          "meta": [
+            {
+              "label": "slots",
+              "value": "spine插槽数组。",
+              "value-en": "Array of spine slots."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "SketonOptimise 类用于骨骼优化。",
+    "summary-en": "SketonOptimise class used for skeleton optimization.",
+    "letter": "S",
+    "keywords": "normalRenderSwitch MAX_BONES cacheSwitch canCache sketon blendModeMap animators skinAttachArray defaultSkinAttach maxBoneNumber bakeData checkMainAttach attachMentParse initAnimation cacheBone init"
+  }
+}

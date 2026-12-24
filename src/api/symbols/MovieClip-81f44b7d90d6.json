@@ -1,0 +1,313 @@
+{
+  "slug": "MovieClip",
+  "name": "Laya.MovieClip",
+  "shortName": "MovieClip",
+  "kind": "类",
+  "signature": "class MovieClip extends Sprite",
+  "signatures": [
+    "class MovieClip extends Sprite"
+  ],
+  "summary": "MovieClip 用于播放经过工具处理后的 swf 动画。\n- Event.COMPLETE: 动画播放完毕后调度。\n- Event.LABEL: 播放到某标签后调度。\n- Event.LOADED: 加载完成后调度。\n- Event.FRAME: 进入帧后调度。",
+  "summary-en": "MovieClip is used to play SWF animations that have been processed by tools.\n- Event.COMPLETE: After the animation is played.\n- Event.LABEL: After playing to a tag.\n- Event.LOADED: After loading.\n- Event.FRAME: After entering the frame.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Sprite",
+      "slug": "Sprite"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-basePath",
+          "name": "basePath",
+          "signature": "basePath: string;",
+          "summary": "资源根目录",
+          "summary-en": "Resource root directory",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-interval",
+          "name": "interval",
+          "signature": "interval: number;",
+          "summary": "播放间隔(单位：毫秒)。",
+          "summary-en": "Playback interval (in milliseconds)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-loop",
+          "name": "loop",
+          "signature": "loop: boolean;",
+          "summary": "是否循环播放",
+          "summary-en": "Whether to play in a loop",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-index",
+          "name": "get index",
+          "signature": "get index(): number;",
+          "summary": "MovieClip 当前播放的索引。",
+          "summary-en": "The current playback index of the MovieClip.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-index",
+          "name": "set index",
+          "signature": "set index(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-count",
+          "name": "get count",
+          "signature": "get count(): number;",
+          "summary": "MovieClip 中的帧总数。",
+          "summary-en": "The total number of frames in the MovieClip.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-playing",
+          "name": "get playing",
+          "signature": "get playing(): boolean;",
+          "summary": "MovieClip 是否正在播放中。",
+          "summary-en": "Whether the MovieClip is currently playing.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-source",
+          "name": "get source",
+          "signature": "get source(): string;",
+          "summary": "MovieClip 的资源地址。",
+          "summary-en": "The source of the MovieClip.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-source",
+          "name": "set source",
+          "signature": "set source(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(parentMovieClip?: MovieClip);",
+          "summary": "MovieClip构造方法",
+          "summary-en": "Constructor method of MovieClip.",
+          "meta": [
+            {
+              "label": "parentMovieClip",
+              "value": "父 MovieClip，自己创建时不需要传该参数。",
+              "value-en": "The parent MovieClip, this parameter is not required when creating your own MovieClip."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(destroyChild?: boolean): void;",
+          "summary": "销毁此对象及其引用的Texture。",
+          "summary-en": "Destroys this object and its referenced Texture.",
+          "meta": [
+            {
+              "label": "destroyChild",
+              "value": "是否同时销毁子节点，若值为true,则销毁子节点，否则不销毁子节点。",
+              "value-en": "Whether to destroy child nodes simultaneously. If true, child nodes are destroyed; otherwise, they are not."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updates",
+          "name": "updates",
+          "signature": "updates(): void;",
+          "summary": "更新 MovieClip 的时间轴。",
+          "summary-en": "Update the timeline of the MovieClip.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addLabel",
+          "name": "addLabel",
+          "signature": "addLabel(label: string, index: number): void;",
+          "summary": "在指定的帧索引上增加一个标签，播放到此索引后会派发label事件。",
+          "summary-en": "Adds a label to a specified frame index. When played to this index, a label event will be dispatched.",
+          "meta": [
+            {
+              "label": "label",
+              "value": "标签名称",
+              "value-en": "The name of the label."
+            },
+            {
+              "label": "index",
+              "value": "索引位置",
+              "value-en": "The frame index to add the label to."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeLabel",
+          "name": "removeLabel",
+          "signature": "removeLabel(label: string): void;",
+          "summary": "从指定的标签名字删除对应标签。",
+          "summary-en": "Remove the corresponding label from the specified label name.",
+          "meta": [
+            {
+              "label": "label",
+              "value": "标签名字，如果label为空，则删除所有Label",
+              "value-en": "The name of the label to remove. If not provided, all labels are removed."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-stop",
+          "name": "stop",
+          "signature": "stop(): void;",
+          "summary": "停止播放动画。",
+          "summary-en": "Stops the playback of the animation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-gotoAndStop",
+          "name": "gotoAndStop",
+          "signature": "gotoAndStop(index: number): void;",
+          "summary": "跳到指定帧并停止播放动画。",
+          "summary-en": "Jumps to a specified frame and stops playing the animation.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "要跳到的帧",
+              "value-en": "The frame index to jump to."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-play",
+          "name": "play",
+          "signature": "play(index?: number, loop?: boolean): void;",
+          "summary": "播放动画。",
+          "summary-en": "Play Animation",
+          "meta": [
+            {
+              "label": "index",
+              "value": "帧索引",
+              "value-en": "frame index"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-load",
+          "name": "load",
+          "signature": "load(url: string, atlas?: boolean, atlasPath?: string): void;",
+          "summary": "加载 MovieClip 资源。",
+          "summary-en": "Loads resources for the MovieClip.",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "请使用Loader.load(url:string, type: ILaya.Loader.BUFFER)"
+            },
+            {
+              "label": "url",
+              "value": "SWF 资源的 URL。",
+              "value-en": "The URL of the SWF resource."
+            },
+            {
+              "label": "atlas",
+              "value": "是否使用图集资源。",
+              "value-en": "Whether to use atlas resources."
+            },
+            {
+              "label": "atlasPath",
+              "value": "图集路径，默认使用与swf同名的图集",
+              "value-en": "The path of the atlas, by default it uses the atlas with the same name as the SWF."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "请使用Loader.load(url:string, type: ILaya.Loader.BUFFER)"
+        },
+        {
+          "id": "m-playTo",
+          "name": "playTo",
+          "signature": "playTo(start: number, end: number, complete?: Handler): void;",
+          "summary": "从开始索引播放到结束索引，结束后触发 complete 回调。",
+          "summary-en": "Plays the animation from the start index to the end index, and triggers the complete callback when finished.",
+          "meta": [
+            {
+              "label": "start",
+              "value": "开始索引",
+              "value-en": "The starting frame index."
+            },
+            {
+              "label": "end",
+              "value": "结束索引",
+              "value-en": "The ending frame index."
+            },
+            {
+              "label": "complete",
+              "value": "结束回调",
+              "value-en": "End callback."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "MovieClip 用于播放经过工具处理后的 swf 动画。 - Event.COMPLETE: 动画播放完毕后调度。 - Event.LABEL: 播放到某标签后调度。 - Event.LOADED: 加载完成后调度。 - Event.FRAME: 进入帧后调度。",
+    "summary-en": "MovieClip is used to play SWF animations that have been processed by tools. - Event.COMPLETE: After the animation is played. - Event.LABEL: After playing to a t",
+    "letter": "M",
+    "keywords": "basePath interval loop constructor destroy updates index addLabel removeLabel count playing stop gotoAndStop play source load playTo"
+  }
+}

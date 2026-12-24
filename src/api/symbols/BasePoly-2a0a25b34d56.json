@@ -1,0 +1,66 @@
+{
+  "slug": "BasePoly",
+  "name": "Laya.BasePoly",
+  "shortName": "BasePoly",
+  "kind": "类",
+  "signature": "class BasePoly",
+  "signatures": [
+    "class BasePoly"
+  ],
+  "summary": "",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-createLine2",
+          "name": "createLine2",
+          "signature": "static createLine2(p: any[], indices: any[], lineWidth: number, indexBase: number, outVertex: any[], loop: boolean): any[];",
+          "summary": "构造线的三角形数据。根据一个位置数组生成vb和ib",
+          "summary-en": "Triangular data to construct a line. Generate vb and ib according to a position array",
+          "meta": [
+            {
+              "label": "indexBase",
+              "value": "顶点开始的值，ib中的索引会加上这个",
+              "value-en": "The vertex starts with this index in ib."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createLineTriangle",
+          "name": "createLineTriangle",
+          "signature": "static createLineTriangle(path: any[], color: number, width: number, loop: boolean, outvb: Float32Array, vbstride: number, outib: Uint16Array): void;",
+          "summary": "相邻的两段线，边界会相交，这些交点可以作为三角形的顶点。有两种可选，一种是采用左左,右右交点，一种是采用 左右，左右交点。当两段线夹角很小的时候，如果采用\r\n左左，右右会产生很长很长的交点，这时候就要采用左右左右交点，相当于把尖角截断。\r\n当采用左左右右交点的时候，直接用切线的垂线。采用左右左右的时候，用切线\r\n切线直接采用两个方向的平均值。不能用3-1的方式，那样垂线和下一段可能都在同一方向（例如都在右方）\r\n注意把重合的点去掉",
+          "summary-en": "There are two adjacent lines, where the boundary intersects. These intersections can be the top of the triangle. There are two options: to use left, right, right, right. To use left, right, right, and left. When the edges are small, to the left, the right will have a long, long intersection, and then to the left and right, which is the equivalent of cutting the tip. When to the left and right, to the left, to the right, the line will be drawn directly. To the left and right, to the left, the line will be applied directly to the average of the two directions. 3-1 And the way that the dots and the next passages could be in the same direction (e.g., on the right side), be careful to get rid of the overlap points.",
+          "meta": [
+            {
+              "label": "vbstride",
+              "value": "顶点占用几个float,(bytelength/4)",
+              "value-en": "A few floats at the top, (bytelenth/4)"
+            },
+            {
+              "label": "outib",
+              "value": "test:\r横线\r[100,100, 400,100]\r竖线\r[100,100, 100,400]\r直角\r[100,100, 400,100, 400,400]\r重合点\r[100,100,100,100,400,100]\r同一直线上的点\r[100,100,100,200,100,3000]\r像老式电视的左边不封闭的图形\r[98,176,  163,178, 95,66, 175,177, 198,178, 252,56, 209,178,  248,175,  248,266,  209,266, 227,277, 203,280, 188,271,  150,271, 140,283, 122,283, 131,268, 99,268]",
+              "value-en": "test:\rCrossline[100,100, 400,100]\rVertical Line[100,100, 100,400]\rStraight Corner[100,100, 400,100, 400,400]\rCollapse Point[100,100,100,100,400,100]\rSame point on the line.[100,100,100,200,100,3000]\rIt's like an old-fashioned, unenclosed image on the left.[98,176,  163,178, 95,66, 175,177, 198,178, 252,56, 209,178,  248,175,  248,266,  209,266, 227,277, 203,280, 188,271,  150,271, 140,283, 122,283, 131,268, 99,268]"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "",
+    "letter": "B",
+    "keywords": "createLine2 createLineTriangle"
+  }
+}

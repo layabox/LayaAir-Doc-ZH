@@ -1,0 +1,376 @@
+{
+  "slug": "Tree",
+  "name": "Laya.Tree",
+  "shortName": "Tree",
+  "kind": "类",
+  "signature": "class Tree extends Box",
+  "signatures": [
+    "class Tree extends Box"
+  ],
+  "summary": "`Tree` UI组件使用户可以查看排列为可扩展树的层次结构数据。",
+  "summary-en": "The `Tree` UI component allows users to view hierarchical data arranged in an expandable tree format.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Box",
+      "slug": "Box"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-keepStatus",
+          "name": "get keepStatus",
+          "signature": "get keepStatus(): boolean;",
+          "summary": "数据源发生变化后，是否保持之前打开状态，默认为true。\n- true：保持之前打开状态。\n- false：不保持之前打开状态。",
+          "summary-en": "Determines whether to maintain the previous open state after the data source changes. The default value is true.\n- true: Maintain the previous open state.\n- false: Do not maintain the previous open state.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-keepStatus",
+          "name": "set keepStatus",
+          "signature": "set keepStatus(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-array",
+          "name": "get array",
+          "signature": "get array(): any[];",
+          "summary": "列表数据源，只包含当前可视节点数据。",
+          "summary-en": "The list data source, including only the data of currently visible nodes.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-array",
+          "name": "set array",
+          "signature": "set array(value: any[]);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-source",
+          "name": "get source",
+          "signature": "get source(): any[];",
+          "summary": "数据源，全部节点数据。",
+          "summary-en": "The data source containing all node data.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-list",
+          "name": "get list",
+          "signature": "get list(): List;",
+          "summary": "此对象包含的 `List` 实例对象。",
+          "summary-en": "The `List` instance contained within this object.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-itemRender",
+          "name": "get itemRender",
+          "signature": "get itemRender(): any;",
+          "summary": "此对象包含的List实例的单元格渲染器。\n取值：\n单元格类对象。\nUI 的 JSON 描述。",
+          "summary-en": "The cell renderer for the List instance contained in this object.\nPossible values:\nCell class object.\nJSON description of the UI.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-itemRender",
+          "name": "set itemRender",
+          "signature": "set itemRender(value: any);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-scrollBarSkin",
+          "name": "get scrollBarSkin",
+          "signature": "get scrollBarSkin(): string;",
+          "summary": "滚动条皮肤。",
+          "summary-en": "The skin of the scroll bar.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-scrollBarSkin",
+          "name": "set scrollBarSkin",
+          "signature": "set scrollBarSkin(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-scrollBar",
+          "name": "get scrollBar",
+          "signature": "get scrollBar(): ScrollBar;",
+          "summary": "滚动条。",
+          "summary-en": "The scroll bar.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-mouseHandler",
+          "name": "get mouseHandler",
+          "signature": "get mouseHandler(): Handler;",
+          "summary": "单元格鼠标事件处理器。默认返回参数（e:Event,index:int）。",
+          "summary-en": "Handler for cell mouse events. Default returns parameters (e:Event,index:int).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-mouseHandler",
+          "name": "set mouseHandler",
+          "signature": "set mouseHandler(value: Handler);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-renderHandler",
+          "name": "get renderHandler",
+          "signature": "get renderHandler(): Handler;",
+          "summary": "`Tree` 实例的渲染处理器。",
+          "summary-en": "The render handler for the `Tree` instance.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-renderHandler",
+          "name": "set renderHandler",
+          "signature": "set renderHandler(value: Handler);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-spaceLeft",
+          "name": "get spaceLeft",
+          "signature": "get spaceLeft(): number;",
+          "summary": "左侧缩进距离（以像素为单位）。",
+          "summary-en": "The left indentation distance in pixels.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-spaceLeft",
+          "name": "set spaceLeft",
+          "signature": "set spaceLeft(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-spaceBottom",
+          "name": "get spaceBottom",
+          "signature": "get spaceBottom(): number;",
+          "summary": "每一项之间的间隔距离（以像素为单位）。",
+          "summary-en": "The space between each item in pixels.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-spaceBottom",
+          "name": "set spaceBottom",
+          "signature": "set spaceBottom(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-selectedIndex",
+          "name": "get selectedIndex",
+          "signature": "get selectedIndex(): number;",
+          "summary": "表示当前选择的项索引。",
+          "summary-en": "The index of the currently selected item.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-selectedIndex",
+          "name": "set selectedIndex",
+          "signature": "set selectedIndex(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-selectedItem",
+          "name": "get selectedItem",
+          "signature": "get selectedItem(): any;",
+          "summary": "当前选中的项对象的数据源。",
+          "summary-en": "The data source of the currently selected item.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-selectedItem",
+          "name": "set selectedItem",
+          "signature": "set selectedItem(value: any);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-xml",
+          "name": "set xml",
+          "signature": "set xml(value: XML);",
+          "summary": "XML 结构的数据源。",
+          "summary-en": "The data source in XML structure.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-selectedPath",
+          "name": "get selectedPath",
+          "signature": "get selectedPath(): string;",
+          "summary": "表示选择的树节点项的 `path` 属性值。",
+          "summary-en": "The value of the `path` property of the selected tree node item.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "创建一个 `Tree` 实例。\n在`Tree`构造函数中设置属性width、height的值默认都为200。",
+          "summary-en": "Creats an instance of `Tree`.\nThe `width` and `height` properties are both set to 200 in the `Tree` constructor.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-setItemState",
+          "name": "setItemState",
+          "signature": "setItemState(index: number, isOpen: boolean): void;",
+          "summary": "设置指定项索引的项对象的打开状态。",
+          "summary-en": "Set the open state of an item object by index.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "项索引。",
+              "value-en": "The item index."
+            },
+            {
+              "label": "isOpen",
+              "value": "是否处于打开状态。",
+              "value-en": "Whether the item is open."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-fresh",
+          "name": "fresh",
+          "signature": "fresh(): void;",
+          "summary": "刷新项列表。",
+          "summary-en": "Refresh the list.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_dataSource",
+          "name": "set_dataSource",
+          "signature": "set_dataSource(value: any): void;",
+          "summary": "设置数据源。",
+          "summary-en": "Set the data source.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "The data source."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-filter",
+          "name": "filter",
+          "signature": "filter(key: string): void;",
+          "summary": "更新项列表，显示指定键名的数据项。",
+          "summary-en": "Update the list to show items with the specified key name.",
+          "meta": [
+            {
+              "label": "key",
+              "value": "键名。",
+              "value-en": "The key name."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(destroyChild?: boolean): void;",
+          "summary": "销毁对象。",
+          "summary-en": "Destroy the object.",
+          "meta": [
+            {
+              "label": "destroyChild",
+              "value": "是否销毁子对象。",
+              "value-en": "Whether to destroy the child objects as well."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "`Tree` UI组件使用户可以查看排列为可扩展树的层次结构数据。",
+    "summary-en": "The `Tree` UI component allows users to view hierarchical data arranged in an expandable tree format.",
+    "letter": "T",
+    "keywords": "keepStatus array source list itemRender scrollBarSkin scrollBar mouseHandler renderHandler spaceLeft spaceBottom selectedIndex selectedItem xml selectedPath constructor setItemState fresh set_dataSource filter destroy"
+  }
+}

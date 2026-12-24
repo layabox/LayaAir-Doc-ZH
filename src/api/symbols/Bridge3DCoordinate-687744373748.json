@@ -1,0 +1,134 @@
+{
+  "slug": "Bridge3DCoordinate",
+  "name": "Laya.Bridge3DCoordinate",
+  "shortName": "Bridge3DCoordinate",
+  "kind": "类",
+  "signature": "class Bridge3DCoordinate",
+  "signatures": [
+    "class Bridge3DCoordinate"
+  ],
+  "summary": "Bridge3D coordinate conversion helpers.\n\n2D logic coordinates are local to the owning Scene (Y-down).\n3D world coordinates are Bridge3D scene-local coordinates (Y-up).\nScene-to-stage offset/scale is handled by Bridge3DCamera.sceneOffsetMatrix.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-logicTo3D",
+          "name": "logicTo3D",
+          "signature": "static logicTo3D(x: number, y: number, z?: number, out?: Vector3, sceneHeight?: number): Vector3;",
+          "summary": "Convert Scene-local 2D coordinates to Bridge3D scene-local world coordinates.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "Scene-local 2D X."
+            },
+            {
+              "label": "y",
+              "value": "Scene-local 2D Y."
+            },
+            {
+              "label": "z",
+              "value": "3D world Z."
+            },
+            {
+              "label": "out",
+              "value": "Output vector."
+            },
+            {
+              "label": "sceneHeight",
+              "value": "Scene logic height used as the Y-flip baseline."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-worldTo2D",
+          "name": "worldTo2D",
+          "signature": "static worldTo2D(worldPos: Vector3, sceneHeight?: number): {\n    x: number;\n    y: number;\n};",
+          "summary": "Convert Bridge3D scene-local world coordinates to Scene-local 2D coordinates.",
+          "meta": [
+            {
+              "label": "worldPos",
+              "value": "Bridge3D scene-local world position."
+            },
+            {
+              "label": "sceneHeight",
+              "value": "Scene logic height used as the Y-flip baseline."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getScale",
+          "name": "getScale",
+          "signature": "static getScale(): {\n    scaleX: number;\n    scaleY: number;\n};",
+          "summary": "Get current Stage scale. This is informational; Bridge3D conversion itself uses sceneOffsetMatrix.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getRenderInfo",
+          "name": "getRenderInfo",
+          "signature": "static getRenderInfo(): {\n    logicWidth: number;\n    logicHeight: number;\n    renderWidth: number;\n    renderHeight: number;\n    scaleX: number;\n    scaleY: number;\n};",
+          "summary": "Get current render and scale information for debugging.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-screenTo3D",
+          "name": "screenTo3D",
+          "signature": "static screenTo3D(screenX: number, screenY: number, camera: Camera, depth?: number, out?: Vector3): Vector3;",
+          "summary": "Convert canvas screen coordinates to Bridge3D scene-local world coordinates.\n\nFor orthographic cameras this maps directly through the orthographic size.\nFor perspective Bridge3D cameras this intersects the camera ray with the target Z plane.",
+          "meta": [
+            {
+              "label": "screenX",
+              "value": "Canvas pixel X, origin at top-left."
+            },
+            {
+              "label": "screenY",
+              "value": "Canvas pixel Y, origin at top-left."
+            },
+            {
+              "label": "camera",
+              "value": "Bridge3D camera."
+            },
+            {
+              "label": "depth",
+              "value": "Target world Z plane."
+            },
+            {
+              "label": "out",
+              "value": "Output vector."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-debugInfo",
+          "name": "debugInfo",
+          "signature": "static debugInfo(): void;",
+          "summary": "Print current coordinate system information.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Bridge3D coordinate conversion helpers. 2D logic coordinates are local to the owning Scene (Y-down). 3D world coordinates are Bridge3D scene-local coordinates (",
+    "letter": "B",
+    "keywords": "logicTo3D worldTo2D getScale getRenderInfo screenTo3D debugInfo"
+  }
+}

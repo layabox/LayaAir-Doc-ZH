@@ -1,0 +1,215 @@
+{
+  "slug": "TreeChunk",
+  "name": "Laya.TreeChunk",
+  "shortName": "TreeChunk",
+  "kind": "类",
+  "signature": "class TreeChunk",
+  "signatures": [
+    "class TreeChunk"
+  ],
+  "summary": "一个 chunk = 固定 {@link Chunk.Capacity}个 slot 的全部平行列。\n     *\n     * 列由 {@link ITransform2DMemoryFactory}提供(Web 为 JS TypedArray，FFI 为 native view)。\n     * chunk 之间互不相邻；扩容只追加新 chunk，已存在 chunk 的列永不重分配。\n     *\n     * 直接暴露列字段(非 getter)，让 store 的热路径(setter / sweep)零封装开销地访问。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-baseSlot",
+          "name": "baseSlot",
+          "signature": "readonly baseSlot: number;",
+          "summary": "本 chunk 第一个 slot 的扁平下标 = chunkIndex << Chunk.Shift",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-localTrs",
+          "name": "localTrs",
+          "signature": "readonly localTrs: Float32Array;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-localAlpha",
+          "name": "localAlpha",
+          "signature": "readonly localAlpha: Float32Array;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-localFlags",
+          "name": "localFlags",
+          "signature": "readonly localFlags: Uint8Array;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-world",
+          "name": "world",
+          "signature": "readonly world: Float32Array;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-parent",
+          "name": "parent",
+          "signature": "readonly parent: Int32Array;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-childCount",
+          "name": "childCount",
+          "signature": "readonly childCount: Uint16Array;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-childrenInline",
+          "name": "childrenInline",
+          "signature": "readonly childrenInline: Int32Array;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-selfDirtyM",
+          "name": "selfDirtyM",
+          "signature": "readonly selfDirtyM: Uint32Array;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-treeDirtyM",
+          "name": "treeDirtyM",
+          "signature": "readonly treeDirtyM: Uint32Array;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-selfDirtyA",
+          "name": "selfDirtyA",
+          "signature": "readonly selfDirtyA: Uint32Array;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-treeDirtyA",
+          "name": "treeDirtyA",
+          "signature": "readonly treeDirtyA: Uint32Array;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-selfDirtyC",
+          "name": "selfDirtyC",
+          "signature": "readonly selfDirtyC: Uint32Array;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-treeDirtyC",
+          "name": "treeDirtyC",
+          "signature": "readonly treeDirtyC: Uint32Array;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-slotGen",
+          "name": "slotGen",
+          "signature": "readonly slotGen: Uint16Array;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-matrixFrame",
+          "name": "matrixFrame",
+          "signature": "readonly matrixFrame: Uint32Array;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-alphaFrame",
+          "name": "alphaFrame",
+          "signature": "readonly alphaFrame: Uint32Array;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cullingFrame",
+          "name": "cullingFrame",
+          "signature": "readonly cullingFrame: Uint32Array;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-anyDirty",
+          "name": "anyDirty",
+          "signature": "anyDirty: boolean;",
+          "summary": "块级粗跳过标志：整块任一通道无脏时，mark/clear 直接跳过本块",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(chunkIndex: number, mem: ITransform2DMemoryFactory);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "一个 chunk = 固定 {@link Chunk.Capacity}个 slot 的全部平行列。 * * 列由 {@link ITransform2DMemoryFactory}提供(Web 为 JS TypedArray，FFI 为 native view)。 * chunk 之间互不相邻；扩容只追加新 chun",
+    "letter": "T",
+    "keywords": "baseSlot localTrs localAlpha localFlags world parent childCount childrenInline selfDirtyM treeDirtyM selfDirtyA treeDirtyA selfDirtyC treeDirtyC slotGen matrixFrame alphaFrame cullingFrame anyDirty constructor"
+  }
+}

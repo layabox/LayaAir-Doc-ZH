@@ -1,0 +1,328 @@
+{
+  "slug": "Utils3D",
+  "name": "Laya.Utils3D",
+  "shortName": "Utils3D",
+  "kind": "类",
+  "signature": "class Utils3D",
+  "signatures": [
+    "class Utils3D"
+  ],
+  "summary": "Utils3D 类用于创建3D工具。",
+  "summary-en": "Utils3D is a class used to create 3D tools.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-transformVector3ArrayByQuat",
+          "name": "transformVector3ArrayByQuat",
+          "signature": "static transformVector3ArrayByQuat(sourceArray: Float32Array, sourceOffset: number, rotation: Quaternion, outArray: Float32Array, outOffset: number): void;",
+          "summary": "根据四元数旋转三维向量。",
+          "summary-en": "Rotates a three-dimensional vector by a quaternion.",
+          "meta": [
+            {
+              "label": "source",
+              "value": "源三维向量。",
+              "value-en": "Source 3D vector."
+            },
+            {
+              "label": "rotation",
+              "value": "旋转四元数。",
+              "value-en": "Rotates the quaternion."
+            },
+            {
+              "label": "out",
+              "value": "输出三维向量。",
+              "value-en": "Output of a 3-dimensional vector."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-mulMatrixByArray",
+          "name": "mulMatrixByArray",
+          "signature": "static mulMatrixByArray(leftArray: Float32Array, leftOffset: number, rightArray: Float32Array, rightOffset: number, outArray: Float32Array, outOffset: number): void;",
+          "summary": "通过数组数据计算矩阵乘法。",
+          "summary-en": "Multiplies two matrices using array data.",
+          "meta": [
+            {
+              "label": "leftArray",
+              "value": "left矩阵数组。",
+              "value-en": "Left matrix arrays."
+            },
+            {
+              "label": "leftOffset",
+              "value": "left矩阵数组的偏移。",
+              "value-en": "Shifts in the array of the left matrix."
+            },
+            {
+              "label": "rightArray",
+              "value": "right矩阵数组。",
+              "value-en": "Right matrix arrays."
+            },
+            {
+              "label": "rightOffset",
+              "value": "right矩阵数组的偏移。",
+              "value-en": "right array offset."
+            },
+            {
+              "label": "outArray",
+              "value": "输出矩阵数组。",
+              "value-en": "The output matrix array where the result will be stored."
+            },
+            {
+              "label": "outOffset",
+              "value": "输出矩阵数组的偏移。",
+              "value-en": "The offset in the output array."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-mulMatrixByArrayFast",
+          "name": "mulMatrixByArrayFast",
+          "signature": "static mulMatrixByArrayFast(leftArray: Float32Array, leftOffset: number, rightArray: Float32Array, rightOffset: number, outArray: Float32Array, outOffset: number): void;",
+          "summary": "通过数组数据计算矩阵乘法,rightArray和outArray不能为同一数组引用。",
+          "summary-en": "RightArray and outArray cannot be cited for the same array by calculating the array multiplier.",
+          "meta": [
+            {
+              "label": "leftArray",
+              "value": "left矩阵数组。",
+              "value-en": "Left matrix arrays."
+            },
+            {
+              "label": "leftOffset",
+              "value": "left矩阵数组的偏移。",
+              "value-en": "Shifts in the array of the left matrix."
+            },
+            {
+              "label": "rightArray",
+              "value": "right矩阵数组。",
+              "value-en": "Right matrix arrays."
+            },
+            {
+              "label": "rightOffset",
+              "value": "right矩阵数组的偏移。",
+              "value-en": "right array offset."
+            },
+            {
+              "label": "outArray",
+              "value": "结果矩阵数组。",
+              "value-en": "Results matrix arrays."
+            },
+            {
+              "label": "outOffset",
+              "value": "结果矩阵数组的偏移。",
+              "value-en": "The result is a deviation from the array of matrices."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-mulMatrixByArrayAndMatrixFast",
+          "name": "mulMatrixByArrayAndMatrixFast",
+          "signature": "static mulMatrixByArrayAndMatrixFast(leftArray: Float32Array, leftOffset: number, rightMatrix: Matrix4x4, outArray: Float32Array, outOffset: number): void;",
+          "summary": "通过数组数据计算矩阵乘法,rightArray和outArray不能为同一数组引用。",
+          "summary-en": "RightArray and outArray cannot be cited for the same array by calculating the array multiplier.",
+          "meta": [
+            {
+              "label": "leftArray",
+              "value": "left矩阵数组。",
+              "value-en": "Left matrix arrays."
+            },
+            {
+              "label": "leftOffset",
+              "value": "left矩阵数组的偏移。",
+              "value-en": "Shifts in the array of the left matrix."
+            },
+            {
+              "label": "rightMatrix",
+              "value": "right矩阵。",
+              "value-en": "Right matrix."
+            },
+            {
+              "label": "outArray",
+              "value": "结果矩阵数组。",
+              "value-en": "Results matrix arrays."
+            },
+            {
+              "label": "outOffset",
+              "value": "结果矩阵数组的偏移。",
+              "value-en": "The result is a deviation from the array of matrices."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createAffineTransformationArray",
+          "name": "createAffineTransformationArray",
+          "signature": "static createAffineTransformationArray(tX: number, tY: number, tZ: number, rX: number, rY: number, rZ: number, rW: number, sX: number, sY: number, sZ: number, outArray: Float32Array, outOffset: number): void;",
+          "summary": "通过数平移、旋转、缩放值计算到结果矩阵数组。",
+          "summary-en": "Calculates the result matrix array by the given translation, rotation, and scale values.",
+          "meta": [
+            {
+              "label": "tX",
+              "value": "left矩阵数组。",
+              "value-en": "Left matrix arrays."
+            },
+            {
+              "label": "tY",
+              "value": "left矩阵数组的偏移。",
+              "value-en": "Shifts in the array of the left matrix."
+            },
+            {
+              "label": "tZ",
+              "value": "right矩阵数组。",
+              "value-en": "Right matrix arrays."
+            },
+            {
+              "label": "qX",
+              "value": "right矩阵数组的偏移。",
+              "value-en": "right array offset."
+            },
+            {
+              "label": "qY",
+              "value": "输出矩阵数组。",
+              "value-en": "Output matrix arrays."
+            },
+            {
+              "label": "qZ",
+              "value": "输出矩阵数组的偏移。",
+              "value-en": "Outputs the offset of arrays of matrices."
+            },
+            {
+              "label": "qW",
+              "value": "输出矩阵数组的偏移。",
+              "value-en": "Outputs the offset of arrays of matrices."
+            },
+            {
+              "label": "sX",
+              "value": "输出矩阵数组的偏移。",
+              "value-en": "Outputs the offset of arrays of matrices."
+            },
+            {
+              "label": "sY",
+              "value": "输出矩阵数组的偏移。",
+              "value-en": "Outputs the offset of arrays of matrices."
+            },
+            {
+              "label": "sZ",
+              "value": "输出矩阵数组的偏移。",
+              "value-en": "Outputs the offset of arrays of matrices."
+            },
+            {
+              "label": "outArray",
+              "value": "结果矩阵数组。",
+              "value-en": "Results matrix arrays."
+            },
+            {
+              "label": "outOffset",
+              "value": "结果矩阵数组的偏移。",
+              "value-en": "The result is a deviation from the array of matrices."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-transformVector3ArrayToVector3ArrayCoordinate",
+          "name": "transformVector3ArrayToVector3ArrayCoordinate",
+          "signature": "static transformVector3ArrayToVector3ArrayCoordinate(source: Float32Array, sourceOffset: number, transform: Matrix4x4, result: Float32Array, resultOffset: number): void;",
+          "summary": "通过矩阵转换一个三维向量数组到另外一个归一化的三维向量数组。",
+          "summary-en": "Transforms a 3D vector array from one array to another using a transformation matrix, and normalizes the resulting vector array.",
+          "meta": [
+            {
+              "label": "source",
+              "value": "源三维向量所在数组。",
+              "value-en": "The source vector array."
+            },
+            {
+              "label": "sourceOffset",
+              "value": "源三维向量数组偏移。",
+              "value-en": "The offset in the source array."
+            },
+            {
+              "label": "transform",
+              "value": "变换矩阵。",
+              "value-en": "The transformation matrix."
+            },
+            {
+              "label": "result",
+              "value": "输出三维向量所在数组。",
+              "value-en": "The resulting vector array."
+            },
+            {
+              "label": "resultOffset",
+              "value": "输出三维向量数组偏移。",
+              "value-en": "The offset in the resulting array."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getURLVerion",
+          "name": "getURLVerion",
+          "signature": "static getURLVerion(url: string): string;",
+          "summary": "获取URL版本字符。",
+          "summary-en": "Gets the URL version character.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getYawPitchRoll",
+          "name": "getYawPitchRoll",
+          "signature": "static getYawPitchRoll(quaternion: Float32Array, out: Float32Array): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-transformQuat",
+          "name": "transformQuat",
+          "signature": "static transformQuat(source: Vector3, rotation: Float32Array, out: Vector3): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-matrix4x4MultiplyFFF",
+          "name": "matrix4x4MultiplyFFF",
+          "signature": "static matrix4x4MultiplyFFF(a: Float32Array, b: Float32Array, e: Float32Array): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-matrix4x4MultiplyMFM",
+          "name": "matrix4x4MultiplyMFM",
+          "signature": "static matrix4x4MultiplyMFM(left: Matrix4x4, right: Float32Array, out: Matrix4x4): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Utils3D 类用于创建3D工具。",
+    "summary-en": "Utils3D is a class used to create 3D tools.",
+    "letter": "U",
+    "keywords": "transformVector3ArrayByQuat mulMatrixByArray mulMatrixByArrayFast mulMatrixByArrayAndMatrixFast createAffineTransformationArray transformVector3ArrayToVector3ArrayCoordinate getURLVerion getYawPitchRoll transformQuat matrix4x4MultiplyFFF matrix4x4MultiplyMFM"
+  }
+}

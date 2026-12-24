@@ -1,0 +1,12 @@
+---
+title: "修复Bug"
+description: "LayaAir 1.x 文档，介绍修复Bug。"
+slug: "log/layanative/0-9-11"
+draft: true
+---
+
+1、解决了drawPath作遮罩时报错的bug。  
+
+2、image增加releaseTexture接口，可以释放显卡资源，再次绘制该image的时候，可以自动恢复。  
+
+3、增加在引擎初始化和加载游戏脚本的过程中，如果发生网络错误会调用定制的window.onLayaInitError(error)函数。详见文档：https://github.com/layabox/layaair-doc/tree/master/Chinese/LayaNative/Other_settings

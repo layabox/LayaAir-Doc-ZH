@@ -1,0 +1,161 @@
+{
+  "slug": "MotorJoint",
+  "name": "Laya.MotorJoint",
+  "shortName": "MotorJoint",
+  "kind": "类",
+  "signature": "class MotorJoint extends JointBase",
+  "signatures": [
+    "class MotorJoint extends JointBase"
+  ],
+  "summary": "马达关节：允许指定两个刚体间的相对位置和角度，然后尝试通过施加力和扭矩来达到这些目标，并会尽力维持这样的配置。",
+  "summary-en": "Motor Joint: Allows specifying the relative position and angle between two rigid bodies, and then attempts to achieve these targets by applying forces and torques, striving to maintain this configuration.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.JointBase",
+      "slug": "JointBase"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-selfBody",
+          "name": "selfBody",
+          "signature": "selfBody: ColliderBase;",
+          "summary": "[首次设置有效]关节的自身刚体。",
+          "summary-en": "The self body of the joint, effective only on the first setting.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-otherBody",
+          "name": "otherBody",
+          "signature": "otherBody: ColliderBase;",
+          "summary": "[首次设置有效]关节的连接刚体。",
+          "summary-en": "The other body connected by the joint, effective only on the first setting.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-collideConnected",
+          "name": "collideConnected",
+          "signature": "collideConnected: boolean;",
+          "summary": "[首次设置有效]两个刚体是否可以发生碰撞，默认为 false。",
+          "summary-en": "Specifies whether the two connected bodies should collide with each other. Default is false, effective only on the first setting.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-linearOffset",
+          "name": "get linearOffset",
+          "signature": "get linearOffset(): any[];",
+          "summary": "otherBody 相对 selfBody 的位置偏移，使用 selfBody 的局部坐标系，单位为像素。",
+          "summary-en": "The position of otherBody relative to selfBody, expressed in selfBody's local coordinate system, in pixels.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-linearOffset",
+          "name": "set linearOffset",
+          "signature": "set linearOffset(value: any[]);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-angularOffset",
+          "name": "get angularOffset",
+          "signature": "get angularOffset(): number;",
+          "summary": "基于 otherBody 的角度偏移量，也是 selfBody 的目标角度。",
+          "summary-en": "The angular offset based on the other body, which is also the target angle for the self body.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-angularOffset",
+          "name": "set angularOffset",
+          "signature": "set angularOffset(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-maxForce",
+          "name": "get maxForce",
+          "signature": "get maxForce(): number;",
+          "summary": "当 selfBody 偏离目标位置时，马达关节所施加的最大作用力。当马达关节施加的力超过最大力时，引擎会自动截断力的大小，使其不超过设定的最大值。",
+          "summary-en": "The maximum force applied by the motor joint when the selfBody deviates from the target position. When the force applied by the motor joint exceeds the maximum force, the engine automatically limits the force to ensure it does not exceed the specified maximum value.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-maxForce",
+          "name": "set maxForce",
+          "signature": "set maxForce(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-maxTorque",
+          "name": "get maxTorque",
+          "signature": "get maxTorque(): number;",
+          "summary": "最大扭矩用于当马达关节施加的扭矩超过最大扭矩值时，引擎会自动截断扭矩的大小，以确保不超过设定的最大值。",
+          "summary-en": "The maximum torque is used to ensure that when the torque applied by the motor joint exceeds the maximum torque value, the engine automatically limits the torque to not exceed the specified maximum value.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-maxTorque",
+          "name": "set maxTorque",
+          "signature": "set maxTorque(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-correctionFactor",
+          "name": "get correctionFactor",
+          "signature": "get correctionFactor(): number;",
+          "summary": "selfBody 向目标位置移动时的缓动因子，取值 0~1，值越大速度越快。",
+          "summary-en": "The factor of easing when the self body moves towards the target position, with a value from 0 to 1, the larger the value, the faster the speed.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-correctionFactor",
+          "name": "set correctionFactor",
+          "signature": "set correctionFactor(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "马达关节：允许指定两个刚体间的相对位置和角度，然后尝试通过施加力和扭矩来达到这些目标，并会尽力维持这样的配置。",
+    "summary-en": "Motor Joint: Allows specifying the relative position and angle between two rigid bodies, and then attempts to achieve these targets by applying forces and torqu",
+    "letter": "M",
+    "keywords": "selfBody otherBody collideConnected linearOffset angularOffset maxForce maxTorque correctionFactor"
+  }
+}

@@ -1,0 +1,482 @@
+{
+  "slug": "OrientedBoundBox",
+  "name": "Laya.OrientedBoundBox",
+  "shortName": "OrientedBoundBox",
+  "kind": "类",
+  "signature": "class OrientedBoundBox",
+  "signatures": [
+    "class OrientedBoundBox"
+  ],
+  "summary": "OrientedBoundBox 类用于创建OBB包围盒。",
+  "summary-en": "OrientedBoundBox class is used to create an OBB wrap box.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-extents",
+          "name": "extents",
+          "signature": "extents: Vector3;",
+          "summary": "每个轴长度的一半",
+          "summary-en": "Half the length of each axis.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-transformation",
+          "name": "transformation",
+          "signature": "transformation: Matrix4x4;",
+          "summary": "这个矩阵表示包围盒的位置和缩放,它的平移向量表示该包围盒的中心",
+          "summary-en": "This matrix represents the location and scaling of the encirclement box, and its vectors represent the centre of the encirclement box.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(extents: Vector3, transformation: Matrix4x4);",
+          "summary": "创建一个 OrientedBoundBox 实例。",
+          "summary-en": "Creates an Oriented BoundBox instance.",
+          "meta": [
+            {
+              "label": "extents",
+              "value": "每个轴长度的一半",
+              "value-en": "Half the length of each axis."
+            },
+            {
+              "label": "transformation",
+              "value": "包围盒的位置和缩放,",
+              "value-en": "Surround the box and zoom in,"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-createByBoundBox",
+          "name": "createByBoundBox",
+          "signature": "static createByBoundBox(box: BoundBox, out: OrientedBoundBox): void;",
+          "summary": "根据AABB包围盒创建一个 OrientedBoundBox 实例。",
+          "summary-en": "Creates an OrientedBoundBox instance based on the AABB encirclement box.",
+          "meta": [
+            {
+              "label": "box",
+              "value": "AABB包围盒。",
+              "value-en": "AABB surrounded the box."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createByMinAndMaxVertex",
+          "name": "createByMinAndMaxVertex",
+          "signature": "static createByMinAndMaxVertex(min: Vector3, max: Vector3): OrientedBoundBox;",
+          "summary": "根据包围盒的最大最小两顶点创建一个 OrientedBoundBox 实例。",
+          "summary-en": "Creates an Oriented BoundBox instance based on the minimum two tops of the encircled box.",
+          "meta": [
+            {
+              "label": "min",
+              "value": "包围盒的最小顶点。",
+              "value-en": "The minimum vertex of the bounding box."
+            },
+            {
+              "label": "max",
+              "value": "包围盒的最大顶点。",
+              "value-en": "The maximum vertex of the bounding box."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getCorners",
+          "name": "getCorners",
+          "signature": "getCorners(corners: Array<any>): void;",
+          "summary": "获取OBB包围盒的8个顶点。",
+          "summary-en": "Get the eight tops of the OBB box.",
+          "meta": [
+            {
+              "label": "corners",
+              "value": "返回顶点的输出队列。",
+              "value-en": "Returns the output queue of the top point."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-transform",
+          "name": "transform",
+          "signature": "transform(mat: Matrix4x4): void;",
+          "summary": "变换该包围盒的矩阵信息。",
+          "summary-en": "Change the matrix information of the encirclement box.",
+          "meta": [
+            {
+              "label": "mat",
+              "value": "矩阵",
+              "value-en": "The matrix"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-scale",
+          "name": "scale",
+          "signature": "scale(scaling: Vector3): void;",
+          "summary": "缩放该包围盒",
+          "summary-en": "Scale the box around",
+          "meta": [
+            {
+              "label": "scaling",
+              "value": "各轴的缩放比。",
+              "value-en": "Scale ratio of axes."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-translate",
+          "name": "translate",
+          "signature": "translate(translation: Vector3): void;",
+          "summary": "平移该包围盒。",
+          "summary-en": "Move the box.",
+          "meta": [
+            {
+              "label": "translation",
+              "value": "平移参数",
+              "value-en": "Move Parameter"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-Size",
+          "name": "Size",
+          "signature": "Size(out: Vector3): void;",
+          "summary": "该包围盒的尺寸。",
+          "summary-en": "The size of the box surrounded.",
+          "meta": [
+            {
+              "label": "out",
+              "value": "输出",
+              "value-en": "Output"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getSize",
+          "name": "getSize",
+          "signature": "getSize(out: Vector3): void;",
+          "summary": "该包围盒需要考虑的尺寸",
+          "summary-en": "The size of the box to be surrounded.",
+          "meta": [
+            {
+              "label": "out",
+              "value": "输出",
+              "value-en": "Output"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getSizeSquared",
+          "name": "getSizeSquared",
+          "signature": "getSizeSquared(out: Vector3): void;",
+          "summary": "该包围盒需要考虑尺寸的平方",
+          "summary-en": "The box needs to be square in size.",
+          "meta": [
+            {
+              "label": "out",
+              "value": "输出",
+              "value-en": "Output"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getCenter",
+          "name": "getCenter",
+          "signature": "getCenter(center: Vector3): void;",
+          "summary": "该包围盒的几何中心",
+          "summary-en": "The geometry center of the box should be surrounded.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-containsPoint",
+          "name": "containsPoint",
+          "signature": "containsPoint(point: Vector3): number;",
+          "summary": "该包围盒是否包含空间中一点",
+          "summary-en": "Does the box contain a little bit of space?",
+          "meta": [
+            {
+              "label": "point",
+              "value": "点",
+              "value-en": "Points"
+            },
+            {
+              "label": "返回值",
+              "value": "返回位置关系",
+              "value-en": "Return to Location Relationship"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-containsPoints",
+          "name": "containsPoints",
+          "signature": "containsPoints(points: Array<any>): number;",
+          "summary": "该包围盒是否包含空间中多点",
+          "summary-en": "Does the box contain more space?",
+          "meta": [
+            {
+              "label": "point",
+              "value": "点",
+              "value-en": "Points"
+            },
+            {
+              "label": "返回值",
+              "value": "返回位置关系",
+              "value-en": "Return to Location Relationship"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-containsSphere",
+          "name": "containsSphere",
+          "signature": "containsSphere(sphere: BoundSphere, ignoreScale?: boolean): number;",
+          "summary": "该包围盒是否包含空间中一包围球",
+          "summary-en": "Does the box contain a ball in space?",
+          "meta": [
+            {
+              "label": "sphere",
+              "value": "包围球",
+              "value-en": "Surbounding sphere."
+            },
+            {
+              "label": "ignoreScale",
+              "value": "是否考虑该包围盒的缩放",
+              "value-en": "Consider the scaling of the encircling box"
+            },
+            {
+              "label": "返回值",
+              "value": "返回位置关系",
+              "value-en": "Return to Location Relationship"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-containsOrientedBoundBox",
+          "name": "containsOrientedBoundBox",
+          "signature": "containsOrientedBoundBox(obb: OrientedBoundBox): number;",
+          "summary": "For accuracy, The transformation matrix for both <see cref=\"OrientedBoundingBox\"/> must not have any scaling applied to it.\nAnyway, scaling using Scale method will keep this method accurate.\n该包围盒是否包含空间中另一OBB包围盒",
+          "summary-en": "For accuracy, The transformation matrix for both <see cref=\"OrientedBoundingBox\"/> must not have any scaling applied to it.\nAnyway, scaling using Scale method will keep this method accurate.\nDoes the box contain another OBB box in space?",
+          "meta": [
+            {
+              "label": "obb",
+              "value": "OBB包围盒",
+              "value-en": "OBB encircled box"
+            },
+            {
+              "label": "返回值",
+              "value": "返回位置关系",
+              "value-en": "Return to Location Relationship"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-containsLine",
+          "name": "containsLine",
+          "signature": "containsLine(point1: Vector3, point2: Vector3): number;",
+          "summary": "该包围盒是否包含空间中一条线",
+          "summary-en": "Does the box contain a line in space?",
+          "meta": [
+            {
+              "label": "point1",
+              "value": "点1",
+              "value-en": "Point 1."
+            },
+            {
+              "label": "point2",
+              "value": "点2",
+              "value-en": "Two."
+            },
+            {
+              "label": "返回值",
+              "value": "返回位置关系",
+              "value-en": "Return to Location Relationship"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-containsBoundBox",
+          "name": "containsBoundBox",
+          "signature": "containsBoundBox(box: BoundBox): number;",
+          "summary": "该包围盒是否包含空间中另一OBB包围盒",
+          "summary-en": "Does the box contain another OBB box in space?",
+          "meta": [
+            {
+              "label": "box",
+              "value": "包围盒",
+              "value-en": "Surround Box"
+            },
+            {
+              "label": "返回值",
+              "value": "返回位置关系",
+              "value-en": "Return to Location Relationship"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsRay",
+          "name": "intersectsRay",
+          "signature": "intersectsRay(ray: Ray, out: Vector3): number;",
+          "summary": "该包围盒是否与空间中另一射线相交",
+          "summary-en": "Is the encircled box interwoven with another ray in space?",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getObbtoObbMatrix4x4",
+          "name": "getObbtoObbMatrix4x4",
+          "signature": "static getObbtoObbMatrix4x4(a: OrientedBoundBox, b: OrientedBoundBox, noMatrixScaleApplied: boolean, out: Matrix4x4): void;",
+          "summary": "计算Obb包围盒变换到另一Obb包围盒的矩阵",
+          "summary-en": "Calculates the matrix of the Obb wrap box to another Obb wrap box",
+          "meta": [
+            {
+              "label": "a",
+              "value": "Obb包围盒",
+              "value-en": "Obb surrounded the box."
+            },
+            {
+              "label": "b",
+              "value": "Obb包围盒",
+              "value-en": "Obb surrounded the box."
+            },
+            {
+              "label": "noMatrixScaleApplied",
+              "value": "是否考虑缩放",
+              "value-en": "Consider scaling"
+            },
+            {
+              "label": "out",
+              "value": "输出变换矩阵",
+              "value-en": "Output Transformation Matrix"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-merge",
+          "name": "merge",
+          "signature": "static merge(a: OrientedBoundBox, b: OrientedBoundBox, noMatrixScaleApplied: boolean): void;",
+          "summary": "把一个Obb类型的包围盒b合入另一Obb型包围盒a",
+          "summary-en": "Combine one Obb-type boxb into another Obb-type boxa",
+          "meta": [
+            {
+              "label": "a",
+              "value": "obb包围盒",
+              "value-en": "OBB BROUGHT THE OBBORK"
+            },
+            {
+              "label": "b",
+              "value": "obb包围盒",
+              "value-en": "OBB BROUGHT THE OBBORK"
+            },
+            {
+              "label": "noMatrixScaleApplied",
+              "value": "是否考虑缩放",
+              "value-en": "Consider scaling"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-equals",
+          "name": "equals",
+          "signature": "equals(obb: OrientedBoundBox): boolean;",
+          "summary": "判断两个包围盒是否相等",
+          "summary-en": "Find out if the two siege boxes are equal.",
+          "meta": [
+            {
+              "label": "obb",
+              "value": "obb包围盒",
+              "value-en": "OBB BROUGHT THE OBBORK"
+            },
+            {
+              "label": "返回值",
+              "value": "Boolean"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cloneTo",
+          "name": "cloneTo",
+          "signature": "cloneTo(destObject: any): void;",
+          "summary": "克隆。",
+          "summary-en": "Cloning.",
+          "meta": [
+            {
+              "label": "destObject",
+              "value": "克隆源。",
+              "value-en": "Cloning source."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "OrientedBoundBox 类用于创建OBB包围盒。",
+    "summary-en": "OrientedBoundBox class is used to create an OBB wrap box.",
+    "letter": "O",
+    "keywords": "extents transformation constructor createByBoundBox createByMinAndMaxVertex getCorners transform scale translate Size getSize getSizeSquared getCenter containsPoint containsPoints containsSphere containsOrientedBoundBox containsLine containsBoundBox intersectsRay getObbtoObbMatrix4x4 merge equals cloneTo"
+  }
+}

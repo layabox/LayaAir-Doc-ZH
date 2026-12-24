@@ -1,0 +1,150 @@
+{
+  "slug": "VFXEventAttributeDesc",
+  "name": "Laya.VFXEventAttributeDesc",
+  "shortName": "VFXEventAttributeDesc",
+  "kind": "类",
+  "signature": "class VFXEventAttributeDesc",
+  "signatures": [
+    "class VFXEventAttributeDesc"
+  ],
+  "summary": "Event Attribute 布局描述\n每个 VFXAsset 持有一个固定的布局，用于描述 EventAttribute 的内存结构\n构造时一次性传入所有属性定义，之后布局不可变\n运行时用 createBuffer 创建 ArrayBuffer，通过 offset 解释其中的值",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-stride",
+          "name": "get stride",
+          "signature": "get stride(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-eventDataOffset",
+          "name": "get eventDataOffset",
+          "signature": "get eventDataOffset(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-eventDataStride",
+          "name": "get eventDataStride",
+          "signature": "get eventDataStride(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-attributeCount",
+          "name": "get attributeCount",
+          "signature": "get attributeCount(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-defaultAttributes",
+          "name": "defaultAttributes",
+          "signature": "static readonly defaultAttributes: ReadonlyArray<{\n    name: string;\n    type: VFXEventAttributeType;\n}>;",
+          "summary": "默认布局：第一个位置固定为 spawnCount (Float)，其后为事件数据属性",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(attributes?: Array<{\n    name: string;\n    type: VFXEventAttributeType;\n}>);",
+          "summary": "使用 std430 对齐规则计算布局，使事件数据区域与 GPU SourceEventData 字节对齐",
+          "meta": [
+            {
+              "label": "attributes",
+              "value": "额外的属性定义列表，会追加在默认布局之后。为 null 时仅使用默认布局"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getAttributeOffset",
+          "name": "getAttributeOffset",
+          "signature": "getAttributeOffset(name: string): number;",
+          "summary": "获取属性的字节偏移",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "偏移量，不存在返回 -1"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getAttributeType",
+          "name": "getAttributeType",
+          "signature": "getAttributeType(name: string): VFXEventAttributeType | undefined;",
+          "summary": "获取属性类型",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getAttributeSize",
+          "name": "getAttributeSize",
+          "signature": "getAttributeSize(name: string): number;",
+          "summary": "获取属性字节大小",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-hasAttribute",
+          "name": "hasAttribute",
+          "signature": "hasAttribute(name: string): boolean;",
+          "summary": "检查属性是否存在",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createBuffer",
+          "name": "createBuffer",
+          "signature": "createBuffer(): ArrayBuffer;",
+          "summary": "创建基于此布局的 ArrayBuffer",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Event Attribute 布局描述 每个 VFXAsset 持有一个固定的布局，用于描述 EventAttribute 的内存结构 构造时一次性传入所有属性定义，之后布局不可变 运行时用 createBuffer 创建 ArrayBuffer，通过 offset 解释其中的值",
+    "letter": "V",
+    "keywords": "stride eventDataOffset eventDataStride attributeCount defaultAttributes constructor getAttributeOffset getAttributeType getAttributeSize hasAttribute createBuffer"
+  }
+}

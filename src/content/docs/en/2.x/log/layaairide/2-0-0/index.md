@@ -1,0 +1,678 @@
+---
+title: "LayaAirIDE 2.0.0 release notes"
+description: "LayaAirIDE 2.0.0 release notes"
+slug: "log/layaairide/2-0-0"
+draft: true
+---
+
+-**Core library**
+
+Resolve the problem of text ambiguity when cacheas = normal and optimize text correlation
+
+Solve the problem of fixing possible errors in Scene, Sprite's destroy
+
+Adjust CallLater Delay
+
+Loader Solves the Problem of Automatically Judging File Types May Be Wrong
+
+SceneLoader automatically preloads. PNG files when preloading SK files
+
+Solve the problem of incorrect color filter in Graphics. drawtexture
+
+When AudioSound is destroyed, the object in Pool is destroyed to solve the problem that the sound can not be released.
+
+Stage Solves Problem that Scaling Mode may be Wrong
+
+Animation Solves Problem that Multi-Animation Parsing may be incorrect
+
+-**UI Library**
+
+List and Panel add elastic Enabled attributes to facilitate the opening of rubber band effects
+
+Fixed a bug that failed to open when the Dialog singleton was closed and opened again when the animation was not played.
+
+-**Adapter Library**
+
+Wechat and Baidu Input Box Support Regular Use
+
+Fix the problem of resource loading in 3D project under special circumstances
+
+Modifying the Sound Caching Scheme
+
+
+## 3D
+
+-**3D engine**
+
+Adding replacementTag parameters to camera render function
+
+Shader framework adds SubShader concept
+
+Increase Programmed Sky Material
+
+Optimizing Memory Occupancy of Animation
+
+Adjust the physical component to update the transformation mechanism through Transform
+
+Streamlining customized Shader configuration parameters to enhance ease of use
+
+Optimizing File Size and Display Memory Size of Skeletal Animation Model
+
+Animator animation supports reverse playback
+
+Increase the Compression Function of Model Files
+
+Optimizing camera layer interface
+
+Adjust Stat Statistics DraCall to RenderBatch
+
+Adjust the PrimitiveMesh related subclasses to Mesh generic classes, and change the creation mode to static factory PrimitiveMesh. createXX () method to simplify the grid classes.
+
+
+
+Repair CharacterController to destroy bug BUG
+
+Fixed bug BUG in vertex format loading of some models
+
+Repairing BuG of Rigid Body Components
+
+Repairing physical events to destroy physical components may lead to crash BUG
+
+Repair the wizard's castShadow settings and destroy the BUG that may crash
+
+Fixed bug BUG of trigger attributes after cloning of physical components
+
+After repairing the destruction of the 3D preset node, load the BUG as the cache node again
+
+Repairing PixelLineSprite3D and modifying maxLineCount may crash BUG
+
+Repair animation fusion BUG
+
+Repair of abnormal BUG caused by camera zooming
+
+-**3D Unity Plug-in**
+
+Adjust member account management page
+
+Repairing Normal Mapping to Derive BUG
+
+Optimizing Texture Compression Speed of Android Platform
+
+Optimize LayaAirRun function to remove CMD window
+
+
+## IDE
+
+-**New function**
+
+New Texture Picture Conversion Tool, greatly reducing the memory size of Android and IOS files (vip service)
+
+A new publishing system based on nodejs is added, which can customize the publishing process and execute it by command line.
+
+Right-click Scenario Page to Increase Find Reference Function
+
+Increase scenario export cache optimization, file time-invariant and non-export, improve compilation efficiency
+
+Monitor class file modification, no modification, no compilation, improve compilation efficiency
+
+Adding Block Chain Projects (ETH, NEO, HPB)
+
+
+## Beta logs
+### Beta1
+
+
+After a year's preparation, we finally ushered in the 2.0 beta version. Beginning with 2.0, besides continuing to focus on performance, we have made further efforts in improving engine functions, ease of use and scalability. 2D has made a lot of improvements, added component support, built-in physical system, realized visual physical editing, 3D has been greatly upgraded, and its performance and functions have been greatly improved. Up to now, Native runtime has also brought a leap in performance, while supporting 3D acceleration, as well as more than 200 other detailed improvements. The main improvements are as follows:
+
+## 2D
+
+One**Built-in physical system**
+
+LayaAir 1.0 supports Matter physical engine, but it is simple support, no deep integration, and is not easy to use intuitively. With the opening of small games, more and more games need the support of physical engine, so starting from 2.0, we built-in box 2 D physical engine, encapsulated physical components, provided visual editing of physical attributes of IDE, so that making physical games more convenient and fast. The reason why the physical engine changed from Matter to box2d is that Matter is not very precise and has no penetration-proof support. There are some inexplicable problems when making some kinds of games, and box2d is more perfect than box2d.
+
+![wuli](/zh/2.x/log/layaair-imgs-wuli-6d91e4c3.jpg)
+
+
+
+Two**Componentized support**
+
+1.0 We provide simple script extension support. With the increasing number of users and the increasing complexity of requirements, expansion becomes a common requirement. In order to improve the experience of this requirement, we have added the support of componentized script. If the default component provided by the government can not meet the requirement, we can improve the function of the component by script extension, so as to realize the personalized requirement. Component development is also helpful in functional abstraction, reuse and efficiency improvement. At the same time, we keep the way of inheritance of page base class, which is very convenient when dealing with UI logic.
+
+Comparing with page inheritance, if it is page-level logic, script needs frequent access to multiple elements in the page, using inheritance writing method, and if it is a small independent module with single function and reuse, it is recommended to use script method to achieve.
+
+For more documentation on component support, see https://ldc2.layabox.com/doc/?Nav=zh-as-2-4-0.
+
+![wuli](/zh/2.x/log/layaair-imgs-component-fa1e5c91.jpg)
+
+
+
+Three**Scene-based management**
+
+2.0 We provide scenario-based management, developers only need to pay attention to the creative design of the scenario, the remaining scenario loading, switching, resource loading, Atlas usage, resource destruction and so on, the engine provides a complete solution, the original need to do the main process, now the engine also provides, simplifies the development costs, so that we spend more time on game design. 。
+
+![wuli](/zh/2.x/log/layaair-imgs-changjing-44f508d6.jpg)
+
+
+
+Four**Definitible compilation and debugging**
+
+2.0 We use gulp automated script to build the compilation and testing process. The whole compilation and debugging process can be connected in series by script tasks. If you want to insert custom new processes, such as copy, compression, etc. between compilation and debugging, you only need to add a new task in gulp file, so that you can customize and intellectualize each project.
+
+At the same time, the engine supports require by default, so that a large number of third-party nodejs libraries can be used directly in the engine.
+
+At the same time, it improved the debugging method of WeChat game. It can debug and debug at the same time.
+
+In subsequent versions, the release panel will also be reconstructed by scripting customization, so that personalized requirements can be released without worrying.
+
+
+
+   ![wuli](/zh/2.x/log/layaair-imgs-dingzhihua-4edb9b6b.jpg)
+
+
+
+Five**3D editor**
+
+Beginning with 2.0, IDE has added support for editing 3D projects, which can edit 3D scenes, materials, physics and other functions in IDE.
+
+The test version is not open for use for the time being, as improvements are still under way.
+
+![wuli](/zh/2.x/log/layaair-imgs-3d-38046956.jpg)
+
+
+
+Six**New layacloud project**
+
+LayaCloud Game Server Cluster is based on the rapid development of multiplayer game design, with high reliability and easy expansion as the primary goal, to simplify the cost of server development. For more information, see `https://wiki.cloud.layabox.com/`
+
+
+
+   ![wuli](/zh/2.x/log/layaair-imgs-cloud-7111a0bd.jpg)
+
+
+
+Seven**Brand new IDE**
+
+2.0 We redesigned the skin and layout of IDE to make it more concise and beautiful. At the same time, we made a lot of functional improvements to further improve ease of use and development efficiency, so that we can hold a meeting in actual use.
+
+![wuli](/zh/2.x/log/layaair-imgs-skin-1567ea54.jpg)
+
+
+
+
+
+
+
+## 3D
+
+One**performance**
+As we all know, LayaAir has always been famous for its performance. In addition to many enhancements and improvements in functionality and ease of use, LayaAir3D 2.0 has made significant improvements in performance. A lot of reconfiguration and upgrading of the underlying layer have been done, and a lot of optimization has been done for both static and dynamic models, especially for the performance of static scenes. At the same time, more advanced mechanisms are adopted to reduce the number of calls to JS and WebGL local interfaces to improve performance.
+
+Two**Material system**
+LayaAir 2.0 has made many improvements and improvements in materials, and has provided more official materials in the engine and opened up more functions related to custom materials. The main new official materials include PBRStandard Material, PBRSpecularMaterial and UnlitMaterial materials. PBR material is also a popular physical rendering material in recent years, using a more scientific shader algorithm to show a more realistic sense of material. UnlitMaterial is a simplified version of illumination-free material, which is generally used for skill effects, etc. Many special effects can be achieved by adding colors or transparent mixing combined with rigid animation. In the aspect of customizing Shader, we mainly add multi-pass functions, such as the edge effect needed for cartoon rendering, and multi-pass renders many times during shader rendering. Material opens the renderQueue interface, renderqueue is the sorting basis when rendering wizards. Developers can modify the render order of the wizard to which material belongs by specifying the renderQueue value.
+
+1) Adding Shader Multiple Pass Rendering
+2) Open renderQueue, developers can customize the rendering order
+3) New UnlitMaterial Material
+4) Adding Effect Material
+5) Added PBRStandard Material Material
+6) Adding PBR SpecularMaterial Material Material
+
+
+
+ ![wuli](/zh/2.x/log/layaair-imgs-img1-df2ad866.png)
+
+Three**Texture system**
+LayaAir2.0 improves the texture function and increases the flexibility and controllability of texture. Mipmap is to generate multilevel theory, format is texture format (such as R8G8B8 and R8G8B8A8), wrapModeU and wrapModeV are texture addressing mode, filter mode is texture filter mode, anisoLevel is anisotropic filter mode. Adding the interface of texture upload pixels, developers can upload custom pixel colors to generate texture. Support GPU texture compression (Android, IOS), specifically ETC, PVR, can significantly reduce the footprint, increase the total amount of game resources, improve the quality of the game.
+
+1) Adding multiple texture parameter configurations (mipmap, format, wrapModeU, wrapModeV, filter mode, anisoLevel)
+2) Adding Texture Upload Pixel Interface
+3) GPU Texture Compression
+
+Four**Animation system**
+LayaAir2.0 has a more perfect animator animation system, which can support more animation attributes, support animation transition fusion, move-over switching is more natural, and avoid flashing phenomenon when two non-coherent actions are switched. Animator supports multi-layer animation mixing, which can separate upper and lower parts of animation, and each layer can control some bones independently. Animator animation is adjusted to real-time interpolation, which can greatly reduce memory and improve animation fluency performance at the same frame rate.
+
+1) New Animator Animation Fusion Function CroFade
+2) Multilayer Mixed Play of New Animation
+3) The animation update mechanism is adjusted to real-time interpolation, which greatly reduces memory and animation fluency performance.
+4) Adding animation with multiple material attributes
+
+
+
+ ![wuli](/zh/2.x/log/layaair-imgs-img2-c221925f.png)
+
+Five**physical system**
+LayaAir 1.0 has very few physical functions. 2.0 focuses on the physical system reconfiguration design. A variety of new physical components are added, including rigidbody, physicscollider, and charactercontroller. Developers can select different physical components according to project requirements. Adding multiple Shapes, developers can add one or more Shapes to describe the outline of physical components at will.
+
+1) New Rigid Body: Rigid Body
+2) New Collider: Physics Collider
+3) New role controller: Character Controller
+4) New Collider Shape: Box Collider Shape, Capsule Collider Shape, Compound Collider Shape, Cone Collider Shape, Cylinder Collider Shape, Sphere Collider Shape, Mesh Collider Shape
+5) Additional auxiliary detection functions: shapeCast, shapeCastAll, etc.
+
+Six**Spirit**
+New trailing elves are added to achieve the stretching effect of trailing. The commonly used three-dimensional effects are particle, Mesh and rigid animation, and the new trailing in this 2.0. At the same time, we added the Pixel Line Wizard to draw the Pixel Line Frame. This general re-game or some debugging mode in the development process is more useful.
+
+1) New TrailSprite3D
+2) New Pixel Line Sprite 3D
+
+![wuli](/zh/2.x/log/layaair-imgs-img3-60c721d7.jpg)
+
+Seven**Script system**
+LayaAir2.0 attaches great importance to the improvement of engine usability. Many callback functions are added to the script, including feedback callback of collision, mouse pickup of three-dimensional model, which is more convenient. Specifically onCollisonXX is triggered during physical collision, including entry collision, keeping collision and exit collision. We have provided the onTriigger XX function in the later version of 1.0.
+
+1) Add onCollision Enter, onCollision Stay, onCollision Exit, onMouseDown, onMouseDrag, onMouseClick, onMouseUp, onMouseEnter, onMouseOver, onMouseOut collision callback functions.
+
+Eight**Other**
+In LayaAir 1.0, resource release has always been a headache for developers. In LayaAir 2.0, we officially used destroy Unused Resources () to simulate GC releasing unused resources from the current scenario tree species. LayaAir2.0 optimizes the display of illumination maps, making the display of HDR color maps larger than 1.0 more realistic.
+
+1) New batch resource release function
+2) Increase HDR Illumination Mapping Format
+
+![wuli](/zh/2.x/log/layaair-imgs-img4-3153f635.png)
+
+
+
+Other major improvements:
+
+## - Reconstructing the underlying implementation of WebGLRefactoring the HTML DivElement implementation from the original node mode to Graphic mode to reduce node creation and improve rendering performance
+## - Colour filters increase brightness, contrast, saturation and tone settings, making it easier to use.Graphics adds the return of command line CMD to facilitate modification and adjustment of CMD commands
+## - Graphics drawTexture function adds support for color and blendModeGraphics Added DraImage to Realize Simplified DraTexture
+## - Graphics adds drawTriangles, which can draw triangles based on vertex informationLoader adds support for WorkderLoader
+## - It improves Sprite's Texture implementation, improves Texture rendering performance, and suggests multi-use.Optimizing Sprite's performance for getting bounds
+## - All color values add support for Alpha channelsNodes add the offAllCaller interface to facilitate the logoff of all events on an object and improve the convenience
+## - Improve most UI components to support asynchronous loading of resourcesThe engine eliminates the support of large atlas and reduces the user's understanding cost and the complexity of the engine.
+## -Remove all if flash related codes, reduce unnecessary branches and code sizeSolving other known bugs
+
+IDE
+
+## - New physical system support, visual editing of physical properties, more convenient to make physical gamesNew Component Extension Support, all nodes can be expanded by component mode to quickly realize personalized requirements
+## - Adding resource thumbnail preview panel to facilitate location management of resourcesAdjust IDE visual interface structure, integrate resource panel and page panel, increase the display of scripts and basic components, improve practicability
+## - New Prefab production and use support to facilitate component reuseCreate new plug-in projects, improve plug-in extension mechanism, and facilitate IDE extension
+## - Improve debugging function, release compiler debugging by one key, add new running function, run can skip link VScode debugging, use chrome debugging directlyAdd small graph and Atlas automatic mapping, when loading small graph, it will automatically determine whether there is a atlas, if there is a preference for using atlas.
+## - Enhance scenario switching debugging to facilitate debugging a particular scenario (such as the currently open scenario)Hierarchy supports double-clicking on the node to modify its name for easy location
+## - Enhanced visual editing tools, such as rotation tools, scene scaling tools, alignment toolsOptimize IDE start-up speed, start more quickly
+## - Support for the latest VsCode, more powerful, more friendly support for TS and JSImprove the AS3 language experience by using the latest AS3 code prompt plug-in
+## - Improved ViewStack experienceAdding customizable task flow to facilitate customization process
+## - Increase the default value display of attributes to make the view of attributes more intuitiveImprove the location of the gadget, simplify the interface elements, and make it more concise
+## - Timeline adds function call supportAdd a new item list page to facilitate the management of historical items
+## -Add template save button to save as templateAdd Page Settings Button
+## - Add game parameter settings, start scene settingsAdding Debugging and Frame Rate Switches
+- Adding script selection control to facilitate the use of third-party scripts
+
+### Beta2
+
+
+Since 2.0 has just been released and the function is not stable, we will speed up the update of the version and keep it updated once a week. If you encounter any problems, please give us timely feedback and we will fix it as soon as possible.
+
+
+
+**Physical engine**
+
+Further improve the physical engine, add physical auxiliary line settings, add interfaces, improve annotations
+
+`The IDE sets the panel through the project (shortcut F9) to open the physical aids and the code can be opened through the Physics DebugDraw.enable()`
+
+![physicsdraw](/zh/2.x/log/layaair-imgs-physicsdraw-6e0200b8.png)
+
+Physical Engine Adjustment
+
+- Improving the physical auxiliary line, realizing the webgl rendering of the physical auxiliary line and increasing the opening switch
+
+- Change RigidBody's linearVelocity attribute to object type
+
+- RigidBody adds getWorld Center interface to facilitate access to rigid body centers
+
+- Physics class increases the number of rigid bodies, joints and collisions to obtain interfaces
+
+- Collision Event Increasing Collision Point Information Acquisition Method
+
+- Perfect the annotations of related physical classes, and add more detailed descriptions.
+
+
+
+
+**Perfecting the Performance of Small Games**
+
+- Because Wechat does not support scene file upload, the engine adds adapter, can load scene suffix scenario, to load the same name JSON file, the game code remains unchanged, follow-up Wechat supports scene suffix, and then remove the switch.
+
+- The IDE add switch can export files such as scenarios to JSON and open them through project settings.
+
+- Fix bugs that do not display text under IOS in Wechat games
+
+
+
+
+**Repair bug**
+
+- Fix problems that cannot be debugged in IDE
+
+- Repair the big picture and set up 9 palaces to display abnormalities
+
+- Repair shortcut exceptions in IDE
+
+- Repair Publishing Function Abnormality
+
+- Fixed a problem that did not refresh immediately after setting resource properties
+
+- Fix the problem of incorrect display of filter in canvas mode
+
+- Fixed the problem that the color of RGBA (r, g, b, a) RGB (r, g, b) type displayed under webgl was incorrect
+
+- DraCirle drawLine may have abnormal problems with scaling
+
+
+
+
+**Other**
+
+- Perfect API document information https://layaair.ldc.layabox.com/api2/
+
+- Graphics property panel adds rendertype settings
+
+- Improve the sound release strategy to make it more reasonable
+
+- Improving appropriate interfaces such as drawCirle drawline, and then displaying abnormal problems under Webgl
+
+
+
+
+**3D engine**
+
+- Compound ColliderShape Adding CleaChildShape Method
+
+- Repairing Wizard Scaling Causes Rigidbody 3D Abnormal BUG
+
+- Adjust rootBone association mechanism of Shinned Mesh Renderer, no rootBone will not correlate skeletal node synchronization matrix
+
+- Adjusting the Timing of Physical World Renewal
+
+- Repair of abnormal BUG movement in physical Shape with Center offset
+
+- Fixed 3D Initialization Failure of Wechat Game
+
+
+
+
+**3D Unity Plug-in**
+
+- Optimizing the speed of resource derivation
+
+- Increase the vertex color of blinphone material
+
+- Fix BUG of motion when animation is exported
+
+- Repair scenario file rename bug BUG
+
+- Repair BUG of Exported Resources when Using Unity Default Pictures
+
+- Repair BUG of blinphone first handover
+
+### Beta3
+## 2D
+
+-**New Open Domain Data Display Component for Wechat**
+
+Wechat Open Data Domain has always been a troublesome thing, requiring special coding, and it will be a performance bottleneck, as well as the frequent occurrence of mouse events.
+
+Since LayaAir 2.0, Laya has officially presented the Open Domain UI component of Wechat to solve the above problems, making it easier to use and more efficient. Please check http://ldc2.layabox.com/doc/?Nav=zh-as-5-0-7 for details.
+
+
+
+  ![wx](/zh/2.x/log/layaair-imgs-wx-bbee29e3.png)
+
+
+
+-**LayaAirIDE 2.0 Mac release**
+
+
+
+  ![wx](/zh/2.x/log/layaair-imgs-macide-28e44df0.png)
+
+
+
+-**Physics**
+
+Optimize physical components, reduce object creation overhead, and improve annotations
+
+Improve the mouse joint, set the control point to become optional, if not, according to the mouse click position as the control point
+
+Repair bug of mouse joint failure by multiple clicks
+
+
+
+-**Core library**
+
+Loader adds automatic recognition of sk, ani and other file suffixes
+
+Fix bugs that specific IOS version 10.1.1 text cannot be displayed in Wechat games
+
+Fix bugs that cannot be stopped correctly during sound loading
+
+Fix the loading Animation logic error of the Animation class
+
+Adjusted drawToCanvas
+
+Fix particle modification errors
+
+
+
+
+## 3D
+
+Repair physical component destroy crash BUG
+
+Fixed physical component initialization after the wizard coordinate position may not be the same as BUG
+
+Fixed collision group and canCollideWith crash BUG settings
+
+Fixed incorrect BUG callback for physical events
+
+Repair bug BUG of resource with version loading
+
+Repair the CompoundColliderShape. removeChildShape () method BUG
+
+Repair Rigidbody3D.clearForces method crash BUG
+
+Repair Physics Collider location may not update BUG
+
+**3D Unity Plug-in**
+
+Repair scenario file export level missing BUG
+
+Function of restoring vertex color
+
+### Beta4
+This update mainly fixes the bugs you feedback as follows:
+
+## Class library
+
+-**2D class library**
+
+The Scene class open method adds param parameters, which are eventually passed to the onOpen method to facilitate the processing of parameters when the scene is opened.
+
+The Scene class adds support for singletons. If a scenario is set as a singleton in the ide, there will always be only one instance to open the scenario.
+
+Completed version 2.0, QQ Play Play Platform adaptation
+
+Adding readArrayBuffer Method to Byte Class
+
+Increase Free Game Traffic Sharing Components
+
+Increasing skeletal animation may not be able to retrieve data exception handling
+
+
+-**3D class library**
+
+Animator adds wizard active attribute support
+
+Repair mouse event BUG
+
+Repair Physical Component ColliderShape as Space-Time Clone Error Reporting BUG
+
+Repairing the mixing of 2D and 3D may result in hierarchical disorder BUG
+
+Fixing linear Velocity and angular Velocity with Rigidbody3D settings may not be valid BUG
+
+Fix rotation Euler of transform to get bug BUG
+
+Repair Input3D coordinate error BUG
+
+Repair model merging BUG
+
+
+## editor
+
+-**LayaAirIDE**
+
+The Resource Preview Panel adds keyboard shortcuts to locate resources quickly by typing the initials
+
+Right click resource tree to add new directory menu
+
+The timeline panel supports dragging frame 0 to a certain location
+
+Fixed the problem of incorrect preservation of default attributes
+
+Fix the problem of abnormal reference drawing
+
+Fixed an abnormal export of TS var
+
+Fixed the problem that the class name runtime of as project could not click on the location file
+
+Fix the problem that UIView export is incorrect
+
+Fix the problem that the project panel drag folder did not refresh properly
+
+-**3D Unity Plug-in**
+
+Adjust the range of output color in LayaShader in Unity
+
+Fix Fairy Active Property Export Error BUG
+
+Fix bug BUG (instead of using error warning) by checking Auto Generate to export illumination map
+
+Fix MeshCollider export error
+
+
+### Beta5
+## 2D
+
+-**Core library**
+
+
+  **With the addition of Baidu small game adapter, LayaAir engine can be seamlessly released to Baidu smart games.**
+
+
+  **[Incompatible Adjustment]**Adjust the order of Scene class open method param parameter and complete parameter.**This is an incompatible adjustment. If the complete parameter is used, please adjust the order in time.**
+
+Scene class adds progresses callback to facilitate the acquisition of scenario loading progress information
+
+Scene adds loading page settings, sets loading page through setLoading Page method, displays loading page when scene switching, loading page automatically receives program events of current scene.
+
+Scene adds show Loading Page and hide Loading Page to manually control loading page display
+
+Scene's close method adds type attributes to make it easy to know the reason for closure
+
+Sprite loadImage method adds null URL protection
+
+Solve the problem of text crash
+
+Solving Event Dispatcher of AllCaller Failure bug
+
+Solve the bug of incorrect execution of time update in sleep mode
+
+Solve mask related bugs
+
+Solve the problem of display exception caused by cacheas = normal
+
+Solving the problem of Text Padding incorrectness
+
+Solving the bug of text confusion caused by text mapping reuse
+
+-**UI Library**
+
+UI libraries dynamically load skin components and add resize event distribution after loading
+
+Solving the problem that panel nested VBox may cause dead cycle
+
+Resolve bugs that dialog masks have not been removed
+
+-**Skeletal Animation Library**
+
+Solve the problem of BoneSlot skin change sometimes abnormal
+
+
+
+## 3D
+
+-**3D engine**
+
+Rigidbody3D component adds the sleep state attribute isSleeping
+
+Rigidbody 3D component adds sleepLinear Velocity and sleepAngular Velocity attributes
+
+Remove the physical component activate () method and add the Rigidbody3D component wakeUp () method
+
+Reconstruct the TrailSprite3D wizard and fix several BUGs, as detailed in API
+
+Refactoring the PixelLineSprite3D Wizard to enhance ease of use, as detailed in API
+
+Vector 3 Increases SetValue Method
+
+TrailRender Added TransformZ Mode
+
+Repairing Animator Animation May Play Disordered BUG
+
+When the wizard Active is false, the physical component will still be in effect BUG
+
+Repair particle Rotation Over LifeTime module BUG and improve 3D mode related functions
+
+Repairing particle sorting BUG
+
+-**3D Unity Plug-in**
+Repair Animator Component Export Duplicate and Redundant Hanging Points Serious BUG
+
+Optimizing plug-in export performance
+
+
+
+## IDE
+
+-**New function**
+
+
+  **Increase Baidu Small Game Release Function**
+
+Add multiple selection of nodes of the same type to display more attribute functions of this type
+
+New style file (default property of resources) change detection function, if style changes are found, IDE will automatically prompt refresh, effectively prevent the problem of incorrect display effect.
+
+Add tab switching function of input box of nine palace settings interface
+
+-**Repair bug**
+
+Solve the problem of incorrect code export cache
+
+Solve the problem that the preview panel cannot be selected properly
+
+Solve the problem of dragging the hierarchical panel to the last abnormal
+
+Solve the problem of abnormal selection of hierarchical panel dragging nodes to other nodes
+
+Solve the problem that the image cache is not updated in time
+
+Solve the problem of dragging script to scene error reporting
+
+Solve the problem of incorrect dragging of HD screen
+
+### Beta5.1
+### IDE **New function**
+
+Support for new script files
+LayaCloud adds deployment to the formal environment and opens management center functionality
+
+
+  **Change the shortcut key:**
+
+Ctrl + P Open Page
+
+Ctrl+Shift+P Page Settings

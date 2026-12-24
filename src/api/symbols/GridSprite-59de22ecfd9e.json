@@ -1,0 +1,162 @@
+{
+  "slug": "GridSprite",
+  "name": "Laya.GridSprite",
+  "shortName": "GridSprite",
+  "kind": "类",
+  "signature": "class GridSprite extends Sprite",
+  "signatures": [
+    "class GridSprite extends Sprite"
+  ],
+  "summary": "地图的每层都会分块渲染处理\n本类就是地图的块数据",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Sprite",
+      "slug": "Sprite"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-relativeX",
+          "name": "relativeX",
+          "signature": "relativeX: number;",
+          "summary": "相对于地图X轴的坐标",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-relativeY",
+          "name": "relativeY",
+          "signature": "relativeY: number;",
+          "summary": "相对于地图Y轴的坐标",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isAloneObject",
+          "name": "isAloneObject",
+          "signature": "isAloneObject: boolean;",
+          "summary": "是否用于对象层的独立物件",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isHaveAnimation",
+          "name": "isHaveAnimation",
+          "signature": "isHaveAnimation: boolean;",
+          "summary": "当前GRID中是否有动画",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-aniSpriteArray",
+          "name": "aniSpriteArray",
+          "signature": "aniSpriteArray: any[];",
+          "summary": "当前GRID包含的动画",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-drawImageNum",
+          "name": "drawImageNum",
+          "signature": "drawImageNum: number;",
+          "summary": "当前GRID包含多少个TILE(包含动画)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-initData",
+          "name": "initData",
+          "signature": "initData(map: TiledMap, objectKey?: boolean): void;",
+          "summary": "传入必要的参数，用于裁剪，跟确认此对象类型",
+          "meta": [
+            {
+              "label": "map",
+              "value": "把地图的引用传进来，参与一些裁剪计算"
+            },
+            {
+              "label": "objectKey",
+              "value": "true:表示当前GridSprite是个活动对象，可以控制，false:地图层的组成块"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addAniSprite",
+          "name": "addAniSprite",
+          "signature": "addAniSprite(sprite: TileAniSprite): void;",
+          "summary": "把一个动画对象绑定到当前GridSprite",
+          "meta": [
+            {
+              "label": "sprite",
+              "value": "动画的显示对象"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-show",
+          "name": "show",
+          "signature": "show(): void;",
+          "summary": "显示当前GridSprite，并把上面的动画全部显示",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-hide",
+          "name": "hide",
+          "signature": "hide(): void;",
+          "summary": "隐藏当前GridSprite，并把上面绑定的动画全部移除",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updatePos",
+          "name": "updatePos",
+          "signature": "updatePos(): void;",
+          "summary": "刷新坐标，当我们自己控制一个GridSprite移动时，需要调用此函数，手动刷新",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearAll",
+          "name": "clearAll",
+          "signature": "clearAll(): void;",
+          "summary": "重置当前对象的所有属性",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "地图的每层都会分块渲染处理 本类就是地图的块数据",
+    "letter": "G",
+    "keywords": "relativeX relativeY isAloneObject isHaveAnimation aniSpriteArray drawImageNum initData addAniSprite show hide updatePos clearAll"
+  }
+}

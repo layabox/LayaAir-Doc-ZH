@@ -1,0 +1,309 @@
+{
+  "slug": "HtmlElement",
+  "name": "Laya.HtmlElement",
+  "shortName": "HtmlElement",
+  "kind": "类",
+  "signature": "class HtmlElement",
+  "signatures": [
+    "class HtmlElement"
+  ],
+  "summary": "`HtmlElement` 类表示 HTML 元素。",
+  "summary-en": "The `HtmlElement` class represents HTML element.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-type",
+          "name": "type",
+          "signature": "type: HtmlElementType;",
+          "summary": "HTML 元素的类型。",
+          "summary-en": "The type of the HTML element.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-name",
+          "name": "name",
+          "signature": "name: string;",
+          "summary": "HTML 元素的名称。",
+          "summary-en": "The name of the HTML element.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-text",
+          "name": "text",
+          "signature": "text: string;",
+          "summary": "HTML 元素的文本内容。",
+          "summary-en": "The text content of the HTML element.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-style",
+          "name": "style",
+          "signature": "style: TextStyle;",
+          "summary": "HTML 元素的样式。",
+          "summary-en": "The style of the HTML element.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-obj",
+          "name": "obj",
+          "signature": "obj: IHtmlObject;",
+          "summary": "与 HTML 元素关联的对象。",
+          "summary-en": "The object associated with the HTML element.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-space",
+          "name": "space",
+          "signature": "space: number;",
+          "summary": "与元素关联的空间，用于布局目的。",
+          "summary-en": "The space associated with the element, used for layout purposes.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-pool",
+          "name": "pool",
+          "signature": "static pool: Array<HtmlElement>;",
+          "summary": "HtmlElement 对象的静态池。",
+          "summary-en": "A static pool of HtmlElement objects for reuse.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "创建 `HtmlElement` 类的新实例。",
+          "summary-en": "Creates a new instance of the `HtmlElement` class.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getAttr",
+          "name": "getAttr",
+          "signature": "getAttr(attrName: string): any;",
+          "summary": "从元素中获取属性的值。",
+          "summary-en": "Gets the value of an attribute from the element.",
+          "meta": [
+            {
+              "label": "attrName",
+              "value": "属性名称。",
+              "value-en": "The name of the attribute to retrieve."
+            },
+            {
+              "label": "返回值",
+              "value": "属性值。",
+              "value-en": "The value of the attribute."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setAttr",
+          "name": "setAttr",
+          "signature": "setAttr(attrName: string, attrValue: any): void;",
+          "summary": "使用给定的值在元素上设置属性。",
+          "summary-en": "Sets an attribute on the element with the given value.",
+          "meta": [
+            {
+              "label": "attrName",
+              "value": "属性名称。",
+              "value-en": "The name of the attribute to set."
+            },
+            {
+              "label": "attrValue",
+              "value": "属性值。",
+              "value-en": "The value to set for the attribute."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getAttrString",
+          "name": "getAttrString",
+          "signature": "getAttrString(attrName: string, defValue?: string): string;",
+          "summary": "获取字符串属性值，可设置默认值。",
+          "summary-en": "Gets a string attribute value, with an optional default.",
+          "meta": [
+            {
+              "label": "attrName",
+              "value": "属性名称。",
+              "value-en": "The name of the attribute."
+            },
+            {
+              "label": "defValue",
+              "value": "默认值，如果属性不存在或不是字符串。",
+              "value-en": "The default value to use if the attribute is not found or is not a string."
+            },
+            {
+              "label": "返回值",
+              "value": "属性值或默认值。",
+              "value-en": "The string value of the attribute or the default value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getAttrInt",
+          "name": "getAttrInt",
+          "signature": "getAttrInt(attrName: string, defValue?: number): number;",
+          "summary": "获取整数属性值，可设置默认值。",
+          "summary-en": "Gets an integer attribute value, with an optional default.",
+          "meta": [
+            {
+              "label": "attrName",
+              "value": "属性名称。",
+              "value-en": "The name of the attribute."
+            },
+            {
+              "label": "defValue",
+              "value": "默认值，如果属性不存在或不是整数。",
+              "value-en": "The default value to use if the attribute is not found or is not an integer."
+            },
+            {
+              "label": "返回值",
+              "value": "属性值或默认值。",
+              "value-en": "The integer value of the attribute or the default value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getAttrFloat",
+          "name": "getAttrFloat",
+          "signature": "getAttrFloat(attrName: string, defValue?: number): number;",
+          "summary": "获取浮点属性值，可设置默认值。",
+          "summary-en": "Gets a float attribute value, with an optional default.",
+          "meta": [
+            {
+              "label": "attrName",
+              "value": "属性名称。",
+              "value-en": "The name of the attribute."
+            },
+            {
+              "label": "defValue",
+              "value": "默认值，如果属性不存在或不是浮点数。",
+              "value-en": "The default value to use if the attribute is not found or is not a float."
+            },
+            {
+              "label": "返回值",
+              "value": "属性值或默认值。",
+              "value-en": "The float value of the attribute or the default value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getAttrBool",
+          "name": "getAttrBool",
+          "signature": "getAttrBool(attrName: string, defValue?: boolean): boolean;",
+          "summary": "获取布尔属性值，可设置默认值。",
+          "summary-en": "Gets a boolean attribute value, with an optional default.",
+          "meta": [
+            {
+              "label": "attrName",
+              "value": "属性名称。",
+              "value-en": "The name of the attribute."
+            },
+            {
+              "label": "defValue",
+              "value": "默认值，如果属性不存在或不是布尔值。",
+              "value-en": "The default value to use if the attribute is not found or is not a boolean."
+            },
+            {
+              "label": "返回值",
+              "value": "属性值或默认值。",
+              "value-en": "The boolean value of the attribute or the default value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-fetchAttributes",
+          "name": "fetchAttributes",
+          "signature": "fetchAttributes(): void;",
+          "summary": "从外部源获取属性，并将它们分配给元素。",
+          "summary-en": "Fetches attributes from an external source and assigns them to the element.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-reset",
+          "name": "reset",
+          "signature": "reset(): void;",
+          "summary": "将元素的属性重置为默认状态，准备从池中重用。",
+          "summary-en": "Resets the properties of the element to their default state, preparing it for reuse from the pool.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getFromPool",
+          "name": "getFromPool",
+          "signature": "static getFromPool(type: HtmlElementType): HtmlElement;",
+          "summary": "从池中检索具有指定类型的 HtmlElement，如有必要则进行初始化。",
+          "summary-en": "Retrieves an HtmlElement from the pool with a specified type, initializing it if necessary.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-returnToPool",
+          "name": "returnToPool",
+          "signature": "static returnToPool(ele: HtmlElement | Array<HtmlElement>): void;",
+          "summary": "将 HtmlElement 或 HtmlElement 数组返回到池中以供重用。",
+          "summary-en": "Returns an HtmlElement or an array of HtmlElements back to the pool for reuse.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "`HtmlElement` 类表示 HTML 元素。",
+    "summary-en": "The `HtmlElement` class represents HTML element.",
+    "letter": "H",
+    "keywords": "type name text style obj space constructor getAttr setAttr getAttrString getAttrInt getAttrFloat getAttrBool fetchAttributes reset pool getFromPool returnToPool"
+  }
+}

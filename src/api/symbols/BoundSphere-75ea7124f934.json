@@ -1,0 +1,229 @@
+{
+  "slug": "BoundSphere",
+  "name": "Laya.BoundSphere",
+  "shortName": "BoundSphere",
+  "kind": "类",
+  "signature": "class BoundSphere implements IClone",
+  "signatures": [
+    "class BoundSphere implements IClone"
+  ],
+  "summary": "BoundSphere 类用于创建包围球。",
+  "summary-en": "The BoundSphere class is used to create bounding balls.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IClone",
+      "slug": "IClone"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-center",
+          "name": "center",
+          "signature": "center: Vector3;",
+          "summary": "包围球的中心。",
+          "summary-en": "The center of the bounding sphere.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-radius",
+          "name": "radius",
+          "signature": "radius: number;",
+          "summary": "包围球的半径。",
+          "summary-en": "The radius of the bounding sphere.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(center: Vector3, radius: number);",
+          "summary": "创建一个 BoundSphere 实例。",
+          "summary-en": "Creates a BoundSphere instance.",
+          "meta": [
+            {
+              "label": "center",
+              "value": "包围球的中心。",
+              "value-en": "The center of the bounding sphere."
+            },
+            {
+              "label": "radius",
+              "value": "包围球的半径。",
+              "value-en": "The radius of the bounding sphere."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-toDefault",
+          "name": "toDefault",
+          "signature": "toDefault(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createFromSubPoints",
+          "name": "createFromSubPoints",
+          "signature": "static createFromSubPoints(points: Array<any>, start: number, count: number, out: BoundSphere): void;",
+          "summary": "从顶点的子队列生成包围球。",
+          "summary-en": "Generates a bounding sphere from a subset of vertex points.",
+          "meta": [
+            {
+              "label": "points",
+              "value": "顶点的队列。",
+              "value-en": "The array of vertex points."
+            },
+            {
+              "label": "start",
+              "value": "顶点子队列的起始偏移。",
+              "value-en": "The starting offset of the vertex subset."
+            },
+            {
+              "label": "count",
+              "value": "顶点子队列的顶点数。",
+              "value-en": "The number of vertices in the subset."
+            },
+            {
+              "label": "result",
+              "value": "生成的包围球。",
+              "value-en": "The resulting bounding sphere."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createfromPoints",
+          "name": "createfromPoints",
+          "signature": "static createfromPoints(points: Array<any>, out: BoundSphere): void;",
+          "summary": "从顶点队列生成包围球。",
+          "summary-en": "Generates a bounding sphere from a vertex point array.",
+          "meta": [
+            {
+              "label": "points",
+              "value": "顶点的队列。",
+              "value-en": "The array of vertex points."
+            },
+            {
+              "label": "result",
+              "value": "生成的包围球。",
+              "value-en": "The resulting bounding sphere."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsRayDistance",
+          "name": "intersectsRayDistance",
+          "signature": "intersectsRayDistance(ray: Ray): number;",
+          "summary": "判断射线是否与碰撞球交叉，并返回交叉距离。",
+          "summary-en": "Determines whether the ray crosses with the collision ball and returns the distance.",
+          "meta": [
+            {
+              "label": "ray",
+              "value": "射线。",
+              "value-en": "The ray."
+            },
+            {
+              "label": "返回值",
+              "value": "距离交叉点的距离，-1表示不交叉。",
+              "value-en": "Distance from the intersection,-1 It says no cross."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsRayPoint",
+          "name": "intersectsRayPoint",
+          "signature": "intersectsRayPoint(ray: Ray, outPoint: Vector3): number;",
+          "summary": "判断射线是否与碰撞球交叉，并返回交叉点。",
+          "summary-en": "Determines whether the ray crosses with the collision ball and returns to the intersection point.",
+          "meta": [
+            {
+              "label": "ray",
+              "value": "射线。",
+              "value-en": "The ray."
+            },
+            {
+              "label": "outPoint",
+              "value": "交叉点。",
+              "value-en": "Crossing points."
+            },
+            {
+              "label": "返回值",
+              "value": "距离交叉点的距离，-1表示不交叉。",
+              "value-en": "Distance from the intersection,-1 It says no cross."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cloneTo",
+          "name": "cloneTo",
+          "signature": "cloneTo(destObject: any): void;",
+          "summary": "克隆。",
+          "summary-en": "Cloning.",
+          "meta": [
+            {
+              "label": "destObject",
+              "value": "克隆源。",
+              "value-en": "Cloning source."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clone",
+          "name": "clone",
+          "signature": "clone(): any;",
+          "summary": "克隆。",
+          "summary-en": "Cloning.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "克隆副本。",
+              "value-en": "Copy of clone."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "BoundSphere 类用于创建包围球。",
+    "summary-en": "The BoundSphere class is used to create bounding balls.",
+    "letter": "B",
+    "keywords": "center radius constructor toDefault createFromSubPoints createfromPoints intersectsRayDistance intersectsRayPoint cloneTo clone"
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "slug": "TextArea",
+  "name": "Laya.TextArea",
+  "shortName": "TextArea",
+  "kind": "类",
+  "signature": "class TextArea extends TextInput",
+  "signatures": [
+    "class TextArea extends TextInput"
+  ],
+  "summary": "TextArea 类用于创建显示对象以显示和输入文本。",
+  "summary-en": "The TextArea class is used to create display objects to display and enter text.",
+  "meta": [
+    {
+      "label": "示例",
+      "value": "import TextArea = laya.ui.TextArea;\rimport Handler = laya.utils.Handler;\rclass TextArea_Example {\rconstructor() {\rLaya.init(640, 800);//设置游戏画布宽高、渲染模式。\rLaya.stage.bgColor = \"#efefef\";//设置画布的背景颜色。\rLaya.loader.load([\"resource/ui/input.png\"], Handler.create(this, this.onLoadComplete));//加载资源。\r}\rprivate onLoadComplete(): void {\rvar textArea: TextArea = new TextArea(\"这个一个TextArea实例。\");//创建一个 TextArea 类的实例对象 textArea 。\rtextArea.skin = \"resource/ui/input.png\";//设置 textArea 的皮肤。\rtextArea.sizeGrid = \"4,4,4,4\";//设置 textArea 的网格信息。\rtextArea.color = \"#008fff\";//设置 textArea 的文本颜色。\rtextArea.font = \"Arial\";//设置 textArea 的字体。\rtextArea.bold = true;//设置 textArea 的文本显示为粗体。\rtextArea.fontSize = 20;//设置 textArea 的文本字体大小。\rtextArea.wordWrap = true;//设置 textArea 的文本自动换行。\rtextArea.x = 100;//设置 textArea 对象的属性 x 的值，用于控制 textArea 对象的显示位置。\rtextArea.y = 100;//设置 textArea 对象的属性 y 的值，用于控制 textArea 对象的显示位置。\rtextArea.width = 300;//设置 textArea 的宽度。\rtextArea.height = 200;//设置 textArea 的高度。\rLaya.stage.addChild(textArea);//将 textArea 添加到显示列表。\r}\r}",
+      "value-en": "import TextArea = laya.ui.TextArea;\nimport Handler = laya.utils.Handler;\nclass TextArea_Example {\nconstructor() {\nLaya.init(640, 800);// Sets the game sheet width and rendering mode.\nLaya.stage.bgColor = \"#efefef\";// Sets the background colour for the canvas.\nLaya.loader.load([\"resource/ui/input.png\"], Handler.create(this, this.onLoadComplete));// Load resources.\n}\nprivate onLoadComplete(): void {\nvar textArea: TextArea = new TextArea(\" This one. TextArea Example.\");// Create TextArea Type of example object textArea 。\ntextArea.skin = \"resource/ui/input.png\";// Settings textArea Skin.\ntextArea.sizeGrid = \"4,4,4,4\";// Settings textArea The grid information.\ntextArea.color = \"#008fff\";// Settings textArea text colour.\ntextArea.font = \"Arial\";// Settings textArea.\ntextArea.bold = true;// Settings textArea text is shown in bold.\ntextArea.fontSize = 20;// Settings textArea text font size.\ntextArea.wordWrap = true;// Settings textArea. The text is automatically wrapped.\ntextArea.x = 100;// Settings textArea Properties of the object x value, for control textArea displays the position of the object.\ntextArea.y = 100;// Settings textArea Properties of the object y value, for control textArea displays the position of the object.\ntextArea.width = 300;// Settings textArea The width.\ntextArea.height = 200;// Settings textArea The height.\nLaya.stage.addChild(textArea);// Will textArea Adds to the display list.\n}\n}"
+    }
+  ],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.TextInput",
+      "slug": "TextInput"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(text?: string);",
+          "summary": "创建一个新的 TextArea 示例。",
+          "summary-en": "Creates a new TextArea example.",
+          "meta": [
+            {
+              "label": "text",
+              "value": "文本内容字符串。",
+              "value-en": "Text content string."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(destroyChild?: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-scrollTo",
+          "name": "scrollTo",
+          "signature": "scrollTo(y: number): void;",
+          "summary": "滚动到某个位置",
+          "summary-en": "Scroll to a location",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-set-width",
+          "name": "set width",
+          "signature": "set width(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-width",
+          "name": "get width",
+          "signature": "get width(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-height",
+          "name": "set height",
+          "signature": "set height(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-height",
+          "name": "get height",
+          "signature": "get height(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-vScrollBarSkin",
+          "name": "get vScrollBarSkin",
+          "signature": "get vScrollBarSkin(): string;",
+          "summary": "垂直滚动条皮肤",
+          "summary-en": "Vertical scroll strip skin",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-vScrollBarSkin",
+          "name": "set vScrollBarSkin",
+          "signature": "set vScrollBarSkin(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-hScrollBarSkin",
+          "name": "get hScrollBarSkin",
+          "signature": "get hScrollBarSkin(): string;",
+          "summary": "水平滚动条皮肤",
+          "summary-en": "Horizontal Scroll Bar Skin",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-hScrollBarSkin",
+          "name": "set hScrollBarSkin",
+          "signature": "set hScrollBarSkin(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-vScrollBar",
+          "name": "get vScrollBar",
+          "signature": "get vScrollBar(): VScrollBar;",
+          "summary": "垂直滚动条实体",
+          "summary-en": "Vertical Scrollbar Entity",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-hScrollBar",
+          "name": "get hScrollBar",
+          "signature": "get hScrollBar(): HScrollBar;",
+          "summary": "水平滚动条实体",
+          "summary-en": "Horizontal Scrollbar Entity",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-maxScrollY",
+          "name": "get maxScrollY",
+          "signature": "get maxScrollY(): number;",
+          "summary": "垂直滚动最大值",
+          "summary-en": "Maximum vertical scroll value",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-scrollY",
+          "name": "get scrollY",
+          "signature": "get scrollY(): number;",
+          "summary": "垂直滚动值",
+          "summary-en": "Vertical Scroll Value",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-maxScrollX",
+          "name": "get maxScrollX",
+          "signature": "get maxScrollX(): number;",
+          "summary": "水平滚动最大值",
+          "summary-en": "Maximum horizontal scroll value",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-scrollX",
+          "name": "get scrollX",
+          "signature": "get scrollX(): number;",
+          "summary": "水平滚动值",
+          "summary-en": "Scroll value horizontally",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "TextArea 类用于创建显示对象以显示和输入文本。",
+    "summary-en": "The TextArea class is used to create display objects to display and enter text.",
+    "letter": "T",
+    "keywords": "constructor destroy width height vScrollBarSkin hScrollBarSkin vScrollBar hScrollBar maxScrollY scrollY maxScrollX scrollX scrollTo"
+  }
+}

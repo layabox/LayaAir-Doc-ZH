@@ -1,0 +1,642 @@
+{
+  "slug": "ParticleSetting",
+  "name": "Laya.ParticleSetting",
+  "shortName": "ParticleSetting",
+  "kind": "类",
+  "signature": "class ParticleSetting",
+  "signatures": [
+    "class ParticleSetting"
+  ],
+  "summary": "ParticleSettings 类是粒子配置数据类",
+  "summary-en": "ParticleSettings class is particle configuration data class",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-textureName",
+          "name": "textureName",
+          "signature": "textureName: string;",
+          "summary": "贴图",
+          "summary-en": "Postal",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-textureCount",
+          "name": "textureCount",
+          "signature": "textureCount: number;",
+          "summary": "贴图个数,默认为1可不设置",
+          "summary-en": "Number of tabs, default 1 can not set",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-maxPartices",
+          "name": "maxPartices",
+          "signature": "maxPartices: number;",
+          "summary": "最大同屏粒子个数，最大饱和粒子数为maxPartices-1。注意:WebGL模式下释放粒子时间为最大声明周期，可能会出现释放延迟,实际看到的同屏粒子数小于该数值，如连续喷发出现中断，请调大该数值。",
+          "summary-en": "Maximum number of identical particles, maximum saturated particles are maxPartices-1. Note that the maximum declaration period for the release of particles under WebGL mode may result in a delay in release, the actual number of particles of the same screen being seen is less than this value, and if there is an interruption in continuous eruptions, the value should be increased.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-duration",
+          "name": "duration",
+          "signature": "duration: number;",
+          "summary": "粒子持续时间(单位:秒）",
+          "summary-en": "Particle duration (sec)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ageAddScale",
+          "name": "ageAddScale",
+          "signature": "ageAddScale: number;",
+          "summary": "如果大于0，某些粒子的持续时间会小于其他粒子,并具有随机性(单位:无）",
+          "summary-en": "If greater than 0, some particles will last for less than other particles and be random (unit: none)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-emitterVelocitySensitivity",
+          "name": "emitterVelocitySensitivity",
+          "signature": "emitterVelocitySensitivity: number;",
+          "summary": "粒子受发射器速度的敏感度（需在自定义发射器中编码设置）",
+          "summary-en": "Particle sensitivity to launcher speed (to be coded in custom launcher)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-minStartSize",
+          "name": "minStartSize",
+          "signature": "minStartSize: number;",
+          "summary": "最小开始尺寸（单位：2D像素、3D坐标）",
+          "summary-en": "Minimum start-up dimensions (unit: 2D pixels, 3D coordinates)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-maxStartSize",
+          "name": "maxStartSize",
+          "signature": "maxStartSize: number;",
+          "summary": "最大开始尺寸（单位：2D像素、3D坐标）",
+          "summary-en": "Maximum start-up dimensions (unit: 2D pixels, 3D coordinates)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-minEndSize",
+          "name": "minEndSize",
+          "signature": "minEndSize: number;",
+          "summary": "最小结束尺寸（单位：2D像素、3D坐标）",
+          "summary-en": "Minimum end dimensions (units: 2D pixels, 3D coordinates)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-maxEndSize",
+          "name": "maxEndSize",
+          "signature": "maxEndSize: number;",
+          "summary": "最大结束尺寸（单位：2D像素、3D坐标）",
+          "summary-en": "Maximum end dimensions (units: 2D pixels, 3D coordinates)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-minHorizontalVelocity",
+          "name": "minHorizontalVelocity",
+          "signature": "minHorizontalVelocity: number;",
+          "summary": "最小水平速度（单位：2D像素、3D坐标）",
+          "summary-en": "Minimum horizontal speed (in 2D pixels, 3D coordinates)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-maxHorizontalVelocity",
+          "name": "maxHorizontalVelocity",
+          "signature": "maxHorizontalVelocity: number;",
+          "summary": "最大水平速度（单位：2D像素、3D坐标）",
+          "summary-en": "Maximum horizontal speed (in 2D pixels, 3D coordinates)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-minVerticalVelocity",
+          "name": "minVerticalVelocity",
+          "signature": "minVerticalVelocity: number;",
+          "summary": "最小垂直速度（单位：2D像素、3D坐标）",
+          "summary-en": "Minimum vertical speed (unit: 2D pixels, 3D coordinates)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-maxVerticalVelocity",
+          "name": "maxVerticalVelocity",
+          "signature": "maxVerticalVelocity: number;",
+          "summary": "最大垂直速度（单位：2D像素、3D坐标）",
+          "summary-en": "Maximum vertical speed (in 2D pixels, 3D coordinates)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-endVelocity",
+          "name": "endVelocity",
+          "signature": "endVelocity: number;",
+          "summary": "等于1时粒子从出生到消亡保持一致的速度，等于0时粒子消亡时速度为0，大于1时粒子会保持加速（单位：无）",
+          "summary-en": "Equivalent to the rate of the particle from birth to death at 1 p.m. and zero at 0 p.m. when the particle dies, and greater than 1 p.m. the particle will maintain an acceleration (in units: none)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-gravity",
+          "name": "gravity",
+          "signature": "gravity: Float32Array;",
+          "summary": "（单位：2D像素、3D坐标）",
+          "summary-en": "(Unit: 2D pixels, 3D coordinates)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-minRotateSpeed",
+          "name": "minRotateSpeed",
+          "signature": "minRotateSpeed: number;",
+          "summary": "最小旋转速度（单位：2D弧度/秒、3D弧度/秒）",
+          "summary-en": "Minimum rotation speed (in 2D radians/secs, 3D radians/secs)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-maxRotateSpeed",
+          "name": "maxRotateSpeed",
+          "signature": "maxRotateSpeed: number;",
+          "summary": "最大旋转速度（单位：2D弧度/秒、3D弧度/秒）",
+          "summary-en": "Maximum rotation speed (in 2D radians/sec, 3D radians/sec)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-minStartRadius",
+          "name": "minStartRadius",
+          "signature": "minStartRadius: number;",
+          "summary": "最小开始半径（单位：2D像素、3D坐标）",
+          "summary-en": "Minimum start radius (in 2D pixels, 3D coordinates)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-maxStartRadius",
+          "name": "maxStartRadius",
+          "signature": "maxStartRadius: number;",
+          "summary": "最大开始半径（单位：2D像素、3D坐标）",
+          "summary-en": "Maximum start radius (in 2D pixels, 3D coordinates)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-minEndRadius",
+          "name": "minEndRadius",
+          "signature": "minEndRadius: number;",
+          "summary": "最小结束半径（单位：2D像素、3D坐标）",
+          "summary-en": "Minimum end radius (in 2D pixels, 3D coordinates)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-maxEndRadius",
+          "name": "maxEndRadius",
+          "signature": "maxEndRadius: number;",
+          "summary": "最大结束半径（单位：2D像素、3D坐标）",
+          "summary-en": "Maximum end radius (in 2D pixels, 3D coordinates)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-minHorizontalStartRadian",
+          "name": "minHorizontalStartRadian",
+          "signature": "minHorizontalStartRadian: number;",
+          "summary": "最小水平开始弧度（单位：2D弧度、3D弧度）",
+          "summary-en": "Minimum horizontal start radians (in 2D radians, 3D radians)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-maxHorizontalStartRadian",
+          "name": "maxHorizontalStartRadian",
+          "signature": "maxHorizontalStartRadian: number;",
+          "summary": "最大水平开始弧度（单位：2D弧度、3D弧度）",
+          "summary-en": "Maximum horizontal start radians (in 2D radians, 3D radians)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-minVerticalStartRadian",
+          "name": "minVerticalStartRadian",
+          "signature": "minVerticalStartRadian: number;",
+          "summary": "最小垂直开始弧度（单位：2D弧度、3D弧度）",
+          "summary-en": "Minimum vertical start radians (in 2D radians, 3D radians)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-maxVerticalStartRadian",
+          "name": "maxVerticalStartRadian",
+          "signature": "maxVerticalStartRadian: number;",
+          "summary": "最大垂直开始弧度（单位：2D弧度、3D弧度）",
+          "summary-en": "Maximum vertical start radians (in 2D radians, 3D radians)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-useEndRadian",
+          "name": "useEndRadian",
+          "signature": "useEndRadian: boolean;",
+          "summary": "是否使用结束弧度,false为结束时与起始弧度保持一致,true为根据minHorizontalEndRadian、maxHorizontalEndRadian、minVerticalEndRadian、maxVerticalEndRadian计算结束弧度。",
+          "summary-en": "Whether to use end radians, false is the end is the same as the beginning radians, and true is based on MinHorizontalEnd Radian,maxHorizontalEndRadian、minVerticalEndRadian, maxVerticalEnd Radian calculates end radians.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-minHorizontalEndRadian",
+          "name": "minHorizontalEndRadian",
+          "signature": "minHorizontalEndRadian: number;",
+          "summary": "最小水平结束弧度（单位：2D弧度、3D弧度）",
+          "summary-en": "Minimum horizontal end radians (in 2D radians, 3D radians)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-maxHorizontalEndRadian",
+          "name": "maxHorizontalEndRadian",
+          "signature": "maxHorizontalEndRadian: number;",
+          "summary": "最大水平结束弧度（单位：2D弧度、3D弧度）",
+          "summary-en": "Maximum horizontal end radians (in 2D radians, 3D radians)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-minVerticalEndRadian",
+          "name": "minVerticalEndRadian",
+          "signature": "minVerticalEndRadian: number;",
+          "summary": "最小垂直结束弧度（单位：2D弧度、3D弧度）",
+          "summary-en": "Minimum vertical end radians (in 2D radians, 3D radians)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-maxVerticalEndRadian",
+          "name": "maxVerticalEndRadian",
+          "signature": "maxVerticalEndRadian: number;",
+          "summary": "最大垂直结束弧度（单位：2D弧度、3D弧度）",
+          "summary-en": "Maximum vertical end radians (in 2D radians, 3D radians)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-minStartColor",
+          "name": "minStartColor",
+          "signature": "minStartColor: Float32Array;",
+          "summary": "最小开始颜色",
+          "summary-en": "Minimum Start color",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-maxStartColor",
+          "name": "maxStartColor",
+          "signature": "maxStartColor: Float32Array;",
+          "summary": "最大开始颜色",
+          "summary-en": "Max. Start color",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-minEndColor",
+          "name": "minEndColor",
+          "signature": "minEndColor: Float32Array;",
+          "summary": "最小结束颜色",
+          "summary-en": "Minimum end color",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-maxEndColor",
+          "name": "maxEndColor",
+          "signature": "maxEndColor: Float32Array;",
+          "summary": "最大结束颜色",
+          "summary-en": "Maximum end color",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-colorComponentInter",
+          "name": "colorComponentInter",
+          "signature": "colorComponentInter: boolean;",
+          "summary": "false代表RGBA整体插值，true代表RGBA逐分量插值",
+          "summary-en": "false for RGBA whole plug, true for RGBA block plug.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-disableColor",
+          "name": "disableColor",
+          "signature": "disableColor: boolean;",
+          "summary": "false代表使用参数颜色数据，true代表使用原图颜色数据",
+          "summary-en": "false is using parameter color data, True is using original color data",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-blendState",
+          "name": "blendState",
+          "signature": "blendState: number;",
+          "summary": "混合模式，待调整，引擎中暂无BlendState抽象",
+          "summary-en": "Mixed mode, to be adjusted, no BlendState abstract in engines",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-emitterType",
+          "name": "emitterType",
+          "signature": "emitterType: string;",
+          "summary": "发射器类型,\"point\",\"box\",\"sphere\",\"ring\"",
+          "summary-en": "Launcher type, \"point\", \"box\", \"sphere\", \"ring\"",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-emissionRate",
+          "name": "emissionRate",
+          "signature": "emissionRate: number;",
+          "summary": "发射器发射速率",
+          "summary-en": "Launch rate of launchers",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-pointEmitterPosition",
+          "name": "pointEmitterPosition",
+          "signature": "pointEmitterPosition: Float32Array;",
+          "summary": "点发射器位置",
+          "summary-en": "Point launcher position",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-pointEmitterPositionVariance",
+          "name": "pointEmitterPositionVariance",
+          "signature": "pointEmitterPositionVariance: Float32Array;",
+          "summary": "点发射器位置随机值",
+          "summary-en": "Random value for point launcher position",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-pointEmitterVelocity",
+          "name": "pointEmitterVelocity",
+          "signature": "pointEmitterVelocity: Float32Array;",
+          "summary": "点发射器速度",
+          "summary-en": "Point launcher speed",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-pointEmitterVelocityAddVariance",
+          "name": "pointEmitterVelocityAddVariance",
+          "signature": "pointEmitterVelocityAddVariance: Float32Array;",
+          "summary": "点发射器速度随机值",
+          "summary-en": "Dot Launcher Speed Random Value",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-boxEmitterCenterPosition",
+          "name": "boxEmitterCenterPosition",
+          "signature": "boxEmitterCenterPosition: Float32Array;",
+          "summary": "盒发射器中心位置",
+          "summary-en": "Central location of the box launcher",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-boxEmitterSize",
+          "name": "boxEmitterSize",
+          "signature": "boxEmitterSize: Float32Array;",
+          "summary": "盒发射器尺寸",
+          "summary-en": "Box Launcher Size",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-boxEmitterVelocity",
+          "name": "boxEmitterVelocity",
+          "signature": "boxEmitterVelocity: Float32Array;",
+          "summary": "盒发射器速度",
+          "summary-en": "Box launcher speed",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-boxEmitterVelocityAddVariance",
+          "name": "boxEmitterVelocityAddVariance",
+          "signature": "boxEmitterVelocityAddVariance: Float32Array;",
+          "summary": "盒发射器速度随机值",
+          "summary-en": "Box Launcher Speed Random",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sphereEmitterCenterPosition",
+          "name": "sphereEmitterCenterPosition",
+          "signature": "sphereEmitterCenterPosition: Float32Array;",
+          "summary": "球发射器中心位置",
+          "summary-en": "Base position of the ball launcher",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sphereEmitterRadius",
+          "name": "sphereEmitterRadius",
+          "signature": "sphereEmitterRadius: number;",
+          "summary": "球发射器半径",
+          "summary-en": "Ball launcher radius",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sphereEmitterVelocity",
+          "name": "sphereEmitterVelocity",
+          "signature": "sphereEmitterVelocity: number;",
+          "summary": "球发射器速度",
+          "summary-en": "Ball launcher speed",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sphereEmitterVelocityAddVariance",
+          "name": "sphereEmitterVelocityAddVariance",
+          "signature": "sphereEmitterVelocityAddVariance: number;",
+          "summary": "球发射器速度随机值",
+          "summary-en": "Ball launcher speed random value",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ringEmitterCenterPosition",
+          "name": "ringEmitterCenterPosition",
+          "signature": "ringEmitterCenterPosition: Float32Array;",
+          "summary": "环发射器中心位置",
+          "summary-en": "Location of the ring launcher centre",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ringEmitterRadius",
+          "name": "ringEmitterRadius",
+          "signature": "ringEmitterRadius: number;",
+          "summary": "环发射器半径",
+          "summary-en": "Ring launcher radius",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ringEmitterVelocity",
+          "name": "ringEmitterVelocity",
+          "signature": "ringEmitterVelocity: number;",
+          "summary": "环发射器速度",
+          "summary-en": "Ring launcher speed",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ringEmitterVelocityAddVariance",
+          "name": "ringEmitterVelocityAddVariance",
+          "signature": "ringEmitterVelocityAddVariance: number;",
+          "summary": "环发射器速度随机值",
+          "summary-en": "Ring Launcher Speed Random Value",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ringEmitterUp",
+          "name": "ringEmitterUp",
+          "signature": "ringEmitterUp: number;",
+          "summary": "环发射器up向量，0代表X轴,1代表Y轴,2代表Z轴",
+          "summary-en": "Ring launcher up vector, 0 for X axis, 1 for Y axis, 2 for Z axis",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-positionVariance",
+          "name": "positionVariance",
+          "signature": "positionVariance: Float32Array;",
+          "summary": "发射器位置随机值,2D使用",
+          "summary-en": "Launcher Location Random Value, 2D",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "创建一个新的 ParticleSettings 类实例。",
+          "summary-en": "Creates a ParticleSettings instance.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-checkSetting",
+          "name": "checkSetting",
+          "signature": "static checkSetting(setting: any): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "ParticleSettings 类是粒子配置数据类",
+    "summary-en": "ParticleSettings class is particle configuration data class",
+    "letter": "P",
+    "keywords": "textureName textureCount maxPartices duration ageAddScale emitterVelocitySensitivity minStartSize maxStartSize minEndSize maxEndSize minHorizontalVelocity maxHorizontalVelocity minVerticalVelocity maxVerticalVelocity endVelocity gravity minRotateSpeed maxRotateSpeed minStartRadius maxStartRadius minEndRadius maxEndRadius minHorizontalStartRadian maxHorizontalStartRadian minVerticalStartRadian maxVerticalStartRadian useEndRadian minHorizontalEndRadian maxHorizontalEndRadian minVerticalEndRadian maxVerticalEndRadian minStartColor maxStartColor minEndColor maxEndColor colorComponentInter disableColor blendState emitterType emissionRate pointEmitterPosition pointEmitterPositionVariance pointEmitterVelocity pointEmitterVelocityAddVariance boxEmitterCenterPosition boxEmitterSize boxEmitterVelocity boxEmitterVelocityAddVariance sphereEmitterCenterPosition sphereEmitterRadius sphereEmitterVelocity sphereEmitterVelocityAddVariance ringEmitterCenterPosition ringEmitterRadius ringEmitterVelocity ringEmitterVelocityAddVariance ringEmitterUp positionVariance constructor checkSetting"
+  }
+}

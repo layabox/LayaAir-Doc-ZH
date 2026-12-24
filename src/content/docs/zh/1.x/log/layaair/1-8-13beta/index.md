@@ -1,0 +1,20 @@
+---
+title: "1 8 13beta"
+description: "LayaAir 1.x 文档，介绍1 8 13beta。"
+slug: "log/layaair/1-8-13beta"
+draft: true
+---
+
+- **公共**
+
+   发布，支持淘宝创意互动
+
+- **IDE**
+
+   字节跳动，支持分包
+
+   解决微信、QQ取消使用引擎插件的bug
+
+   解决as语言项目，libs 文件未引用 laya.js 的bug
+
+   解决发布脚本未更新的bug

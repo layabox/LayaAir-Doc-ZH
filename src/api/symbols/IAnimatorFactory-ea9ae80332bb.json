@@ -1,0 +1,146 @@
+{
+  "slug": "IAnimatorFactory",
+  "name": "Laya.IAnimatorFactory",
+  "shortName": "IAnimatorFactory",
+  "kind": "接口",
+  "signature": "interface IAnimatorFactory",
+  "signatures": [
+    "interface IAnimatorFactory"
+  ],
+  "summary": "AnimatorManager 的统一工厂接口。每个 Scene3D 一个实例，持有该 scene 下所有 Animator 的\nTaskSlot / activeList / dirtyList。\n\n三组职责：\n  - 数据准备：bindAnimator / unbindAnimator / prepareStateOwners / handleSpriteOwnersBySprite /\n    add/removeKeyframeNodeOwner —— Animator 生命周期 + sprite 树变化时调用。\n  - 一帧两阶段：flushEvaluate（采样）+ flushApply（回写），Manager 每帧调一次；flushApply 末尾清 dirtyList。\n  - 冷路径：updateDefaultValues（additive 基础值刷新）+ revertDefaultKeyframeNodes（state 切走时还原）。\n\n工厂自身不引用 Animator 类型，跨边界数据走 AnimatorBindContext + ITaskSlot。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-bindAnimator",
+          "name": "bindAnimator",
+          "signature": "bindAnimator(ctx: AnimatorBindContext): ITaskSlot;",
+          "summary": "Animator 启用：建立 native 槽位（如有）并返回 TaskSlot 给 Animator 持有。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-unbindAnimator",
+          "name": "unbindAnimator",
+          "signature": "unbindAnimator(ctx: AnimatorBindContext): void;",
+          "summary": "Animator 销毁：释放 slot + 从 active/dirty list 移除 + 通知 native。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-prepareStateOwners",
+          "name": "prepareStateOwners",
+          "signature": "prepareStateOwners(ctx: AnimatorBindContext, state: AnimatorState): void;",
+          "summary": "解析 state._clip 的所有曲线，填充 state._nodeOwners。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-handleSpriteOwnersBySprite",
+          "name": "handleSpriteOwnersBySprite",
+          "signature": "handleSpriteOwnersBySprite(ctx: AnimatorBindContext, isLink: boolean, path: string[], sprite: Sprite3D): void;",
+          "summary": "Sprite link/unlink：刷新所有 layer 上对应 path 的 nodeOwner。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addKeyframeNodeOwner",
+          "name": "addKeyframeNodeOwner",
+          "signature": "addKeyframeNodeOwner(ctx: AnimatorBindContext, clipOwners: KeyframeNodeOwner[], node: KeyframeNode, propertyOwner: any): void;",
+          "summary": "增量新增 nodeOwner（去重 + 引用计数 + propertyOwner 绑定）。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeKeyframeNodeOwner",
+          "name": "removeKeyframeNodeOwner",
+          "signature": "removeKeyframeNodeOwner(ctx: AnimatorBindContext, nodeOwners: (KeyframeNodeOwner | null)[], node: KeyframeNode): void;",
+          "summary": "增量移除 nodeOwner（refCount 归零时释放，nodeOwners[node._indexInList] 置 null）。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-flushEvaluate",
+          "name": "flushEvaluate",
+          "signature": "flushEvaluate(): void;",
+          "summary": "采样 active slot 内每个非 Idle layer 的曲线值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-flushApply",
+          "name": "flushApply",
+          "signature": "flushApply(): void;",
+          "summary": "回写求值结果到目标属性；末尾清 dirtyList。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateDefaultValues",
+          "name": "updateDefaultValues",
+          "signature": "updateDefaultValues(owners: KeyframeNodeOwner[]): void;",
+          "summary": "把 owners 的 defaultValue 刷新为当前属性值（additive 模式 loop 边界刷新）。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-revertDefaultKeyframeNodes",
+          "name": "revertDefaultKeyframeNodes",
+          "signature": "revertDefaultKeyframeNodes(state: AnimatorState): void;",
+          "summary": "还原 state 涉及的节点到 defaultValue（state 切走时调用）。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-refreshLayerMask",
+          "name": "refreshLayerMask",
+          "signature": "refreshLayerMask?(ctx: AnimatorBindContext, layer: AnimatorControllerLayer): void;",
+          "summary": "layer.avatarMask 运行时变更后刷新遮罩（可选，仅 RT 需要；Web 每帧直接读 mask）。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-saveCrossFixedValues",
+          "name": "saveCrossFixedValues",
+          "signature": "saveCrossFixedValues?(owners: KeyframeNodeOwner[], count: number): void;",
+          "summary": "进入 FixedCross 时把前 count 个 owner 的当前值快照为 crossFixedValue（可选，仅 RT 需要）。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "Scene/AnimatorManager 销毁：释放该工厂持有的所有 native 资源与运行时回调。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "AnimatorManager 的统一工厂接口。每个 Scene3D 一个实例，持有该 scene 下所有 Animator 的 TaskSlot / activeList / dirtyList。 三组职责： - 数据准备：bindAnimator / unbindAnimator / prepareStateOwn",
+    "letter": "I",
+    "keywords": "bindAnimator unbindAnimator prepareStateOwners handleSpriteOwnersBySprite addKeyframeNodeOwner removeKeyframeNodeOwner flushEvaluate flushApply updateDefaultValues revertDefaultKeyframeNodes refreshLayerMask saveCrossFixedValues destroy"
+  }
+}

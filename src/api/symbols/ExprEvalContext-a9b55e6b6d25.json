@@ -1,0 +1,65 @@
+{
+  "slug": "ExprEvalContext",
+  "name": "Laya.ExprEvalContext",
+  "shortName": "ExprEvalContext",
+  "kind": "接口",
+  "signature": "interface ExprEvalContext",
+  "signatures": [
+    "interface ExprEvalContext"
+  ],
+  "summary": "",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-totalTime",
+          "name": "totalTime",
+          "signature": "totalTime: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-deltaTime",
+          "name": "deltaTime",
+          "signature": "deltaTime: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-propertyValues",
+          "name": "propertyValues",
+          "signature": "propertyValues?: Map<string, {\n    cached: any;\n    value?: number[];\n}>;",
+          "summary": "runtime VFXParameter 实际值 map: exposedName → cached value (含 Prefab/Inspector override 后的 Gradient/Curve/Vector 等)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-hasContinuousSpawn",
+          "name": "hasContinuousSpawn",
+          "signature": "hasContinuousSpawn?: boolean;",
+          "summary": "当前 effect 是否含 ConstantRate/PeriodicBurst/VariableRate 持续 spawn (区别于纯 SingleBurst).\n决定 GlobalTimeRatio 行为: SingleBurst-only 用 cap min(t,1) 跟首批粒子 age 偶然同步,\n持续 spawn 用 mod 1 让 cycle 持续 (避免 t>1 后 Disappear=1 让所有粒子永远不可见).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "",
+    "letter": "E",
+    "keywords": "totalTime deltaTime propertyValues hasContinuousSpawn"
+  }
+}

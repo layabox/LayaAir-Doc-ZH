@@ -1,0 +1,61 @@
+{
+  "slug": "RTTransform2DMemoryFactory",
+  "name": "Laya.RTTransform2DMemoryFactory",
+  "shortName": "RTTransform2DMemoryFactory",
+  "kind": "类",
+  "signature": "class RTTransform2DMemoryFactory implements ITransform2DMemoryFactory",
+  "signatures": [
+    "class RTTransform2DMemoryFactory implements ITransform2DMemoryFactory"
+  ],
+  "summary": "Transform2D SoA 数据创建的 native 下沉。**JS 侧分配**:每个 chunk(及 control / changed)用 {@link NativeMemory}* 申请一块 native 共享内存,在其上按布局铺各列的 TypedArray 视图,**再把底层 ArrayBuffer 传下去让 native 绑定**\n     * (同 3D `new conchLayaXTransform(mem._buffer)`)。上层 JS 与下层 native 读写**同一份内存**;native 按相同布局跑 sweep。\n     * 由 GLES/LayaX 的 `I2DRenderPassFactory.createTransform2DMemoryFactory()` 创建。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.ITransform2DMemoryFactory",
+      "slug": "ITransform2DMemoryFactory"
+    }
+  ],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-createChunkBuffers",
+          "name": "createChunkBuffers",
+          "signature": "createChunkBuffers(chunkIndex: number, capacity: number, dirtyWords: number): ITransform2DChunkBuffers;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createControlBuffer",
+          "name": "createControlBuffer",
+          "signature": "createControlBuffer(length: number): Int32Array;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createChangedBuffers",
+          "name": "createChangedBuffers",
+          "signature": "createChangedBuffers(capacity: number): {\n    slots: Int32Array;\n    masks: Int32Array;\n};",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Transform2D SoA 数据创建的 native 下沉。**JS 侧分配**:每个 chunk(及 control / changed)用 {@link NativeMemory}* 申请一块 native 共享内存,在其上按布局铺各列的 TypedArray 视图,**再把底层 ArrayBuffer 传下去",
+    "letter": "R",
+    "keywords": "createChunkBuffers createControlBuffer createChangedBuffers"
+  }
+}

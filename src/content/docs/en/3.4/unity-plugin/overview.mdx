@@ -1,0 +1,148 @@
+---
+title: "Export Workflow Overview"
+description: "Unity Export Plugin's Export Main Link Panorama: Six Stages from Click Export to File Faller, Component distributed to counterpart emitters by type, to perform a whole process of conversion of coordinates from left hand to right hand system and to validate the entire chain with 3D Game Kit Lite live view."
+slug: "unity-plugin/overview"
+---
+
+- **Entrance**：`LayaAir3Export.ExportScene()`
+- **Core Category**：`HierarchyFile` · `NodeMap` · `ResoureMap`
+- **Product**：`.ls` / `.lh` / `.lm` / `.lmat` / `.lani` …
+
+:::note[This chapter's thinking]
+This chapter provides an overview of the entire export process. Clicking Export starts a pipeline: traverse objects in the current scene → expand them into a node list and build the parent-child hierarchy → dispatch each component to its corresponding exporter by type → write the output files, converting from left-handed to right-handed coordinates throughout. Section 1 covers the main pipeline; sections 2–4 explain component dispatch, coordinate conversion, and output file types; section 5 validates the pipeline with a tested scene. The remaining pages (mesh, materials, animation, and so on) elaborate on the component types in section 2.
+:::
+
+![Open Export Tool in Unity Editor](/zh/3.4/unity-plugin/overview-entry.png)
+
+**Export entrance:** Unity menu `LayaAir3D 3.0 / Export Tool` Opens the export window; left side Hierarchy is the scene that is to be exported: the scene view is a 3D Game Kit Lite level.
+
+<span id="-导出主链路"></span>
+
+## 1 Export Main Link
+
+**This section gives a full view of the flow line: from point to point " export " to file drops, and the plugin goes through six stages in turn.** Six phases in turn -- portal and configuration → multi-scenes loop → jierarchy collection (exploited as node list) → node map and build tree distribution → component distribution →
+
+1. **Imports and configurations `LayaAir3D.OnGUI` → `ExportScene()`**
+   Export Window (menu) `LayaAir3D 3.0 / Export Tool`) Top cut "Export as scene/ Export as preset", below**Node Settings / Model Settings / Other Settings / Custom Shader Settings / Component Export Configuration**Five folding areas and saving paths. Point export button → `LayaAir3Export.ExportScene()`。
+
+2. **Initialization with multiple scene cycles. `ExportScene()`**
+   Initialize tool classes (`GameObjectUitls` / `MetarialUitls` / `AnimationCurveGroup` / `UnsupportedFeatureCollector`, and empty the custom Shader cache, and go through it again**All currently open scenes**。**Export only saved scenes**: An empty (unsaved) scene is not in the export range. Each scenario is constructed with one `HierarchyFile` and call `saveAllFile()`。
+
+3. **Hierarchy Collection... `HierarchyFile` Construct**
+   Reverse the tree from the underlying object of the scene**Flatten Node List**. The two categories of node are skipped as a whole: the non-activated object "neglect active" is ticked; and**The object with which the whole tree is carried `Canvas`**（UI 2D is not enabled yet. The total resource table is then created `ResoureMap` and register for each object `NodeMap`。
+
+4. **Node Map and Build Tree `NodeMap` → `ResoureMap.createNodeTree()`**
+   Each. GameObject Generate base JSON And allocate self-empowerment `_$id`（`#0`=Scene2D、`#1`=Scene3D reserve, business node from `#2` . Scene mode directly exports the executory content; prefab mode detects the pfab executory root, writing `_$prefab` Quote. Then hanged by paternity. `_$child` Tree, and node tune `writeCompoent()` Write component (.) `_$` The prefix is... LayaAir Field agreement for scenario / prefab file, following `_$type` / `_$comp` Equivalent.
+
+5. **Component Distribution. `ResoureMap.writeComponentData()`**
+   The " main switch " of the entire plugin: each combonent is distributed to the corresponding emitter by type (camera / mesh / skin/ light / animation / particle / custom sprite / script...). Details are below the 2 component distribution chain.
+
+6. **`saveAllFile()` → `ResoureMap.SaveAllFile()`**
+   **Scene Mode**build `Scene2D → Scene3D` Root (writing Sky Box / Environment Light / Ball Harmon / Mist), output `.ls`；**preset mode**Output each root as `.lh` (Batch Export Level Node splits by Level One. Last multiple saves all registered files - all of which may be dynamically generated (e. g. animations are quoted) by "processed assembly + loops" to ensure that they do not leak. Eject when completed**Function summary not supported**dialogue box.
+
+![Export Window Collapse Summary](/zh/3.4/unity-plugin/overview-window-collapsed.png)
+
+**Collapse State Summary:** Top switch is exported to scene / preset with five folding settings and saving paths, export buttons.
+
+![Export Window Expand All Settings](/zh/3.4/unity-plugin/overview-window-expanded.png)
+
+**Expand all settings:** node/ model / other (with particle default mode) / Custom Shader / copont model export configuration.
+
+![Export as preset mode and export progress](/zh/3.4/unity-plugin/overview-preset-progress.png)
+
+**Export process:** More "Batch Export Level Node " options in the Export as preset mode; Unity triggers re-import and shows progress for the texture involved at export.
+
+![Select Export Save Path](/zh/3.4/unity-plugin/overview-output-dir.png)
+
+**Select Save Path:** Click to " browse " to select the export directory from the filesystem. The target is an existing one. LayaAir Engineering `assets` Contents - of which `atlas`、`resources` Can not open message LayaAir The structure of the engine works on its own.**It's not the birth of the present.**。
+
+<span id="-组件分发链"></span>
+
+## 2 component distribution chain
+
+**This section expands the distribution phase for components in 1. Plugins check for components on node, by type, and produce the respective files.**. The following table lists each Unity component, its corresponding LayaAir product, and the respective fine-tuning page.
+
+| Unity  component | LayaAir Product | Note / Details |
+| --- | --- | --- |
+| Camera <sup>*</sup> | Camera  node （`_$type`） | Projection, FOV, tailoring, varnish colour; camera with additional Y180 Quasi compensation (see 3) |
+| MeshFilter + MeshRenderer | `.lm`  mesh  + `.lmat`  material | [Mesh Export](/unity-plugin/mesh/) · [material  / Shader](/unity-plugin/material-shader/) |
+| SkinnedMeshRenderer | Mesh + Skeletal Reference + Surround Box | Bones press node quotes,`localBounds` Center X Reverse. [Mesh Export](/unity-plugin/mesh/) |
+| Light | Directlight / Light / Gather light | Distribute by type, writing colour / strength / range etc.; additional Y180 indigence with camera (see 3) |
+| Animator | `.lani` + state machine | Curves are distributed by type; pure SpriteRenderer Colour Animated 2D. [Animated Export](/unity-plugin/animation/) |
+| ReflectionProbe / LODGroup | reflection probe  / LOD | Encircling boxes via matrix variant; LOD Level by node quote |
+| ParticleSystem | GPU (Shuriken) or CPU particles | Splits two paths according to mode; enabling Trails/Noise etc. automatically turns CPU. [Particle Export](/unity-plugin/particle/) |
+| ParticleSystemForceField | Force Field. | Just... CPU It means something in particle mode. [Particle Export](/unity-plugin/particle/) |
+| SpriteRenderer | UI3D + 2D  prefab  +  atlas | The whole graph is direct/ sub-aread out `.atlas`; colour animations `.mcc` · [2D prite Export](/unity-plugin/sprite-2d/) |
+| Custom MonoBehaviour | Script component + sequencer | **It's just configuration. UUID Export on Map**, otherwise do not export; only the value of the product is removed, not the logical code is changed |
+
+:::note[:: Camera exceptions]
+The camera's not leaving. `writeComponentData` The distribution chain of the component,**Upstairs** `getComponentsData` The insides are singled out -- and the Camera object is straight to none. `_$type` Marked `Camera` (The remaining objects are marked as `Sprite3D`), camera parameters are written with node, not as `_$comp` . The rest of the rows in the table are the real lines. `writeComponentData` Distribute by type of component.
+:::
+
+:::caution[Distribution is the main switch]
+A component with no matching branch will be simply ignored. It also means -- anything.**Fuck Script Logical Drive**Something (role controller, camera, Rig, Cinemachine, etc.) is not in the export range. LayaAir End TS Rewrite.
+:::
+
+<span id="-坐标系转换"></span>
+
+## 3 coolinate system conversion
+
+**This section describes the coordinate system transition throughout the process: Unity is the left handy, LayaAir is the right handy, and every export path in the distribution chain is aligned to the coordinates before the spatial data are written.** The two engines are handy. The plugins are identical.**Flip along X Axis**Process, the corresponding logic is distributed among export paths, summarized as follows:
+
+| Object | Treatment |
+| --- | --- |
+| Mesh Top | Top position X-50 inverse (overturning to top at export, see [Mesh Export](/unity-plugin/mesh/)） |
+| SpriteRenderer  node | Cannot export mesh to flip to counter-compensation at node `transform.localScale.x` |
+| SkinnedMeshRenderer Surround box | `localBounds` Centre X counter-recalculating min/ max |
+| Camera / Light | The body forces additional Y180 rotation; its son node is replaced by "deverse Z" instead of "reverse X", and then the left by Y180 compensates the parent |
+| Reflection probe | vertex period `worldToLocalMatrix` Convert to Local Space |
+
+<span id="-产物文件类型"></span>
+
+## 4 Product File Type
+
+**This section lists the types of documents produced throughout the chain.** Each product corresponds to a resource type - scenes, node, mesh, maternal, animation, texture map, etc., which constitutes the export result of the final delivery of the LayaAir project.
+
+| Extension / Directory | Contents |
+| --- | --- |
+| `.ls` | Scene file (`Scene2D → Scene3D` root, including Sky Box / Environment Light / Ball Harm / Mist) |
+| `.lh` | node / prefab (exports to preset mode; can be split by a level-I volume) |
+| `.lm` | Mesh (top stream / sub mesh range / bone binding) |
+| `.lmat` | Mathematical (texture Map / colour / floating point parameter / rendering state) |
+| `.lani` | Animated Snippet (skeletal / Property Curve) |
+| `.atlas` +  texture map | 2D atlas (sub-area SpriteRenderer) |
+| `.mcc` | 2D Animator Controller (SpriteRenderer Colour Animation) |
+| texture map  `.png`/`.jpg`/`.hdr` | Texture (decided format with alpha/ HDR) |
+| `_src_/` Run-time | Internal Injection TS (currently only `Animator2DSync.ts`) |
+
+<span id="-实测验证--unity--layaair"></span>
+
+## 5 Actual Validation . Unity → LayaAir
+
+**This section validates the results of the entire chain of the first four sections with a real scene.** Empirical scenes with 3D Game Kit Lite: import the product after export LayaAir 3.x，**Scenes of jierarchy, mesh, character texture map, lights, bones**The core resource of artist is faithfully restored and is normally rendered - this is the part of the distribution chain that has a clear branch.
+
+![Unity in parallel with LayaAir](/zh/3.4/unity-plugin/overview-unity-vs-laya.png)
+
+**Unity (left) ↔ LayaAir (right):** Export product in LayaAir 3.x is opened and the scene hirarchy, character, plot is re-rewry.
+
+![Export completed unsupported component compatibility hint](/zh/3.4/unity-plugin/overview-unsupported-dialog.png)
+
+**Compatibility tips:** Plugin Popup General Dialogue dialogue box (on completion) `UnsupportedFeatureCollector`) lists the components that are not supported in the scene and are not exported — collator, AudioSource、CharacterController、TrailRenderer Wait, details. GameObject list synchronises the output to Console.
+
+:::note[Export Range Boundaries]
+(Export completion dialogue / Console is listed in sync)
+
+- **Script Logic**：MonoBehaviour Export only the serial value, not the logical code; cameras driven by Script, Rig, role controller, etc. are not in the export range.
+- **Animator mixed tree BlendTree**: The current version is not exported and the corresponding state is exported empty.
+- **Custom**: ConvertHLSL to GLSL in an enlightening manner, covering only common structures (see [Custom](/unity-plugin/custom-shader/)).
+- **Particle**: Exported in a particle format of LayaAir, rendering dependent on target works when corresponding particles are running (see [Particle Export](/unity-plugin/particle/)).
+- **readability**: The Export Plugin will temporarily open the Texture Read/Write reread without manual pre-opening; but the texture in **Read-only / irreconcilable packages** (e.g. partial built-in sample packages), which cannot modify the import settings, is not within the scope of the Export.
+:::
+
+:::tip
+**General: This plugin moves an artist asset and the operating logic is not in the context of the migration.** The export handles the migration of geometric / animated data; interactive and game logic always needs to be re-enacted with engines in the LayaAir project API.
+:::
+
+---
+
+This page is based on plugins 1.1.7 source code and actual measurement.

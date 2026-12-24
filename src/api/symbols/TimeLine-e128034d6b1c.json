@@ -1,0 +1,353 @@
+{
+  "slug": "TimeLine",
+  "name": "Laya.TimeLine",
+  "shortName": "TimeLine",
+  "kind": "类",
+  "signature": "class TimeLine extends EventDispatcher",
+  "signatures": [
+    "class TimeLine extends EventDispatcher"
+  ],
+  "summary": "TimeLine 是一个用来创建时间轴动画的类。",
+  "summary-en": "TimeLine is a class used to create timeline animations.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.EventDispatcher",
+      "slug": "EventDispatcher"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-scale",
+          "name": "scale",
+          "signature": "scale: number;",
+          "summary": "缩放动画播放的速度。",
+          "summary-en": "Scaling the speed of animation playback.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-index",
+          "name": "set index",
+          "signature": "set index(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-total",
+          "name": "get total",
+          "signature": "get total(): number;",
+          "summary": "总帧数。",
+          "summary-en": "The total number of frames",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-to",
+          "name": "to",
+          "signature": "static to(target: any, props: any, duration: number, ease?: EaseFunction, offset?: number): TimeLine;",
+          "summary": "控制一个对象，从当前位置移动到目标位置。",
+          "summary-en": "Controls an object to move to a target position.",
+          "meta": [
+            {
+              "label": "target",
+              "value": "要控制的对象。",
+              "value-en": "The object to be controlled."
+            },
+            {
+              "label": "props",
+              "value": "要控制对象的属性。",
+              "value-en": "The properties of the object to be controlled."
+            },
+            {
+              "label": "duration",
+              "value": "对象TWEEN的时间。",
+              "value-en": "The duration of the TWEEN for the object."
+            },
+            {
+              "label": "ease",
+              "value": "缓动类型",
+              "value-en": "The type of easing."
+            },
+            {
+              "label": "offset",
+              "value": "相对于上一个对象，偏移多长时间（单位：毫秒）。",
+              "value-en": "The time offset relative to the previous object (in milliseconds)."
+            },
+            {
+              "label": "返回值",
+              "value": "An instance of TimeLine."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-from",
+          "name": "from",
+          "signature": "static from(target: any, props: any, duration: number, ease?: EaseFunction, offset?: number): TimeLine;",
+          "summary": "从 props 属性，缓动到当前状态。",
+          "summary-en": "From the props attribute, slow down to the current state.",
+          "meta": [
+            {
+              "label": "target",
+              "value": "target 目标对象(即将更改属性值的对象)",
+              "value-en": "The target object whose properties will be changed."
+            },
+            {
+              "label": "props",
+              "value": "要控制对象的属性",
+              "value-en": "The properties to control the object."
+            },
+            {
+              "label": "duration",
+              "value": "对象TWEEN的时间",
+              "value-en": "The duration of the TWEEN for the object."
+            },
+            {
+              "label": "ease",
+              "value": "缓动类型",
+              "value-en": "The type of easing function."
+            },
+            {
+              "label": "offset",
+              "value": "相对于上一个对象，偏移多长时间（单位：毫秒）",
+              "value-en": "The time offset relative to the previous object (in milliseconds)."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-to-2",
+          "name": "to",
+          "signature": "to(target: any, props: any, duration: number, ease?: EaseFunction, offset?: number): TimeLine;",
+          "summary": "控制一个对象，从当前位置移动到目标位置。",
+          "summary-en": "Controls an object to move to a target position.",
+          "meta": [
+            {
+              "label": "target",
+              "value": "要控制的对象。",
+              "value-en": "The object to be controlled."
+            },
+            {
+              "label": "props",
+              "value": "要控制对象的属性。",
+              "value-en": "The properties to be changed during the TWEEN."
+            },
+            {
+              "label": "duration",
+              "value": "对象TWEEN的时间。",
+              "value-en": "The duration of the TWEEN for the object."
+            },
+            {
+              "label": "ease",
+              "value": "缓动类型",
+              "value-en": "The easing function to be used."
+            },
+            {
+              "label": "offset",
+              "value": "相对于上一个对象，偏移多长时间（单位：毫秒）。",
+              "value-en": "The time offset from the start of the previous TWEEN (in milliseconds)."
+            },
+            {
+              "label": "返回值",
+              "value": "An instance of TimeLine."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-from-2",
+          "name": "from",
+          "signature": "from(target: any, props: any, duration: number, ease?: EaseFunction, offset?: number): TimeLine;",
+          "summary": "从 props 属性，缓动到当前状态。",
+          "summary-en": "From the props attribute, slow down to the current state.",
+          "meta": [
+            {
+              "label": "target",
+              "value": "目标对象，其属性将被缓动。",
+              "value-en": "The target object whose properties are to be tweened."
+            },
+            {
+              "label": "props",
+              "value": "要控制的对象属性及其目标值。",
+              "value-en": "The properties to be controlled and their target values."
+            },
+            {
+              "label": "duration",
+              "value": "对象缓动的持续时间。",
+              "value-en": "The duration of the tween for the target object."
+            },
+            {
+              "label": "ease",
+              "value": "缓动类型，用于指定缓动效果的函数。",
+              "value-en": "The type of easing function to be used for the tween."
+            },
+            {
+              "label": "offset",
+              "value": "相对于上一个缓动，延迟启动当前缓动的时间偏移量（单位：毫秒）。。",
+              "value-en": "The time offset in milliseconds to delay the start of the tween relative to the previous tween."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addLabel",
+          "name": "addLabel",
+          "signature": "addLabel(label: string, offset: number): TimeLine;",
+          "summary": "在时间队列中加入一个标签，相对于上一个动画的偏移时间。",
+          "summary-en": "Adds a label to the timeline at a specified offset from the previous animation.",
+          "meta": [
+            {
+              "label": "label",
+              "value": "标签名称。",
+              "value-en": "The name of the label to add."
+            },
+            {
+              "label": "offset",
+              "value": "标签相对于上个动画的偏移时间(单位：毫秒)。",
+              "value-en": "The offset time in milliseconds from the previous animation."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeLabel",
+          "name": "removeLabel",
+          "signature": "removeLabel(label: string): void;",
+          "summary": "移除指定的标签。",
+          "summary-en": "Removes a specified label from the timeline.",
+          "meta": [
+            {
+              "label": "label",
+              "value": "要删除的标签.",
+              "value-en": "The label to remove"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-gotoTime",
+          "name": "gotoTime",
+          "signature": "gotoTime(time: number): void;",
+          "summary": "动画从整个动画的某一时间开始。",
+          "summary-en": "Jumps to a specific time in the animation.",
+          "meta": [
+            {
+              "label": "time",
+              "value": "在动画中跳转到的时间（以毫秒为单位）。",
+              "value-en": "The time in milliseconds to jump to within the animation."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-gotoLabel",
+          "name": "gotoLabel",
+          "signature": "gotoLabel(Label: string): void;",
+          "summary": "跳转到指定的标签并从那里开始播放。",
+          "summary-en": "Jump to a specific label and start playing from there.",
+          "meta": [
+            {
+              "label": "Label",
+              "value": "要跳转的标签名。",
+              "value-en": "The name of the label to jump to."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-pause",
+          "name": "pause",
+          "signature": "pause(): void;",
+          "summary": "暂停整个动画。",
+          "summary-en": "Pause the entire animation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-resume",
+          "name": "resume",
+          "signature": "resume(): void;",
+          "summary": "恢复暂停的动画播放。",
+          "summary-en": "Resume playing of a paused animation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-play",
+          "name": "play",
+          "signature": "play(timeOrLabel?: any, loop?: boolean): void;",
+          "summary": "从指定的时间点或标签名播放动画。",
+          "summary-en": "Play the animation from a specified time point or label.",
+          "meta": [
+            {
+              "label": "timeOrLabel",
+              "value": "开始播放的时间点或标签名。",
+              "value-en": "The time point or label name to start playing from."
+            },
+            {
+              "label": "loop",
+              "value": "是否循环播放。",
+              "value-en": "Whether to loop the playback."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-reset",
+          "name": "reset",
+          "signature": "reset(): void;",
+          "summary": "重置所有对象，复用对象时使用。",
+          "summary-en": "Resets all objects, used when reusing objects.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "彻底销毁此对象。",
+          "summary-en": "Completely destroys this object.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "TimeLine 是一个用来创建时间轴动画的类。",
+    "summary-en": "TimeLine is a class used to create timeline animations.",
+    "letter": "T",
+    "keywords": "scale to from addLabel removeLabel gotoTime gotoLabel pause resume play index total reset destroy"
+  }
+}

@@ -1,0 +1,13 @@
+---
+title: "LayaNative 2.0.2 release notes"
+description: "LayaNative 2.0.2 release notes"
+slug: "log/layanative/2-0-2"
+draft: true
+---
+
+1. Modify the bug of memory leak of playback sound effect.
+2. Embedding 3D physical system in LayaNative.
+3. Supporting HtmlCanvas. toDataUrl method to obtain Image-base 64 encoding.
+
+Be careful:
+1. Because of the update of the new Android SDK, the APK of the tester can not be updated automatically. The developer needs to delete the APK manually and download it again. The next version can be updated automatically.

@@ -1,0 +1,135 @@
+{
+  "slug": "Area2D",
+  "name": "Laya.Area2D",
+  "shortName": "Area2D",
+  "kind": "类",
+  "signature": "class Area2D extends Sprite",
+  "signatures": [
+    "class Area2D extends Sprite"
+  ],
+  "summary": "",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Sprite",
+      "slug": "Sprite"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-mainCamera",
+          "name": "get mainCamera",
+          "signature": "get mainCamera(): Camera2D;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-localToView",
+          "name": "localToView",
+          "signature": "localToView(x: number, y: number, out?: Point): Point;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-transformPoint",
+          "name": "transformPoint",
+          "signature": "transformPoint(x: number, y: number, out?: Point): Point;",
+          "summary": "将 Stage 逻辑坐标转换为 Area2D 内部坐标，转换过程会考虑主 Camera2D。\nStage 逻辑坐标不包含 `Stage.clientScaleX/Y` 所表示的缩放，鼠标事件的舞台坐标可直接传入。",
+          "summary-en": "Converts Stage logical coordinates to Area2D internal coordinates, taking the main Camera2D into account.\nStage logical coordinates do not include the scaling represented by `Stage.clientScaleX/Y`.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "Stage 逻辑坐标系中的 x 坐标。",
+              "value-en": "The x coordinate in the Stage logical coordinate system."
+            },
+            {
+              "label": "y",
+              "value": "Stage 逻辑坐标系中的 y 坐标。",
+              "value-en": "The y coordinate in the Stage logical coordinate system."
+            },
+            {
+              "label": "out",
+              "value": "输出点，如果不传入，则会创建一个新的点。",
+              "value-en": "The output point. If not passed, a new point will be created."
+            },
+            {
+              "label": "返回值",
+              "value": "输出点。",
+              "value-en": "The output point."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-inverseTransformPoint",
+          "name": "inverseTransformPoint",
+          "signature": "inverseTransformPoint(x: number, y: number, out?: Point): Point;",
+          "summary": "将 Area2D 内部坐标转换为 Stage 逻辑坐标，是 `transformPoint` 的逆运算。\n返回值不包含 `Stage.clientScaleX/Y` 所表示的缩放，可直接用于 Stage 显示对象，无需调用者再次处理 clientScale。",
+          "summary-en": "Converts Area2D internal coordinates to Stage logical coordinates. This is the inverse operation of `transformPoint`.\nThe returned coordinates do not include the scaling represented by `Stage.clientScaleX/Y` and can be used directly by Stage display objects.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "Area2D 内部坐标系中的 x 坐标。",
+              "value-en": "The x coordinate in the Area2D internal coordinate system."
+            },
+            {
+              "label": "y",
+              "value": "Area2D 内部坐标系中的 y 坐标。",
+              "value-en": "The y coordinate in the Area2D internal coordinate system."
+            },
+            {
+              "label": "out",
+              "value": "输出点，如果不传入，则会创建一个新的点。",
+              "value-en": "The output point. If not passed, a new point will be created."
+            },
+            {
+              "label": "返回值",
+              "value": "输出点。",
+              "value-en": "The output point."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "",
+    "letter": "A",
+    "keywords": "constructor mainCamera localToView transformPoint inverseTransformPoint"
+  }
+}

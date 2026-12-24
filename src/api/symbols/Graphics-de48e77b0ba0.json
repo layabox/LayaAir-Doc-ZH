@@ -1,0 +1,1382 @@
+{
+  "slug": "Graphics",
+  "name": "Laya.Graphics",
+  "shortName": "Graphics",
+  "kind": "类",
+  "signature": "class Graphics",
+  "signatures": [
+    "class Graphics"
+  ],
+  "summary": "Graphics 类用于创建绘图显示对象。Graphics可以同时绘制多个位图或者矢量图，还可以结合save，restore，transform，scale，rotate，translate，alpha等指令对绘图效果进行变化。\nGraphics以命令流方式存储，可以通过cmds属性访问所有命令流。Graphics是比Sprite更轻量级的对象，合理使用能提高应用性能(比如把大量的节点绘图改为一个节点的Graphics命令集合，能减少大量节点创建消耗)。",
+  "summary-en": "The Graphics class is used to create drawing display objects. Graphics can draw multiple bitmaps or vector graphics simultaneously, and can also combine instructions such as save, restore, transform, scale, rotate, translate, alpha, etc. to change the drawing effect.\nGraphics is stored as a command stream and can be accessed through the cmds property. Graphics is a lighter object than Sprite, and proper use can improve application performance (for example, changing a large number of node drawings to a collection of Graphics commands of one node can reduce the consumption of creating a large number of nodes).",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-add2DGlobalUniformData",
+          "name": "add2DGlobalUniformData",
+          "signature": "static add2DGlobalUniformData(propertyID: number, propertyKey: string, uniformtype: ShaderDataType): void;",
+          "summary": "添加全局Uniform数据映射",
+          "summary-en": "Add global Uniform Data Map",
+          "meta": [
+            {
+              "label": "propertyID",
+              "value": "属性ID",
+              "value-en": "The ID of the property"
+            },
+            {
+              "label": "propertyKey",
+              "value": "属性键",
+              "value-en": "The key of the property"
+            },
+            {
+              "label": "uniformtype",
+              "value": "Uniform类型",
+              "value-en": "The type of the uniform"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "销毁此对象。",
+          "summary-en": "Destroy this object.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clear",
+          "name": "clear",
+          "signature": "clear(recoverCmds?: boolean): void;",
+          "summary": "清空绘制命令。",
+          "summary-en": "Clear drawing commands.",
+          "meta": [
+            {
+              "label": "recoverCmds",
+              "value": "是否回收绘图指令数组。设置为true，则对指令数组进行回收以节省内存开销。建议设置为true进行回收，但如果手动引用了数组，不建议回收。",
+              "value-en": "Whether to recycle the drawing instruction array. If set to true, the instruction array will be recycled to save memory. It is recommended to set it to true for recycling, but if you manually reference the array, recycling is not recommended."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addCmd",
+          "name": "addCmd",
+          "signature": "addCmd(cmd: any): any;",
+          "summary": "添加到命令流。",
+          "summary-en": "Save to the command stream.",
+          "meta": [
+            {
+              "label": "cmd",
+              "value": "要被添加的命令。",
+              "value-en": "Add the command to the command stream."
+            },
+            {
+              "label": "index",
+              "value": "（可选）插入的索引。",
+              "value-en": "(Optional) The index to be inserted."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeCmd",
+          "name": "removeCmd",
+          "signature": "removeCmd(cmd: any): void;",
+          "summary": "从命令列表中移除特定的命令。",
+          "summary-en": "Remove a specific command from the command list.",
+          "meta": [
+            {
+              "label": "cmd",
+              "value": "要移除的命令。",
+              "value-en": "The command to be removed."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getBounds",
+          "name": "getBounds",
+          "signature": "getBounds(realSize?: boolean): Rectangle;",
+          "summary": "获取位置及宽高信息矩阵(比较耗CPU，频繁使用会造成卡顿，尽量少用)。",
+          "summary-en": "Get the position and size information matrix (CPU-intensive, frequent use may cause lag, use sparingly).",
+          "meta": [
+            {
+              "label": "realSize",
+              "value": "（可选）使用图片的真实大小，默认为false。",
+              "value-en": "(Optional) Use the real size of the image, default is false."
+            },
+            {
+              "label": "返回值",
+              "value": "位置与宽高组成的一个 Rectangle 对象。",
+              "value-en": "A Rectangle object composed of position and size."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getBoundPoints",
+          "name": "getBoundPoints",
+          "signature": "getBoundPoints(realSize?: boolean): any[];",
+          "summary": "获取端点列表。",
+          "summary-en": "Get the list of endpoints.",
+          "meta": [
+            {
+              "label": "realSize",
+              "value": "（可选）使用图片的真实大小，默认为false。",
+              "value-en": "(Optional) Use the real size of the image, default is false."
+            },
+            {
+              "label": "返回值",
+              "value": "端点坐标的数组。",
+              "value-en": "An array of endpoint coordinates."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-drawImage",
+          "name": "drawImage",
+          "signature": "drawImage(texture: Texture, x?: number, y?: number, width?: number, height?: number, color?: string): DrawImageCmd | null;",
+          "summary": "绘制单独图片",
+          "summary-en": "Draw a single image",
+          "meta": [
+            {
+              "label": "texture",
+              "value": "要绘制的纹理",
+              "value-en": "The texture to draw"
+            },
+            {
+              "label": "x",
+              "value": "（可选）X轴偏移量。默认为0。",
+              "value-en": "(Optional) X-axis offset. Default is 0."
+            },
+            {
+              "label": "y",
+              "value": "（可选）Y轴偏移量。默认为0。",
+              "value-en": "(Optional) Y-axis offset. Default is 0."
+            },
+            {
+              "label": "width",
+              "value": "（可选）图片宽度。默认为null。",
+              "value-en": "(Optional) Width of the image. Default is null."
+            },
+            {
+              "label": "height",
+              "value": "（可选）图片高度。默认为null。",
+              "value-en": "(Optional) Height of the image. Default is null."
+            },
+            {
+              "label": "color",
+              "value": "（可选）图片颜色。默认为null。",
+              "value-en": "(Optional) Color of the image. Default is null."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-drawTexture",
+          "name": "drawTexture",
+          "signature": "drawTexture(texture: Texture | null, x?: number, y?: number, width?: number, height?: number, matrix?: Matrix | null, alpha?: number, color?: string | null, blendMode?: string | null, uv?: number[]): DrawTextureCmd | null;",
+          "summary": "绘制纹理，相比drawImage功能更强大，性能会差一些",
+          "summary-en": "Draw a texture. More powerful than drawImage but less performant.",
+          "meta": [
+            {
+              "label": "texture",
+              "value": "要绘制的纹理",
+              "value-en": "The texture to draw"
+            },
+            {
+              "label": "x",
+              "value": "（可选）X轴偏移量。默认为0。",
+              "value-en": "(Optional) X-axis offset. Default is 0."
+            },
+            {
+              "label": "y",
+              "value": "（可选）Y轴偏移量。默认为0。",
+              "value-en": "(Optional) Y-axis offset. Default is 0."
+            },
+            {
+              "label": "width",
+              "value": "（可选）纹理宽度。默认为null。",
+              "value-en": "(Optional) Width of the texture. Default is null."
+            },
+            {
+              "label": "height",
+              "value": "（可选）纹理高度。默认为null。",
+              "value-en": "(Optional) Height of the texture. Default is null."
+            },
+            {
+              "label": "matrix",
+              "value": "（可选）矩阵信息。默认为null。",
+              "value-en": "(Optional) Matrix information. Default is null."
+            },
+            {
+              "label": "alpha",
+              "value": "（可选）透明度。默认为1。",
+              "value-en": "(Optional) Transparency. Default is 1."
+            },
+            {
+              "label": "color",
+              "value": "（可选）颜色滤镜。默认为null。",
+              "value-en": "(Optional) Color filter. Default is null."
+            },
+            {
+              "label": "blendMode",
+              "value": "（可选）混合模式。默认为null。",
+              "value-en": "(Optional) Blend mode. Default is null."
+            },
+            {
+              "label": "uv",
+              "value": "（可选）UV坐标。默认为undefined。",
+              "value-en": "(Optional) UV coordinates. Default is undefined."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-drawTextures",
+          "name": "drawTextures",
+          "signature": "drawTextures(texture: Texture, pos: any[], colors?: number[]): DrawTexturesCmd | null;",
+          "summary": "批量绘制同样纹理",
+          "summary-en": "Batch draw the same texture multiple times.",
+          "meta": [
+            {
+              "label": "texture",
+              "value": "要绘制的纹理",
+              "value-en": "The texture to draw"
+            },
+            {
+              "label": "pos",
+              "value": "绘制次数和坐标数组",
+              "value-en": "Array of positions for each draw"
+            },
+            {
+              "label": "colors",
+              "value": "（可选）图片颜色数组",
+              "value-en": "(Optional) Array of colors for each draw"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-drawGeo",
+          "name": "drawGeo",
+          "signature": "drawGeo(geo: IRenderGeometryElement, material: Material): any;",
+          "summary": "绘制几何体",
+          "summary-en": "Draw geometry",
+          "meta": [
+            {
+              "label": "geo",
+              "value": "渲染几何元素",
+              "value-en": "Render geometry element"
+            },
+            {
+              "label": "material",
+              "value": "用于渲染的材质",
+              "value-en": "Material to use for rendering"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-drawGeos",
+          "name": "drawGeos",
+          "signature": "drawGeos(geo: IRenderGeometryElement, elements: [\n    Material,\n    number,\n    number\n][]): any;",
+          "summary": "绘制多个几何体",
+          "summary-en": "Draw multiple geometries",
+          "meta": [
+            {
+              "label": "geo",
+              "value": "渲染几何元素",
+              "value-en": "Render geometry element"
+            },
+            {
+              "label": "elements",
+              "value": "[材质, 起始索引, 数量] 元组数组",
+              "value-en": "Array of [Material, startIndex, count] tuples"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-drawTriangles",
+          "name": "drawTriangles",
+          "signature": "drawTriangles(texture: Texture, x: number, y: number, vertices: Float32Array, uvs: Float32Array, indices: Uint16Array, matrix?: Matrix | null, alpha?: number, color?: string | number, blendMode?: string | null): DrawTrianglesCmd;",
+          "summary": "绘制一组三角形",
+          "summary-en": "Draw a group of triangles",
+          "meta": [
+            {
+              "label": "texture",
+              "value": "要使用的纹理",
+              "value-en": "The texture to use"
+            },
+            {
+              "label": "x",
+              "value": "X轴偏移量",
+              "value-en": "X-axis offset"
+            },
+            {
+              "label": "y",
+              "value": "Y轴偏移量",
+              "value-en": "Y-axis offset"
+            },
+            {
+              "label": "vertices",
+              "value": "顶点数组",
+              "value-en": "Vertex array"
+            },
+            {
+              "label": "uvs",
+              "value": "UV数据。注意这里的uv是直接使用的，如果texture是图集中的资源，这里的uv也是图集中的，即不需要转换直接用。",
+              "value-en": "UV data. Note that the UV coordinates are used directly. If the texture is from an atlas, these UVs are also from the atlas and don't need conversion."
+            },
+            {
+              "label": "indices",
+              "value": "顶点索引",
+              "value-en": "Vertex indices"
+            },
+            {
+              "label": "matrix",
+              "value": "（可选）缩放矩阵。默认为null。",
+              "value-en": "(Optional) Scale matrix. Default is null."
+            },
+            {
+              "label": "alpha",
+              "value": "（可选）alpha值。默认为1。",
+              "value-en": "(Optional) Alpha value. Default is 1."
+            },
+            {
+              "label": "color",
+              "value": "（可选）颜色变换。默认为null。",
+              "value-en": "(Optional) Color transformation. Default is null."
+            },
+            {
+              "label": "blendMode",
+              "value": "（可选）混合模式。默认为null。",
+              "value-en": "(Optional) Blend mode. Default is null."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-fillTexture",
+          "name": "fillTexture",
+          "signature": "fillTexture(texture: Texture, x: number, y: number, width?: number, height?: number, type?: string, offset?: Point | null, color?: string, percent?: boolean): FillTextureCmd | null;",
+          "summary": "用纹理填充",
+          "summary-en": "Fill with texture",
+          "meta": [
+            {
+              "label": "texture",
+              "value": "用于填充的纹理",
+              "value-en": "The texture to use for filling"
+            },
+            {
+              "label": "x",
+              "value": "X轴偏移量",
+              "value-en": "X-axis offset"
+            },
+            {
+              "label": "y",
+              "value": "Y轴偏移量",
+              "value-en": "Y-axis offset"
+            },
+            {
+              "label": "width",
+              "value": "（可选）宽度。默认为0。",
+              "value-en": "(Optional) Width. Default is 0."
+            },
+            {
+              "label": "height",
+              "value": "（可选）高度。默认为0。",
+              "value-en": "(Optional) Height. Default is 0."
+            },
+            {
+              "label": "type",
+              "value": "（可选）填充类型：'repeat'、'repeat-x'、'repeat-y'或'no-repeat'。默认为'repeat'。",
+              "value-en": "(Optional) Fill type: 'repeat', 'repeat-x', 'repeat-y', or 'no-repeat'. Default is 'repeat'."
+            },
+            {
+              "label": "offset",
+              "value": "（可选）贴图纹理偏移。默认为null。",
+              "value-en": "(Optional) Texture offset. Default is null."
+            },
+            {
+              "label": "color",
+              "value": "（可选）颜色。默认为null。",
+              "value-en": "(Optional) Color. Default is null."
+            },
+            {
+              "label": "percent",
+              "value": "（可选）是否采用百分比。默认为false。",
+              "value-en": "(Optional) Whether to use percentage. Default is false."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clipRect",
+          "name": "clipRect",
+          "signature": "clipRect(x: number, y: number, width: number, height: number): ClipRectCmd;",
+          "summary": "设置剪裁区域，超出剪裁区域的坐标不显示。",
+          "summary-en": "Set the clipping area. Coordinates outside the clipping area will not be displayed.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "X轴偏移量",
+              "value-en": "X-axis offset"
+            },
+            {
+              "label": "y",
+              "value": "Y轴偏移量",
+              "value-en": "Y-axis offset"
+            },
+            {
+              "label": "width",
+              "value": "剪裁区域的宽度",
+              "value-en": "Width of the clipping area"
+            },
+            {
+              "label": "height",
+              "value": "剪裁区域的高度",
+              "value-en": "Height of the clipping area"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-fillText",
+          "name": "fillText",
+          "signature": "fillText(text: string | WordText, x: number, y: number, font: string, color: string, textAlign: string): FillTextCmd;",
+          "summary": "在画布上绘制文本",
+          "summary-en": "Draw text on the canvas",
+          "meta": [
+            {
+              "label": "text",
+              "value": "在画布上输出的文本",
+              "value-en": "The text to output on the canvas"
+            },
+            {
+              "label": "x",
+              "value": "开始绘制文本的x坐标位置（相对于画布）",
+              "value-en": "The x-coordinate where to start drawing the text (relative to the canvas)"
+            },
+            {
+              "label": "y",
+              "value": "开始绘制文本的y坐标位置（相对于画布）",
+              "value-en": "The y-coordinate where to start drawing the text (relative to the canvas)"
+            },
+            {
+              "label": "font",
+              "value": "定义字号和字体，例如\"20px Arial\"",
+              "value-en": "Defines the font size and family, e.g., \"20px Arial\""
+            },
+            {
+              "label": "color",
+              "value": "定义文本颜色，例如\"#ff0000\"",
+              "value-en": "Defines the text color, e.g., \"#ff0000\""
+            },
+            {
+              "label": "textAlign",
+              "value": "文本对齐方式。可选值：\"left\"、\"center\"、\"right\"",
+              "value-en": "Text alignment. Possible values: \"left\", \"center\", \"right\""
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-fillBorderText",
+          "name": "fillBorderText",
+          "signature": "fillBorderText(text: string | WordText, x: number, y: number, font: string, fillColor: string, textAlign: string, lineWidth: number, borderColor: string): FillTextCmd;",
+          "summary": "在画布上绘制\"被填充且镶边的\"文本。",
+          "summary-en": "Draw filled and stroked text on the canvas.",
+          "meta": [
+            {
+              "label": "text",
+              "value": "在画布上输出的文本",
+              "value-en": "The text to output on the canvas"
+            },
+            {
+              "label": "x",
+              "value": "开始绘制文本的x坐标位置（相对于画布）",
+              "value-en": "The x-coordinate where to start drawing the text (relative to the canvas)"
+            },
+            {
+              "label": "y",
+              "value": "开始绘制文本的y坐标位置（相对于画布）",
+              "value-en": "The y-coordinate where to start drawing the text (relative to the canvas)"
+            },
+            {
+              "label": "font",
+              "value": "定义字体和字号，例如\"20px Arial\"",
+              "value-en": "Defines the font and size, e.g., \"20px Arial\""
+            },
+            {
+              "label": "fillColor",
+              "value": "定义文本颜色，例如\"#ff0000\"",
+              "value-en": "Defines the text color, e.g., \"#ff0000\""
+            },
+            {
+              "label": "textAlign",
+              "value": "文本对齐方式。可选值：\"left\"、\"center\"、\"right\"",
+              "value-en": "Text alignment. Possible values: \"left\", \"center\", \"right\""
+            },
+            {
+              "label": "lineWidth",
+              "value": "镶边线条宽度",
+              "value-en": "Width of the stroke line"
+            },
+            {
+              "label": "borderColor",
+              "value": "定义镶边文本颜色",
+              "value-en": "Defines the color of the text stroke"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-strokeText",
+          "name": "strokeText",
+          "signature": "strokeText(text: string | WordText, x: number, y: number, font: string, color: string, lineWidth: number, textAlign: string): FillTextCmd;",
+          "summary": "在画布上绘制文本（没有填色）。文本的默认颜色是黑色。",
+          "summary-en": "Draw text on the canvas (without fill). The default color of the text is black.",
+          "meta": [
+            {
+              "label": "text",
+              "value": "在画布上输出的文本",
+              "value-en": "The text to output on the canvas"
+            },
+            {
+              "label": "x",
+              "value": "开始绘制文本的x坐标位置（相对于画布）",
+              "value-en": "The x-coordinate where to start drawing the text (relative to the canvas)"
+            },
+            {
+              "label": "y",
+              "value": "开始绘制文本的y坐标位置（相对于画布）",
+              "value-en": "The y-coordinate where to start drawing the text (relative to the canvas)"
+            },
+            {
+              "label": "font",
+              "value": "定义字体和字号，例如\"20px Arial\"",
+              "value-en": "Defines the font and size, e.g., \"20px Arial\""
+            },
+            {
+              "label": "color",
+              "value": "定义文本颜色，例如\"#ff0000\"",
+              "value-en": "Defines the text color, e.g., \"#ff0000\""
+            },
+            {
+              "label": "lineWidth",
+              "value": "线条宽度",
+              "value-en": "Width of the line"
+            },
+            {
+              "label": "textAlign",
+              "value": "文本对齐方式。可选值：\"left\"、\"center\"、\"right\"",
+              "value-en": "Text alignment. Possible values: \"left\", \"center\", \"right\""
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-alpha",
+          "name": "alpha",
+          "signature": "alpha(alpha: number): AlphaCmd;",
+          "summary": "设置透明度。",
+          "summary-en": "Set the transparency.",
+          "meta": [
+            {
+              "label": "alpha",
+              "value": "透明度值",
+              "value-en": "The transparency value"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-transform",
+          "name": "transform",
+          "signature": "transform(matrix: Matrix, pivotX?: number, pivotY?: number): TransformCmd;",
+          "summary": "替换绘图的当前转换矩阵。",
+          "summary-en": "Replace the current transformation matrix for drawing.",
+          "meta": [
+            {
+              "label": "matrix",
+              "value": "矩阵",
+              "value-en": "The matrix"
+            },
+            {
+              "label": "pivotX",
+              "value": "（可选）水平方向轴心点坐标。默认为0。",
+              "value-en": "(Optional) X-coordinate of the pivot point. Default is 0."
+            },
+            {
+              "label": "pivotY",
+              "value": "（可选）垂直方向轴心点坐标。默认为0。",
+              "value-en": "(Optional) Y-coordinate of the pivot point. Default is 0."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-rotate",
+          "name": "rotate",
+          "signature": "rotate(angle: number, pivotX?: number, pivotY?: number): RotateCmd;",
+          "summary": "旋转当前绘图。(推荐使用transform，性能更高)",
+          "summary-en": "Rotate the current drawing. (It's recommended to use transform for better performance)",
+          "meta": [
+            {
+              "label": "angle",
+              "value": "旋转角度，以弧度计",
+              "value-en": "The rotation angle in radians"
+            },
+            {
+              "label": "pivotX",
+              "value": "（可选）水平方向轴心点坐标。默认为0。",
+              "value-en": "(Optional) X-coordinate of the pivot point. Default is 0."
+            },
+            {
+              "label": "pivotY",
+              "value": "（可选）垂直方向轴心点坐标。默认为0。",
+              "value-en": "(Optional) Y-coordinate of the pivot point. Default is 0."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-scale",
+          "name": "scale",
+          "signature": "scale(scaleX: number, scaleY: number, pivotX?: number, pivotY?: number): ScaleCmd;",
+          "summary": "缩放当前绘图至更大或更小。(推荐使用transform，性能更高)",
+          "summary-en": "Scale the current drawing to a larger or smaller size. (It's recommended to use transform for better performance)",
+          "meta": [
+            {
+              "label": "scaleX",
+              "value": "水平方向缩放值",
+              "value-en": "Horizontal scaling value"
+            },
+            {
+              "label": "scaleY",
+              "value": "垂直方向缩放值",
+              "value-en": "Vertical scaling value"
+            },
+            {
+              "label": "pivotX",
+              "value": "（可选）水平方向轴心点坐标。默认为0。",
+              "value-en": "(Optional) X-coordinate of the pivot point. Default is 0."
+            },
+            {
+              "label": "pivotY",
+              "value": "（可选）垂直方向轴心点坐标。默认为0。",
+              "value-en": "(Optional) Y-coordinate of the pivot point. Default is 0."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-translate",
+          "name": "translate",
+          "signature": "translate(tx: number, ty: number): TranslateCmd;",
+          "summary": "重新映射画布上的 (0,0) 位置。",
+          "summary-en": "Remap the (0,0) position on the canvas.",
+          "meta": [
+            {
+              "label": "tx",
+              "value": "添加到水平坐标（x）上的值",
+              "value-en": "The value to add to the horizontal coordinate (x)"
+            },
+            {
+              "label": "ty",
+              "value": "添加到垂直坐标（y）上的值",
+              "value-en": "The value to add to the vertical coordinate (y)"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-save",
+          "name": "save",
+          "signature": "save(): SaveCmd;",
+          "summary": "保存当前环境的状态。",
+          "summary-en": "Save the current state of the environment.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-restore",
+          "name": "restore",
+          "signature": "restore(): RestoreCmd;",
+          "summary": "返回之前保存过的路径状态和属性。",
+          "summary-en": "Return the previously saved path state and properties.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-replaceTextColor",
+          "name": "replaceTextColor",
+          "signature": "replaceTextColor(color: string): void;",
+          "summary": "替换文本颜色。",
+          "summary-en": "Replace text color.",
+          "meta": [
+            {
+              "label": "color",
+              "value": "新的颜色",
+              "value-en": "The new color"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-loadImage",
+          "name": "loadImage",
+          "signature": "loadImage(url: string, x?: number, y?: number, width?: number, height?: number, complete?: Function | null): void;",
+          "summary": "加载并显示一个图片。",
+          "summary-en": "Load and display an image.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "图片地址",
+              "value-en": "The URL of the image"
+            },
+            {
+              "label": "x",
+              "value": "（可选）显示图片的x位置。默认为0。",
+              "value-en": "(Optional) The x-coordinate where the image will be displayed. Default is 0."
+            },
+            {
+              "label": "y",
+              "value": "（可选）显示图片的y位置。默认为0。",
+              "value-en": "(Optional) The y-coordinate where the image will be displayed. Default is 0."
+            },
+            {
+              "label": "width",
+              "value": "（可选）显示图片的宽度，设置为0表示使用图片默认宽度。默认为null。",
+              "value-en": "(Optional) The width to display the image. Set to 0 to use the default image width. Default is null."
+            },
+            {
+              "label": "height",
+              "value": "（可选）显示图片的高度，设置为0表示使用图片默认高度。默认为null。",
+              "value-en": "(Optional) The height to display the image. Set to 0 to use the default image height. Default is null."
+            },
+            {
+              "label": "complete",
+              "value": "（可选）加载完成回调",
+              "value-en": "(Optional) The callback function to be called when the image is loaded"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-drawLine",
+          "name": "drawLine",
+          "signature": "drawLine(fromX: number, fromY: number, toX: number, toY: number, lineColor: string, lineWidth?: number): DrawLineCmd;",
+          "summary": "绘制一条线。",
+          "summary-en": "Draw a line.",
+          "meta": [
+            {
+              "label": "fromX",
+              "value": "X轴开始位置",
+              "value-en": "X-axis starting position"
+            },
+            {
+              "label": "fromY",
+              "value": "Y轴开始位置",
+              "value-en": "Y-axis starting position"
+            },
+            {
+              "label": "toX",
+              "value": "X轴结束位置",
+              "value-en": "X-axis ending position"
+            },
+            {
+              "label": "toY",
+              "value": "Y轴结束位置",
+              "value-en": "Y-axis ending position"
+            },
+            {
+              "label": "lineColor",
+              "value": "线条颜色",
+              "value-en": "Color of the line"
+            },
+            {
+              "label": "lineWidth",
+              "value": "（可选）线条宽度。默认为1。",
+              "value-en": "(Optional) Width of the line. Default is 1."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-drawLines",
+          "name": "drawLines",
+          "signature": "drawLines(x: number, y: number, points: any[], lineColor: any, lineWidth?: number): DrawLinesCmd | null;",
+          "summary": "绘制一系列线段。",
+          "summary-en": "Draw a series of line segments.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "开始绘制的X轴位置",
+              "value-en": "X-axis position to start drawing"
+            },
+            {
+              "label": "y",
+              "value": "开始绘制的Y轴位置",
+              "value-en": "Y-axis position to start drawing"
+            },
+            {
+              "label": "points",
+              "value": "线段的点集合。格式：[x1,y1,x2,y2,x3,y3...]",
+              "value-en": "Collection of points for line segments. Format: [x1,y1,x2,y2,x3,y3...]"
+            },
+            {
+              "label": "lineColor",
+              "value": "线段颜色，或者填充绘图的渐变对象",
+              "value-en": "Color of the line segments, or gradient object for filling the drawing"
+            },
+            {
+              "label": "lineWidth",
+              "value": "（可选）线段宽度。默认为1。",
+              "value-en": "(Optional) Width of the line segments. Default is 1."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-drawCurves",
+          "name": "drawCurves",
+          "signature": "drawCurves(x: number, y: number, points: any[], lineColor: any, lineWidth?: number): DrawCurvesCmd;",
+          "summary": "绘制一系列曲线。",
+          "summary-en": "Draw a series of curves.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "开始绘制的X轴位置",
+              "value-en": "X-axis position to start drawing"
+            },
+            {
+              "label": "y",
+              "value": "开始绘制的Y轴位置",
+              "value-en": "Y-axis position to start drawing"
+            },
+            {
+              "label": "points",
+              "value": "曲线的点集合，格式：[controlX, controlY, anchorX, anchorY...]",
+              "value-en": "Collection of points for curves. Format: [controlX, controlY, anchorX, anchorY...]"
+            },
+            {
+              "label": "lineColor",
+              "value": "曲线颜色，或者填充绘图的渐变对象",
+              "value-en": "Color of the curves, or gradient object for filling the drawing"
+            },
+            {
+              "label": "lineWidth",
+              "value": "（可选）曲线宽度。默认为1。",
+              "value-en": "(Optional) Width of the curves. Default is 1."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-drawRect",
+          "name": "drawRect",
+          "signature": "drawRect(x: number, y: number, width: number, height: number, fillColor: any, lineColor?: any, lineWidth?: number, percent?: boolean): DrawRectCmd;",
+          "summary": "绘制矩形。",
+          "summary-en": "Draw a rectangle.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "开始绘制的X轴位置",
+              "value-en": "X-axis position to start drawing"
+            },
+            {
+              "label": "y",
+              "value": "开始绘制的Y轴位置",
+              "value-en": "Y-axis position to start drawing"
+            },
+            {
+              "label": "width",
+              "value": "矩形宽度",
+              "value-en": "Width of the rectangle"
+            },
+            {
+              "label": "height",
+              "value": "矩形高度",
+              "value-en": "Height of the rectangle"
+            },
+            {
+              "label": "fillColor",
+              "value": "填充颜色，或者填充绘图的渐变对象",
+              "value-en": "Fill color, or gradient object for filling the drawing"
+            },
+            {
+              "label": "lineColor",
+              "value": "（可选）边框颜色，或者填充绘图的渐变对象。默认为null。",
+              "value-en": "(Optional) Border color, or gradient object for filling the drawing. Default is null."
+            },
+            {
+              "label": "lineWidth",
+              "value": "（可选）边框宽度。默认为1。",
+              "value-en": "(Optional) Border width. Default is 1."
+            },
+            {
+              "label": "percent",
+              "value": "位置和大小是否是百分比值",
+              "value-en": "Whether the position and size are percentage values"
+            },
+            {
+              "label": "返回值",
+              "value": "DrawRectCmd对象",
+              "value-en": "DrawRectCmd object"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-drawRoundRect",
+          "name": "drawRoundRect",
+          "signature": "drawRoundRect(x: number, y: number, width: number, height: number, lt: number, rt: number, lb: number, rb: number, fillColor: any, lineColor?: any, lineWidth?: number, percent?: boolean): any;",
+          "summary": "绘制圆角矩形。",
+          "summary-en": "Draw a rounded rectangle.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "开始绘制的X轴位置",
+              "value-en": "X-axis position to start drawing"
+            },
+            {
+              "label": "y",
+              "value": "开始绘制的Y轴位置",
+              "value-en": "Y-axis position to start drawing"
+            },
+            {
+              "label": "width",
+              "value": "圆角矩形宽度",
+              "value-en": "Width of the rounded rectangle"
+            },
+            {
+              "label": "height",
+              "value": "圆角矩形高度",
+              "value-en": "Height of the rounded rectangle"
+            },
+            {
+              "label": "lt",
+              "value": "左上圆角",
+              "value-en": "Left-top corner radius"
+            },
+            {
+              "label": "rt",
+              "value": "右上圆角",
+              "value-en": "Right-top corner radius"
+            },
+            {
+              "label": "lb",
+              "value": "左下圆角",
+              "value-en": "Left-bottom corner radius"
+            },
+            {
+              "label": "rb",
+              "value": "右下圆角",
+              "value-en": "Right-bottom corner radius"
+            },
+            {
+              "label": "fillColor",
+              "value": "填充颜色，或者填充绘图的渐变对象",
+              "value-en": "Fill color, or gradient object for filling the drawing"
+            },
+            {
+              "label": "lineColor",
+              "value": "（可选）边框颜色，或者填充绘图的渐变对象。默认为null。",
+              "value-en": "(Optional) Border color, or gradient object for filling the drawing. Default is null."
+            },
+            {
+              "label": "lineWidth",
+              "value": "（可选）边框宽度。默认为1。",
+              "value-en": "(Optional) Border width. Default is 1."
+            },
+            {
+              "label": "percent",
+              "value": "（可选）位置和大小是否是百分比值",
+              "value-en": "(Optional) Whether the position and size are percentage values"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-drawCircle",
+          "name": "drawCircle",
+          "signature": "drawCircle(x: number, y: number, radius: number, fillColor: any, lineColor?: any, lineWidth?: number): DrawCircleCmd;",
+          "summary": "绘制圆形。",
+          "summary-en": "Draw a circle.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "圆点X轴位置",
+              "value-en": "X-axis position of the circle center"
+            },
+            {
+              "label": "y",
+              "value": "圆点Y轴位置",
+              "value-en": "Y-axis position of the circle center"
+            },
+            {
+              "label": "radius",
+              "value": "半径",
+              "value-en": "Radius of the circle"
+            },
+            {
+              "label": "fillColor",
+              "value": "填充颜色，或者填充绘图的渐变对象",
+              "value-en": "Fill color, or gradient object for filling the drawing"
+            },
+            {
+              "label": "lineColor",
+              "value": "（可选）边框颜色，或者填充绘图的渐变对象。默认为null。",
+              "value-en": "(Optional) Border color, or gradient object for filling the drawing. Default is null."
+            },
+            {
+              "label": "lineWidth",
+              "value": "（可选）边框宽度。默认为1。",
+              "value-en": "(Optional) Border width. Default is 1."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-drawEllipse",
+          "name": "drawEllipse",
+          "signature": "drawEllipse(x: number, y: number, width: number, height: number, fillColor: any, lineColor: any, lineWidth: number, percent?: boolean): DrawEllipseCmd;",
+          "summary": "绘制椭圆形。",
+          "summary-en": "Draw an ellipse.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "圆点X轴位置",
+              "value-en": "X-axis position of the ellipse center"
+            },
+            {
+              "label": "y",
+              "value": "圆点Y轴位置",
+              "value-en": "Y-axis position of the ellipse center"
+            },
+            {
+              "label": "width",
+              "value": "横向半径",
+              "value-en": "Horizontal radius"
+            },
+            {
+              "label": "height",
+              "value": "纵向半径",
+              "value-en": "Vertical radius"
+            },
+            {
+              "label": "fillColor",
+              "value": "填充颜色，或者填充绘图的渐变对象",
+              "value-en": "Fill color, or gradient object for filling the drawing"
+            },
+            {
+              "label": "lineColor",
+              "value": "（可选）边框颜色，或者填充绘图的渐变对象",
+              "value-en": "(Optional) Border color, or gradient object for filling the drawing"
+            },
+            {
+              "label": "lineWidth",
+              "value": "（可选）边框宽度",
+              "value-en": "(Optional) Border width"
+            },
+            {
+              "label": "percent",
+              "value": "（可选）位置和大小是否是百分比值",
+              "value-en": "(Optional) Whether the position and size are percentage values"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-drawPie",
+          "name": "drawPie",
+          "signature": "drawPie(x: number, y: number, radius: number, startAngle: number, endAngle: number, fillColor: any, lineColor?: any, lineWidth?: number): DrawPieCmd;",
+          "summary": "绘制扇形。",
+          "summary-en": "Draw a pie.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "开始绘制的X轴位置",
+              "value-en": "X-axis position to start drawing"
+            },
+            {
+              "label": "y",
+              "value": "开始绘制的Y轴位置",
+              "value-en": "Y-axis position to start drawing"
+            },
+            {
+              "label": "radius",
+              "value": "扇形半径",
+              "value-en": "Radius of the pie"
+            },
+            {
+              "label": "startAngle",
+              "value": "开始角度",
+              "value-en": "Start angle"
+            },
+            {
+              "label": "endAngle",
+              "value": "结束角度",
+              "value-en": "End angle"
+            },
+            {
+              "label": "fillColor",
+              "value": "填充颜色，或者填充绘图的渐变对象",
+              "value-en": "Fill color, or gradient object for filling the drawing"
+            },
+            {
+              "label": "lineColor",
+              "value": "（可选）边框颜色，或者填充绘图的渐变对象。默认为null。",
+              "value-en": "(Optional) Border color, or gradient object for filling the drawing. Default is null."
+            },
+            {
+              "label": "lineWidth",
+              "value": "（可选）边框宽度。默认为1。",
+              "value-en": "(Optional) Border width. Default is 1."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-drawPoly",
+          "name": "drawPoly",
+          "signature": "drawPoly(x: number, y: number, points: any[], fillColor: any, lineColor?: any, lineWidth?: number): DrawPolyCmd;",
+          "summary": "绘制多边形。",
+          "summary-en": "Draw a polygon.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "开始绘制的X轴位置",
+              "value-en": "X-axis position to start drawing"
+            },
+            {
+              "label": "y",
+              "value": "开始绘制的Y轴位置",
+              "value-en": "Y-axis position to start drawing"
+            },
+            {
+              "label": "points",
+              "value": "多边形的点集合",
+              "value-en": "Collection of points for the polygon"
+            },
+            {
+              "label": "fillColor",
+              "value": "填充颜色，或者填充绘图的渐变对象",
+              "value-en": "Fill color, or gradient object for filling the drawing"
+            },
+            {
+              "label": "lineColor",
+              "value": "（可选）边框颜色，或者填充绘图的渐变对象。默认为null。",
+              "value-en": "(Optional) Border color, or gradient object for filling the drawing. Default is null."
+            },
+            {
+              "label": "lineWidth",
+              "value": "（可选）边框宽度。默认为1。",
+              "value-en": "(Optional) Border width. Default is 1."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-drawPath",
+          "name": "drawPath",
+          "signature": "drawPath(x: number, y: number, paths: any[], brush?: any, pen?: any): DrawPathCmd;",
+          "summary": "绘制路径。",
+          "summary-en": "Draw a path.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "开始绘制的X轴位置",
+              "value-en": "X-axis position to start drawing"
+            },
+            {
+              "label": "y",
+              "value": "开始绘制的Y轴位置",
+              "value-en": "Y-axis position to start drawing"
+            },
+            {
+              "label": "paths",
+              "value": "路径集合，路径支持以下格式：[[\"moveTo\",x,y],[\"lineTo\",x,y],[\"arcTo\",x1,y1,x2,y2,r],[\"closePath\"]]",
+              "value-en": "Collection of paths. Paths support the following format: [[\"moveTo\",x,y],[\"lineTo\",x,y],[\"arcTo\",x1,y1,x2,y2,r],[\"closePath\"]]"
+            },
+            {
+              "label": "brush",
+              "value": "（可选）刷子定义，支持以下设置：{fillStyle:\"#FF0000\"}",
+              "value-en": "(Optional) Brush definition, supports the following settings: {fillStyle:\"#FF0000\"}"
+            },
+            {
+              "label": "pen",
+              "value": "（可选）画笔定义，支持以下设置：{strokeStyle,lineWidth,lineJoin:\"bevel|round|miter\",lineCap:\"butt|round|square\",miterLimit}",
+              "value-en": "(Optional) Pen definition, supports the following settings: {strokeStyle,lineWidth,lineJoin:\"bevel|round|miter\",lineCap:\"butt|round|square\",miterLimit}"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-draw9Grid",
+          "name": "draw9Grid",
+          "signature": "draw9Grid(texture: Texture, x: number, y: number, width: number, height: number, sizeGrid: any[], color?: string): void;",
+          "summary": "绘制带九宫格的图片",
+          "summary-en": "Draw an image with nine-grid",
+          "meta": [
+            {
+              "label": "texture",
+              "value": "要绘制的纹理",
+              "value-en": "The texture to draw"
+            },
+            {
+              "label": "x",
+              "value": "（可选）X轴位置。默认为0。",
+              "value-en": "(Optional) X-axis position. Default is 0."
+            },
+            {
+              "label": "y",
+              "value": "（可选）Y轴位置。默认为0。",
+              "value-en": "(Optional) Y-axis position. Default is 0."
+            },
+            {
+              "label": "width",
+              "value": "（可选）图片宽度。默认为0。",
+              "value-en": "(Optional) Width of the image. Default is 0."
+            },
+            {
+              "label": "height",
+              "value": "（可选）图片高度。默认为0。",
+              "value-en": "(Optional) Height of the image. Default is 0."
+            },
+            {
+              "label": "sizeGrid",
+              "value": "九宫格信息",
+              "value-en": "Nine-grid information"
+            },
+            {
+              "label": "color",
+              "value": "（可选）图片的着色颜色",
+              "value-en": "(Optional) Color to tint the image"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-globalShaderData",
+          "name": "get globalShaderData",
+          "signature": "static get globalShaderData(): ShaderData;",
+          "summary": "全局着色器数据,请使用scene的ShaderData设置全局值",
+          "summary-en": "Global shaderData,deprecated  use Scene ShaderData replace",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "此接口已标记为弃用。",
+              "value-en": "This API is deprecated."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "此接口已标记为弃用。",
+          "deprecatedReason-en": "This API is deprecated."
+        },
+        {
+          "id": "m-get-cmds",
+          "name": "get cmds",
+          "signature": "get cmds(): IGraphicCMD[];",
+          "summary": "命令流。存储了所有绘制命令。",
+          "summary-en": "Command flow. All drawing commands are stored.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-cmds",
+          "name": "set cmds",
+          "signature": "set cmds(value: IGraphicCMD[]);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-material",
+          "name": "get material",
+          "signature": "get material(): Material;",
+          "summary": "图形对象的材质。",
+          "summary-en": "The material of the graphics object.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-material",
+          "name": "set material",
+          "signature": "set material(value: Material);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Graphics 类用于创建绘图显示对象。Graphics可以同时绘制多个位图或者矢量图，还可以结合save，restore，transform，scale，rotate，translate，alpha等指令对绘图效果进行变化。 Graphics以命令流方式存储，可以通过cmds属性访问所有命令流。Graphics是比",
+    "summary-en": "The Graphics class is used to create drawing display objects. Graphics can draw multiple bitmaps or vector graphics simultaneously, and can also combine instruc",
+    "letter": "G",
+    "keywords": "add2DGlobalUniformData globalShaderData destroy clear cmds addCmd removeCmd getBounds getBoundPoints material drawImage drawTexture drawTextures drawGeo drawGeos drawTriangles fillTexture clipRect fillText fillBorderText strokeText alpha transform rotate scale translate save restore replaceTextColor loadImage drawLine drawLines drawCurves drawRect drawRoundRect drawCircle drawEllipse drawPie drawPoly drawPath draw9Grid"
+  }
+}

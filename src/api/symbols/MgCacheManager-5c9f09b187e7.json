@@ -1,0 +1,142 @@
+{
+  "slug": "MgCacheManager",
+  "name": "Laya.MgCacheManager",
+  "shortName": "MgCacheManager",
+  "kind": "类",
+  "signature": "class MgCacheManager",
+  "signatures": [
+    "class MgCacheManager"
+  ],
+  "summary": "",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-minClearSpace",
+          "name": "minClearSpace",
+          "signature": "static minClearSpace: number;",
+          "summary": "缓存容量满时每次清理容量值",
+          "summary-en": "Minimum space to be cleared when the cache is full",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-spaceLimit",
+          "name": "spaceLimit",
+          "signature": "static spaceLimit: number;",
+          "summary": "缓存目录的最大容量",
+          "summary-en": "Maximum capacity of cache directory",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-processInterval",
+          "name": "processInterval",
+          "signature": "static processInterval: number;",
+          "summary": "处理缓存请求的间隔时间，单位是毫秒",
+          "summary-en": "The interval time for processing cache requests, in milliseconds",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-saveAccessTimeInterval",
+          "name": "saveAccessTimeInterval",
+          "signature": "static saveAccessTimeInterval: number;",
+          "summary": "保存文件访问时间的间隔时间，单位是毫秒。这个时间可以很长，因为访问时间就算不对问题也不大。",
+          "summary-en": "The interval time for saving file access time, in milliseconds. This time can be long, because it does not matter if the access time is not accurate.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(cacheRoot: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getFile",
+          "name": "getFile",
+          "signature": "getFile(url: string): Promise<string | null>;",
+          "summary": "从缓存中获取文件，如果不在缓存中，则返回null。",
+          "summary-en": "Get a file from the cache, if it is not in the cache, return null.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "要获取的文件的URL。",
+              "value-en": "The URL of the file to be retrieved."
+            },
+            {
+              "label": "返回值",
+              "value": "缓存文件的路径，如果不在缓存中，则返回null。",
+              "value-en": "The path of the cached file, or null if it is not in the cache."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addFile",
+          "name": "addFile",
+          "signature": "addFile(url: string, tempFilePath: string): void;",
+          "summary": "将文件添加到缓存中。",
+          "summary-en": "Add a file to the cache.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "要缓存的文件的URL。",
+              "value-en": "The URL of the file to be cached."
+            },
+            {
+              "label": "tempFilePath",
+              "value": "要缓存的文件的临时文件路径。",
+              "value-en": "The temporary file path of the file to be cached."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearAllCache",
+          "name": "clearAllCache",
+          "signature": "clearAllCache(): void;",
+          "summary": "清除所有缓存文件。这个方法不会立即执行，而是在后续的处理周期中执行。",
+          "summary-en": "Clear all cache files. This method will not be executed immediately, but will be executed in the subsequent processing cycle.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "",
+    "letter": "M",
+    "keywords": "minClearSpace spaceLimit processInterval saveAccessTimeInterval constructor getFile addFile clearAllCache"
+  }
+}

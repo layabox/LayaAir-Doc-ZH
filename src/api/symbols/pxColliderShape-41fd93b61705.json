@@ -1,0 +1,190 @@
+{
+  "slug": "pxColliderShape",
+  "name": "Laya.pxColliderShape",
+  "shortName": "pxColliderShape",
+  "kind": "类",
+  "signature": "class pxColliderShape implements IColliderShape",
+  "signatures": [
+    "class pxColliderShape implements IColliderShape"
+  ],
+  "summary": "表示 PhysX 物理引擎中的碰撞器形状。",
+  "summary-en": "Represents a collider shape in the PhysX physics engine.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IColliderShape",
+      "slug": "IColliderShape"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-transform",
+          "name": "transform",
+          "signature": "static transform: {\n    translation: Vector3;\n    rotation: Quaternion;\n};",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-filterData",
+          "name": "filterData",
+          "signature": "filterData: pxFilterData;",
+          "summary": "碰撞和查询的过滤数据。[0]: 组, [1]: 掩码, [2]: 事件",
+          "summary-en": "Filter data for collision and query. [0]: group, [1]: mask, [2]: event",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getPhysicsShape",
+          "name": "getPhysicsShape",
+          "signature": "getPhysicsShape(): any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addToActor",
+          "name": "addToActor",
+          "signature": "addToActor(collider: pxCollider): void;",
+          "summary": "将形状添加到碰撞器。",
+          "summary-en": "Adds the shape to a collider.",
+          "meta": [
+            {
+              "label": "collider",
+              "value": "要添加形状的碰撞器。",
+              "value-en": "The collider to add the shape to."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeFromActor",
+          "name": "removeFromActor",
+          "signature": "removeFromActor(collider: pxCollider): void;",
+          "summary": "从碰撞器中移除形状。",
+          "summary-en": "Removes the shape from a collider.",
+          "meta": [
+            {
+              "label": "collider",
+              "value": "要移除形状的碰撞器。",
+              "value-en": "The collider to remove the shape from."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setOffset",
+          "name": "setOffset",
+          "signature": "setOffset(position: Vector3): void;",
+          "summary": "设置形状的偏移。",
+          "summary-en": "Sets the offset of the shape.",
+          "meta": [
+            {
+              "label": "position",
+              "value": "新的偏移位置。",
+              "value-en": "The new offset position."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getOffset",
+          "name": "getOffset",
+          "signature": "getOffset(): Vector3;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setIsTrigger",
+          "name": "setIsTrigger",
+          "signature": "setIsTrigger(value: boolean): void;",
+          "summary": "设置形状是否为触发器。",
+          "summary-en": "Sets whether the shape is a trigger.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "如果形状应为触发器则为 true，否则为 false。",
+              "value-en": "True if the shape should be a trigger, false otherwise."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setSimulationFilterData",
+          "name": "setSimulationFilterData",
+          "signature": "setSimulationFilterData(colliderGroup: number, colliderMask: number): void;",
+          "summary": "设置模拟过滤数据。",
+          "summary-en": "Sets the simulation filter data.",
+          "meta": [
+            {
+              "label": "colliderGroup",
+              "value": "碰撞器组。",
+              "value-en": "The collider group."
+            },
+            {
+              "label": "colliderMask",
+              "value": "碰撞器掩码。",
+              "value-en": "The collider mask."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setEventFilterData",
+          "name": "setEventFilterData",
+          "signature": "setEventFilterData(filterWorld2Number: number): void;",
+          "summary": "优化事件返回。",
+          "summary-en": "Optimizes event return.",
+          "meta": [
+            {
+              "label": "filterWorld2Number",
+              "value": "过滤数据。",
+              "value-en": "The filter data."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "销毁碰撞器形状并释放资源。",
+          "summary-en": "Destroys the collider shape and releases resources.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "表示 PhysX 物理引擎中的碰撞器形状。",
+    "summary-en": "Represents a collider shape in the PhysX physics engine.",
+    "letter": "P",
+    "keywords": "transform filterData getPhysicsShape addToActor removeFromActor setOffset getOffset setIsTrigger setSimulationFilterData setEventFilterData destroy"
+  }
+}

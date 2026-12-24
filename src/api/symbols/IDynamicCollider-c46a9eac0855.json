@@ -1,0 +1,279 @@
+{
+  "slug": "IDynamicCollider",
+  "name": "Laya.IDynamicCollider",
+  "shortName": "IDynamicCollider",
+  "kind": "接口",
+  "signature": "interface IDynamicCollider extends ICollider",
+  "signatures": [
+    "interface IDynamicCollider extends ICollider"
+  ],
+  "summary": "Interface of physics dynamic collider.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.ICollider",
+      "slug": "ICollider"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-setLinearDamping",
+          "name": "setLinearDamping",
+          "signature": "setLinearDamping(value: number): void;",
+          "summary": "Sets the linear damping coefficient.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "- Linear damping coefficient."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setAngularDamping",
+          "name": "setAngularDamping",
+          "signature": "setAngularDamping(value: number): void;",
+          "summary": "Sets the angular damping coefficient.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "- Angular damping coefficient."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setLinearVelocity",
+          "name": "setLinearVelocity",
+          "signature": "setLinearVelocity(value: Vector3): void;",
+          "summary": "Sets the linear velocity of the actor.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "- New linear velocity of actor."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getLinearVelocity",
+          "name": "getLinearVelocity",
+          "signature": "getLinearVelocity(): Vector3;",
+          "summary": "get the linear velocity of the actor.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setAngularVelocity",
+          "name": "setAngularVelocity",
+          "signature": "setAngularVelocity(value: Vector3): void;",
+          "summary": "Sets the angular velocity of the actor.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "- New angular velocity of actor."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getAngularVelocity",
+          "name": "getAngularVelocity",
+          "signature": "getAngularVelocity(): Vector3;",
+          "summary": "get the angular velocity of the actor.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setMass",
+          "name": "setMass",
+          "signature": "setMass(value: number): void;",
+          "summary": "Sets the mass of a dynamic actor.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "- New mass value for the actor."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setCenterOfMass",
+          "name": "setCenterOfMass",
+          "signature": "setCenterOfMass(value: Vector3): void;",
+          "summary": "Sets the pose of the center of mass relative to the actor.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "- Mass frame offset transform relative to the actor frame."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setInertiaTensor",
+          "name": "setInertiaTensor",
+          "signature": "setInertiaTensor(value: Vector3): void;",
+          "summary": "Sets the inertia tensor, using a parameter specified in mass space coordinates.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "- New mass space inertia tensor for the actor."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setSleepThreshold",
+          "name": "setSleepThreshold",
+          "signature": "setSleepThreshold(value: number): void;",
+          "summary": "Sets the mass-normalized kinetic energy threshold below which an actor may go to sleep.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "- Energy below which an actor may go to sleep."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setCollisionDetectionMode",
+          "name": "setCollisionDetectionMode",
+          "signature": "setCollisionDetectionMode(value: number): void;",
+          "summary": "Sets the colliders' collision detection mode.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "- rigid body flag"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setIsKinematic",
+          "name": "setIsKinematic",
+          "signature": "setIsKinematic(value: boolean): void;",
+          "summary": "Controls whether physics affects the dynamic collider.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "- is or not"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setConstraints",
+          "name": "setConstraints",
+          "signature": "setConstraints(linearFactor: Vector3, angularFactor: Vector3): void;",
+          "summary": "Raises or clears a particular rigid dynamic lock flag.",
+          "meta": [
+            {
+              "label": "flags",
+              "value": "- the flag to raise(set) or clear."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addForce",
+          "name": "addForce",
+          "signature": "addForce(force: Vector3, mode: PhysicsForceMode, localOffset: Vector3): void;",
+          "summary": "Apply a force to the dynamic collider.",
+          "meta": [
+            {
+              "label": "force",
+              "value": "- The force make the collider move"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addTorque",
+          "name": "addTorque",
+          "signature": "addTorque(torque: Vector3, mode: PhysicsForceMode): void;",
+          "summary": "Apply a torque to the dynamic collider.",
+          "meta": [
+            {
+              "label": "torque",
+              "value": "- The force make the collider rotate"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sleep",
+          "name": "sleep",
+          "signature": "sleep?(): void;",
+          "summary": "Forces a collider to sleep at least one frame.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-wakeUp",
+          "name": "wakeUp",
+          "signature": "wakeUp(): void;",
+          "summary": "Forces a collider to wake up.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setWorldPosition",
+          "name": "setWorldPosition",
+          "signature": "setWorldPosition(value: Vector3): void;",
+          "summary": "set world position",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setWorldRotation",
+          "name": "setWorldRotation",
+          "signature": "setWorldRotation(value: Quaternion): void;",
+          "summary": "set world rotation",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setTrigger",
+          "name": "setTrigger",
+          "signature": "setTrigger(value: boolean): void;",
+          "summary": "set trigger",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Interface of physics dynamic collider.",
+    "letter": "I",
+    "keywords": "setLinearDamping setAngularDamping setLinearVelocity getLinearVelocity setAngularVelocity getAngularVelocity setMass setCenterOfMass setInertiaTensor setSleepThreshold setCollisionDetectionMode setIsKinematic setConstraints addForce addTorque sleep wakeUp setWorldPosition setWorldRotation setTrigger"
+  }
+}

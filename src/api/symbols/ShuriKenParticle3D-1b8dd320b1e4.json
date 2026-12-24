@@ -1,0 +1,803 @@
+{
+  "slug": "ShuriKenParticle3D",
+  "name": "Laya.ShuriKenParticle3D",
+  "shortName": "ShuriKenParticle3D",
+  "kind": "类",
+  "signature": "class ShuriKenParticle3D extends RenderableSprite3D",
+  "signatures": [
+    "class ShuriKenParticle3D extends RenderableSprite3D"
+  ],
+  "summary": "ShuriKenParticle3D 3D粒子。",
+  "summary-en": "ShuriKenParticle3D 3D particles.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.RenderableSprite3D",
+      "slug": "RenderableSprite3D"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-SHADERDEFINE_RENDERMODE_BILLBOARD",
+          "name": "SHADERDEFINE_RENDERMODE_BILLBOARD",
+          "signature": "static SHADERDEFINE_RENDERMODE_BILLBOARD: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADERDEFINE_RENDERMODE_STRETCHEDBILLBOARD",
+          "name": "SHADERDEFINE_RENDERMODE_STRETCHEDBILLBOARD",
+          "signature": "static SHADERDEFINE_RENDERMODE_STRETCHEDBILLBOARD: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADERDEFINE_RENDERMODE_HORIZONTALBILLBOARD",
+          "name": "SHADERDEFINE_RENDERMODE_HORIZONTALBILLBOARD",
+          "signature": "static SHADERDEFINE_RENDERMODE_HORIZONTALBILLBOARD: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADERDEFINE_RENDERMODE_VERTICALBILLBOARD",
+          "name": "SHADERDEFINE_RENDERMODE_VERTICALBILLBOARD",
+          "signature": "static SHADERDEFINE_RENDERMODE_VERTICALBILLBOARD: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADERDEFINE_COLOROVERLIFETIME",
+          "name": "SHADERDEFINE_COLOROVERLIFETIME",
+          "signature": "static SHADERDEFINE_COLOROVERLIFETIME: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADERDEFINE_RANDOMCOLOROVERLIFETIME",
+          "name": "SHADERDEFINE_RANDOMCOLOROVERLIFETIME",
+          "signature": "static SHADERDEFINE_RANDOMCOLOROVERLIFETIME: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADERDEFINE_VELOCITYOVERLIFETIMECONSTANT",
+          "name": "SHADERDEFINE_VELOCITYOVERLIFETIMECONSTANT",
+          "signature": "static SHADERDEFINE_VELOCITYOVERLIFETIMECONSTANT: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADERDEFINE_VELOCITYOVERLIFETIMECURVE",
+          "name": "SHADERDEFINE_VELOCITYOVERLIFETIMECURVE",
+          "signature": "static SHADERDEFINE_VELOCITYOVERLIFETIMECURVE: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADERDEFINE_VELOCITYOVERLIFETIMERANDOMCONSTANT",
+          "name": "SHADERDEFINE_VELOCITYOVERLIFETIMERANDOMCONSTANT",
+          "signature": "static SHADERDEFINE_VELOCITYOVERLIFETIMERANDOMCONSTANT: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADERDEFINE_VELOCITYOVERLIFETIMERANDOMCURVE",
+          "name": "SHADERDEFINE_VELOCITYOVERLIFETIMERANDOMCURVE",
+          "signature": "static SHADERDEFINE_VELOCITYOVERLIFETIMERANDOMCURVE: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADERDEFINE_TEXTURESHEETANIMATIONCURVE",
+          "name": "SHADERDEFINE_TEXTURESHEETANIMATIONCURVE",
+          "signature": "static SHADERDEFINE_TEXTURESHEETANIMATIONCURVE: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADERDEFINE_TEXTURESHEETANIMATIONRANDOMCURVE",
+          "name": "SHADERDEFINE_TEXTURESHEETANIMATIONRANDOMCURVE",
+          "signature": "static SHADERDEFINE_TEXTURESHEETANIMATIONRANDOMCURVE: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADERDEFINE_ROTATIONOVERLIFETIME",
+          "name": "SHADERDEFINE_ROTATIONOVERLIFETIME",
+          "signature": "static SHADERDEFINE_ROTATIONOVERLIFETIME: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADERDEFINE_ROTATIONOVERLIFETIMESEPERATE",
+          "name": "SHADERDEFINE_ROTATIONOVERLIFETIMESEPERATE",
+          "signature": "static SHADERDEFINE_ROTATIONOVERLIFETIMESEPERATE: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADERDEFINE_ROTATIONOVERLIFETIMECONSTANT",
+          "name": "SHADERDEFINE_ROTATIONOVERLIFETIMECONSTANT",
+          "signature": "static SHADERDEFINE_ROTATIONOVERLIFETIMECONSTANT: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADERDEFINE_ROTATIONOVERLIFETIMECURVE",
+          "name": "SHADERDEFINE_ROTATIONOVERLIFETIMECURVE",
+          "signature": "static SHADERDEFINE_ROTATIONOVERLIFETIMECURVE: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADERDEFINE_ROTATIONOVERLIFETIMERANDOMCONSTANTS",
+          "name": "SHADERDEFINE_ROTATIONOVERLIFETIMERANDOMCONSTANTS",
+          "signature": "static SHADERDEFINE_ROTATIONOVERLIFETIMERANDOMCONSTANTS: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADERDEFINE_ROTATIONOVERLIFETIMERANDOMCURVES",
+          "name": "SHADERDEFINE_ROTATIONOVERLIFETIMERANDOMCURVES",
+          "signature": "static SHADERDEFINE_ROTATIONOVERLIFETIMERANDOMCURVES: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADERDEFINE_SIZEOVERLIFETIMECURVE",
+          "name": "SHADERDEFINE_SIZEOVERLIFETIMECURVE",
+          "signature": "static SHADERDEFINE_SIZEOVERLIFETIMECURVE: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADERDEFINE_SIZEOVERLIFETIMECURVESEPERATE",
+          "name": "SHADERDEFINE_SIZEOVERLIFETIMECURVESEPERATE",
+          "signature": "static SHADERDEFINE_SIZEOVERLIFETIMECURVESEPERATE: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADERDEFINE_SIZEOVERLIFETIMERANDOMCURVES",
+          "name": "SHADERDEFINE_SIZEOVERLIFETIMERANDOMCURVES",
+          "signature": "static SHADERDEFINE_SIZEOVERLIFETIMERANDOMCURVES: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADERDEFINE_SIZEOVERLIFETIMERANDOMCURVESSEPERATE",
+          "name": "SHADERDEFINE_SIZEOVERLIFETIMERANDOMCURVESSEPERATE",
+          "signature": "static SHADERDEFINE_SIZEOVERLIFETIMERANDOMCURVESSEPERATE: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADERDEFINE_RENDERMODE_MESH",
+          "name": "SHADERDEFINE_RENDERMODE_MESH",
+          "signature": "static SHADERDEFINE_RENDERMODE_MESH: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADERDEFINE_SHAPE",
+          "name": "SHADERDEFINE_SHAPE",
+          "signature": "static SHADERDEFINE_SHAPE: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-WORLDPOSITION",
+          "name": "WORLDPOSITION",
+          "signature": "static WORLDPOSITION: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-WORLDROTATION",
+          "name": "WORLDROTATION",
+          "signature": "static WORLDROTATION: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-POSITIONSCALE",
+          "name": "POSITIONSCALE",
+          "signature": "static POSITIONSCALE: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SIZESCALE",
+          "name": "SIZESCALE",
+          "signature": "static SIZESCALE: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SCALINGMODE",
+          "name": "SCALINGMODE",
+          "signature": "static SCALINGMODE: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-GRAVITY",
+          "name": "GRAVITY",
+          "signature": "static GRAVITY: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-THREEDSTARTROTATION",
+          "name": "THREEDSTARTROTATION",
+          "signature": "static THREEDSTARTROTATION: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-STRETCHEDBILLBOARDLENGTHSCALE",
+          "name": "STRETCHEDBILLBOARDLENGTHSCALE",
+          "signature": "static STRETCHEDBILLBOARDLENGTHSCALE: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-STRETCHEDBILLBOARDSPEEDSCALE",
+          "name": "STRETCHEDBILLBOARDSPEEDSCALE",
+          "signature": "static STRETCHEDBILLBOARDSPEEDSCALE: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SIMULATIONSPACE",
+          "name": "SIMULATIONSPACE",
+          "signature": "static SIMULATIONSPACE: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-CURRENTTIME",
+          "name": "CURRENTTIME",
+          "signature": "static CURRENTTIME: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-VOLVELOCITYCONST",
+          "name": "VOLVELOCITYCONST",
+          "signature": "static VOLVELOCITYCONST: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-VOLVELOCITYGRADIENTX",
+          "name": "VOLVELOCITYGRADIENTX",
+          "signature": "static VOLVELOCITYGRADIENTX: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-VOLVELOCITYGRADIENTY",
+          "name": "VOLVELOCITYGRADIENTY",
+          "signature": "static VOLVELOCITYGRADIENTY: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-VOLVELOCITYGRADIENTZ",
+          "name": "VOLVELOCITYGRADIENTZ",
+          "signature": "static VOLVELOCITYGRADIENTZ: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-VOLVELOCITYCONSTMAX",
+          "name": "VOLVELOCITYCONSTMAX",
+          "signature": "static VOLVELOCITYCONSTMAX: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-VOLVELOCITYGRADIENTXMAX",
+          "name": "VOLVELOCITYGRADIENTXMAX",
+          "signature": "static VOLVELOCITYGRADIENTXMAX: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-VOLVELOCITYGRADIENTYMAX",
+          "name": "VOLVELOCITYGRADIENTYMAX",
+          "signature": "static VOLVELOCITYGRADIENTYMAX: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-VOLVELOCITYGRADIENTZMAX",
+          "name": "VOLVELOCITYGRADIENTZMAX",
+          "signature": "static VOLVELOCITYGRADIENTZMAX: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-VOLSPACETYPE",
+          "name": "VOLSPACETYPE",
+          "signature": "static VOLSPACETYPE: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-COLOROVERLIFEGRADIENTALPHAS",
+          "name": "COLOROVERLIFEGRADIENTALPHAS",
+          "signature": "static COLOROVERLIFEGRADIENTALPHAS: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-COLOROVERLIFEGRADIENTCOLORS",
+          "name": "COLOROVERLIFEGRADIENTCOLORS",
+          "signature": "static COLOROVERLIFEGRADIENTCOLORS: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-MAXCOLOROVERLIFEGRADIENTALPHAS",
+          "name": "MAXCOLOROVERLIFEGRADIENTALPHAS",
+          "signature": "static MAXCOLOROVERLIFEGRADIENTALPHAS: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-MAXCOLOROVERLIFEGRADIENTCOLORS",
+          "name": "MAXCOLOROVERLIFEGRADIENTCOLORS",
+          "signature": "static MAXCOLOROVERLIFEGRADIENTCOLORS: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SOLSIZEGRADIENT",
+          "name": "SOLSIZEGRADIENT",
+          "signature": "static SOLSIZEGRADIENT: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SOLSIZEGRADIENTX",
+          "name": "SOLSIZEGRADIENTX",
+          "signature": "static SOLSIZEGRADIENTX: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SOLSIZEGRADIENTY",
+          "name": "SOLSIZEGRADIENTY",
+          "signature": "static SOLSIZEGRADIENTY: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SOLSizeGradientZ",
+          "name": "SOLSizeGradientZ",
+          "signature": "static SOLSizeGradientZ: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SOLSizeGradientMax",
+          "name": "SOLSizeGradientMax",
+          "signature": "static SOLSizeGradientMax: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SOLSIZEGRADIENTXMAX",
+          "name": "SOLSIZEGRADIENTXMAX",
+          "signature": "static SOLSIZEGRADIENTXMAX: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SOLSIZEGRADIENTYMAX",
+          "name": "SOLSIZEGRADIENTYMAX",
+          "signature": "static SOLSIZEGRADIENTYMAX: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SOLSizeGradientZMAX",
+          "name": "SOLSizeGradientZMAX",
+          "signature": "static SOLSizeGradientZMAX: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ROLANGULARVELOCITYCONST",
+          "name": "ROLANGULARVELOCITYCONST",
+          "signature": "static ROLANGULARVELOCITYCONST: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ROLANGULARVELOCITYCONSTSEPRARATE",
+          "name": "ROLANGULARVELOCITYCONSTSEPRARATE",
+          "signature": "static ROLANGULARVELOCITYCONSTSEPRARATE: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ROLANGULARVELOCITYGRADIENT",
+          "name": "ROLANGULARVELOCITYGRADIENT",
+          "signature": "static ROLANGULARVELOCITYGRADIENT: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ROLANGULARVELOCITYGRADIENTX",
+          "name": "ROLANGULARVELOCITYGRADIENTX",
+          "signature": "static ROLANGULARVELOCITYGRADIENTX: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ROLANGULARVELOCITYGRADIENTY",
+          "name": "ROLANGULARVELOCITYGRADIENTY",
+          "signature": "static ROLANGULARVELOCITYGRADIENTY: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ROLANGULARVELOCITYGRADIENTZ",
+          "name": "ROLANGULARVELOCITYGRADIENTZ",
+          "signature": "static ROLANGULARVELOCITYGRADIENTZ: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ROLANGULARVELOCITYGRADIENTW",
+          "name": "ROLANGULARVELOCITYGRADIENTW",
+          "signature": "static ROLANGULARVELOCITYGRADIENTW: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ROLANGULARVELOCITYCONSTMAX",
+          "name": "ROLANGULARVELOCITYCONSTMAX",
+          "signature": "static ROLANGULARVELOCITYCONSTMAX: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ROLANGULARVELOCITYCONSTMAXSEPRARATE",
+          "name": "ROLANGULARVELOCITYCONSTMAXSEPRARATE",
+          "signature": "static ROLANGULARVELOCITYCONSTMAXSEPRARATE: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ROLANGULARVELOCITYGRADIENTMAX",
+          "name": "ROLANGULARVELOCITYGRADIENTMAX",
+          "signature": "static ROLANGULARVELOCITYGRADIENTMAX: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ROLANGULARVELOCITYGRADIENTXMAX",
+          "name": "ROLANGULARVELOCITYGRADIENTXMAX",
+          "signature": "static ROLANGULARVELOCITYGRADIENTXMAX: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ROLANGULARVELOCITYGRADIENTYMAX",
+          "name": "ROLANGULARVELOCITYGRADIENTYMAX",
+          "signature": "static ROLANGULARVELOCITYGRADIENTYMAX: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ROLANGULARVELOCITYGRADIENTZMAX",
+          "name": "ROLANGULARVELOCITYGRADIENTZMAX",
+          "signature": "static ROLANGULARVELOCITYGRADIENTZMAX: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ROLANGULARVELOCITYGRADIENTWMAX",
+          "name": "ROLANGULARVELOCITYGRADIENTWMAX",
+          "signature": "static ROLANGULARVELOCITYGRADIENTWMAX: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TEXTURESHEETANIMATIONCYCLES",
+          "name": "TEXTURESHEETANIMATIONCYCLES",
+          "signature": "static TEXTURESHEETANIMATIONCYCLES: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TEXTURESHEETANIMATIONSUBUVLENGTH",
+          "name": "TEXTURESHEETANIMATIONSUBUVLENGTH",
+          "signature": "static TEXTURESHEETANIMATIONSUBUVLENGTH: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TEXTURESHEETANIMATIONGRADIENTUVS",
+          "name": "TEXTURESHEETANIMATIONGRADIENTUVS",
+          "signature": "static TEXTURESHEETANIMATIONGRADIENTUVS: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TEXTURESHEETANIMATIONGRADIENTMAXUVS",
+          "name": "TEXTURESHEETANIMATIONGRADIENTMAXUVS",
+          "signature": "static TEXTURESHEETANIMATIONGRADIENTMAXUVS: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-shaderDefines",
+          "name": "shaderDefines",
+          "signature": "static shaderDefines: ShaderDefines;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-particleSystem",
+          "name": "particleSystem",
+          "signature": "readonly particleSystem: ShurikenParticleSystem;",
+          "summary": "获取粒子系统。",
+          "summary-en": "Get the particle system.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "粒子系统。",
+              "value-en": "The particle system."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-particleRender",
+          "name": "particleRender",
+          "signature": "readonly particleRender: ShurikenParticleRender;",
+          "summary": "获取粒子渲染器。",
+          "summary-en": "Get a particle recoder.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "粒子渲染器。",
+              "value-en": "The particle renderer."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-load",
+          "name": "load",
+          "signature": "static load(url: string): ShuriKenParticle3D;",
+          "summary": "加载网格模板。",
+          "summary-en": "Load mesh template.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "模板地址。",
+              "value-en": "Template address."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(destroyChild?: boolean): void;",
+          "summary": "销毁此对象。",
+          "summary-en": "Destroy this object.",
+          "meta": [
+            {
+              "label": "destroyChild",
+              "value": "是否同时销毁子节点，若值为true,则销毁子节点，否则不销毁子节点。",
+              "value-en": "Whether to destroy the child node. If true, the child node will be destroyed, otherwise it will not be destroyed."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(material?: ShurikenParticleMaterial);",
+          "summary": "创建一个 Particle3D 实例。",
+          "summary-en": "Creates a Particle3D instance.",
+          "meta": [
+            {
+              "label": "settings",
+              "value": "value 粒子配置。",
+              "value-en": "Value particle configuration."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "ShuriKenParticle3D 3D粒子。",
+    "summary-en": "ShuriKenParticle3D 3D particles.",
+    "letter": "S",
+    "keywords": "SHADERDEFINE_RENDERMODE_BILLBOARD SHADERDEFINE_RENDERMODE_STRETCHEDBILLBOARD SHADERDEFINE_RENDERMODE_HORIZONTALBILLBOARD SHADERDEFINE_RENDERMODE_VERTICALBILLBOARD SHADERDEFINE_COLOROVERLIFETIME SHADERDEFINE_RANDOMCOLOROVERLIFETIME SHADERDEFINE_VELOCITYOVERLIFETIMECONSTANT SHADERDEFINE_VELOCITYOVERLIFETIMECURVE SHADERDEFINE_VELOCITYOVERLIFETIMERANDOMCONSTANT SHADERDEFINE_VELOCITYOVERLIFETIMERANDOMCURVE SHADERDEFINE_TEXTURESHEETANIMATIONCURVE SHADERDEFINE_TEXTURESHEETANIMATIONRANDOMCURVE SHADERDEFINE_ROTATIONOVERLIFETIME SHADERDEFINE_ROTATIONOVERLIFETIMESEPERATE SHADERDEFINE_ROTATIONOVERLIFETIMECONSTANT SHADERDEFINE_ROTATIONOVERLIFETIMECURVE SHADERDEFINE_ROTATIONOVERLIFETIMERANDOMCONSTANTS SHADERDEFINE_ROTATIONOVERLIFETIMERANDOMCURVES SHADERDEFINE_SIZEOVERLIFETIMECURVE SHADERDEFINE_SIZEOVERLIFETIMECURVESEPERATE SHADERDEFINE_SIZEOVERLIFETIMERANDOMCURVES SHADERDEFINE_SIZEOVERLIFETIMERANDOMCURVESSEPERATE SHADERDEFINE_RENDERMODE_MESH SHADERDEFINE_SHAPE WORLDPOSITION WORLDROTATION POSITIONSCALE SIZESCALE SCALINGMODE GRAVITY THREEDSTARTROTATION STRETCHEDBILLBOARDLENGTHSCALE STRETCHEDBILLBOARDSPEEDSCALE SIMULATIONSPACE CURRENTTIME VOLVELOCITYCONST VOLVELOCITYGRADIENTX VOLVELOCITYGRADIENTY VOLVELOCITYGRADIENTZ VOLVELOCITYCONSTMAX VOLVELOCITYGRADIENTXMAX VOLVELOCITYGRADIENTYMAX VOLVELOCITYGRADIENTZMAX VOLSPACETYPE COLOROVERLIFEGRADIENTALPHAS COLOROVERLIFEGRADIENTCOLORS MAXCOLOROVERLIFEGRADIENTALPHAS MAXCOLOROVERLIFEGRADIENTCOLORS SOLSIZEGRADIENT SOLSIZEGRADIENTX SOLSIZEGRADIENTY SOLSizeGradientZ SOLSizeGradientMax SOLSIZEGRADIENTXMAX SOLSIZEGRADIENTYMAX SOLSizeGradientZMAX ROLANGULARVELOCITYCONST ROLANGULARVELOCITYCONSTSEPRARATE ROLANGULARVELOCITYGRADIENT ROLANGULARVELOCITYGRADIENTX ROLANGULARVELOCITYGRADIENTY ROLANGULARVELOCITYGRADIENTZ ROLANGULARVELOCITYGRADIENTW ROLANGULARVELOCITYCONSTMAX ROLANGULARVELOCITYCONSTMAXSEPRARATE ROLANGULARVELOCITYGRADIENTMAX ROLANGULARVELOCITYGRADIENTXMAX ROLANGULARVELOCITYGRADIENTYMAX ROLANGULARVELOCITYGRADIENTZMAX ROLANGULARVELOCITYGRADIENTWMAX TEXTURESHEETANIMATIONCYCLES TEXTURESHEETANIMATIONSUBUVLENGTH TEXTURESHEETANIMATIONGRADIENTUVS TEXTURESHEETANIMATIONGRADIENTMAXUVS shaderDefines load particleSystem particleRender constructor destroy"
+  }
+}

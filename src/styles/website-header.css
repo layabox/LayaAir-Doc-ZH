@@ -1,0 +1,127 @@
+/* The shared menu can arrive after the first paint. Reserve its height here. */
+.docs-site-nav {
+  box-sizing: border-box;
+  height: 64px;
+  padding-inline: 6vw;
+  display: flex;
+  align-items: center;
+  gap: 45px;
+  background: #24292f;
+  color: #e6eaf0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+  z-index: 30;
+}
+
+.docs-site-nav .docs-site-brand {
+  width: 122px;
+  flex: none;
+  line-height: 0;
+}
+
+.docs-site-nav .docs-site-brand img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+:root[data-docs-site-shell] {
+  --sl-nav-height: calc(64px + var(--document-toolbar-height, 54px));
+}
+
+/* Below the desktop TOC breakpoint, the fixed dropdown needs no space in the document flow. */
+@media (width < 72rem) {
+  :root[data-docs-site-shell] .right-sidebar-container > .right-sidebar {
+    height: auto;
+  }
+}
+
+/* Follow the pending destination visually while aria-current still describes the loaded article. */
+:is(#starlight__sidebar, .api-navigation):has([data-document-pending])
+  :is(a[aria-current="page"], summary:has(.group-label-current)):not([data-document-pending], :has([data-document-pending])) {
+  background: transparent;
+  box-shadow: none;
+  color: var(--laya-sb-link, var(--api-muted));
+  font-weight: 400;
+  transition: none;
+}
+#starlight__sidebar:has([data-document-pending])
+  .group-label-current:not([data-document-pending]) {
+  background: transparent;
+}
+#starlight__sidebar:has([data-document-pending])
+  .group-label-current:not([data-document-pending]) .large {
+  color: var(--laya-sb-link);
+}
+:is(#starlight__sidebar, .api-navigation)
+  :is(a[data-document-pending], summary:has(.group-label[data-document-pending])) {
+  background: var(--laya-sb-bg-active, var(--api-accent-soft));
+  box-shadow: inset 3px 0 var(--sl-color-accent);
+  color: var(--laya-sb-link-active, var(--api-accent));
+  font-weight: 600;
+}
+#starlight__sidebar .group-label[data-document-pending] .large {
+  color: var(--laya-sb-link-active);
+}
+
+body:has(.document-navigation-status) main[aria-busy="true"] {
+  visibility: hidden;
+}
+
+/* The status node exists from the first frame. Its label is added only for longer waits. */
+:is(.header, .api-header) .document-navigation-status {
+  inset-block-start: calc(100% + var(--sl-mobile-toc-height, 0px) + 24px);
+  inset-inline: var(--sl-content-inline-start, 0px) 0;
+  width: fit-content;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 8px;
+  background: var(--sl-color-bg);
+  box-shadow: 0 2px 8px #0002;
+}
+.document-navigation-status::before {
+  content: "";
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--sl-color-hairline);
+  border-block-start-color: var(--sl-color-text);
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .document-navigation-status::before {
+    animation: document-navigation-spin 700ms linear infinite;
+  }
+  @keyframes document-navigation-spin {
+    to { transform: rotate(1turn); }
+  }
+}
+@media (min-width: 821px) {
+  .api-header .document-navigation-status {
+    inset-inline-start: clamp(240px, 20vw, 286px);
+  }
+}
+
+@media (min-width: 1800px) {
+  .docs-site-nav { padding-inline: max(6vw, calc((100vw - 1580px) / 2)); }
+}
+
+@media (max-width: 1050px) {
+  .docs-site-nav { gap: 20px; }
+}
+
+@media (max-width: 900px) {
+  .docs-site-nav { padding-inline: 5vw; }
+}
+
+@media (max-width: 700px) {
+  .docs-site-nav { padding-inline: 22px; }
+}
+
+@media (max-width: 365px) {
+  .docs-site-nav { padding-inline: 18px; }
+}

@@ -1,0 +1,577 @@
+{
+  "slug": "Rectangle",
+  "name": "Laya.Rectangle",
+  "shortName": "Rectangle",
+  "kind": "类",
+  "signature": "class Rectangle implements IClone",
+  "signatures": [
+    "class Rectangle implements IClone"
+  ],
+  "summary": "`Rectangle` 对象是按其位置（由它左上角的点 (x, y) 确定）以及宽度和高度定义的区域。\nRectangle 类的 x、y、width 和 height 属性相互独立；更改一个属性的值不会影响其他属性。",
+  "summary-en": "The `Rectangle` object is an area defined by its position, as indicated by its top-left corner point (x, y), and by its width and height.\nThe x, y, width, and height properties of the Rectangle class are independent of each other; changing the value of one property has no effect on the others.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IClone",
+      "slug": "IClone"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-EMPTY",
+          "name": "EMPTY",
+          "signature": "static readonly EMPTY: Readonly<Rectangle>;",
+          "summary": "全局空的矩形区域，x=0, y=0, width=0, height=0。不允许修改此对象内容。",
+          "summary-en": "Global empty rectangle area with x=0, y=0, width=0, height=0. The content of this object is not allowed to be modified.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TEMP",
+          "name": "TEMP",
+          "signature": "static readonly TEMP: Rectangle;",
+          "summary": "全局临时的矩形区域，此对象用于全局复用，以减少对象创建。",
+          "summary-en": "Global temporary rectangle area. This object is used for global reuse to reduce object creation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-x",
+          "name": "x",
+          "signature": "x: number;",
+          "summary": "矩形左上角的 X 轴坐标。",
+          "summary-en": "The x coordinate of the top-left corner of the rectangle.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-y",
+          "name": "y",
+          "signature": "y: number;",
+          "summary": "矩形左上角的 Y 轴坐标。",
+          "summary-en": "The y coordinate of the top-left corner of the rectangle.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-width",
+          "name": "width",
+          "signature": "width: number;",
+          "summary": "矩形的宽度。",
+          "summary-en": "The width of the rectangle.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-height",
+          "name": "height",
+          "signature": "height: number;",
+          "summary": "矩形的高度。",
+          "summary-en": "The height of the rectangle.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-right",
+          "name": "get right",
+          "signature": "get right(): number;",
+          "summary": "此矩形右侧的 X 轴坐标。等于 x 和 width 属性的和。",
+          "summary-en": "The x-coordinate of the right side of this rectangle. It is equal to the sum of the x and width properties.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-right",
+          "name": "set right",
+          "signature": "set right(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-bottom",
+          "name": "get bottom",
+          "signature": "get bottom(): number;",
+          "summary": "此矩形底端的 Y 轴坐标。等于 y 和 height 属性的和。",
+          "summary-en": "The y-coordinate of the bottom side of this rectangle. It is equal to the sum of the y and height properties.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-bottom",
+          "name": "set bottom",
+          "signature": "set bottom(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(x?: number, y?: number, width?: number, height?: number);",
+          "summary": "构造方法",
+          "summary-en": "Constructor method.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "矩形左上角的 X 轴坐标。",
+              "value-en": "The x coordinate of the top-left corner of the rectangle."
+            },
+            {
+              "label": "y",
+              "value": "矩形左上角的 Y 轴坐标。",
+              "value-en": "The y coordinate of the top-left corner of the rectangle."
+            },
+            {
+              "label": "width",
+              "value": "矩形的宽度。",
+              "value-en": "The width of the rectangle."
+            },
+            {
+              "label": "height",
+              "value": "矩形的高度。",
+              "value-en": "The height of the rectangle."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-setTo",
+          "name": "setTo",
+          "signature": "setTo(x: number, y: number, width: number, height: number): this;",
+          "summary": "将 Rectangle 的属性设置为指定值。",
+          "summary-en": "Sets the properties of the Rectangle to the specified values.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "x 矩形左上角的 X 轴坐标。",
+              "value-en": "The x-coordinate of the top-left corner of the rectangle."
+            },
+            {
+              "label": "y",
+              "value": "x 矩形左上角的 Y 轴坐标。",
+              "value-en": "The y-coordinate of the top-left corner of the rectangle."
+            },
+            {
+              "label": "width",
+              "value": "矩形的宽度。",
+              "value-en": "The width of the rectangle."
+            },
+            {
+              "label": "height",
+              "value": "矩形的高。",
+              "value-en": "The height of the rectangle."
+            },
+            {
+              "label": "返回值",
+              "value": "返回属性值修改后的矩形对象本身。",
+              "value-en": "The rectangle object itself after the property values have been modified."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-reset",
+          "name": "reset",
+          "signature": "reset(): this;",
+          "summary": "重置矩形为默认值（x=0, y=0, width=0, height=0）。",
+          "summary-en": "Resets the rectangle to default values (x=0, y=0, width=0, height=0).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-recover",
+          "name": "recover",
+          "signature": "recover(): void;",
+          "summary": "回收矩形对象。",
+          "summary-en": "Recycles the rectangle object.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-create",
+          "name": "create",
+          "signature": "static create(): Rectangle;",
+          "summary": "从对象池中创建一个新的 Rectangle 对象。",
+          "summary-en": "Creates a new Rectangle object from the object pool.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-copyFrom",
+          "name": "copyFrom",
+          "signature": "copyFrom(source: Rectangle): this;",
+          "summary": "复制源 Rectangle 对象的属性值到此矩形对象中。",
+          "summary-en": "Copies the property values from the source Rectangle object to this rectangle object.",
+          "meta": [
+            {
+              "label": "source",
+              "value": "源 Rectangle 对象。",
+              "value-en": "The source Rectangle object."
+            },
+            {
+              "label": "返回值",
+              "value": "返回属性值修改后的矩形对象本身。",
+              "value-en": "The rectangle object itself after the property values have been modified."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-contains",
+          "name": "contains",
+          "signature": "contains(x: number, y: number): boolean;",
+          "summary": "确定由此 Rectangle 对象定义的矩形区域内是否包含指定的点。",
+          "summary-en": "Determines whether the specified point is contained within the rectangular region defined by this Rectangle object.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "点的 X 轴坐标值（水平位置）。",
+              "value-en": "The x-coordinate of the point (horizontal position)."
+            },
+            {
+              "label": "y",
+              "value": "点的 Y 轴坐标值（垂直位置）。",
+              "value-en": "The y-coordinate of the point (vertical position)."
+            },
+            {
+              "label": "返回值",
+              "value": "如果 Rectangle 对象包含指定的点，则值为 true；否则为 false。",
+              "value-en": "True if the Rectangle object contains the specified point; false otherwise."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersects",
+          "name": "intersects",
+          "signature": "intersects(rect: Readonly<Rectangle>): boolean;",
+          "summary": "确定在 rect 参数中指定的对象是否与此 Rectangle 对象相交。此方法检查指定的 Rectangle 对象的 x、y、width 和 height 属性，以查看它是否与此 Rectangle 对象相交。",
+          "summary-en": "Determines whether the object specified in the rect parameter intersects with this Rectangle object. This method checks the x, y, width, and height properties of the specified Rectangle object to see if it intersects with this Rectangle object.",
+          "meta": [
+            {
+              "label": "rect",
+              "value": "Rectangle 对象。",
+              "value-en": "The Rectangle object to compare."
+            },
+            {
+              "label": "返回值",
+              "value": "如果传入的矩形对象与此对象相交，则返回 true 值，否则返回 false。",
+              "value-en": "True if the specified rectangle intersects with this one, false otherwise."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersection",
+          "name": "intersection",
+          "signature": "intersection(rect: Rectangle, out?: Rectangle): Rectangle;",
+          "summary": "如果在 rect 参数中指定的 Rectangle 对象与此 Rectangle 对象相交，则返回交集区域作为 Rectangle 对象。如果矩形不相交，则此方法返回null。",
+          "summary-en": "If the Rectangle object specified in the rect parameter intersects with this Rectangle object, returns the area of intersection as a Rectangle object. If the rectangles do not intersect, this method returns null.",
+          "meta": [
+            {
+              "label": "rect",
+              "value": "待比较的矩形区域。",
+              "value-en": "The rectangle to compare against."
+            },
+            {
+              "label": "out",
+              "value": "（可选）待输出的矩形区域。如果为空则创建一个新的。允许out与rect或者this相同。",
+              "value-en": "(Optional) The rectangle object for storing the output. If null, a new one will be created. It is allowed to be the same as rect or this."
+            },
+            {
+              "label": "返回值",
+              "value": "返回相交的矩形区域对象。",
+              "value-en": "The intersection area as a Rectangle object, or null if there's no intersection."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-union",
+          "name": "union",
+          "signature": "union(source: Rectangle, out?: Rectangle): Rectangle;",
+          "summary": "矩形联合，通过填充两个矩形之间的水平和垂直空间，将这两个矩形组合在一起以创建一个新的 Rectangle 对象。\n注意：union() 方法忽略高度或宽度值为 0 的矩形，如：var rect2:Rectangle = new Rectangle(300,300,50,0);",
+          "summary-en": "Adds two rectangles together to create a new Rectangle object, by filling in the horizontal and vertical space between the two rectangles.\nNote: The union() method ignores rectangles with a height or width of 0, such as: var rect2:Rectangle = new Rectangle(300,300,50,0);",
+          "meta": [
+            {
+              "label": "source",
+              "value": "要添加到此 Rectangle 对象的 Rectangle 对象。",
+              "value-en": "The Rectangle object to add to this Rectangle object."
+            },
+            {
+              "label": "out",
+              "value": "用于存储输出结果的矩形对象。如果为空，则创建一个新的。允许out与rect或者this相同。",
+              "value-en": "The Rectangle object to store the output. If null, a new one will be created. It is allowed to be the same as rect or this."
+            },
+            {
+              "label": "返回值",
+              "value": "充当两个矩形的联合的新 Rectangle 对象。",
+              "value-en": "A new Rectangle object that is the union of the two rectangles."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-scale",
+          "name": "scale",
+          "signature": "scale(scaleX: number, scaleY: number): this;",
+          "summary": "缩放矩形",
+          "summary-en": "Scales the rectangle.",
+          "meta": [
+            {
+              "label": "scaleX",
+              "value": "X缩放值",
+              "value-en": "The scaling factor in the x-direction."
+            },
+            {
+              "label": "scaleY",
+              "value": "Y缩放值",
+              "value-en": "The scaling factor in the y-direction."
+            },
+            {
+              "label": "返回值",
+              "value": "本对象",
+              "value-en": "This object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-transform",
+          "name": "transform",
+          "signature": "transform(mat: Matrix, out?: Rectangle): Rectangle;",
+          "summary": "使用变换矩阵转换矩形。",
+          "summary-en": "Transforms a rectangle with a transformation matrix.",
+          "meta": [
+            {
+              "label": "mat",
+              "value": "变换矩阵。",
+              "value-en": "The transform matrix to be applied."
+            },
+            {
+              "label": "返回值",
+              "value": "本对象。",
+              "value-en": "This object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-toString",
+          "name": "toString",
+          "signature": "toString(): string;",
+          "summary": "返回当前 Rectangle 对象的字符串表示，其中水平位置 x、垂直位置 y、宽度 width 和高度 height 以逗号连接。",
+          "summary-en": "Returns a string representation of this Rectangle object, with the x, y, width, and height values joined by commas.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-equals",
+          "name": "equals",
+          "signature": "equals(rect: Rectangle): boolean;",
+          "summary": "检测传入的 Rectangle 对象的属性是否与当前 Rectangle 对象的属性 x、y、width、height 属性值都相等。",
+          "summary-en": "Checks if the properties of the input Rectangle object are equal to the properties of the current Rectangle object (x, y, width, height).",
+          "meta": [
+            {
+              "label": "rect",
+              "value": "待比较的 Rectangle 对象。",
+              "value-en": "The Rectangle object to compare."
+            },
+            {
+              "label": "返回值",
+              "value": "如果判断的属性都相等，则返回 true 值，否则返回 false。",
+              "value-en": "True if all properties are equal, false otherwise."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addPoint",
+          "name": "addPoint",
+          "signature": "addPoint(x: number, y: number): this;",
+          "summary": "为当前矩形对象加一个点，以使当前矩形扩展为包含当前矩形和此点的最小矩形。\n此方法会修改本对象。",
+          "summary-en": "Adds a point to the current rectangle object, expanding it to the smallest rectangle that contains both the current rectangle and the given point.\nThis method modifies the current object.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "点的 X 坐标。",
+              "value-en": "The x-coordinate of the point."
+            },
+            {
+              "label": "y",
+              "value": "点的 Y 坐标。",
+              "value-en": "The y-coordinate of the point."
+            },
+            {
+              "label": "返回值",
+              "value": "返回此 Rectangle 对象。",
+              "value-en": "This Rectangle object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getBoundPoints",
+          "name": "getBoundPoints",
+          "signature": "getBoundPoints(out?: Array<number>): Array<number>;",
+          "summary": "返回代表当前矩形的顶点数据。",
+          "summary-en": "Returns vertex data representing the current rectangle.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "顶点数据。",
+              "value-en": "Vertex data."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-minMaxRect",
+          "name": "minMaxRect",
+          "signature": "static minMaxRect(minX: number, minY: number, maxX: number, maxY: number, out?: Rectangle): Rectangle;",
+          "summary": "由两个角点创建一个矩形。",
+          "summary-en": "Creates a rectangle from two corner points.",
+          "meta": [
+            {
+              "label": "minX",
+              "value": "最小的 x 值。",
+              "value-en": "The smallest x value."
+            },
+            {
+              "label": "minY",
+              "value": "最小的 y 值。",
+              "value-en": "The smallest y value."
+            },
+            {
+              "label": "maxX",
+              "value": "最大的 x 值。",
+              "value-en": "The largest x value."
+            },
+            {
+              "label": "maxY",
+              "value": "最大的 y 值。",
+              "value-en": "The largest y value."
+            },
+            {
+              "label": "out",
+              "value": "（可选）用于存储结果的矩形对象。",
+              "value-en": "Optional Rectangle object to store the result."
+            },
+            {
+              "label": "返回值",
+              "value": "结果矩形。",
+              "value-en": "The resulting rectangle."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isEmpty",
+          "name": "isEmpty",
+          "signature": "isEmpty(): boolean;",
+          "summary": "确定此 Rectangle 对象是否为空。",
+          "summary-en": "Determines whether this Rectangle object is empty.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "如果 Rectangle 对象的宽度或高度小于等于 0，则返回 true 值，否则返回 false。",
+              "value-en": "True if the width or height of the Rectangle object is less than or equal to 0, false otherwise."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clone",
+          "name": "clone",
+          "signature": "clone(out?: Rectangle): Rectangle;",
+          "summary": "返回一个新的 Rectangle 对象，其 x、y、width 和 height 属性的值与当前 Rectangle 对象的对应值相同。",
+          "summary-en": "Returns a new Rectangle object with the same values for the x, y, width, and height properties as the original Rectangle object.",
+          "meta": [
+            {
+              "label": "out",
+              "value": "（可选）用于存储结果的矩形对象。如果为空，则创建一个新的。建议：尽量复用对象，减少对象创建消耗。Rectangle.TEMP对象用于对象复用。",
+              "value-en": "(Optional) The rectangle object used to store the result. If null, a new one is created. Recommendation: Reuse objects as much as possible to reduce object creation overhead. The Rectangle.TEMP object can be used for object reuse."
+            },
+            {
+              "label": "返回值",
+              "value": "一个 Rectangle 对象，其 x、y、width 和 height 属性的值与当前 Rectangle 对象的对应值相同。",
+              "value-en": "A Rectangle object with the same values for x, y, width, and height properties as the current Rectangle object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cloneTo",
+          "name": "cloneTo",
+          "signature": "cloneTo(destObject: Rectangle): void;",
+          "summary": "将此 Rectangle 的属性复制到目标对象。",
+          "summary-en": "Copies the properties of this Rectangle to the destination object.",
+          "meta": [
+            {
+              "label": "destObject",
+              "value": "目标对象。",
+              "value-en": "The destination object to copy to."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "`Rectangle` 对象是按其位置（由它左上角的点 (x, y) 确定）以及宽度和高度定义的区域。 Rectangle 类的 x、y、width 和 height 属性相互独立；更改一个属性的值不会影响其他属性。",
+    "summary-en": "The `Rectangle` object is an area defined by its position, as indicated by its top-left corner point (x, y), and by its width and height. The x, y, width, and h",
+    "letter": "R",
+    "keywords": "EMPTY TEMP x y width height constructor right bottom setTo reset recover create copyFrom contains intersects intersection union scale transform toString equals addPoint getBoundPoints minMaxRect isEmpty clone cloneTo"
+  }
+}

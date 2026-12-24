@@ -1,0 +1,89 @@
+---
+title: "2D Sprite Export"
+description: "Export structure for 3D scene SpriteRenderer: outer layer conduct is UI3D component quotes 2D prefabricated, texture map direct or sub-aread... atlas atlas atlas at 2D prefabricated internal to Mesh2DRender sprite, with variable weighting, colour animation access and no-export description."
+slug: "unity-plugin/sprite-2d"
+---
+
+- **Entrance**：`GetSpriteRendererComponentData`
+- **component**：`UI3D` → `.lh`（Mesh2DRender）
+- **atlas**: `.atlas` (time of subcharts)
+
+:::note[This chapter's thinking]
+Export 2D scenario (SpriteRenderer) from 3D scenes to Laya, spread according to the "outer layer structure → texture map → inner layer prefabricated → use boundary": 1 Outer layer structure —SpriteRenderer to UI3D, citing a 2D prefabricated → 2 texture map reference (the whole map directs atlas) § 3 2D prefabricated internal structure → 4 Variants to re-engineer and color animation → 5 not exported.
+:::
+
+:::note[This page's on-the-spot.]
+Put it on. `EllenHealth` (Game Kit's) HUD Sprite, a spritesheet that contains nine sub-charts, drags into the scene for presentation. Export product: one in the scene. **UI3D** Prefabricated + 2D `EllenHealth_EllenHealth_Empty_sprite.lh` +  atlas `EllenHealth.atlas`。
+:::
+
+<span id="-spriterenderer--ui3d--2d-预制"></span>
+
+## 1 SpriteRenderer → UI3D + 2D prefabricated
+
+**The outer layer structure -SpriteRenderer is directed to UI3D (node remains Sprite3D, 3D reserve), UI3D quotes a 2D prefabricated.** SpriteRenderer Exported in **UI3D  component** (node remains Sprite3D, retains 3D variants, `localScale.x` takes the burden of making the right and left hand coordinates compensation). UI3D Citing a `.lh` 2D prefabricated map with **Mesh2DRender** prefabricated: texture map from the guided colour taken from `SpriteRenderer.color`, 2D default automatic-generated material `Mesh2DRender_DefaultMaterial.lmat` (one generation, reuse).
+
+![Unity SpriteRenderer](/zh/3.4/unity-plugin/sprite-2d-renderer.png)
+
+**Prior to export:** `SpriteRenderer` — sprite `EllenHealth Empty`, colour, drawing mode (simple), materials-Default.
+
+![Laya UI3D  component](/zh/3.4/unity-plugin/sprite-2d-laya.png)
+
+**After Export... LayaAir：** Same node band **3D UI（UI3D）** component, prefab pointer `..._sprite`, UI3D render mode = `Transparent (AlphaBlend)` - sprite in 3D scene.
+
+:::note[2D  material]
+A 2D standard renderer using auto-generated defaults `baseRender2D` material （`Mesh2DRender_DefaultMaterial.lmat`, one generation, global reuse).`SpriteRenderer` The custom / Shader on the custom will not be rendered as a prefab 2D -- the image will be shown as default 2D mental. The custom transparency/ superposition of the database will participate in the determination. **UI3D Rendering Mode**(Transparency) AlphaBlend / Overwhelming Addive.
+:::
+
+<span id="-整图-vs-图集"></span>
+
+## 2 whole vs atlas
+
+**Determines the texture Map reference - the sprite fills the whole picture and the sprite export`.atlas` for the large map area and quotes by sub-area.**
+
+| Situation | Export Mode |
+| --- | --- |
+| sprite **Full texture map** | Direct**texture map  UUID** Reference |
+| Sprite is texture map **Part of it.** (pritesheet) | Export a `.atlas` file (rect) + quoted with **Subtexture map URL** in pixels recording sub-maps in the mother chart and preloaded atlas |
+
+This example `EllenHealth` - It's the pratesheet. - Let's go.**atlas mode**Export `EllenHealth.atlas`, multiple subcharts of the same mother**Add to the same atlas**：
+
+![Export atlas](/zh/3.4/unity-plugin/sprite-2d-atlas.png)
+
+**After Export... LayaAir：** `EllenHealth.atlas` _Other OrganiserEmpty / Full / Gaining00–03 / Losing00–02 9 sub-charts, all of which are mapd to the mother chart `EllenHealth.png`。
+
+<span id="-2d-预制lh"></span>
+
+## 3 2D Prefabricated (.hh)
+
+**UI3D Reference to 2D prefabricated internal structures (sprite with Mesh2DRender).** UI3D Reference `.lh` Prefabricated is a standard Laya 2D node (sprite with Mesh2DRender). World-size by sprite natural boundary (pixels/). pixelsPerUnit,Simple Draw Mode) or size production conversion, also counting the render resolution.
+
+![Exported 2D prefabricated](/zh/3.4/unity-plugin/sprite-2d-prefab.png)
+
+**After export · LayaAir:** The 2D prefab `EllenHealth_EllenHealth_Empty_sprite.lh` consists of a sprite node with Mesh2DRender. UI3D renders it as its content.
+
+<span id="-变体去重--色彩动画"></span>
+
+## 4 Change to Heavy. Color Animation
+
+**Multiple of the same sprite reuses the same prefabricated with atlas; colour animated access to Animator2D.**
+
+- **A. Variation**: same sprite reuse **Same. `.lh` Prefabricated** (multi-object quotes the same sprit non-repeated guide); subcharts of the same mother chart under atlas mode **I'll add the same one. `.atlas`**.
+- **B . Colour animated → Animator2D**: The colour animated by SpriteRenderer is directed to 2D `.mc` + Animator2D, attached to 2D prefabricated (for details, see [Animated Export](/unity-plugin/animation/) 3).
+
+<span id="-不导出的情况"></span>
+
+## 5 Non-exported cases
+
+**Capability boundary - Empty SpriteRenderer (not hung up on sprite or sprite without texture map) is skipped and is expected to act.**
+
+:::note
+SpriteRenderer **I didn't hang up on you, Sprite.**(Sprite is empty) or (Sprite is empty)**No texture Map** → Skip this component (Warn on export).
+:::
+
+:::note
+**The blanks of the operating-time grantSpriteRenderer will be missed in batches -- this is the expected behavior.** In projects like Game Kit, a lot. SpriteRenderer Sprite is in.**The editor is empty.**（`fileID=0` The real picture is...**Script value when running**. Exporter only reads**Edit source of the instrument**. If you find a batch of sprites that have not been exported, check whether they are empty in the editor and are filled by the Script when running.
+:::
+
+---
+
+This page is based on plugins 1.1.7 source code and actual measurement.

@@ -1,0 +1,300 @@
+{
+  "slug": "Animator2D",
+  "name": "Laya.Animator2D",
+  "shortName": "Animator2D",
+  "kind": "类",
+  "signature": "class Animator2D extends Component",
+  "signatures": [
+    "class Animator2D extends Component"
+  ],
+  "summary": "Animator2D2D动画组件",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Component",
+      "slug": "Component"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "实例化2D动画组件",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-set-controller",
+          "name": "set controller",
+          "signature": "set controller(val: AnimatorController2D);",
+          "summary": "2D动画控制器",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-controller",
+          "name": "get controller",
+          "signature": "get controller(): AnimatorController2D;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-parameters",
+          "name": "set parameters",
+          "signature": "set parameters(val: Record<string, Animation2DParm>);",
+          "summary": "动画参数",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-parameters",
+          "name": "get parameters",
+          "signature": "get parameters(): Record<string, Animation2DParm>;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-speed",
+          "name": "set speed",
+          "signature": "set speed(num: number);",
+          "summary": "播放速度",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-speed",
+          "name": "get speed",
+          "signature": "get speed(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-isPlaying",
+          "name": "get isPlaying",
+          "signature": "get isPlaying(): boolean;",
+          "summary": "是否正在播放中",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-gotoAndStopByFrame",
+          "name": "gotoAndStopByFrame",
+          "signature": "gotoAndStopByFrame(name: string, layerIndex: number, frame: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-gotoAndStop",
+          "name": "gotoAndStop",
+          "signature": "gotoAndStop(name: string, layerIndex: number, normalizedTime: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-play",
+          "name": "play",
+          "signature": "play(name?: string, layerIndex?: number, normalizedTime?: number): void;",
+          "summary": "播放动画",
+          "summary-en": "Play animation",
+          "meta": [
+            {
+              "label": "name",
+              "value": "动画名称",
+              "value-en": "The name of the animation."
+            },
+            {
+              "label": "layerIndex",
+              "value": "层索引",
+              "value-en": "The index of the layer."
+            },
+            {
+              "label": "normalizedTime",
+              "value": "归一化时间",
+              "value-en": "The normalized time."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-stop",
+          "name": "stop",
+          "signature": "stop(): void;",
+          "summary": "停止播放动画",
+          "summary-en": "Stop playing animation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onUpdate",
+          "name": "onUpdate",
+          "signature": "onUpdate(): void;",
+          "summary": "帧循环",
+          "summary-en": "Frame Loop",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addControllerLayer",
+          "name": "addControllerLayer",
+          "signature": "addControllerLayer(controllderLayer: AnimatorControllerLayer2D): void;",
+          "summary": "添加控制器层。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-crossFade",
+          "name": "crossFade",
+          "signature": "crossFade(name: string, transitionDuration: number, layerIndex?: number, normalizedTime?: number): boolean;",
+          "summary": "在当前动画状态和目标动画状态之间进行融合过渡播放。",
+          "meta": [
+            {
+              "label": "name",
+              "value": "目标动画状态。"
+            },
+            {
+              "label": "transitionDuration",
+              "value": "过渡时间,该值为当前动画状态的归一化时间，值在0.0~1.0之间。"
+            },
+            {
+              "label": "layerIndex",
+              "value": "层索引。"
+            },
+            {
+              "label": "normalizedTime",
+              "value": "归一化的播放起始时间。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getDefaultState",
+          "name": "getDefaultState",
+          "signature": "getDefaultState(layerIndex?: number): AnimatorState2D;",
+          "summary": "默认状态机",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setParamsTrigger",
+          "name": "setParamsTrigger",
+          "signature": "setParamsTrigger(name: string): void;",
+          "summary": "设置参数Trigger值",
+          "summary-en": "Set a parameter's trigger value.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "名字",
+              "value-en": "The name of the parameter."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setParamsNumber",
+          "name": "setParamsNumber",
+          "signature": "setParamsNumber(name: string, value: number): void;",
+          "summary": "设置参数Number值",
+          "summary-en": "Set a parameter's float value.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "名字",
+              "value-en": "The name of the parameter."
+            },
+            {
+              "label": "value",
+              "value": "值",
+              "value-en": "The value of the parameter."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setParamsBool",
+          "name": "setParamsBool",
+          "signature": "setParamsBool(name: string, value: boolean): void;",
+          "summary": "设置参数Bool值",
+          "summary-en": "Set a parameter's bool value.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "名字",
+              "value-en": "The name of the parameter."
+            },
+            {
+              "label": "value",
+              "value": "值",
+              "value-en": "The value of the parameter."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getParamsvalue",
+          "name": "getParamsvalue",
+          "signature": "getParamsvalue(name: number): number | boolean;",
+          "summary": "得到参数值",
+          "summary-en": "Get a parameter's trigger value.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "名字",
+              "value-en": "The name of the parameter."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Animator2D2D动画组件",
+    "letter": "A",
+    "keywords": "constructor controller parameters speed isPlaying gotoAndStopByFrame gotoAndStop play stop onUpdate addControllerLayer crossFade getDefaultState setParamsTrigger setParamsNumber setParamsBool getParamsvalue"
+  }
+}

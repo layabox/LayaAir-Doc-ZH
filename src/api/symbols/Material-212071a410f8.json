@@ -1,0 +1,1901 @@
+{
+  "slug": "Material",
+  "name": "Laya.Material",
+  "shortName": "Material",
+  "kind": "类",
+  "signature": "class Material extends Resource implements IClone",
+  "signatures": [
+    "class Material extends Resource implements IClone"
+  ],
+  "summary": "Material 类用于创建材质。",
+  "summary-en": "The Material class is used to create materials.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Resource",
+      "slug": "Resource"
+    }
+  ],
+  "implements": [
+    {
+      "name": "Laya.IClone",
+      "slug": "IClone"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-RENDERQUEUE_OPAQUE",
+          "name": "RENDERQUEUE_OPAQUE",
+          "signature": "static readonly RENDERQUEUE_OPAQUE: number;",
+          "summary": "渲染队列：不透明。",
+          "summary-en": "RenderQueue: Opaque",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-RENDERQUEUE_ALPHATEST",
+          "name": "RENDERQUEUE_ALPHATEST",
+          "signature": "static readonly RENDERQUEUE_ALPHATEST: number;",
+          "summary": "渲染队列：阿尔法测试。",
+          "summary-en": "RenderQueue: Alpha Testing",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-RENDERQUEUE_TRANSPARENT",
+          "name": "RENDERQUEUE_TRANSPARENT",
+          "signature": "static readonly RENDERQUEUE_TRANSPARENT: number;",
+          "summary": "渲染队列：透明。",
+          "summary-en": "RenderQueue: Transparent",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ALPHATESTVALUE",
+          "name": "ALPHATESTVALUE",
+          "signature": "static ALPHATESTVALUE: number;",
+          "summary": "着色器变量,透明测试值。",
+          "summary-en": "Shader variables, transparent test values.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADERDEFINE_ALPHATEST",
+          "name": "SHADERDEFINE_ALPHATEST",
+          "signature": "static SHADERDEFINE_ALPHATEST: ShaderDefine;",
+          "summary": "材质级着色器宏定义,透明测试。",
+          "summary-en": "Material grade shader macro definition, transparency testing.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADERDEFINE_MAINTEXTURE",
+          "name": "SHADERDEFINE_MAINTEXTURE",
+          "signature": "static SHADERDEFINE_MAINTEXTURE: ShaderDefine;",
+          "summary": "材质级着色器宏定义,主贴图。",
+          "summary-en": "Material grade shader macro definition, main texture.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADERDEFINE_ADDTIVEFOG",
+          "name": "SHADERDEFINE_ADDTIVEFOG",
+          "signature": "static SHADERDEFINE_ADDTIVEFOG: ShaderDefine;",
+          "summary": "材质级着色器宏定义,叠加雾效。",
+          "summary-en": "Material grade shader macro definition, additive fog.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-renderQueue",
+          "name": "get renderQueue",
+          "signature": "get renderQueue(): number;",
+          "summary": "所属渲染队列.",
+          "summary-en": "The rendering queue of the material.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-renderQueue",
+          "name": "set renderQueue",
+          "signature": "set renderQueue(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ownerElements",
+          "name": "ownerElements",
+          "signature": "ownerElements: Set<IRenderElement3D | IRenderElement2D>;",
+          "summary": "所属元素",
+          "summary-en": "Owner element.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-shaderData",
+          "name": "get shaderData",
+          "signature": "get shaderData(): ShaderData;",
+          "summary": "着色器数据。",
+          "summary-en": "The shader data.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-alphaTestValue",
+          "name": "get alphaTestValue",
+          "signature": "get alphaTestValue(): number;",
+          "summary": "材质用于透明测试模式的透明测试值。",
+          "summary-en": "The alpha test value used for the alpha test mode of the material.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-alphaTestValue",
+          "name": "set alphaTestValue",
+          "signature": "set alphaTestValue(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-alphaTest",
+          "name": "get alphaTest",
+          "signature": "get alphaTest(): boolean;",
+          "summary": "材质是否使用透明裁剪模式。",
+          "summary-en": "Whether the material uses alpha cut mode.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-alphaTest",
+          "name": "set alphaTest",
+          "signature": "set alphaTest(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-depthWrite",
+          "name": "get depthWrite",
+          "signature": "get depthWrite(): boolean;",
+          "summary": "此材质是否启用深度写入。",
+          "summary-en": "Whether depth writing is enabled for this material.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-depthWrite",
+          "name": "set depthWrite",
+          "signature": "set depthWrite(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-cull",
+          "name": "get cull",
+          "signature": "get cull(): number;",
+          "summary": "此材质的剔除方式。",
+          "summary-en": "The culling mode for this material.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-cull",
+          "name": "set cull",
+          "signature": "set cull(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-blend",
+          "name": "get blend",
+          "signature": "get blend(): number;",
+          "summary": "此材质的混合方式。",
+          "summary-en": "The blend mode for this material.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-blend",
+          "name": "set blend",
+          "signature": "set blend(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-blendSrc",
+          "name": "get blendSrc",
+          "signature": "get blendSrc(): number;",
+          "summary": "此材质的混合源。",
+          "summary-en": "The blend source for this material.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-blendSrc",
+          "name": "set blendSrc",
+          "signature": "set blendSrc(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-blendDst",
+          "name": "get blendDst",
+          "signature": "get blendDst(): number;",
+          "summary": "此材质的混合目标。",
+          "summary-en": "The blend destination for this material.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-blendDst",
+          "name": "set blendDst",
+          "signature": "set blendDst(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-blendSrcAlpha",
+          "name": "get blendSrcAlpha",
+          "signature": "get blendSrcAlpha(): number;",
+          "summary": "此材质的混合源的 Alpha 值。",
+          "summary-en": "The Alpha value of the blend source for this material.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-blendSrcAlpha",
+          "name": "set blendSrcAlpha",
+          "signature": "set blendSrcAlpha(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-blendSrcRGB",
+          "name": "get blendSrcRGB",
+          "signature": "get blendSrcRGB(): number;",
+          "summary": "此材质的混合源的 RGB 值。",
+          "summary-en": "The RGB value of the blend source for this material.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-blendSrcRGB",
+          "name": "set blendSrcRGB",
+          "signature": "set blendSrcRGB(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-blendDstRGB",
+          "name": "get blendDstRGB",
+          "signature": "get blendDstRGB(): number;",
+          "summary": "此材质的混合目标的 RGB 值。",
+          "summary-en": "The RGB value of the blend destination for this material.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-blendDstRGB",
+          "name": "set blendDstRGB",
+          "signature": "set blendDstRGB(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-blendDstAlpha",
+          "name": "get blendDstAlpha",
+          "signature": "get blendDstAlpha(): number;",
+          "summary": "此材质的混合目标的 Alpha 值。",
+          "summary-en": "The Alpha value of the blend destination for this material.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-blendDstAlpha",
+          "name": "set blendDstAlpha",
+          "signature": "set blendDstAlpha(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-blendEquation",
+          "name": "get blendEquation",
+          "signature": "get blendEquation(): number;",
+          "summary": "此材质的混合方程。",
+          "summary-en": "The blend equation for this material.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-blendEquation",
+          "name": "set blendEquation",
+          "signature": "set blendEquation(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-blendEquationRGB",
+          "name": "get blendEquationRGB",
+          "signature": "get blendEquationRGB(): number;",
+          "summary": "此材质的混合方程的 RGB 值。",
+          "summary-en": "The RGB value of the blend equation for this material.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-blendEquationRGB",
+          "name": "set blendEquationRGB",
+          "signature": "set blendEquationRGB(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-blendEquationAlpha",
+          "name": "get blendEquationAlpha",
+          "signature": "get blendEquationAlpha(): number;",
+          "summary": "此材质的混合方程的 Alpha 值。",
+          "summary-en": "The Alpha value of the blend equation for this material.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-blendEquationAlpha",
+          "name": "set blendEquationAlpha",
+          "signature": "set blendEquationAlpha(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-depthTest",
+          "name": "get depthTest",
+          "signature": "get depthTest(): number;",
+          "summary": "深度测试方式。",
+          "summary-en": "The depth test mode.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-depthTest",
+          "name": "set depthTest",
+          "signature": "set depthTest(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-stencilTest",
+          "name": "get stencilTest",
+          "signature": "get stencilTest(): number;",
+          "summary": "模板测试方式",
+          "summary-en": "The stencil test mode.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-stencilTest",
+          "name": "set stencilTest",
+          "signature": "set stencilTest(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-stencilWrite",
+          "name": "get stencilWrite",
+          "signature": "get stencilWrite(): boolean;",
+          "summary": "是否写入模板。",
+          "summary-en": "Whether to write it into the stencil",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-stencilWrite",
+          "name": "set stencilWrite",
+          "signature": "set stencilWrite(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-stencilWriteMask",
+          "name": "get stencilWriteMask",
+          "signature": "get stencilWriteMask(): number;",
+          "summary": "模板写入掩码值",
+          "summary-en": "Stencil write mask value",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-stencilWriteMask",
+          "name": "set stencilWriteMask",
+          "signature": "set stencilWriteMask(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-stencilReadMask",
+          "name": "get stencilReadMask",
+          "signature": "get stencilReadMask(): number;",
+          "summary": "模板读取掩码值",
+          "summary-en": "Stencil read mask value",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-stencilReadMask",
+          "name": "set stencilReadMask",
+          "signature": "set stencilReadMask(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-stencilRef",
+          "name": "get stencilRef",
+          "signature": "get stencilRef(): number;",
+          "summary": "模板值",
+          "summary-en": "Stencil values",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-stencilRef",
+          "name": "set stencilRef",
+          "signature": "set stencilRef(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-stencilOp",
+          "name": "get stencilOp",
+          "signature": "get stencilOp(): Vector3;",
+          "summary": "模板测试设置，向量包含（fail，zfail，zpass）。",
+          "summary-en": "The stencil operation settings for testing. The vector contains (fail, zfail, zpass) .",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-stencilOp",
+          "name": "set stencilOp",
+          "signature": "set stencilOp(value: Vector3);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-depthBias",
+          "name": "get depthBias",
+          "signature": "get depthBias(): boolean;",
+          "summary": "是否启用深度偏移。",
+          "summary-en": "Whether to enable depth bias.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-depthBias",
+          "name": "set depthBias",
+          "signature": "set depthBias(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-depthBiasConstant",
+          "name": "get depthBiasConstant",
+          "signature": "get depthBiasConstant(): number;",
+          "summary": "深度偏移常量。",
+          "summary-en": "The depth bias constant.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-depthBiasConstant",
+          "name": "set depthBiasConstant",
+          "signature": "set depthBiasConstant(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-dephtBiasSlopeScale",
+          "name": "get dephtBiasSlopeScale",
+          "signature": "get dephtBiasSlopeScale(): number;",
+          "summary": "深度偏移斜率缩放。",
+          "summary-en": "The depth bias slope scale.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-dephtBiasSlopeScale",
+          "name": "set dephtBiasSlopeScale",
+          "signature": "set dephtBiasSlopeScale(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-depthBiasClamp",
+          "name": "get depthBiasClamp",
+          "signature": "get depthBiasClamp(): number;",
+          "summary": "深度偏移限制。",
+          "summary-en": "The depth bias clamp.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-depthBiasClamp",
+          "name": "set depthBiasClamp",
+          "signature": "set depthBiasClamp(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-MaterialProperty",
+          "name": "get MaterialProperty",
+          "signature": "get MaterialProperty(): any;",
+          "summary": "材质属性。",
+          "summary-en": "The material properties.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-MaterialDefine",
+          "name": "get MaterialDefine",
+          "signature": "get MaterialDefine(): Array<string>;",
+          "summary": "材质宏定义。",
+          "summary-en": "The material defines.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-materialRenderMode",
+          "name": "get materialRenderMode",
+          "signature": "get materialRenderMode(): MaterialRenderMode;",
+          "summary": "材质渲染模式",
+          "summary-en": "Material rendering mode",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-materialRenderMode",
+          "name": "set materialRenderMode",
+          "signature": "set materialRenderMode(value: MaterialRenderMode);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-shader",
+          "name": "get shader",
+          "signature": "get shader(): Shader3D;",
+          "summary": "材质的着色器。",
+          "summary-en": "The shader of the material.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-load",
+          "name": "load",
+          "signature": "static load(url: string, complete: Handler): void;",
+          "summary": "从URL加载材质。",
+          "summary-en": "Loads a material from a URL.",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "请使用Loader.load(url:string, type: ILaya.Loader.MATERIAL)"
+            },
+            {
+              "label": "url",
+              "value": "材质的URL。",
+              "value-en": "The URL from which to load the material."
+            },
+            {
+              "label": "complete",
+              "value": "加载完成后的回调函数。",
+              "value-en": "A callback function that is called when the material has been loaded."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "请使用Loader.load(url:string, type: ILaya.Loader.MATERIAL)"
+        },
+        {
+          "id": "m-addDefine",
+          "name": "addDefine",
+          "signature": "addDefine(define: ShaderDefine): void;",
+          "summary": "向材质的着色器数据添加着色器宏定义。",
+          "summary-en": "Adds a shader define to the material's shader data.",
+          "meta": [
+            {
+              "label": "define",
+              "value": "要添加的着色器宏定义。",
+              "value-en": "The shader define to add."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeDefine",
+          "name": "removeDefine",
+          "signature": "removeDefine(define: ShaderDefine): void;",
+          "summary": "从材质的着色器数据移除着色器宏定义。",
+          "summary-en": "Removes a shader define from the material's shader data.",
+          "meta": [
+            {
+              "label": "define",
+              "value": "要移除的着色器宏定义。",
+              "value-en": "The shader define to remove."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setDefine",
+          "name": "setDefine",
+          "signature": "setDefine(define: ShaderDefine, value: boolean): void;",
+          "summary": "开启或关闭着色器宏定义。",
+          "summary-en": "Enables or disables a shader define.",
+          "meta": [
+            {
+              "label": "define",
+              "value": "要开启或关闭的着色器宏定义。",
+              "value-en": "The shader define to enable or disable."
+            },
+            {
+              "label": "value",
+              "value": "true 表示添加宏定义，false 表示移除宏定义。",
+              "value-en": "true to add the define, false to remove it."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-hasDefine",
+          "name": "hasDefine",
+          "signature": "hasDefine(define: ShaderDefine): boolean;",
+          "summary": "检查是否包含特定的着色器宏定义。",
+          "summary-en": "Checks if a shader define is present.",
+          "meta": [
+            {
+              "label": "define",
+              "value": "要检查的着色器宏定义。",
+              "value-en": "The shader define to check for."
+            },
+            {
+              "label": "返回值",
+              "value": "如果存在宏定义返回 true，否则返回 false。",
+              "value-en": "true if the define is present, false otherwise."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-effectiveProperty",
+          "name": "effectiveProperty",
+          "signature": "effectiveProperty(): Map<number, UniformProperty>;",
+          "summary": "获取材质的所有uniform属性。",
+          "summary-en": "Gets all uniform properties of the material.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "uniform属性的映射表。",
+              "value-en": "The map of uniform properties."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setShaderName",
+          "name": "setShaderName",
+          "signature": "setShaderName(name: string): void;",
+          "summary": "通过名称设置使用Shader。",
+          "summary-en": "Sets the shader by its name.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "要设置的着色器名称。",
+              "value-en": "The name of the shader to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getBoolByIndex",
+          "name": "getBoolByIndex",
+          "signature": "getBoolByIndex(uniformIndex: number): boolean;",
+          "summary": "通过uniform索引获取布尔值。",
+          "summary-en": "Gets the boolean uniform value by index.",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "uniform索引。",
+              "value-en": "The index of the uniform."
+            },
+            {
+              "label": "返回值",
+              "value": "uniform索引的布尔值。",
+              "value-en": "The boolean value of the property."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setBoolByIndex",
+          "name": "setBoolByIndex",
+          "signature": "setBoolByIndex(uniformIndex: number, value: boolean): void;",
+          "summary": "通过uniform索引设置布尔值。",
+          "summary-en": "Sets the boolean value by uniform index.",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "uniform索引。",
+              "value-en": "The index of the uniform."
+            },
+            {
+              "label": "value",
+              "value": "要设置的布尔值。",
+              "value-en": "The bool value to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getBool",
+          "name": "getBool",
+          "signature": "getBool(name: string): boolean;",
+          "summary": "根据属性名称获得uniform索引的布尔值。",
+          "summary-en": "Gets a boolean value of uniformIndex by property name.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称。",
+              "value-en": "The name of the property."
+            },
+            {
+              "label": "返回值",
+              "value": "uniform索引的布尔值。",
+              "value-en": "The boolean value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setBool",
+          "name": "setBool",
+          "signature": "setBool(name: string, value: boolean): void;",
+          "summary": "设置属性名称对应的布尔值。",
+          "summary-en": "Sets a boolean value by property name.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称。",
+              "value-en": "The name of the property."
+            },
+            {
+              "label": "value",
+              "value": "要设置的值。",
+              "value-en": "The value to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getFloatByIndex",
+          "name": "getFloatByIndex",
+          "signature": "getFloatByIndex(uniformIndex: number): number;",
+          "summary": "通过属性索引获得浮点值。",
+          "summary-en": "Gets a float value by uniform index.",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "属性索引。",
+              "value-en": "The index of the property."
+            },
+            {
+              "label": "返回值",
+              "value": "浮点值。",
+              "value-en": "The float value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setFloatByIndex",
+          "name": "setFloatByIndex",
+          "signature": "setFloatByIndex(uniformIndex: number, value: number): void;",
+          "summary": "通过属性索引设置浮点值。",
+          "summary-en": "Sets a float value by uniform index.",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "属性索引。",
+              "value-en": "The index of the property."
+            },
+            {
+              "label": "value",
+              "value": "要设置的值。",
+              "value-en": "The value to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getFloat",
+          "name": "getFloat",
+          "signature": "getFloat(name: string): number;",
+          "summary": "根据属性名称获得浮点值。",
+          "summary-en": "Gets a float value by property name.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称。",
+              "value-en": "The name of the property."
+            },
+            {
+              "label": "返回值",
+              "value": "浮点值。",
+              "value-en": "The float value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setFloat",
+          "name": "setFloat",
+          "signature": "setFloat(name: string, value: number): void;",
+          "summary": "设置属性名称对应的浮点值。",
+          "summary-en": "Sets a float value by property name.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称。",
+              "value-en": "The name of the property."
+            },
+            {
+              "label": "value",
+              "value": "要设置的值。",
+              "value-en": "The value to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getIntByIndex",
+          "name": "getIntByIndex",
+          "signature": "getIntByIndex(uniformIndex: number): number;",
+          "summary": "通过属性索引获得整数值。",
+          "summary-en": "Gets an integer value by uniform index.",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "属性索引。",
+              "value-en": "The index of the property."
+            },
+            {
+              "label": "返回值",
+              "value": "整数值。",
+              "value-en": "The integer value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setIntByIndex",
+          "name": "setIntByIndex",
+          "signature": "setIntByIndex(uniformIndex: number, value: number): void;",
+          "summary": "通过属性索引设置整数值。",
+          "summary-en": "Sets an integer value by uniform index.",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "属性索引。",
+              "value-en": "The index of the property."
+            },
+            {
+              "label": "value",
+              "value": "要设置的值。",
+              "value-en": "The value to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getInt",
+          "name": "getInt",
+          "signature": "getInt(name: string): number;",
+          "summary": "根据属性名称获得整数值。",
+          "summary-en": "Gets an integer value by property name.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称。",
+              "value-en": "The name of the property."
+            },
+            {
+              "label": "返回值",
+              "value": "整数值。",
+              "value-en": "The integer value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setInt",
+          "name": "setInt",
+          "signature": "setInt(name: string, value: number): void;",
+          "summary": "设置属性名称对应的整数值。",
+          "summary-en": "Sets an integer value by property name.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称。",
+              "value-en": "The name of the property."
+            },
+            {
+              "label": "value",
+              "value": "要设置的值。",
+              "value-en": "The value to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getVector2ByIndex",
+          "name": "getVector2ByIndex",
+          "signature": "getVector2ByIndex(uniformIndex: number): Vector2;",
+          "summary": "通过属性索引获得Vector2值。",
+          "summary-en": "Gets a Vector2 value by uniform index.",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "属性索引。",
+              "value-en": "The index of the property."
+            },
+            {
+              "label": "返回值",
+              "value": "Vector2值。",
+              "value-en": "The Vector2 value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setVector2ByIndex",
+          "name": "setVector2ByIndex",
+          "signature": "setVector2ByIndex(uniformIndex: number, value: Vector2): void;",
+          "summary": "通过属性索引设置Vector2值。",
+          "summary-en": "Sets a Vector2 value by uniform index.",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "属性索引。",
+              "value-en": "The index of the property."
+            },
+            {
+              "label": "value",
+              "value": "要设置的Vector2值。",
+              "value-en": "The Vector2 value to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getVector2",
+          "name": "getVector2",
+          "signature": "getVector2(name: string): Vector2;",
+          "summary": "根据属性名称获得Vector2值。",
+          "summary-en": "Gets a Vector2 value by property name.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称。",
+              "value-en": "The name of the property."
+            },
+            {
+              "label": "返回值",
+              "value": "Vector2值。",
+              "value-en": "The Vector2 value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setVector2",
+          "name": "setVector2",
+          "signature": "setVector2(name: string, value: Vector2): void;",
+          "summary": "设置属性名称对应的Vector2值。",
+          "summary-en": "Sets a Vector2 value by property name.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称。",
+              "value-en": "The name of the property."
+            },
+            {
+              "label": "value",
+              "value": "要设置的Vector2值。",
+              "value-en": "The Vector2 value to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getVector3ByIndex",
+          "name": "getVector3ByIndex",
+          "signature": "getVector3ByIndex(uniformIndex: number): Vector3;",
+          "summary": "通过属性索引获得Vector3值。",
+          "summary-en": "Retrieves a Vector3 value by its uniform index.",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "属性索引。",
+              "value-en": "The index of the property."
+            },
+            {
+              "label": "返回值",
+              "value": "检索到的Vector3值。",
+              "value-en": "The retrieved Vector3 value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setVector3ByIndex",
+          "name": "setVector3ByIndex",
+          "signature": "setVector3ByIndex(uniformIndex: number, value: Vector3): void;",
+          "summary": "通过属性索引设置Vector3值。",
+          "summary-en": "Sets a Vector3 value by its uniform index.",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "属性索引。",
+              "value-en": "The index of the property."
+            },
+            {
+              "label": "value",
+              "value": "要设置的Vector3值。",
+              "value-en": "The Vector3 value to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getVector3",
+          "name": "getVector3",
+          "signature": "getVector3(name: string): Vector3;",
+          "summary": "根据属性名称获得Vector3值。",
+          "summary-en": "Retrieves a Vector3 value by its property name.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "着色器中定义的属性名称。",
+              "value-en": "The name of the property as defined in the shader."
+            },
+            {
+              "label": "返回值",
+              "value": "检索到的Vector3值。",
+              "value-en": "The retrieved Vector3 value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setVector3",
+          "name": "setVector3",
+          "signature": "setVector3(name: string, value: Vector3): void;",
+          "summary": "设置属性名称对应的Vector3值。",
+          "summary-en": "Sets a Vector3 value by its property name.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "着色器中定义的属性名称。",
+              "value-en": "The name of the property as defined in the shader."
+            },
+            {
+              "label": "value",
+              "value": "要设置的Vector3值。",
+              "value-en": "The Vector3 value to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setVector4ByIndex",
+          "name": "setVector4ByIndex",
+          "signature": "setVector4ByIndex(uniformIndex: number, value: Vector4): void;",
+          "summary": "通过属性索引设置Vector4值。",
+          "summary-en": "Sets a Vector4 value by uniform index.",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "属性索引。",
+              "value-en": "The index of the property."
+            },
+            {
+              "label": "value",
+              "value": "要设置的Vector4值。",
+              "value-en": "The Vector4 value to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getVector4ByIndex",
+          "name": "getVector4ByIndex",
+          "signature": "getVector4ByIndex(uniformIndex: number): Vector4;",
+          "summary": "通过属性索引获取Vector4值。",
+          "summary-en": "Retrieves a Vector4 value by uniform index.",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "属性索引。",
+              "value-en": "The index of the property."
+            },
+            {
+              "label": "返回值",
+              "value": "检索到的Vector4值。",
+              "value-en": "The retrieved Vector4 value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setVector4",
+          "name": "setVector4",
+          "signature": "setVector4(name: string, value: Vector4): void;",
+          "summary": "设置属性名称对应的Vector4值。",
+          "summary-en": "Sets a Vector4 value by property name.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称。",
+              "value-en": "The name of the property."
+            },
+            {
+              "label": "value",
+              "value": "要设置的Vector4值。",
+              "value-en": "The Vector4 value to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getVector4",
+          "name": "getVector4",
+          "signature": "getVector4(name: string): Vector4;",
+          "summary": "根据属性名称获得Vector4值。",
+          "summary-en": "Retrieves a Vector4 value by property name.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称。",
+              "value-en": "The name of the property."
+            },
+            {
+              "label": "返回值",
+              "value": "检索到的Vector4值。",
+              "value-en": "The retrieved Vector4 value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getColorByIndex",
+          "name": "getColorByIndex",
+          "signature": "getColorByIndex(uniformIndex: number): Color;",
+          "summary": "通过属性索引获得颜色值。",
+          "summary-en": "Retrieves a Color value by its uniform index.",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "属性索引。",
+              "value-en": "The index of the property."
+            },
+            {
+              "label": "返回值",
+              "value": "检索到的颜色值。",
+              "value-en": "The retrieved Color value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setColorByIndex",
+          "name": "setColorByIndex",
+          "signature": "setColorByIndex(uniformIndex: number, value: Color): void;",
+          "summary": "通过属性索引设置颜色值。",
+          "summary-en": "Sets a Color value by its uniform index.",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "属性索引。",
+              "value-en": "The index of the property."
+            },
+            {
+              "label": "value",
+              "value": "要设置的颜色值。",
+              "value-en": "The Color value to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getColor",
+          "name": "getColor",
+          "signature": "getColor(name: string): Color;",
+          "summary": "根据属性名称获得颜色值。",
+          "summary-en": "Retrieves a Color value by property name.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称。",
+              "value-en": "The name of the property."
+            },
+            {
+              "label": "返回值",
+              "value": "检索到的颜色值。",
+              "value-en": "The retrieved Color value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setColor",
+          "name": "setColor",
+          "signature": "setColor(name: string, value: Color): void;",
+          "summary": "设置属性名称对应的颜色值。",
+          "summary-en": "Sets a Color value by property name.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称。",
+              "value-en": "The name of the property."
+            },
+            {
+              "label": "value",
+              "value": "要设置的颜色值。",
+              "value-en": "The Color value to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getMatrix4x4ByIndex",
+          "name": "getMatrix4x4ByIndex",
+          "signature": "getMatrix4x4ByIndex(uniformIndex: number): Matrix4x4;",
+          "summary": "通过属性索引获得4x4矩阵值。",
+          "summary-en": "Retrieves a Matrix4x4 value by its uniform index.",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "属性索引。",
+              "value-en": "The index of the property."
+            },
+            {
+              "label": "返回值",
+              "value": "检索到的4x4矩阵值。",
+              "value-en": "The retrieved Matrix4x4 value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setMatrix4x4ByIndex",
+          "name": "setMatrix4x4ByIndex",
+          "signature": "setMatrix4x4ByIndex(uniformIndex: number, value: Matrix4x4): void;",
+          "summary": "通过属性索引设置4x4矩阵值。",
+          "summary-en": "Sets a Matrix4x4 value by its uniform index.",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "属性索引。",
+              "value-en": "The index of the property."
+            },
+            {
+              "label": "value",
+              "value": "要设置的4x4矩阵值。",
+              "value-en": "The Matrix4x4 value to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getMatrix4x4",
+          "name": "getMatrix4x4",
+          "signature": "getMatrix4x4(name: string): Matrix4x4;",
+          "summary": "根据属性名称获得4x4矩阵值。",
+          "summary-en": "Retrieves a Matrix4x4 value by property name.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称。",
+              "value-en": "The name of the property."
+            },
+            {
+              "label": "返回值",
+              "value": "检索到的4x4矩阵值。",
+              "value-en": "The retrieved Matrix4x4 value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setMatrix4x4",
+          "name": "setMatrix4x4",
+          "signature": "setMatrix4x4(name: string, value: Matrix4x4): void;",
+          "summary": "设置属性名称对应的4x4矩阵值。",
+          "summary-en": "Sets a Matrix4x4 value by property name.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称。",
+              "value-en": "The name of the property."
+            },
+            {
+              "label": "value",
+              "value": "要设置的4x4矩阵值。",
+              "value-en": "The Matrix4x4 value to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getMatrix3x3ByIndex",
+          "name": "getMatrix3x3ByIndex",
+          "signature": "getMatrix3x3ByIndex(index: number): Matrix3x3;",
+          "summary": "通过索引获取3x3矩阵值。",
+          "summary-en": "Retrieves a 3x3 matrix value by its index.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "着色器数据中矩阵的索引。",
+              "value-en": "The index of the matrix within the shader data."
+            },
+            {
+              "label": "返回值",
+              "value": "检索到的3x3矩阵值。",
+              "value-en": "The retrieved 3x3 matrix value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setMatrix3x3ByIndex",
+          "name": "setMatrix3x3ByIndex",
+          "signature": "setMatrix3x3ByIndex(index: number, value: Matrix3x3): void;",
+          "summary": "通过索引设置3x3矩阵值。",
+          "summary-en": "Sets a 3x3 matrix value by its index.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "着色器数据中矩阵的索引。",
+              "value-en": "The index of the matrix within the shader data."
+            },
+            {
+              "label": "value",
+              "value": "要设置的3x3矩阵值。",
+              "value-en": "The 3x3 matrix value to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getMatrix3x3",
+          "name": "getMatrix3x3",
+          "signature": "getMatrix3x3(name: string): Matrix3x3;",
+          "summary": "根据属性名称获取3x3矩阵值。",
+          "summary-en": "Retrieves a 3x3 matrix value by its property name.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称。",
+              "value-en": "The name of the property."
+            },
+            {
+              "label": "返回值",
+              "value": "检索到的3x3矩阵值。",
+              "value-en": "The retrieved 3x3 matrix value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setMatrix3x3",
+          "name": "setMatrix3x3",
+          "signature": "setMatrix3x3(name: string, value: Matrix3x3): void;",
+          "summary": "设置属性名称对应的3x3矩阵值。",
+          "summary-en": "Sets a 3x3 matrix value by its property name.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称。",
+              "value-en": "The name of the property."
+            },
+            {
+              "label": "value",
+              "value": "要设置的3x3矩阵值。",
+              "value-en": "The 3x3 matrix value to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setTextureByIndex",
+          "name": "setTextureByIndex",
+          "signature": "setTextureByIndex(uniformIndex: number, texture: BaseTexture): void;",
+          "summary": "通过属性索引设置纹理。",
+          "summary-en": "Sets a texture by its uniform index.",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "属性索引。",
+              "value-en": "The index of the property."
+            },
+            {
+              "label": "texture",
+              "value": "要设置的纹理。",
+              "value-en": "The texture to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getTextureByIndex",
+          "name": "getTextureByIndex",
+          "signature": "getTextureByIndex(uniformIndex: number): BaseTexture;",
+          "summary": "通过属性索引获得纹理。",
+          "summary-en": "Retrieves a texture by its uniform index.",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "属性索引。",
+              "value-en": "The index of the property."
+            },
+            {
+              "label": "返回值",
+              "value": "检索到的纹理。",
+              "value-en": "The retrieved texture."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setTexture",
+          "name": "setTexture",
+          "signature": "setTexture(name: string, texture: BaseTexture): void;",
+          "summary": "根据属性名称设置纹理。",
+          "summary-en": "Sets a texture by property name.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称。",
+              "value-en": "The name of the property."
+            },
+            {
+              "label": "texture",
+              "value": "要设置的纹理。",
+              "value-en": "The texture to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getTexture",
+          "name": "getTexture",
+          "signature": "getTexture(name: string): BaseTexture;",
+          "summary": "根据属性名称获得纹理。",
+          "summary-en": "Retrieves a texture by property name.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称。",
+              "value-en": "The name of the property."
+            },
+            {
+              "label": "返回值",
+              "value": "检索到的纹理。",
+              "value-en": "The retrieved texture."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getBufferByIndex",
+          "name": "getBufferByIndex",
+          "signature": "getBufferByIndex(uniformIndex: number): Float32Array;",
+          "summary": "通过属性索引获得Buffer。",
+          "summary-en": "Retrieves a buffer by its uniform index.",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "属性索引。",
+              "value-en": "The index of the property."
+            },
+            {
+              "label": "返回值",
+              "value": "检索到的Buffer。",
+              "value-en": "The retrieved buffer."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setBufferByIndex",
+          "name": "setBufferByIndex",
+          "signature": "setBufferByIndex(uniformIndex: number, value: Float32Array): void;",
+          "summary": "通过属性索引设置Buffer。",
+          "summary-en": "Sets a buffer by its uniform index.",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "属性索引。",
+              "value-en": "The index of the property."
+            },
+            {
+              "label": "value",
+              "value": "要设置的Buffer值。",
+              "value-en": "The buffer to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getBuffer",
+          "name": "getBuffer",
+          "signature": "getBuffer(name: string): Float32Array;",
+          "summary": "根据属性名称获得Buffer。",
+          "summary-en": "Retrieves a buffer by property name.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称。",
+              "value-en": "The name of the property."
+            },
+            {
+              "label": "返回值",
+              "value": "检索到的Buffer。",
+              "value-en": "The retrieved buffer."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setBuffer",
+          "name": "setBuffer",
+          "signature": "setBuffer(name: string, value: Float32Array): void;",
+          "summary": "根据属性名称设置Buffer。",
+          "summary-en": "Sets a buffer by property name.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称。",
+              "value-en": "The name of the property."
+            },
+            {
+              "label": "value",
+              "value": "要设置的Buffer值。",
+              "value-en": "The buffer to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setShaderDataByIndex",
+          "name": "setShaderDataByIndex",
+          "signature": "setShaderDataByIndex(uniformIndex: number, type: ShaderDataType, value: ShaderDataItem): void;",
+          "summary": "通过属性索引设置ShaderData的属性值。",
+          "summary-en": "Sets the attribute value of ShaderData by uniform index.",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "属性索引。",
+              "value-en": "The index of the attribute."
+            },
+            {
+              "label": "type",
+              "value": "要设置的值的类型。",
+              "value-en": "The type of the value to be set."
+            },
+            {
+              "label": "value",
+              "value": "要设置的值。",
+              "value-en": "The value to be set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setShaderData",
+          "name": "setShaderData",
+          "signature": "setShaderData(name: string, type: ShaderDataType, value: ShaderDataItem): void;",
+          "summary": "根据属性名称设置ShaderData的属性值。",
+          "summary-en": "Sets the attribute value of ShaderData by property name.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称。",
+              "value-en": "The name of the property."
+            },
+            {
+              "label": "type",
+              "value": "要设置的值的类型。",
+              "value-en": "The type of the value to be set."
+            },
+            {
+              "label": "value",
+              "value": "要设置的值。",
+              "value-en": "The value to be set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getShaderData",
+          "name": "getShaderData",
+          "signature": "getShaderData(name: string, type: ShaderDataType): ShaderDataItem;",
+          "summary": "根据属性名称获得ShaderData的属性值。",
+          "summary-en": "Retrieves the attribute value of ShaderData by property name.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称。",
+              "value-en": "The name of the property."
+            },
+            {
+              "label": "type",
+              "value": "要检索的值的类型。",
+              "value-en": "The type of the value to be retrieved."
+            },
+            {
+              "label": "返回值",
+              "value": "检索到的ShaderData属性值。",
+              "value-en": "The retrieved ShaderData attribute value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getShaderDataByIndex",
+          "name": "getShaderDataByIndex",
+          "signature": "getShaderDataByIndex(uniformIndex: number, type: ShaderDataType): ShaderDataItem;",
+          "summary": "通过属性索引获得ShaderData的属性值。",
+          "summary-en": "Retrieves the attribute value of ShaderData by uniform index.",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "属性索引。",
+              "value-en": "The index of the attribute."
+            },
+            {
+              "label": "type",
+              "value": "要检索的值的类型。",
+              "value-en": "The type of the value to be retrieved."
+            },
+            {
+              "label": "返回值",
+              "value": "检索到的ShaderData属性值。",
+              "value-en": "The retrieved ShaderData attribute value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cloneTo",
+          "name": "cloneTo",
+          "signature": "cloneTo(destObject: Material): void;",
+          "summary": "克隆当前材质到目标材质对象。",
+          "summary-en": "Clones the current material to destination material object.",
+          "meta": [
+            {
+              "label": "destObject",
+              "value": "目标材质对象。",
+              "value-en": "The destination material object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clone",
+          "name": "clone",
+          "signature": "clone(): Material;",
+          "summary": "创建当前材质的克隆副本。",
+          "summary-en": "Creates a clone of the current material.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "一个克隆自当前材质的新材质实例。",
+              "value-en": "A new material instance that is a clone of the current material."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-checkType",
+          "name": "checkType",
+          "signature": "checkType(type: ShaderFeatureType): boolean;",
+          "summary": "检查材质类型是否匹配预期类型。",
+          "summary-en": "Checks if the material type matches the expected type.",
+          "meta": [
+            {
+              "label": "type",
+              "value": "预期类型。",
+              "value-en": "The expected type."
+            },
+            {
+              "label": "返回值",
+              "value": "是否匹配。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-oldparseEndEvent",
+          "name": "oldparseEndEvent",
+          "signature": "oldparseEndEvent(): void;",
+          "summary": "兼容老的解析结束事件",
+          "summary-en": "Compatible with old parsing end events",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Material 类用于创建材质。",
+    "summary-en": "The Material class is used to create materials.",
+    "letter": "M",
+    "keywords": "RENDERQUEUE_OPAQUE RENDERQUEUE_ALPHATEST RENDERQUEUE_TRANSPARENT ALPHATESTVALUE SHADERDEFINE_ALPHATEST SHADERDEFINE_MAINTEXTURE SHADERDEFINE_ADDTIVEFOG load renderQueue ownerElements shaderData alphaTestValue alphaTest addDefine removeDefine setDefine hasDefine depthWrite cull blend blendSrc blendDst blendSrcAlpha blendSrcRGB blendDstRGB blendDstAlpha blendEquation blendEquationRGB blendEquationAlpha depthTest stencilTest stencilWrite stencilWriteMask stencilReadMask stencilRef stencilOp depthBias depthBiasConstant dephtBiasSlopeScale depthBiasClamp MaterialProperty MaterialDefine materialRenderMode shader effectiveProperty setShaderName getBoolByIndex setBoolByIndex getBool setBool getFloatByIndex setFloatByIndex getFloat setFloat getIntByIndex setIntByIndex getInt setInt getVector2ByIndex setVector2ByIndex getVector2 setVector2 getVector3ByIndex setVector3ByIndex getVector3 setVector3 setVector4ByIndex getVector4ByIndex setVector4 getVector4 getColorByIndex setColorByIndex getColor setColor getMatrix4x4ByIndex setMatrix4x4ByIndex getMatrix4x4 setMatrix4x4 getMatrix3x3ByIndex setMatrix3x3ByIndex getMatrix3x3 setMatrix3x3 setTextureByIndex getTextureByIndex setTexture getTexture getBufferByIndex setBufferByIndex getBuffer setBuffer setShaderDataByIndex setShaderData getShaderData getShaderDataByIndex cloneTo clone checkType oldparseEndEvent"
+  }
+}

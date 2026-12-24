@@ -1,0 +1,98 @@
+{
+  "slug": "GBuffer",
+  "name": "Laya.GBuffer",
+  "shortName": "GBuffer",
+  "kind": "类",
+  "signature": "class GBuffer",
+  "signatures": [
+    "class GBuffer"
+  ],
+  "summary": "GBuffer 上层协议：0 为主色，1～3 为内置数据，4 为运动矢量，自定义从 5 开始。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-Normal",
+          "name": "Normal",
+          "signature": "static readonly Normal: CameraOpaqueMRTRequirement;",
+          "summary": "世界法线编码为 RGB = normalWS × 0.5 + 0.5，A 为几何覆盖标记。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-Albedo",
+          "name": "Albedo",
+          "signature": "static readonly Albedo: CameraOpaqueMRTRequirement;",
+          "summary": "线性底色，不包含光照、雾或输出颜色变换，A 为几何覆盖标记。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-Surface",
+          "name": "Surface",
+          "signature": "static readonly Surface: CameraOpaqueMRTRequirement;",
+          "summary": "R 为金属度，G 为感知粗糙度，B 为遮蔽系数，A 为几何覆盖标记。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-createCameraOptions",
+          "name": "createCameraOptions",
+          "signature": "static createCameraOptions(outputs?: GBufferOutput, customAttachments?: CameraOpaqueMRTOptions[\"auxiliaryAttachments\"]): CameraOpaqueMRTOptions | null;",
+          "summary": "按需选择固定槽位；无辅助附件时返回 null，4 为运动矢量保留。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createColorFormats",
+          "name": "createColorFormats",
+          "signature": "static createColorFormats(mainFormat: RenderTargetFormat, outputs?: GBufferOutput, customFormats?: readonly (RenderTargetFormat | null)[]): (RenderTargetFormat | null)[];",
+          "summary": "为独立 MRT 生成包含主色的同一布局。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-applyShaderOutputs",
+          "name": "applyShaderOutputs",
+          "signature": "static applyShaderOutputs(shaderData: ShaderData, outputs: GBufferOutput): void;",
+          "summary": "设置材质输出功能，不改变相机附件布局。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getShaderOutputs",
+          "name": "getShaderOutputs",
+          "signature": "static getShaderOutputs(shaderData: ShaderData): GBufferOutput;",
+          "summary": "未显式配置时使用标准 PBR 的全部输出；已配置时读取实际宏，兼容材质克隆。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "GBuffer 上层协议：0 为主色，1～3 为内置数据，4 为运动矢量，自定义从 5 开始。",
+    "letter": "G",
+    "keywords": "Normal Albedo Surface createCameraOptions createColorFormats applyShaderOutputs getShaderOutputs"
+  }
+}

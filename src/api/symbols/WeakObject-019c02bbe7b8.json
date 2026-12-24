@@ -1,0 +1,149 @@
+{
+  "slug": "WeakObject",
+  "name": "Laya.WeakObject",
+  "shortName": "WeakObject",
+  "kind": "类",
+  "signature": "class WeakObject",
+  "signatures": [
+    "class WeakObject"
+  ],
+  "summary": "封装弱引用WeakMap\n如果支持WeakMap，则使用WeakMap，如果不支持，则用Object代替\n注意：如果采用Object，为了防止内存泄漏，则采用定时清理缓存策略",
+  "summary-en": "Seal weak references to WeakMap\nIf WeakMap is supported, we use WeakMap and if not, we replace it with Webject\nN.B. If a Webject is used to prevent RAM leaks, a time-use clean-up cache strategy is used",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-supportWeakMap",
+          "name": "supportWeakMap",
+          "signature": "static supportWeakMap: boolean;",
+          "summary": "是否支持WeakMap",
+          "summary-en": "Whether WeakMap is supported",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-delInterval",
+          "name": "delInterval",
+          "signature": "static delInterval: number;",
+          "summary": "如果不支持WeakMap，则多少时间清理一次缓存，默认5分钟清理一次",
+          "summary-en": "If we don't support WeakMap, how much time do we have to clear the cache once, by default?",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-I",
+          "name": "I",
+          "signature": "static I: WeakObject;",
+          "summary": "全局WeakObject单例",
+          "summary-en": "Global WorkObject Single Case",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-clearCache",
+          "name": "clearCache",
+          "signature": "static clearCache(): void;",
+          "summary": "清理缓存，回收内存",
+          "summary-en": "Clear caches, recover memory",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set",
+          "name": "set",
+          "signature": "set(key: any, value: any): void;",
+          "summary": "设置缓存",
+          "summary-en": "Set Cache",
+          "meta": [
+            {
+              "label": "key",
+              "value": "kye对象，可被回收",
+              "value-en": "kye objects, recoverable"
+            },
+            {
+              "label": "value",
+              "value": "object对象，可被回收",
+              "value-en": "object object, recoverable"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get",
+          "name": "get",
+          "signature": "get(key: any): any;",
+          "summary": "获取缓存",
+          "summary-en": "Get Cache",
+          "meta": [
+            {
+              "label": "key",
+              "value": "kye对象，可被回收",
+              "value-en": "kye objects, recoverable"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-del",
+          "name": "del",
+          "signature": "del(key: any): void;",
+          "summary": "删除缓存",
+          "summary-en": "Remove Cache",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-has",
+          "name": "has",
+          "signature": "has(key: any): boolean;",
+          "summary": "是否有缓存",
+          "summary-en": "Cache",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "封装弱引用WeakMap 如果支持WeakMap，则使用WeakMap，如果不支持，则用Object代替 注意：如果采用Object，为了防止内存泄漏，则采用定时清理缓存策略",
+    "summary-en": "Seal weak references to WeakMap If WeakMap is supported, we use WeakMap and if not, we replace it with Webject N.B. If a Webject is used to prevent RAM leaks, a",
+    "letter": "W",
+    "keywords": "supportWeakMap delInterval I clearCache constructor set get del has"
+  }
+}

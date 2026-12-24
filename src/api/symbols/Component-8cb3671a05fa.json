@@ -1,0 +1,319 @@
+{
+  "slug": "Component",
+  "name": "Laya.Component",
+  "shortName": "Component",
+  "kind": "类",
+  "signature": "class Component extends Sprite implements IComponent",
+  "signatures": [
+    "class Component extends Sprite implements IComponent"
+  ],
+  "summary": "Component 是ui控件类的基类。\n\n生命周期：preinitialize > createChildren > initialize > 组件构造函数",
+  "summary-en": "Component is the base class of the ui control class.\n\nLife cycle: component construction function for preinitialize > create Children > initialize >",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Sprite",
+      "slug": "Sprite"
+    }
+  ],
+  "implements": [
+    {
+      "name": "Laya.IComponent",
+      "slug": "IComponent"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-layoutEnabled",
+          "name": "layoutEnabled",
+          "signature": "layoutEnabled: boolean;",
+          "summary": "是否启用相对布局",
+          "summary-en": "Whether to enable relative layouts",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-width",
+          "name": "width",
+          "signature": "width: number;",
+          "summary": "表示显示对象的宽度，以像素为单位。\n\n\n注：当值为0时，宽度为自适应大小。",
+          "summary-en": "represents the width of the object in pixels.\n\n\nNote: The width is self-adapted when the value is 0.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-displayWidth",
+          "name": "displayWidth",
+          "signature": "readonly displayWidth: number;",
+          "summary": "对象的显示宽度（以像素为单位）。",
+          "summary-en": "object in pixels",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-height",
+          "name": "height",
+          "signature": "height: number;",
+          "summary": "表示显示对象的高度，以像素为单位。\n\n\n注：当值为0时，高度为自适应大小。",
+          "summary-en": "Displays the height of the object in pixels.\n\n\nNote: At 0, the height is self-adapted.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-displayHeight",
+          "name": "displayHeight",
+          "signature": "readonly displayHeight: number;",
+          "summary": "对象的显示高度（以像素为单位）。",
+          "summary-en": "is the height of the object (in pixels).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-scaleX",
+          "name": "scaleX",
+          "signature": "scaleX: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-scaleY",
+          "name": "scaleY",
+          "signature": "scaleY: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-dataSource",
+          "name": "dataSource",
+          "signature": "dataSource: any;",
+          "summary": "数据赋值，通过对UI赋值来控制UI显示逻辑。\n\n\n简单赋值会更改组件的默认属性，使用大括号可以指定组件的任意属性进行赋值。",
+          "summary-en": "Data attribution, controls the UI display logic by assigning UI value.\n\n\nSimple attribution changes the default properties of a component, and you can assign values with any attributes of a component using large brackets.",
+          "meta": [
+            {
+              "label": "示例",
+              "value": "//默认属性赋值\ndataSource =\n//任意属性赋值\ndataSource =",
+              "value-en": "/ / Default attribute attribution\ndataSource =\n/ / Any attribute attribution\ndataSource ="
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-top",
+          "name": "top",
+          "signature": "top: number;",
+          "summary": "从组件顶边到其内容区域顶边之间的垂直距离（以像素为单位）。",
+          "summary-en": "The vertical distance (in pixels) between the top edge of the component and the top edge of its content area.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-bottom",
+          "name": "bottom",
+          "signature": "bottom: number;",
+          "summary": "从组件底边到其内容区域底边之间的垂直距离（以像素为单位）。",
+          "summary-en": "The vertical distance (in pixels) between the bottom edge of the component and the bottom edge of its content area.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-left",
+          "name": "left",
+          "signature": "left: number;",
+          "summary": "从组件左边到其内容区域左边之间的水平距离（以像素为单位）。",
+          "summary-en": "The horizontal distance (in pixels) between the left edge of the component and the left edge of its content area.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-right",
+          "name": "right",
+          "signature": "right: number;",
+          "summary": "从组件右边到其内容区域右边之间的水平距离（以像素为单位）。",
+          "summary-en": "The horizontal distance (in pixels) between the right edge of the component and the right edge of its content area.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-centerX",
+          "name": "centerX",
+          "signature": "centerX: number;",
+          "summary": "在父容器中，此对象的水平方向中轴线与父容器的水平方向中心线的距离（以像素为单位）。",
+          "summary-en": "In parent packagings, the distance between the axis in the horizontal direction of the object and the parent packaging in the horizontal direction centre (in pixels).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-centerY",
+          "name": "centerY",
+          "signature": "centerY: number;",
+          "summary": "在父容器中，此对象的垂直方向中轴线与父容器的垂直方向中心线的距离（以像素为单位）。",
+          "summary-en": "In parent packagings, the distance between the axis in the vertical direction of the object and the centre in the vertical direction of the parent container (in pixels).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-anchorX",
+          "name": "anchorX",
+          "signature": "anchorX: number;",
+          "summary": "X轴锚点，值为0-1",
+          "summary-en": "X-axis anchor, 0-1",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-anchorY",
+          "name": "anchorY",
+          "signature": "anchorY: number;",
+          "summary": "Y轴锚点，值为0-1",
+          "summary-en": "Y-axis anchor, 0-1",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-toolTip",
+          "name": "toolTip",
+          "signature": "toolTip: any;",
+          "summary": "鼠标悬停提示。\n\n\n可以赋值为文本 String 或函数 Handler ，用来实现自定义样式的鼠标提示和参数携带等。",
+          "summary-en": "Mouse suspense.\n\n\nYou can assign the value to text String or function Handler to enable the mousetips and parameters of custom styles to be carried.",
+          "meta": [
+            {
+              "label": "示例",
+              "value": "private var _testTips:TestTipsUI = new TestTipsUI();\nprivate function testTips():void {\n//简单鼠标提示\nbtn2.toolTip = \"这里是鼠标提示&lt;b&gt;粗体&lt;/b&gt;&lt;br&gt;换行\";\n//自定义的鼠标提示\nbtn1.toolTip = showTips1;\n//带参数的自定义鼠标提示\nclip.toolTip = new Handler(this,showTips2, [\"clip\"]);\n}\nprivate function showTips1():void {\n_testTips.label.text = \"这里是按钮[\" + btn1.label + \"]\";\ntip.addChild(_testTips);\n}\nprivate function showTips2(name:String):void {\n_testTips.label.text = \"这里是\" + name;\ntip.addChild(_testTips);\n}",
+              "value-en": "private var _testTips:TestTipsUI = new TestTipsUI();\nprivate function testTips():void {\n/ / Simple mouse hint\nbtn2.tooltip = \"This is the mousetip & lt; b&gt; bold &lt;/b&gt; &lt; b &gt; line break\";\n// Custom Mousetip\nbtn1.toolTip = showTips1;\nCustom mouse hint with parameters\nclip.toolTip = new Handler(this,showTips2, [\"clip\"]);\n}\nprivate function showTips1():void {\n_testTips.label.text = \"This is the button [\"] + btn1.label + \"];\ntip.addChild(_testTips);\n}\nprivate function showTips2(name:String):void {\n_testTips.label.text = \"Here is\" + name;\ntip.addChild(_testTips);\n}"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-comXml",
+          "name": "comXml",
+          "signature": "comXml: any;",
+          "summary": "XML 数据。",
+          "summary-en": "XML data.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-gray",
+          "name": "gray",
+          "signature": "gray: boolean;",
+          "summary": "是否变灰。",
+          "summary-en": "Whether it is grayed out.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-disabled",
+          "name": "disabled",
+          "signature": "disabled: boolean;",
+          "summary": "是否禁用页面，设置为true后，会变灰并且禁用鼠标。",
+          "summary-en": "Whether the page is disabled, it will turn gray and disable the mouse when set to true.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "创建一个新的 Component 实例。",
+          "summary-en": "Creates a Component instance.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(destroyChild?: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-callLater",
+          "name": "callLater",
+          "signature": "callLater(method: Function, args?: Array<any>): void;",
+          "summary": "延迟运行指定的函数。\n\n\n在控件被显示在屏幕之前调用，一般用于延迟计算数据。",
+          "summary-en": "Delays running the specified function.\n\n\nCall before the control is displayed on the screen, usually to delay the calculation of data.",
+          "meta": [
+            {
+              "label": "method",
+              "value": "要执行的函数的名称。例如，functionName。",
+              "value-en": "Name of the function to be executed. For example, functionName."
+            },
+            {
+              "label": "args",
+              "value": "传递给 method 函数的可选参数列表。",
+              "value-en": "List of optional parameters that are passed on to the method function."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-runCallLater",
+          "name": "runCallLater",
+          "signature": "runCallLater(method: Function): void;",
+          "summary": "如果有需要延迟调用的函数（通过 callLater 函数设置），则立即执行延迟调用函数。",
+          "summary-en": "If there is a need to delay the call (by callLater function setting, you immediately perform the delayed call function.",
+          "meta": [
+            {
+              "label": "method",
+              "value": "要执行的函数名称。例如，functionName。",
+              "value-en": "The function name that you want to execute. For example, functionName."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Component 是ui控件类的基类。 生命周期：preinitialize > createChildren > initialize > 组件构造函数",
+    "summary-en": "Component is the base class of the ui control class. Life cycle: component construction function for preinitialize > create Children > initialize >",
+    "letter": "C",
+    "keywords": "layoutEnabled constructor destroy callLater runCallLater width displayWidth height displayHeight scaleX scaleY dataSource top bottom left right centerX centerY anchorX anchorY toolTip comXml gray disabled"
+  }
+}

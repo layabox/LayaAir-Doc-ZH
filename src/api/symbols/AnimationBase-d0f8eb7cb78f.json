@@ -1,0 +1,271 @@
+{
+  "slug": "AnimationBase",
+  "name": "Laya.AnimationBase",
+  "shortName": "AnimationBase",
+  "kind": "类",
+  "signature": "class AnimationBase extends Sprite",
+  "signatures": [
+    "class AnimationBase extends Sprite"
+  ],
+  "summary": "动画基类，提供了基础的动画播放控制方法和帧标签事件相关功能。\n可以继承此类，但不要直接实例化此类，因为有些方法需要由子类实现。\n- Event.COMPLETE 动画播放完毕后调度。\n- Event.LABEL 播放到某标签后调度。",
+  "summary-en": "Base class for animations, providing basic animation playback control methods and frame label event-related functionality.\nThis class can be inherited, but should not be instantiated directly as some methods need to be implemented by subclasses.\n- Event.COMPLETE dispatched when the animation playback is complete.\n- Event.LABEL dispatched when a specific label is reached during playback.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Sprite",
+      "slug": "Sprite"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-WRAP_POSITIVE",
+          "name": "WRAP_POSITIVE",
+          "signature": "static WRAP_POSITIVE: number;",
+          "summary": "动画播放顺序类型：正序播放。",
+          "summary-en": "Animation playback order type: Forward playback.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-WRAP_REVERSE",
+          "name": "WRAP_REVERSE",
+          "signature": "static WRAP_REVERSE: number;",
+          "summary": "动画播放顺序类型：逆序播放。",
+          "summary-en": "Animation playback order type: Reverse playback.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-WRAP_PINGPONG",
+          "name": "WRAP_PINGPONG",
+          "signature": "static WRAP_PINGPONG: number;",
+          "summary": "动画播放顺序类型：pingpong播放(当按指定顺序播放完结尾后，如果继续播放，则会改变播放顺序)。",
+          "summary-en": "Animation playback order type: Ping-pong playback (changes playback direction after reaching the end when continuing to play).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-loop",
+          "name": "loop",
+          "signature": "loop: boolean;",
+          "summary": "是否循环播放，调用play(...)方法时，会将此值设置为指定的参数值。",
+          "summary-en": "Whether to loop playback. This value is set to the specified parameter value when calling the play(...) method.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-wrapMode",
+          "name": "wrapMode",
+          "signature": "wrapMode: number;",
+          "summary": "播放顺序类型：AnimationBase.WRAP_POSITIVE为正序播放(默认值)，AnimationBase.WRAP_REVERSE为倒序播放，AnimationBase.WRAP_PINGPONG为pingpong播放(当按指定顺序播放完结尾后，如果继续播发，则会改变播放顺序)。",
+          "summary-en": "Playback order type: AnimationBase.WRAP_POSITIVE for forward playback (default), AnimationBase.WRAP_REVERSE for reverse playback, AnimationBase.WRAP_PINGPONG for ping-pong playback.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-interval",
+          "name": "get interval",
+          "signature": "get interval(): number;",
+          "summary": "动画播放的帧间隔时间(单位：毫秒)。默认值依赖于Config.animationInterval=50，通过Config.animationInterval可以修改默认帧间隔时间。\n要想为某动画设置独立的帧间隔时间，可以使用set interval，注意：如果动画正在播放，设置后会重置帧循环定时器的起始时间为当前时间，也就是说，如果频繁设置interval，会导致动画帧更新的时间间隔会比预想的要慢，甚至不更新。",
+          "summary-en": "Gets or sets the frame interval time (in milliseconds) for animation playback.\nThe default value depends on Config.animationInterval=50, which can be modified through Config.animationInterval.\nTo set an independent frame interval time for a specific animation, you can use set interval.\nNote: If the animation is currently playing, setting this will reset the frame loop timer's start time to the current time.\nFrequent setting of interval may cause the animation frame update interval to be slower than expected, or even not update.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-interval",
+          "name": "set interval",
+          "signature": "set interval(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-isPlaying",
+          "name": "get isPlaying",
+          "signature": "get isPlaying(): boolean;",
+          "summary": "是否正在播放中。",
+          "summary-en": "Whether the animation is currently playing.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-index",
+          "name": "get index",
+          "signature": "get index(): number;",
+          "summary": "动画当前帧的索引。",
+          "summary-en": "The index of the current frame in the animation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-index",
+          "name": "set index",
+          "signature": "set index(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-count",
+          "name": "get count",
+          "signature": "get count(): number;",
+          "summary": "当前动画中帧的总数。",
+          "summary-en": "The total number of frames in the current animation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "构造方法，可以继承此类，但不要直接实例化此类，因为有些方法需要由子类实现。",
+          "summary-en": "constructor method, This class can be extended, but should not be instantiated directly as some methods need to be implemented by subclasses.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-play",
+          "name": "play",
+          "signature": "play(start?: any, loop?: boolean, name?: string): void;",
+          "summary": "开始播放动画。play(...)方法被设计为在创建实例后的任何时候都可以被调用，当相应的资源加载完毕、调用动画帧填充方法(set frames)或者将实例显示在舞台上时，会判断是否正在播放中，如果是，则进行播放。\n配合wrapMode属性，可设置动画播放顺序类型。",
+          "summary-en": "Starts playing the animation. The play(...) method is designed to be called at any time after creating an instance.\nWhen the corresponding resources are loaded, the animation frame filling method (set frames) is called, or the instance is displayed on the stage,\nit will check if it's currently playing, and if so, it will start playing.\nCombined with the wrapMode property, you can set the animation playback order type.",
+          "meta": [
+            {
+              "label": "start",
+              "value": "（可选）指定动画播放开始的索引(int)或帧标签(String)。帧标签可以通过addLabel(...)和removeLabel(...)进行添加和删除。",
+              "value-en": "(Optional) Specifies the starting index (int) or frame label (String) for animation playback. Frame labels can be added and removed using addLabel(...) and removeLabel(...)."
+            },
+            {
+              "label": "loop",
+              "value": "（可选）是否循环播放。",
+              "value-en": "(Optional) Whether to loop playback."
+            },
+            {
+              "label": "name",
+              "value": "（可选）动画名称。",
+              "value-en": "(Optional) Animation name."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-stop",
+          "name": "stop",
+          "signature": "stop(): void;",
+          "summary": "停止动画播放。",
+          "summary-en": "Stop the animation playback.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addLabel",
+          "name": "addLabel",
+          "signature": "addLabel(label: string, index: number): void;",
+          "summary": "增加一个帧标签到指定索引的帧上。当动画播放到此索引的帧时会派发Event.LABEL事件，派发事件是在完成当前帧画面更新之后。",
+          "summary-en": "Add a frame label to the specified frame index. When the animation plays to this frame, it will dispatch an Event.LABEL event after updating the current frame.",
+          "meta": [
+            {
+              "label": "label",
+              "value": "帧标签名称。",
+              "value-en": "The name of the frame label."
+            },
+            {
+              "label": "index",
+              "value": "帧索引。",
+              "value-en": "The frame index."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeLabel",
+          "name": "removeLabel",
+          "signature": "removeLabel(label: string): void;",
+          "summary": "删除指定的帧标签。",
+          "summary-en": "Remove the specified frame label.",
+          "meta": [
+            {
+              "label": "label",
+              "value": "帧标签名称。注意：如果为空，则删除所有帧标签！",
+              "value-en": "The name of the frame label. Note: If empty, all frame labels will be deleted!"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-gotoAndStop",
+          "name": "gotoAndStop",
+          "signature": "gotoAndStop(position: any): void;",
+          "summary": "将动画切换到指定帧并停在那里。",
+          "summary-en": "Switch the animation to the specified frame and stop there.",
+          "meta": [
+            {
+              "label": "position",
+              "value": "帧索引或帧标签。",
+              "value-en": "Frame index or frame label."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clear",
+          "name": "clear",
+          "signature": "clear(): AnimationBase;",
+          "summary": "停止动画播放，并清理对象属性。之后可存入对象池，方便对象复用。",
+          "summary-en": "Stop the animation playback and clear object properties. After this, the object can be stored in the object pool for reuse.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "返回对象本身。",
+              "value-en": "The object itself."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "动画基类，提供了基础的动画播放控制方法和帧标签事件相关功能。 可以继承此类，但不要直接实例化此类，因为有些方法需要由子类实现。 - Event.COMPLETE 动画播放完毕后调度。 - Event.LABEL 播放到某标签后调度。",
+    "summary-en": "Base class for animations, providing basic animation playback control methods and frame label event-related functionality. This class can be inherited, but shou",
+    "letter": "A",
+    "keywords": "WRAP_POSITIVE WRAP_REVERSE WRAP_PINGPONG loop wrapMode constructor play interval stop isPlaying addLabel removeLabel gotoAndStop index count clear"
+  }
+}

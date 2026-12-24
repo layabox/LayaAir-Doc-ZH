@@ -1,0 +1,247 @@
+{
+  "slug": "SpineBufferView",
+  "name": "Laya.SpineBufferView",
+  "shortName": "SpineBufferView",
+  "kind": "类",
+  "signature": "class SpineBufferView",
+  "signatures": [
+    "class SpineBufferView"
+  ],
+  "summary": "统一的 Spine 缓冲区视图，持有自己的顶点和索引数据",
+  "summary-en": "Unified Spine buffer view that holds its own vertex and index data",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-vertexData",
+          "name": "vertexData",
+          "signature": "vertexData: Float32Array;",
+          "summary": "自己的顶点数据缓冲区（无偏移，直接写入）",
+          "summary-en": "Own vertex data buffer (no offset, direct write)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-indexData",
+          "name": "indexData",
+          "signature": "indexData: Uint16Array;",
+          "summary": "自己的索引数据缓冲区（无偏移，直接写入）",
+          "summary-en": "Own index data buffer (no offset, direct write)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-vertexCapacity",
+          "name": "vertexCapacity",
+          "signature": "vertexCapacity: number;",
+          "summary": "顶点容量（float 数量）",
+          "summary-en": "Vertex capacity in floats",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-indexCapacity",
+          "name": "indexCapacity",
+          "signature": "indexCapacity: number;",
+          "summary": "索引容量",
+          "summary-en": "Index capacity",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-vertexCount",
+          "name": "vertexCount",
+          "signature": "vertexCount: number;",
+          "summary": "当前已使用的顶点个数（实际顶点数量）",
+          "summary-en": "Current used vertex count (actual number of vertices)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-vertexBufferLength",
+          "name": "vertexBufferLength",
+          "signature": "vertexBufferLength: number;",
+          "summary": "当前已使用的顶点缓冲区长度（floats 数量 = vertexCount × stride）",
+          "summary-en": "Current used vertex buffer length in floats (vertexCount × stride)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-indexCount",
+          "name": "indexCount",
+          "signature": "indexCount: number;",
+          "summary": "当前已使用的索引个数（实际索引数量）",
+          "summary-en": "Current used index count (actual number of indices)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-indexBufferLength",
+          "name": "indexBufferLength",
+          "signature": "indexBufferLength: number;",
+          "summary": "当前已使用的索引缓冲区长度（等于 indexCount）",
+          "summary-en": "Current used index buffer length (same as indexCount for index data)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-owner",
+          "name": "owner",
+          "signature": "owner: SpineWholeBuffer;",
+          "summary": "管理此视图的所有者缓冲区",
+          "summary-en": "Owner buffer that manages this view",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-geometry",
+          "name": "geometry",
+          "signature": "geometry: IRenderGeometryElement;",
+          "summary": "用于渲染的几何元素",
+          "summary-en": "Geometry element for rendering",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cacheIndex",
+          "name": "cacheIndex",
+          "signature": "cacheIndex: Uint16Array;",
+          "summary": "缓存的原始索引数据",
+          "summary-en": "Cached raw index data",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(vertexCapacity: number, indexCapacity: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getVertexData",
+          "name": "getVertexData",
+          "signature": "getVertexData(): Float32Array;",
+          "summary": "获取顶点数据以供写入",
+          "summary-en": "Get direct access to vertex data for writing",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getIndexData",
+          "name": "getIndexData",
+          "signature": "getIndexData(): Uint16Array;",
+          "summary": "获取索引数据以供写入",
+          "summary-en": "Get direct access to index data for writing",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-markModified",
+          "name": "markModified",
+          "signature": "markModified(): void;",
+          "summary": "标记此视图为已修改并注册到渲染通道",
+          "summary-en": "Mark this view as modified and register with render pass",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-reset",
+          "name": "reset",
+          "signature": "reset(): void;",
+          "summary": "重置使用计数器并从所有者缓冲区移除以供重用",
+          "summary-en": "Reset usage counters and remove from owner buffer for reuse",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-transferToBuffer",
+          "name": "transferToBuffer",
+          "signature": "transferToBuffer(targetBuffer: SpineWholeBuffer): void;",
+          "summary": "将此视图转移到不同的缓冲区",
+          "summary-en": "Transfer this view to a different buffer",
+          "meta": [
+            {
+              "label": "targetBuffer",
+              "value": "The target buffer to transfer to"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ensureVertexCapacity",
+          "name": "ensureVertexCapacity",
+          "signature": "ensureVertexCapacity(requiredFloats: number): void;",
+          "summary": "确保顶点容量，必要时按固定步长扩展",
+          "summary-en": "Ensure vertex capacity, expand if needed with fixed step size",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ensureIndexCapacity",
+          "name": "ensureIndexCapacity",
+          "signature": "ensureIndexCapacity(requiredIndices: number): void;",
+          "summary": "确保索引容量，必要时按固定步长扩展",
+          "summary-en": "Ensure index capacity, expand if needed with fixed step size",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "销毁此视图并释放资源",
+          "summary-en": "Destroy this view and release resources",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "统一的 Spine 缓冲区视图，持有自己的顶点和索引数据",
+    "summary-en": "Unified Spine buffer view that holds its own vertex and index data",
+    "letter": "S",
+    "keywords": "vertexData indexData vertexCapacity indexCapacity vertexCount vertexBufferLength indexCount indexBufferLength owner geometry cacheIndex constructor getVertexData getIndexData markModified reset transferToBuffer ensureVertexCapacity ensureIndexCapacity destroy"
+  }
+}

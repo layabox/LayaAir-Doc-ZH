@@ -1,0 +1,85 @@
+{
+  "slug": "VFXStaticMeshSystem",
+  "name": "Laya.VFXStaticMeshSystem",
+  "shortName": "VFXStaticMeshSystem",
+  "kind": "类",
+  "signature": "class VFXStaticMeshSystem extends VFXSystem",
+  "signatures": [
+    "class VFXStaticMeshSystem extends VFXSystem"
+  ],
+  "summary": "Unity VFXStaticMeshOutput 对齐：渲染单个 mesh，不跑 particle simulation\n- 在 owner（VisualEffect 节点）下创建子 Sprite3D + MeshFilter + MeshRenderer\n- 子节点 transform 默认 identity（mesh 跟随 owner 世界 transform）\n- material 由 .vfx props 提供 UUID，runtime 异步加载；未指定 / 加载失败 fallback unlit material\n\n后续可扩展：graph property binding 驱动 material color / transform offset",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.VFXSystem",
+      "slug": "VFXSystem"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-desc",
+          "name": "desc",
+          "signature": "desc: VFXStaticMeshSystemDesc;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-setMesh",
+          "name": "setMesh",
+          "signature": "setMesh(mesh: Mesh): void;",
+          "summary": "运行时更换 mesh（VFX 组件级 Mesh 属性 override）。静态 mesh 直接换 sharedMesh。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-init",
+          "name": "init",
+          "signature": "init(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-update",
+          "name": "update",
+          "signature": "update(state: VFXState, cmd: ComputeCommandBuffer): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-release",
+          "name": "release",
+          "signature": "release(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Unity VFXStaticMeshOutput 对齐：渲染单个 mesh，不跑 particle simulation - 在 owner（VisualEffect 节点）下创建子 Sprite3D + MeshFilter + MeshRenderer - 子节点 transform 默认 identity（me",
+    "letter": "V",
+    "keywords": "desc setMesh init update release"
+  }
+}

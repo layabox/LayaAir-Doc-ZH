@@ -1,0 +1,289 @@
+{
+  "slug": "Slider",
+  "name": "Laya.Slider",
+  "shortName": "Slider",
+  "kind": "类",
+  "signature": "class Slider extends UIComponent",
+  "signatures": [
+    "class Slider extends UIComponent"
+  ],
+  "summary": "使用 Slider 控件，用户可以通过在滑块轨道的终点之间移动滑块来选择值。\n\n滑块的当前值由滑块端点（对应于滑块的最小值和最大值）之间滑块的相对位置确定。\n\n\n滑块允许最小值和最大值之间特定间隔内的值。滑块还可以使用数据提示显示其当前值。",
+  "meta": [
+    {
+      "label": "事件 laya.events.Event",
+      "value": "移动滑块位置时调度。"
+    },
+    {
+      "label": "事件",
+      "value": "移动滑块位置完成（用户鼠标抬起）后调度。"
+    }
+  ],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.UIComponent",
+      "slug": "UIComponent"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-changeHandler",
+          "name": "changeHandler",
+          "signature": "changeHandler: Handler;",
+          "summary": "数据变化处理器。\n\n默认回调参数为滑块位置属性 value属性值：Number 。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isVertical",
+          "name": "isVertical",
+          "signature": "isVertical: boolean;",
+          "summary": "一个布尔值，指示是否为垂直滚动。如果值为true，则为垂直方向，否则为水平方向。\n\n默认值为：true。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-showLabel",
+          "name": "showLabel",
+          "signature": "showLabel: boolean;",
+          "summary": "一个布尔值，指示是否显示标签。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-skin",
+          "name": "get skin",
+          "signature": "get skin(): string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-skin",
+          "name": "set skin",
+          "signature": "set skin(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-showProgress",
+          "name": "get showProgress",
+          "signature": "get showProgress(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-showProgress",
+          "name": "set showProgress",
+          "signature": "set showProgress(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sizeGrid",
+          "name": "get sizeGrid",
+          "signature": "get sizeGrid(): string;",
+          "summary": "当前实例的背景图（ Image ）和滑块按钮（ Button ）实例的有效缩放网格数据。\n\n\n数据格式：\"上边距,右边距,下边距,左边距,是否重复填充(值为0：不重复填充，1：重复填充)\"，以逗号分隔。\n<ul><li>例如：\"4,4,4,4,1\"</li></ul>",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-sizeGrid",
+          "name": "set sizeGrid",
+          "signature": "set sizeGrid(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-tick",
+          "name": "get tick",
+          "signature": "get tick(): number;",
+          "summary": "滑动的刻度值，滑动数值为tick的整数倍。默认值为1。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-tick",
+          "name": "set tick",
+          "signature": "set tick(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-max",
+          "name": "get max",
+          "signature": "get max(): number;",
+          "summary": "获取或设置表示最高位置的数字。 默认值为100。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-max",
+          "name": "set max",
+          "signature": "set max(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-min",
+          "name": "get min",
+          "signature": "get min(): number;",
+          "summary": "获取或设置表示最低位置的数字。 默认值为0。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-min",
+          "name": "set min",
+          "signature": "set min(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-value",
+          "name": "get value",
+          "signature": "get value(): number;",
+          "summary": "获取或设置表示当前滑块位置的数字。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-value",
+          "name": "set value",
+          "signature": "set value(num: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-allowClickBack",
+          "name": "get allowClickBack",
+          "signature": "get allowClickBack(): boolean;",
+          "summary": "一个布尔值，指定是否允许通过点击滑动条改变 Slider 的 value 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-allowClickBack",
+          "name": "set allowClickBack",
+          "signature": "set allowClickBack(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-bar",
+          "name": "get bar",
+          "signature": "get bar(): Button;",
+          "summary": "表示滑块按钮的引用。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(skin?: string);",
+          "summary": "创建一个新的 Slider 类示例。",
+          "meta": [
+            {
+              "label": "skin",
+              "value": "皮肤。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(destroyChild?: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setSlider",
+          "name": "setSlider",
+          "signature": "setSlider(min: number, max: number, value: number): void;",
+          "summary": "设置滑动条的信息。",
+          "meta": [
+            {
+              "label": "min",
+              "value": "滑块的最小值。"
+            },
+            {
+              "label": "max",
+              "value": "滑块的最小值。"
+            },
+            {
+              "label": "value",
+              "value": "滑块的当前值。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_dataSource",
+          "name": "set_dataSource",
+          "signature": "set_dataSource(value: any): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "使用 Slider 控件，用户可以通过在滑块轨道的终点之间移动滑块来选择值。 滑块的当前值由滑块端点（对应于滑块的最小值和最大值）之间滑块的相对位置确定。 滑块允许最小值和最大值之间特定间隔内的值。滑块还可以使用数据提示显示其当前值。",
+    "letter": "S",
+    "keywords": "changeHandler isVertical showLabel constructor destroy skin showProgress sizeGrid setSlider tick max min value allowClickBack set_dataSource bar"
+  }
+}

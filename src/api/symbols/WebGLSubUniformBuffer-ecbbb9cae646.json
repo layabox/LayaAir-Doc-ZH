@@ -1,0 +1,81 @@
+{
+  "slug": "WebGLSubUniformBuffer",
+  "name": "Laya.WebGLSubUniformBuffer",
+  "shortName": "WebGLSubUniformBuffer",
+  "kind": "类",
+  "signature": "class WebGLSubUniformBuffer extends UniformBufferBlock implements IWebGLUniformBuffer",
+  "signatures": [
+    "class WebGLSubUniformBuffer extends UniformBufferBlock implements IWebGLUniformBuffer"
+  ],
+  "summary": "池化小块 + 写入器合体:本类即 UniformBufferBlock 子类,持 cluster 内 offset/size 与 setXxx 视图。\nWebGL 无 bindGroup/observer,搬迁后只需重建 view。释放走基类,不 override destroy()。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.UniformBufferBlock",
+      "slug": "UniformBufferBlock"
+    }
+  ],
+  "implements": [
+    {
+      "name": "Laya.IWebGLUniformBuffer",
+      "slug": "IWebGLUniformBuffer"
+    }
+  ],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(cluster: UniformBufferCluster, index: number, size: number, alignedSize: number, descriptor: IUniformLayout);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-bind",
+          "name": "bind",
+          "signature": "bind(location: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onRelocated",
+          "name": "onRelocated",
+          "signature": "onRelocated(info?: string): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-upload",
+          "name": "upload",
+          "signature": "upload(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "池化小块 + 写入器合体:本类即 UniformBufferBlock 子类,持 cluster 内 offset/size 与 setXxx 视图。 WebGL 无 bindGroup/observer,搬迁后只需重建 view。释放走基类,不 override destroy()。",
+    "letter": "W",
+    "keywords": "constructor bind onRelocated upload"
+  }
+}

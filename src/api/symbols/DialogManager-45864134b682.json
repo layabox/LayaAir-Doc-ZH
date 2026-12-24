@@ -1,0 +1,228 @@
+{
+  "slug": "DialogManager",
+  "name": "Laya.DialogManager",
+  "shortName": "DialogManager",
+  "kind": "类",
+  "signature": "class DialogManager extends Sprite",
+  "signatures": [
+    "class DialogManager extends Sprite"
+  ],
+  "summary": "DialogManager 对话框管理容器，所有的对话框都在该容器内，并且受管理器管理。\n任意对话框打开和关闭，都会出发管理类的open和close事件\n可以通过UIConfig设置弹出框背景透明度，模式窗口点击边缘是否关闭，点击窗口是否切换层次等\n通过设置对话框的zOrder属性，可以更改弹出的层次",
+  "meta": [
+    {
+      "label": "事件 Event.OPEN",
+      "value": "打开任意窗口后调度。"
+    },
+    {
+      "label": "事件 Event.CLOSE",
+      "value": "关闭任意窗口后调度。"
+    }
+  ],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Sprite",
+      "slug": "Sprite"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-maskLayer",
+          "name": "maskLayer",
+          "signature": "maskLayer: Sprite;",
+          "summary": "遮罩层",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-lockLayer",
+          "name": "lockLayer",
+          "signature": "lockLayer: Sprite;",
+          "summary": "锁屏层",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-popupEffectHandler",
+          "name": "popupEffectHandler",
+          "signature": "popupEffectHandler: Handler;",
+          "summary": "全局默认关闭对话框效果，可以设置一个效果代替默认的关闭效果，如果不想有任何效果，可以赋值为null",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-closeEffectHandler",
+          "name": "closeEffectHandler",
+          "signature": "closeEffectHandler: Handler;",
+          "summary": "全局默认弹出对话框效果，可以设置一个效果代替默认的弹出效果，如果不想有任何效果，可以赋值为null",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "创建一个新的 DialogManager 类实例。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-setLockView",
+          "name": "setLockView",
+          "signature": "setLockView(value: UIComponent): void;",
+          "summary": "设置锁定界面，如果为空则什么都不显示",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-open",
+          "name": "open",
+          "signature": "open(dialog: Dialog, closeOther?: boolean, showEffect?: boolean): void;",
+          "summary": "显示对话框",
+          "meta": [
+            {
+              "label": "dialog",
+              "value": "需要显示的对象框 Dialog 实例。"
+            },
+            {
+              "label": "closeOther",
+              "value": "是否关闭其它对话框，若值为ture，则关闭其它的对话框。"
+            },
+            {
+              "label": "showEffect",
+              "value": "是否显示弹出效果"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-doOpen",
+          "name": "doOpen",
+          "signature": "doOpen(dialog: Dialog): void;",
+          "summary": "执行打开对话框。",
+          "meta": [
+            {
+              "label": "dialog",
+              "value": "需要关闭的对象框 Dialog 实例。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-lock",
+          "name": "lock",
+          "signature": "lock(value: boolean): void;",
+          "summary": "锁定所有层，显示加载条信息，防止双击",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-close",
+          "name": "close",
+          "signature": "close(dialog: Dialog): void;",
+          "summary": "关闭对话框。",
+          "summary-en": "Closes the dialog.",
+          "meta": [
+            {
+              "label": "dialog",
+              "value": "需要关闭的对象框 Dialog 实例。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-doClose",
+          "name": "doClose",
+          "signature": "doClose(dialog: Dialog): void;",
+          "summary": "执行关闭对话框。",
+          "meta": [
+            {
+              "label": "dialog",
+              "value": "需要关闭的对象框 Dialog 实例。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-closeAll",
+          "name": "closeAll",
+          "signature": "closeAll(): void;",
+          "summary": "关闭所有的对话框。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getDialogsByGroup",
+          "name": "getDialogsByGroup",
+          "signature": "getDialogsByGroup(group: string): any[];",
+          "summary": "根据组获取所有对话框",
+          "meta": [
+            {
+              "label": "group",
+              "value": "组名称"
+            },
+            {
+              "label": "返回值",
+              "value": "对话框数组"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-closeByGroup",
+          "name": "closeByGroup",
+          "signature": "closeByGroup(group: string): any[];",
+          "summary": "根据组关闭所有弹出框",
+          "meta": [
+            {
+              "label": "group",
+              "value": "需要关闭的组名称"
+            },
+            {
+              "label": "返回值",
+              "value": "需要关闭的对话框数组"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "DialogManager 对话框管理容器，所有的对话框都在该容器内，并且受管理器管理。 任意对话框打开和关闭，都会出发管理类的open和close事件 可以通过UIConfig设置弹出框背景透明度，模式窗口点击边缘是否关闭，点击窗口是否切换层次等 通过设置对话框的zOrder属性，可以更改弹出的层次",
+    "letter": "D",
+    "keywords": "maskLayer lockLayer popupEffectHandler closeEffectHandler constructor setLockView open doOpen lock close doClose closeAll getDialogsByGroup closeByGroup"
+  }
+}

@@ -1,0 +1,311 @@
+{
+  "slug": "BoundsOctreeNode",
+  "name": "Laya.BoundsOctreeNode",
+  "shortName": "BoundsOctreeNode",
+  "kind": "类",
+  "signature": "class BoundsOctreeNode implements IRenderNodeObject",
+  "signatures": [
+    "class BoundsOctreeNode implements IRenderNodeObject"
+  ],
+  "summary": "BoundsOctreeNode 类用于创建八叉树节点。",
+  "summary-en": "BoundsOctreeNode class is used to create an eight-fork tree node.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IRenderNodeObject",
+      "slug": "IRenderNodeObject"
+    }
+  ],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(octree: BoundsOctree, parent: BoundsOctreeNode, baseLength: number, center: Vector3);",
+          "summary": "创建一个 BoundsOctreeNode 实例。",
+          "summary-en": "Creates a BoundsOctreeNode instance.",
+          "meta": [
+            {
+              "label": "octree",
+              "value": "所属八叉树。",
+              "value-en": "Fork Tree."
+            },
+            {
+              "label": "parent",
+              "value": "父节点。",
+              "value-en": "The parent node."
+            },
+            {
+              "label": "baseLength",
+              "value": "节点基本长度。",
+              "value-en": "Node base length."
+            },
+            {
+              "label": "center",
+              "value": "节点的中心位置。",
+              "value-en": "The centre of the node."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getManagerNode",
+          "name": "getManagerNode",
+          "signature": "getManagerNode(): BoundsOctree;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-add",
+          "name": "add",
+          "signature": "add(object: IOctreeObject): boolean;",
+          "summary": "添加指定物体。",
+          "summary-en": "Adds the specified object.",
+          "meta": [
+            {
+              "label": "object",
+              "value": "指定物体。",
+              "value-en": "Specifies the object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-remove",
+          "name": "remove",
+          "signature": "remove(object: IOctreeObject): boolean;",
+          "summary": "移除指定物体。",
+          "summary-en": "Removes the specified object.",
+          "meta": [
+            {
+              "label": "obejct",
+              "value": "指定物体。",
+              "value-en": "Specifies the object."
+            },
+            {
+              "label": "返回值",
+              "value": "是否成功。",
+              "value-en": "Success."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-update",
+          "name": "update",
+          "signature": "update(object: IOctreeObject): boolean;",
+          "summary": "更新制定物体，",
+          "summary-en": "Updates the design of objects,",
+          "meta": [
+            {
+              "label": "obejct",
+              "value": "指定物体。",
+              "value-en": "Specifies the object."
+            },
+            {
+              "label": "返回值",
+              "value": "是否成功。",
+              "value-en": "Success."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-shrinkIfPossible",
+          "name": "shrinkIfPossible",
+          "signature": "shrinkIfPossible(minLength: number): BoundsOctreeNode;",
+          "summary": "收缩八叉树节点。\r\n-所有物体都在根节点的八分之一区域\r\n-该节点无子节点或有子节点但1/8的子节点不包含物体",
+          "summary-en": "Shrink the fork tree nodes.\n- All the objects are in one eighth of the root zone.\n- The node has no sub-node or has a sub-node, but the sub-node of 1/8 does not contain objects.",
+          "meta": [
+            {
+              "label": "minLength",
+              "value": "最小尺寸。",
+              "value-en": "The smallest size."
+            },
+            {
+              "label": "返回值",
+              "value": "新的根节点。",
+              "value-en": "New root node."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-hasAnyObjects",
+          "name": "hasAnyObjects",
+          "signature": "hasAnyObjects(): boolean;",
+          "summary": "检查该节点和其子节点是否包含任意物体。",
+          "summary-en": "Check whether the node and its sub-node contain any object.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "是否包含任意物体。",
+              "value-en": "Whether to include any object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getCollidingWithBoundBox",
+          "name": "getCollidingWithBoundBox",
+          "signature": "getCollidingWithBoundBox(checkBound: BoundBox, result: any[]): void;",
+          "summary": "获取与指定包围盒相交的物体列表。",
+          "summary-en": "Gets a list of objects that intersect with the specified encirclement box.",
+          "meta": [
+            {
+              "label": "checkBound",
+              "value": "AABB包围盒。",
+              "value-en": "AABB surrounded the box."
+            },
+            {
+              "label": "result",
+              "value": "相交物体列表",
+              "value-en": "List of interlocking objects"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getCollidingWithRay",
+          "name": "getCollidingWithRay",
+          "signature": "getCollidingWithRay(ray: Ray, result: any[], maxDistance?: number): void;",
+          "summary": "获取与指定射线相交的的物理列表。",
+          "summary-en": "Gets a physical list of interactions with the specified rays.",
+          "meta": [
+            {
+              "label": "ray",
+              "value": "射线。",
+              "value-en": "The ray."
+            },
+            {
+              "label": "result",
+              "value": "相交物体列表。",
+              "value-en": "Lists of objects in cross-section."
+            },
+            {
+              "label": "maxDistance",
+              "value": "射线的最大距离。",
+              "value-en": "The maximum distance of the rays."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getCollidingWithFrustum",
+          "name": "getCollidingWithFrustum",
+          "signature": "getCollidingWithFrustum(cameraCullInfo: CameraCullInfo, context: RenderContext3D, customShader: Shader3D, replacementTag: string, isShadowCasterCull: boolean): void;",
+          "summary": "获取与指定视锥相交的的物理列表。",
+          "summary-en": "Gets a physical list of the contacts with the specified cone.",
+          "meta": [
+            {
+              "label": "ray",
+              "value": "射线。.",
+              "value-en": "The rays."
+            },
+            {
+              "label": "result",
+              "value": "相交物体列表。",
+              "value-en": "Lists of objects in cross-section."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getCollidingWithCastShadowFrustum",
+          "name": "getCollidingWithCastShadowFrustum",
+          "signature": "getCollidingWithCastShadowFrustum(cameraCullInfo: ShadowCullInfo, contect: RenderContext3D): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isCollidingWithBoundBox",
+          "name": "isCollidingWithBoundBox",
+          "signature": "isCollidingWithBoundBox(checkBound: BoundBox): boolean;",
+          "summary": "获取是否与指定包围盒相交。",
+          "summary-en": "Gets whether to interlock with the specified encirclement box.",
+          "meta": [
+            {
+              "label": "checkBound",
+              "value": "AABB包围盒。",
+              "value-en": "AABB surrounded the box."
+            },
+            {
+              "label": "返回值",
+              "value": "是否相交。",
+              "value-en": "Whether or not there is a intersection."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isCollidingWithRay",
+          "name": "isCollidingWithRay",
+          "signature": "isCollidingWithRay(ray: Ray, maxDistance?: number): boolean;",
+          "summary": "获取是否与指定射线相交。",
+          "summary-en": "Gets whether to interact with the specified rays.",
+          "meta": [
+            {
+              "label": "ray",
+              "value": "射线。",
+              "value-en": "The ray."
+            },
+            {
+              "label": "maxDistance",
+              "value": "射线的最大距离。",
+              "value-en": "The maximum distance of the rays."
+            },
+            {
+              "label": "返回值",
+              "value": "是否相交。",
+              "value-en": "Whether or not there is a intersection."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getBound",
+          "name": "getBound",
+          "signature": "getBound(): BoundBox;",
+          "summary": "获取包围盒。",
+          "summary-en": "Get the box surrounded.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "BoundsOctreeNode 类用于创建八叉树节点。",
+    "summary-en": "BoundsOctreeNode class is used to create an eight-fork tree node.",
+    "letter": "B",
+    "keywords": "constructor getManagerNode add remove update shrinkIfPossible hasAnyObjects getCollidingWithBoundBox getCollidingWithRay getCollidingWithFrustum getCollidingWithCastShadowFrustum isCollidingWithBoundBox isCollidingWithRay getBound"
+  }
+}

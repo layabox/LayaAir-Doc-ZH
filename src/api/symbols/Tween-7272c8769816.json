@@ -1,0 +1,952 @@
+{
+  "slug": "Tween",
+  "name": "Laya.Tween",
+  "shortName": "Tween",
+  "kind": "类",
+  "signature": "class Tween",
+  "signatures": [
+    "class Tween"
+  ],
+  "summary": "`Tween` 类是一个缓动类。使用此类能够实现对目标对象属性的渐变。",
+  "summary-en": "The `Tween` class is an easing class. It is used to implement the interpolation of properties of a target object.",
+  "meta": [
+    {
+      "label": "示例",
+      "value": "```ts\n//tween a numeric property of an object\nlet tween = Laya.Tween.create(target).duration(1000).delay(1000)\n .to(\"x\", 100).to(\"y\", 200).ease(Laya.Ease.sineInOut).then(callback);\n\n//tween a vector property of an object\nLaya.Tween.create(target.transform, target).duration(1000).to(\"localPosition\", new Laya.Vector3(1,1,1));\n\n//tween a hex color property of an object, r/g/b channel are tweened separately.\nLaya.Tween.create(target).duration(1000).to(\"color\", 0xffffff).interp(Laya.Tween.seperateChannel, 3);\n\n//Somewhere want to kill the tween immediately.\ntween.kill();\n\n//or kill by target\nLaya.Tween.killAll(target);\n\n//use chain and parallel to create complex sequences\nLaya.Tween.create(target).duration(1000).to(\"x\", 100)\n  .chain().duration(500).to(\"y\", 200)\n  .parallel().to(\"visible\", true)\n```"
+    }
+  ],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-create",
+          "name": "create",
+          "signature": "static create(target?: any, lifecycleOwner?: any): Tween;",
+          "summary": "创建一个新的缓动对象。使用返回的对象可以设置缓动的属性和其他选项。\n缓动会自动开始，无需额外API调用。如果不想tween被立刻执行，可以调用pause，后续再调用resume。",
+          "summary-en": "Create a new Tween object. You can set the properties of the Tween by chaining. It will start automatically and does not need to be called separately.",
+          "meta": [
+            {
+              "label": "target",
+              "value": "缓动的目标对象。可以为空。",
+              "value-en": "The target object of the Tween. It can be empty."
+            },
+            {
+              "label": "lifecycleOwner",
+              "value": "生命周期对象，当销毁时，缓动会自动停止。一般情况下，如果任务的目标对象有 destroyed 属性，则不需要设置此属性。如果任务的目标对象没有 destroyed 属性，则可以设置此属性。",
+              "value-en": "The lifecycle object, when destroyed, the tween will automatically stop. In general, if the target object of the task has a destroyed property, this property does not need to be set. If the target object of the task does not have a destroyed property, this property can be set."
+            },
+            {
+              "label": "返回值",
+              "value": "返回一个Tween对象。",
+              "value-en": "A Tween object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isTweening",
+          "name": "isTweening",
+          "signature": "static isTweening(target: any): boolean;",
+          "summary": "检查指定对象上是否有任何 Tween 正在运行。",
+          "summary-en": "Check if any Tween is running on the specified target.",
+          "meta": [
+            {
+              "label": "target",
+              "value": "指定的对象。",
+              "value-en": "The target object."
+            },
+            {
+              "label": "返回值",
+              "value": "如果有任何 Tween 正在运行，则返回 true。",
+              "value-en": "Returns true if there is a Tween running on the target."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getTween",
+          "name": "getTween",
+          "signature": "static getTween(target: any): Tween | null;",
+          "summary": "Query a Tween object by target.",
+          "meta": [
+            {
+              "label": "target",
+              "value": "The target object."
+            },
+            {
+              "label": "返回值",
+              "value": "The Tween object. If it doesn't exist, it will return null."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getTweens",
+          "name": "getTweens",
+          "signature": "static getTweens(target: any, out?: Array<Tween>): Array<Tween>;",
+          "summary": "获取指定对象上正在运行的所有 Tween。如果没有，返回空数组或传入的非空对象。",
+          "summary-en": "Get all Tweens that are running on the specified target. If none, returns an empty array or the passed-in non-null array.",
+          "meta": [
+            {
+              "label": "target",
+              "value": "指定的对象。",
+              "value-en": "The target object."
+            },
+            {
+              "label": "out",
+              "value": "接收 Tween 对象的数组。",
+              "value-en": "An array to receive the Tween objects."
+            },
+            {
+              "label": "返回值",
+              "value": "正在运行的所有 Tween 的数组。",
+              "value-en": "An array of Tween objects that are running on the specified target."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-kill",
+          "name": "kill",
+          "signature": "static kill(tween: Tween): void;",
+          "summary": "清理某个特定的缓动。",
+          "summary-en": "Kill a specific tween.",
+          "meta": [
+            {
+              "label": "tween",
+              "value": "要清理的缓动对象。",
+              "value-en": "The tween object to clear."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clear",
+          "name": "clear",
+          "signature": "static clear(tween: Tween): void;",
+          "summary": "",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "Use kill instead."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "Use kill instead."
+        },
+        {
+          "id": "m-killAll",
+          "name": "killAll",
+          "signature": "static killAll(target: any, completed?: boolean): boolean;",
+          "summary": "结束指定对象上的所有 Tween。",
+          "summary-en": "Kill all Tweens by the specified target.",
+          "meta": [
+            {
+              "label": "target",
+              "value": "指定的对象。",
+              "value-en": "The target object."
+            },
+            {
+              "label": "completed",
+              "value": "如果为 true，Tween 将设置到结束状态, complete 回调将会被执行。\n如果为 false，complete 回调将不会被执行。",
+              "value-en": "If true, the tweens will be set to the end state, and the complete callback will be called.\nIf false, the complete callback will not be called."
+            },
+            {
+              "label": "返回值",
+              "value": "如果存在并且成功结束 Tween 返回 true，否则返回 false。",
+              "value-en": "Returns true if there any tweens are existing and killed."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearAll",
+          "name": "clearAll",
+          "signature": "static clearAll(target: any): void;",
+          "summary": "",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "Use killAll instead."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "Use killAll instead."
+        },
+        {
+          "id": "m-to",
+          "name": "to",
+          "signature": "static to(target: any, props: Readonly<Record<string, any>>, duration: number, ease?: EaseFunction, complete?: Handler, delay?: number, coverBefore?: boolean): Tween;",
+          "summary": "缓动对象的props属性到目标值。这是兼容老版本的函数签名，建议使用Twee.create替代。",
+          "summary-en": "Tweens the object's properties to the target values. This is a compatibility function, recommended to use Tween.create instead.",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "Use create instead."
+            },
+            {
+              "label": "target",
+              "value": "目标对象(即将更改属性值的对象)。",
+              "value-en": "The target object whose properties will be tweened."
+            },
+            {
+              "label": "props",
+              "value": "变化的属性列表，比如{x:100,y:20,ease:Ease.backOut,complete:Handler.create(this,onComplete),update:new Handler(this,onComplete)}。",
+              "value-en": "The list of properties to change, e.g., {x:100, y:20, ease:Ease.backOut, complete:Handler.create(this,onComplete), update:new Handler(this,onUpdate)}."
+            },
+            {
+              "label": "duration",
+              "value": "花费的时间，单位毫秒。",
+              "value-en": "The time taken for the tween in milliseconds."
+            },
+            {
+              "label": "ease",
+              "value": "缓动类型，默认为匀速运动。",
+              "value-en": "The type of easing, defaults to linear motion."
+            },
+            {
+              "label": "complete",
+              "value": "结束回调函数。",
+              "value-en": "The callback function when the tween completes."
+            },
+            {
+              "label": "delay",
+              "value": "延迟执行时间。",
+              "value-en": "The delay before the tween starts."
+            },
+            {
+              "label": "coverBefore",
+              "value": "是否覆盖之前的缓动。",
+              "value-en": "Whether to override the previous tween."
+            },
+            {
+              "label": "返回值",
+              "value": "返回Tween对象。",
+              "value-en": "Returns the Tween object."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "Use create instead."
+        },
+        {
+          "id": "m-from",
+          "name": "from",
+          "signature": "static from(target: any, props: Record<string, any>, duration: number, ease?: EaseFunction, complete?: Handler, delay?: number, coverBefore?: boolean): Tween;",
+          "summary": "从props属性，缓动到当前状态。\n这是兼容老版本的函数签名，建议使用Twee.create替代。",
+          "summary-en": "From the props attribute, tween to the current state.\nThis is a compatibility function, recommended to use Tween.create instead.",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "Use create instead."
+            },
+            {
+              "label": "target",
+              "value": "目标对象(即将更改属性值的对象)。",
+              "value-en": "The target object whose properties will be tweened."
+            },
+            {
+              "label": "props",
+              "value": "变化的属性列表，比如{x:100,y:20,ease:Ease.backOut,complete:Handler.create(this,onComplete),update:new Handler(this,onComplete)}。",
+              "value-en": "The list of properties to change, e.g., {x:100, y:20, ease:Ease.backOut, complete:Handler.create(this,onComplete), update:new Handler(this,onUpdate)}."
+            },
+            {
+              "label": "duration",
+              "value": "花费的时间，单位毫秒。",
+              "value-en": "The time taken for the tween in milliseconds."
+            },
+            {
+              "label": "ease",
+              "value": "缓动类型，默认为匀速运动。",
+              "value-en": "The type of easing, defaults to linear motion."
+            },
+            {
+              "label": "complete",
+              "value": "结束回调函数。",
+              "value-en": "The callback function when the tween completes."
+            },
+            {
+              "label": "delay",
+              "value": "延迟执行时间。",
+              "value-en": "The delay before the tween starts."
+            },
+            {
+              "label": "coverBefore",
+              "value": "是否覆盖之前的缓动。",
+              "value-en": "Whether to override the previous tween."
+            },
+            {
+              "label": "返回值",
+              "value": "返回Tween对象。",
+              "value-en": "Returns the Tween object."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "Use create instead."
+        },
+        {
+          "id": "m-to-2",
+          "name": "to",
+          "signature": "to(propName: string, value: any): this;",
+          "summary": "缓动对象的属性到指定值。\n属性类型可以是数字，字符串，布尔值，Vector2, Vector3, Vector4, Color。如果是字符串，则隐含为颜色值。",
+          "summary-en": "Tweens the object's property to the sepecified value.",
+          "meta": [
+            {
+              "label": "propName",
+              "value": "属性名称。",
+              "value-en": "The name of the property.\nThe property can be a number, string, boolean, Vector2, Vector3, Vector4, or Color. If it is a string, it is implicitly a color value."
+            },
+            {
+              "label": "value",
+              "value": "属性目标值。",
+              "value-en": "The target value of the property."
+            },
+            {
+              "label": "返回值",
+              "value": "Tween对象。",
+              "value-en": "The Tween object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-from-2",
+          "name": "from",
+          "signature": "from(propName: string, value: any): this;",
+          "summary": "缓动对象的属性从指定值到当前值。",
+          "summary-en": "Tweens the object's property from the specified value to the current value.",
+          "meta": [
+            {
+              "label": "propName",
+              "value": "属性名称。\n属性类型可以是数字，字符串，布尔值，Vector2, Vector3, Vector4, Color。如果是字符串，则隐含为颜色值。",
+              "value-en": "The name of the property.\nThe property can be a number, string, boolean, Vector2, Vector3, Vector4, or Color. If it is a string, it is implicitly a color value."
+            },
+            {
+              "label": "value",
+              "value": "属性目标值。",
+              "value-en": "The start value of the property."
+            },
+            {
+              "label": "返回值",
+              "value": "Tween对象。",
+              "value-en": "The Tween object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-go",
+          "name": "go",
+          "signature": "go<T>(propName: string, startValue: T, endValue: T): this;",
+          "summary": "缓动对象的属性从指定的起始值到指定的结束值。",
+          "summary-en": "Tweens the object's property from the start value to the end value.",
+          "meta": [
+            {
+              "label": "propName",
+              "value": "属性名称。\n属性类型可以是数字，字符串，布尔值，Vector2, Vector3, Vector4, Color。如果是字符串，则隐含为颜色值。",
+              "value-en": "The name of the property.\nThe property can be a number, string, boolean, Vector2, Vector3, Vector4, or Color. If it is a string, it is implicitly a color value."
+            },
+            {
+              "label": "startValue",
+              "value": "属性起始值。",
+              "value-en": "The start value of the property."
+            },
+            {
+              "label": "endValue",
+              "value": "属性结束值。",
+              "value-en": "The end value of the property."
+            },
+            {
+              "label": "返回值",
+              "value": "Tween对象。",
+              "value-en": "The Tween object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-chain",
+          "name": "chain",
+          "signature": "chain(target?: any, lifecycleOwner?: any): this;",
+          "summary": "开启一个新的缓动任务，它将在当前任务结束后立刻开始。",
+          "summary-en": "Start a new tween task, which will start immediately after the current task ends.",
+          "meta": [
+            {
+              "label": "target",
+              "value": "缓动的目标对象。如果为空，将使用create方法传入的目标对象。",
+              "value-en": "The target object of the Tween. If it is empty, the target object pass in create method will be used."
+            },
+            {
+              "label": "lifecycleOwner",
+              "value": "生命周期对象，当销毁时，缓动会自动停止。一般情况下，如果任务的目标对象有 destroyed 属性，则不需要设置此属性。如果任务的目标对象没有 destroyed 属性，则可以设置此属性。",
+              "value-en": "The lifecycle object, when destroyed, the tween will automatically stop. In general, if the target object of the task has a destroyed property, this property does not need to be set. If the target object of the task does not have a destroyed property, this property can be set."
+            },
+            {
+              "label": "返回值",
+              "value": "Tween对象。",
+              "value-en": "The Tween object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-parallel",
+          "name": "parallel",
+          "signature": "parallel(target?: any, lifecycleOwner?: any): this;",
+          "summary": "开启一个新的缓动任务，它和当前任务同时开始。",
+          "summary-en": "Start a new tween task, which will start at the same time as the current task.",
+          "meta": [
+            {
+              "label": "target",
+              "value": "缓动的目标对象。如果为空，将使用chain或create方法传入的目标对象。",
+              "value-en": "The target object of the Tween. If it is empty, the target object pass in chain or create method will be used."
+            },
+            {
+              "label": "lifecycleOwner",
+              "value": "生命周期对象，当销毁时，缓动会自动停止。一般情况下，如果任务的目标对象有 destroyed 属性，则不需要设置此属性。如果任务的目标对象没有 destroyed 属性，则可以设置此属性。",
+              "value-en": "The lifecycle object, when destroyed, the tween will automatically stop. In general, if the target object of the task has a destroyed property, this property does not need to be set. If the target object of the task does not have a destroyed property, this property can be set."
+            },
+            {
+              "label": "返回值",
+              "value": "Tween对象。",
+              "value-en": "The Tween object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-delay",
+          "name": "delay",
+          "signature": "delay(value: number): this;",
+          "summary": "设置当前任务的延迟时间。",
+          "summary-en": "Set the delay time of the current task.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "延迟时间，以毫秒为单位。",
+              "value-en": "The delay time in milliseconds."
+            },
+            {
+              "label": "返回值",
+              "value": "Tween对象。",
+              "value-en": "Tween object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-duration",
+          "name": "duration",
+          "signature": "duration(value: number): this;",
+          "summary": "设置当前任务的持续时间。",
+          "summary-en": "Set the duration of the current task.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "持续时间，以毫秒为单位。",
+              "value-en": "The duration in milliseconds."
+            },
+            {
+              "label": "返回值",
+              "value": "Tween对象。",
+              "value-en": "The Tween object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-breakpoint",
+          "name": "breakpoint",
+          "signature": "breakpoint(value: number): this;",
+          "summary": "设置当前任务的断点时间。如果时间达到断点时间，任务将会结束。",
+          "summary-en": "Set the breakpoint of the current task. If the time reaches the breakpoint, the task will end.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "任务的断点时间，以毫秒为单位。",
+              "value-en": "The breakpoint in milliseconds."
+            },
+            {
+              "label": "返回值",
+              "value": "Tween对象。",
+              "value-en": "The Tween object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ease",
+          "name": "ease",
+          "signature": "ease(value: EaseFunction | EaseType, ...args: Array<any>): this;",
+          "summary": "设置当前任务的缓动函数。可以使用Laya.Ease类中的预设缓动函数，或者一个缓动函数的名称。",
+          "summary-en": "Set the easing function of the current task. Use the Laya.Ease class for preset easing functions.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "缓动函数。",
+              "value-en": "The easing function, or the name of the easing function."
+            },
+            {
+              "label": "args",
+              "value": "缓动函数的额外参数。",
+              "value-en": "Extra parameters for the easing function."
+            },
+            {
+              "label": "返回值",
+              "value": "Tween对象。",
+              "value-en": "The Tween object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-interp",
+          "name": "interp",
+          "signature": "interp<T extends any[]>(value: TweenInterpolator<T>, ...args: T): this;",
+          "summary": "设置当前任务的插值函数。比如Laya.Tween.seperateChannel。",
+          "summary-en": "Set the interpolation function of the current task. e.g. Laya.Tween.seperateChannel.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "插值函数。",
+              "value-en": "The interpolation function."
+            },
+            {
+              "label": "args",
+              "value": "插值函数的额外参数。",
+              "value-en": "Extra parameters for the interpolation function."
+            },
+            {
+              "label": "返回值",
+              "value": "Tween对象。",
+              "value-en": "The Tween object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-repeat",
+          "name": "repeat",
+          "signature": "repeat(repeat: number, yoyo?: boolean): this;",
+          "summary": "设置当前任务的重复次数。\n如果 repeat 为 0，则任务将播放一次。如果 repeat 为 -1，则任务将无限循环。\n如果 repeat 为 1，则任务将播放两次，依此类推。",
+          "summary-en": "Set the number of repetitions of the current task.\nIf the repeat is 0, then the task will play once. If the repeat is -1, then the task will loop indefinitely.\nIf the repeat is 1, then the task will play twice, and so on.",
+          "meta": [
+            {
+              "label": "repeat",
+              "value": "任务的重复次数。",
+              "value-en": "The number of repetitions of the task."
+            },
+            {
+              "label": "yoyo",
+              "value": "如果 yoyo 为 true，任务将在第一次播放后来回交替播放。",
+              "value-en": "If yoyo is true, after the first play, the task will alternate back and forth."
+            },
+            {
+              "label": "返回值",
+              "value": "Tween对象。",
+              "value-en": "The Tween object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-timeScale",
+          "name": "timeScale",
+          "signature": "timeScale(value: number): this;",
+          "summary": "设置当前任务的时间缩放。",
+          "summary-en": "Set the time scale of the current task.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "任务的时间缩放。",
+              "value-en": "The time scale."
+            },
+            {
+              "label": "返回值",
+              "value": "Tween对象。",
+              "value-en": "The Tween object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ignoreEngineTimeScale",
+          "name": "ignoreEngineTimeScale",
+          "signature": "ignoreEngineTimeScale(value: boolean): this;",
+          "summary": "设置当前任务是否忽略Laya.timer的时间缩放。",
+          "summary-en": "Set whether current task will ignore the time scale from Laya.timer.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "如果为 true，任务的时间缩放不会受到Laya.timer的影响。",
+              "value-en": "If true, then the time scale of current task will not be affected by Laya.timer."
+            },
+            {
+              "label": "返回值",
+              "value": "Tween对象。",
+              "value-en": "The Tween object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-snapping",
+          "name": "snapping",
+          "signature": "snapping(value: boolean): this;",
+          "summary": "设置当前任务的属性值是否取整。",
+          "summary-en": "Set whether the property values of current task is rounded to an integer.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "如果为 true，属性值将会取整。",
+              "value-en": "If true, the property values will be rounded to an integer."
+            },
+            {
+              "label": "返回值",
+              "value": "Tween对象。",
+              "value-en": "The Tween object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-userData",
+          "name": "userData",
+          "signature": "userData(value: any): this;",
+          "summary": "Set the user data of the current task.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "The user data of the current task."
+            },
+            {
+              "label": "返回值",
+              "value": "The Tween object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-name",
+          "name": "name",
+          "signature": "name(value: string): this;",
+          "summary": "设置当前任务的名称。",
+          "summary-en": "Set the name of current task.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "当前任务的名称。",
+              "value-en": "The name of the current task."
+            },
+            {
+              "label": "返回值",
+              "value": "Tween对象。",
+              "value-en": "The Tween object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onUpdate",
+          "name": "onUpdate",
+          "signature": "onUpdate(callback: TweenCallback, callbackThis?: any): this;",
+          "summary": "设置当前任务的自定义更新回调。更新回调会在任务的每一帧执行。",
+          "summary-en": "Set a custom update callback for the current task. The update callback is executed for every frame during the task.",
+          "meta": [
+            {
+              "label": "callback",
+              "value": "更新回调函数。",
+              "value-en": "The update callback."
+            },
+            {
+              "label": "callbackThis",
+              "value": "更新回调执行上下文。",
+              "value-en": "The update callback execution context."
+            },
+            {
+              "label": "返回值",
+              "value": "Tween对象。",
+              "value-en": "The Tween object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onStart",
+          "name": "onStart",
+          "signature": "onStart(callback: TweenCallback, callbackThis?: any): this;",
+          "summary": "设置当前任务的自定义开始回调。开始回调会在任务开始时执行。",
+          "summary-en": "Set a custom start callback for the current task. The start callback is executed when the task starts.",
+          "meta": [
+            {
+              "label": "callback",
+              "value": "开始回调函数。",
+              "value-en": "The start callback."
+            },
+            {
+              "label": "callbackThis",
+              "value": "开始回调执行上下文。",
+              "value-en": "The start callback execution context."
+            },
+            {
+              "label": "返回值",
+              "value": "Tween对象。",
+              "value-en": "The Tween object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-then",
+          "name": "then",
+          "signature": "then(callback: TweenCallback, callbackThis?: any): this;",
+          "summary": "设置当前任务的自定义结束回调。结束回调会在任务结束时执行。\n注意，如果有并行任务，只是在当前任务结束就会调用结束回调，而并不是所有并行的任务。\n如果任务在结束前被 kill，并且参数 complete 为 false，则不会调用结束回调。",
+          "summary-en": "Set a custom complete callback for the current task. The complete callback is executed when the task finishes.\nNote that if there are parallel tasks, the complete callback will be called when the current task ends, not when all parallel tasks end.\nIf the task is killed before it ends, and the parameter complete is false, the complete callback will not be called.",
+          "meta": [
+            {
+              "label": "callback",
+              "value": "结束回调函数。",
+              "value-en": "The complete callback."
+            },
+            {
+              "label": "callbackThis",
+              "value": "结束回调执行上下文。",
+              "value-en": "The complete callback execution context."
+            },
+            {
+              "label": "返回值",
+              "value": "Tween对象。",
+              "value-en": "The Tween object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-waitForCompletion",
+          "name": "waitForCompletion",
+          "signature": "waitForCompletion(): Promise<void>;",
+          "summary": "等待当前任务完成。\n注意，如果有并行任务，Promise 将在当前任务结束时解析，而不是所有并行任务结束时。",
+          "summary-en": "Wait for the completion of the current task.\nNote that if there are parallel tasks, the Promise will resolve when the current task ends, not when all parallel tasks end.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-seek",
+          "name": "seek",
+          "signature": "seek(time: number): this;",
+          "summary": "将当前任务的播放头跳转到指定的时间。",
+          "summary-en": "Seek current task to a specified time.",
+          "meta": [
+            {
+              "label": "time",
+              "value": "要跳转到的时间，以毫秒为单位。",
+              "value-en": "The time to seek to, in milliseconds."
+            },
+            {
+              "label": "返回值",
+              "value": "Tween对象。",
+              "value-en": "The Tween object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-pause",
+          "name": "pause",
+          "signature": "pause(): this;",
+          "summary": "暂停缓动。可以通过 resume() 重新开始。",
+          "summary-en": "Pause the tween. It can be resumed using resume() or restart().",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-resume",
+          "name": "resume",
+          "signature": "resume(): this;",
+          "summary": "恢复已暂停的缓动。",
+          "summary-en": "Resume the paused tween.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-findTweener",
+          "name": "findTweener",
+          "signature": "findTweener(name: string): ITweener | null;",
+          "summary": "通过名字查找一个缓动。",
+          "summary-en": "Find a tweener by name.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "缓动的名字。",
+              "value-en": "The name of the tweener."
+            },
+            {
+              "label": "返回值",
+              "value": "Tween对象。",
+              "value-en": "The Tween object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-kill-2",
+          "name": "kill",
+          "signature": "kill(complete?: boolean): void;",
+          "summary": "结束缓动。缓动将会停止，并从缓动系统中移除。",
+          "summary-en": "Kill the Tween. The Tween will be stopped and will be removed from the Tween system.",
+          "meta": [
+            {
+              "label": "complete",
+              "value": "如果为 true，缓动将设置到结束状态, complete 回调将会被执行。\n如果为 false，complete 回调将不会被执行。",
+              "value-en": "If true, the Tween will be set to the end state, and the complete callback will be called.\nIf false, the complete callback will not be called."
+            },
+            {
+              "label": "返回值",
+              "value": "Tween对象。",
+              "value-en": "The Tween object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-complete",
+          "name": "complete",
+          "signature": "complete(): void;",
+          "summary": "立即结束缓动并到达终点。",
+          "summary-en": "Immediately complete the tween and reach the end point.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clear-2",
+          "name": "clear",
+          "signature": "clear(): void;",
+          "summary": "清理缓动。和kill(false)作用一样。",
+          "summary-en": "Clear the tween. Same as kill(false).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-recover",
+          "name": "recover",
+          "signature": "recover(): void;",
+          "summary": "清理缓动，并将缓动对象回收到对象池。注意：调用此方法，本对象不能再使用，否则会造成不可预料的问题。",
+          "summary-en": "Clear the tween and return it to the object pool. Note: After calling this method, this object cannot be used again, otherwise it will cause unpredictable problems.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-shake",
+          "name": "shake",
+          "signature": "static shake(time: number, start: ReadonlyArray<number>, end: ReadonlyArray<number>, result: Array<number>, amplitude: number): void;",
+          "summary": "这是一个实现震动效果的插值器。",
+          "summary-en": "This is an interpolator that implements a shake effect.",
+          "meta": [
+            {
+              "label": "amplitude",
+              "value": "震动幅度。",
+              "value-en": "The amplitude of the shake effect."
+            },
+            {
+              "label": "示例",
+              "value": "```ts\n//The value pass in `to` is not used, so it can be any value.\nLaya.Tween.create(target).duration(1000).to(\"x\",0).to(\"y\",0).interp(Laya.Tween.shake, 3);\n```"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-seperateChannel",
+          "name": "seperateChannel",
+          "signature": "static seperateChannel(time: number, start: ReadonlyArray<number>, end: ReadonlyArray<number>, result: Array<number>, channels?: number): void;",
+          "summary": "这是一个实现将一个数字颜色值分离各个通道分别进行插值的插值器。\n例如从0x000000到0xffffff缓动，默认情况下是直接从0x000000一直增大到0xffffff，而不是R/G/B分别从0x00到0xff。使用这个插值器可以让R/G/B分别从0x00到0xff。",
+          "summary-en": "This is an interpolator that separates a numeric color value into each channel for interpolation.\nFor example, from 0x000000 to 0xffffff tween, by default, it will increase directly from 0x000000 to 0xffffff, instead of R/G/B increasing from 0x00 to 0xff respectively. Using this interpolator, R/G/B can increase from 0x00 to 0xff respectively.",
+          "meta": [
+            {
+              "label": "channels",
+              "value": "要插值的通道数。例如，如果是RGB，这个值就是3。如果是RGBA，这个值就是4。默认为3。",
+              "value-en": "The number of channels to interpolate. For example, if it is RGB, this value is 3. If it is RGBA, this value is 4. Default is 3."
+            },
+            {
+              "label": "示例",
+              "value": "```ts\nLaya.Tween.create(target).duration(1000).to(\"color\",0xffffff).interp(Laya.Tween.seperateChannel, 3);\n```"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-useCurvePath",
+          "name": "useCurvePath",
+          "signature": "static useCurvePath(time: number, start: ReadonlyArray<number>, end: ReadonlyArray<number>, result: Array<number>, path: CurvePath): void;",
+          "summary": "这是一个使用曲线路径的插值器。数值将从曲线路径中获取。",
+          "summary-en": "This is an interpolator that uses a curve path. The value will be obtained from the curve path.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-completed",
+          "name": "get completed",
+          "signature": "get completed(): boolean;",
+          "summary": "缓动是否已结束。如果缓动是被kill掉的，此属性仍然为false。",
+          "summary-en": "Whether the Tween is completed.\nIf the Tween is killed, this property will still be false.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "`Tween` 类是一个缓动类。使用此类能够实现对目标对象属性的渐变。",
+    "summary-en": "The `Tween` class is an easing class. It is used to implement the interpolation of properties of a target object.",
+    "letter": "T",
+    "keywords": "create isTweening getTween getTweens kill clear killAll clearAll to from go chain parallel delay duration breakpoint ease interp repeat timeScale ignoreEngineTimeScale snapping userData name onUpdate onStart then waitForCompletion seek pause resume findTweener completed complete recover shake seperateChannel useCurvePath"
+  }
+}

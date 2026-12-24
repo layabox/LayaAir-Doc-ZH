@@ -1,0 +1,83 @@
+{
+  "slug": "ExprNode",
+  "name": "Laya.ExprNode",
+  "shortName": "ExprNode",
+  "kind": "接口",
+  "signature": "interface ExprNode",
+  "signatures": [
+    "interface ExprNode"
+  ],
+  "summary": "VFX → ShaderGraph 之间 operator chain 的 runtime evaluator。\n\nUnity VFX Graph 中 OutputContext 的 shader uniform（如 _MainTextureColor）可以接到\noperator chain（SampleGradient/SampleCurve/Math 等），每帧求值后写到 material。\n转换器把这些 chain 序列化到 .lvfx 的 shaderPropertyExpressions，runtime 这里 evaluate。\n\n不支持 per-particle attribute (AgeOverLifetime 等) — 用 GlobalTimeRatio 近似 (mod(time,1))。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-kind",
+          "name": "kind",
+          "signature": "kind: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-outputType",
+          "name": "outputType",
+          "signature": "outputType: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-value",
+          "name": "value",
+          "signature": "value?: any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-exposedName",
+          "name": "exposedName",
+          "signature": "exposedName?: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-defaultValue",
+          "name": "defaultValue",
+          "signature": "defaultValue?: any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-inputs",
+          "name": "inputs",
+          "signature": "inputs?: string[];",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "VFX → ShaderGraph 之间 operator chain 的 runtime evaluator。 Unity VFX Graph 中 OutputContext 的 shader uniform（如 _MainTextureColor）可以接到 operator chain（SampleGradient",
+    "letter": "E",
+    "keywords": "kind outputType value exposedName defaultValue inputs"
+  }
+}

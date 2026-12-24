@@ -1,0 +1,388 @@
+{
+  "slug": "UIComponent",
+  "name": "Laya.UIComponent",
+  "shortName": "UIComponent",
+  "kind": "类",
+  "signature": "class UIComponent extends Sprite",
+  "signatures": [
+    "class UIComponent extends Sprite"
+  ],
+  "summary": "UIComponent 是UI组件类的基类。\n生命周期：preinitialize > createChildren > initialize > 组件构造函数",
+  "summary-en": "UIComponent is the base class of UI Component.\nLife cycle: preinitialize > createChildren > initialize > constructor of component",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Sprite",
+      "slug": "Sprite"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-top",
+          "name": "get top",
+          "signature": "get top(): number;",
+          "summary": "组件顶边距离父节点顶边的垂直距离（以像素为单位）。\n此属性用于相对布局,意味着组件的位置始终相对于父节点的顶部边缘。",
+          "summary-en": "The vertical distance in pixels from the top edge of the component to the top edge of its parent.\nThis property is used for relative layout, which means the component's position is always relative to its parent's top edge.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-top",
+          "name": "set top",
+          "signature": "set top(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-bottom",
+          "name": "get bottom",
+          "signature": "get bottom(): number;",
+          "summary": "组件底边距离父节点底边的垂直距离（以像素为单位）。\n此属性用于相对布局,意味着组件的位置始终相对于父节点的底部边缘。",
+          "summary-en": "The vertical distance in pixels from the bottom edge of the component to the bottom edge of its parent.\nThis property is used for relative layout, which means the component's position is always relative to its parent's bottom edge.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-bottom",
+          "name": "set bottom",
+          "signature": "set bottom(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-left",
+          "name": "get left",
+          "signature": "get left(): number;",
+          "summary": "组件左边距离父节点左边的水平距离（以像素为单位）。\n此属性用于相对布局,意味着组件的位置始终相对于父节点的左侧边缘。",
+          "summary-en": "The horizontal distance in pixels from the left edge of the component to the left edge of its parent.\nThis property is used for relative layout, which means the component's position is always relative to its parent's left edge.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-left",
+          "name": "set left",
+          "signature": "set left(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-right",
+          "name": "get right",
+          "signature": "get right(): number;",
+          "summary": "组件右边距离父节点右边的水平距离（以像素为单位）。\n此属性用于相对布局,意味着组件的位置始终相对于父节点的右侧边缘。",
+          "summary-en": "The horizontal distance in pixels from the right edge of the component to the right edge of its parent.\nThis property is used for relative layout, which means the component's position is always relative to its parent's right edge.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-right",
+          "name": "set right",
+          "signature": "set right(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-centerX",
+          "name": "get centerX",
+          "signature": "get centerX(): number;",
+          "summary": "在父容器中，此对象的水平方向中轴线与父容器的水平方向中心线的距离（以像素为单位）。",
+          "summary-en": "The distance in pixels from the center axis of this object in the horizontal direction to the center line of the parent container in the horizontal direction.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-centerX",
+          "name": "set centerX",
+          "signature": "set centerX(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-centerY",
+          "name": "get centerY",
+          "signature": "get centerY(): number;",
+          "summary": "在父容器中，此对象的垂直方向中轴线与父容器的垂直方向中心线的距离（以像素为单位）。",
+          "summary-en": "The distance in pixels from the center axis of this object in the vertical direction to the center line of the parent container in the vertical direction.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-centerY",
+          "name": "set centerY",
+          "signature": "set centerY(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-dataSource",
+          "name": "get dataSource",
+          "signature": "get dataSource(): any;",
+          "summary": "数据源赋值，通过对UI赋值来控制UI显示逻辑。\n简单赋值会更改组件的默认属性，使用大括号可以指定组件的任意属性进行赋值。",
+          "summary-en": "Data assignment, control UI display logic by assigning UI.\nSimple assignment will change the default properties of the component, and curly braces can be used to assign any property of the component.",
+          "meta": [
+            {
+              "label": "示例",
+              "value": "//Default property assignment\ndataSource = {label1: \"Label changed\", checkbox1: true};//(Change the text property value of label1, change the selected property of checkbox1).\n//Any property assignment\ndataSource = {label2: {text:\"Label changed\",size:14}, checkbox2: {selected:true,x:10}};"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-dataSource",
+          "name": "set dataSource",
+          "signature": "set dataSource(value: any);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-toolTip",
+          "name": "get toolTip",
+          "signature": "get toolTip(): any;",
+          "summary": "鼠标悬停提示。\n可以赋值为文本`String`或函数`Handler`，用来实现自定义样式的鼠标提示和参数携带等。",
+          "summary-en": "Mouse hover prompt.\nIt can be assigned as text `String` or function `Handler` to implement custom style mouse prompts and parameter carrying, etc.",
+          "meta": [
+            {
+              "label": "示例",
+              "value": "private var _testTips:TestTipsUI = new TestTipsUI();\nprivate function testTips():void {\n//Simple mouse prompt\nbtn2.toolTip = \"This is a mouse tip&lt;b&gt;Bold&lt;/b&gt;&lt;br&gt;New line\";\n//Custom mouse prompt\nbtn1.toolTip = showTips1;\n//Custom mouse prompt with parameters\nclip.toolTip = new Handler(this,showTips2, [\"clip\"]);\n}\nprivate function showTips1():void {\n_testTips.label.text = \"This is button[\" + btn1.label + \"]\";\ntip.addChild(_testTips);\n}\nprivate function showTips2(name:String):void {\n_testTips.label.text = \"This is \" + name;\ntip.addChild(_testTips);\n}"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-toolTip",
+          "name": "set toolTip",
+          "signature": "set toolTip(value: any);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-gray",
+          "name": "get gray",
+          "signature": "get gray(): boolean;",
+          "summary": "是否变灰。",
+          "summary-en": "Whether it is grayed out.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-gray",
+          "name": "set gray",
+          "signature": "set gray(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-disabled",
+          "name": "get disabled",
+          "signature": "get disabled(): boolean;",
+          "summary": "是否禁用页面，设置为true后，会变灰并且禁用鼠标。",
+          "summary-en": "Whether the page is disabled, it will turn gray and disable the mouse when set to true.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-disabled",
+          "name": "set disabled",
+          "signature": "set disabled(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(createChildren?: boolean);",
+          "summary": "创建UI组件新实例时调用的构造函数。\n它将依次调用一系列初始化方法。继承该类的子类可以直接重写这些方法,实现自己的初始化逻辑。\n如果不需要这些初始化方法,可以将 `createChildren` 设置为 `false`,以跳过它们并减少不必要的开销。",
+          "summary-en": "The constructor function that is called when creating a new instance of the UIComponent.\nIt calls a series of initialization methods in sequence. Subclasses inheriting from this class can override these methods directly to implement their own initialization logic.\nIf these initialization methods are not needed, `createChildren` can be set to `false` to skip them and reduce unnecessary overhead.",
+          "meta": [
+            {
+              "label": "createChildren",
+              "value": "是否执行子对象初始化方法,默认为 true。",
+              "value-en": "Whether to execute the initialization methods, default is true."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-get_width",
+          "name": "get_width",
+          "signature": "get_width(): number;",
+          "summary": "获取对象的宽度。",
+          "summary-en": "Get the width of the object.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_height",
+          "name": "get_height",
+          "signature": "get_height(): number;",
+          "summary": "获取对象的高度。",
+          "summary-en": "Get the height of the object.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_top",
+          "name": "get_top",
+          "signature": "get_top(): number;",
+          "summary": "获取对象的上边距。",
+          "summary-en": "Get the top margin of the object.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_top",
+          "name": "set_top",
+          "signature": "set_top(value: number): void;",
+          "summary": "设置对象的上边距。",
+          "summary-en": "Set the top margin of the object.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "上边距的值。",
+              "value-en": "The top margin value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_bottom",
+          "name": "get_bottom",
+          "signature": "get_bottom(): number;",
+          "summary": "获取对象的下边距。",
+          "summary-en": "Get the bottom margin of the object.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_bottom",
+          "name": "set_bottom",
+          "signature": "set_bottom(value: number): void;",
+          "summary": "设置对象的下边距。",
+          "summary-en": "Set the bottom margin of the object.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "下边距的值。",
+              "value-en": "The bottom margin value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_dataSource",
+          "name": "get_dataSource",
+          "signature": "get_dataSource(): any;",
+          "summary": "获取对象的数据源。",
+          "summary-en": "Get the data source of the object.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_dataSource",
+          "name": "set_dataSource",
+          "signature": "set_dataSource(value: any): void;",
+          "summary": "设置对象的数据源。",
+          "summary-en": "Set the data source of the object.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "数据源。",
+              "value-en": "The data source."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-freshLayout",
+          "name": "freshLayout",
+          "signature": "freshLayout(): void;",
+          "summary": "重新计算并更新对象的布局。\n这个方法将根据 `_widget` 属性重置对象的水平和垂直布局。\n它会根据 `_widget` 属性指定的布局规则,如 `left`、`right`、`top`、`bottom`、`centerX` 和 `centerY`,计算对象的位置和大小。",
+          "summary-en": "Recalculate and update the layout of the object.\nThis method will reset the horizontal and vertical layout of the object based on the `_widget` property.\nIt will calculate the position and size of the object according to the layout rules specified by the `_widget` property,\nsuch as `left`, `right`, `top`, `bottom`, `centerX`, and `centerY`.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(destroyChild?: boolean): void;",
+          "summary": "销毁对象。",
+          "summary-en": "Destroy the object.",
+          "meta": [
+            {
+              "label": "destroyChild",
+              "value": "是否销毁子节点,默认为 true。",
+              "value-en": "Whether to destroy child nodes, default is true."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "UIComponent 是UI组件类的基类。 生命周期：preinitialize > createChildren > initialize > 组件构造函数",
+    "summary-en": "UIComponent is the base class of UI Component. Life cycle: preinitialize > createChildren > initialize > constructor of component",
+    "letter": "U",
+    "keywords": "top bottom left right centerX centerY dataSource toolTip gray disabled constructor get_width get_height get_top set_top get_bottom set_bottom get_dataSource set_dataSource freshLayout destroy"
+  }
+}

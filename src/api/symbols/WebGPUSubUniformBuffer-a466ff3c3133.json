@@ -1,0 +1,160 @@
+{
+  "slug": "WebGPUSubUniformBuffer",
+  "name": "Laya.WebGPUSubUniformBuffer",
+  "shortName": "WebGPUSubUniformBuffer",
+  "kind": "类",
+  "signature": "class WebGPUSubUniformBuffer extends UniformBufferBlock implements IWebGPUUniformBuffer",
+  "signatures": [
+    "class WebGPUSubUniformBuffer extends UniformBufferBlock implements IWebGPUUniformBuffer"
+  ],
+  "summary": "内存池小块 + 写入器合体:本类即 UniformBufferBlock 子类,持 cluster 内 offset/size 与 setXxx 视图。\n归属(谁 free)由创建方管理;_observers 仅用于搬迁后通知宿主 ShaderData 失效 bind group,与归属无关。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.UniformBufferBlock",
+      "slug": "UniformBufferBlock"
+    }
+  ],
+  "implements": [
+    {
+      "name": "Laya.IWebGPUUniformBuffer",
+      "slug": "IWebGPUUniformBuffer"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-globalId",
+          "name": "globalId",
+          "signature": "globalId: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-bindGroupResourceVersion",
+          "name": "bindGroupResourceVersion",
+          "signature": "readonly bindGroupResourceVersion: {\n    value: number;\n};",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-uniformName",
+          "name": "uniformName",
+          "signature": "uniformName: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(cluster: UniformBufferCluster, index: number, size: number, alignedSize: number, descriptor: IUniformLayout, observer: WebGPUShaderData);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-addObserver",
+          "name": "addObserver",
+          "signature": "addObserver(sd: WebGPUShaderData): void;",
+          "summary": "借用者(ShaderData._cacheSubUniformBuffer)登记为搬迁观察者",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeObserver",
+          "name": "removeObserver",
+          "signature": "removeObserver(sd: WebGPUShaderData): void;",
+          "summary": "借用者失效时解除自己的观察登记,不影响其他 ShaderData",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setObserver",
+          "name": "setObserver",
+          "signature": "setObserver(sd: WebGPUShaderData): void;",
+          "summary": "",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "内部兼容入口,请使用 addObserver"
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "内部兼容入口,请使用 addObserver"
+        },
+        {
+          "id": "m-clearObserver",
+          "name": "clearObserver",
+          "signature": "clearObserver(sd: WebGPUShaderData): void;",
+          "summary": "",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "内部兼容入口,请使用 removeObserver"
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "内部兼容入口,请使用 removeObserver"
+        },
+        {
+          "id": "m-onRelocated",
+          "name": "onRelocated",
+          "signature": "onRelocated(info?: string): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getBindGroupEntry",
+          "name": "getBindGroupEntry",
+          "signature": "getBindGroupEntry(binding: number): GPUBindGroupEntry;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-upload",
+          "name": "upload",
+          "signature": "upload(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "内存池小块 + 写入器合体:本类即 UniformBufferBlock 子类,持 cluster 内 offset/size 与 setXxx 视图。 归属(谁 free)由创建方管理;_observers 仅用于搬迁后通知宿主 ShaderData 失效 bind group,与归属无关。",
+    "letter": "W",
+    "keywords": "globalId bindGroupResourceVersion uniformName constructor addObserver removeObserver setObserver clearObserver onRelocated getBindGroupEntry upload"
+  }
+}

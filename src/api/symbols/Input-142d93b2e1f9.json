@@ -1,0 +1,370 @@
+{
+  "slug": "Input",
+  "name": "Laya.Input",
+  "shortName": "Input",
+  "kind": "类",
+  "signature": "class Input extends Text",
+  "signatures": [
+    "class Input extends Text"
+  ],
+  "summary": "Input 类用于创建显示对象以显示和输入文本。\n\n\nInput 类封装了原生的文本输入框，由于不同浏览器的差异，会导致此对象的默认文本的位置与用户点击输入时的文本的位置有少许的偏差。",
+  "summary-en": "Input class is used to create display objects to display and enter text.\n\n\nInput class encapsulates the original text input box, which results in a slight deviation between the default text position of the object and that of the text when the user clicks on the input.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Text",
+      "slug": "Text"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-TYPE_EMAIL",
+          "name": "TYPE_EMAIL",
+          "signature": "static TYPE_EMAIL: string;",
+          "summary": "email 类型用于应该包含 e-mail 地址的输入域。",
+          "summary-en": "Email type for input fields that should contain an e-mail address.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TYPE_URL",
+          "name": "TYPE_URL",
+          "signature": "static TYPE_URL: string;",
+          "summary": "url 类型用于应该包含 URL 地址的输入域。",
+          "summary-en": "URL type for input fields that should contain a URL address.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TYPE_NUMBER",
+          "name": "TYPE_NUMBER",
+          "signature": "static TYPE_NUMBER: string;",
+          "summary": "number 类型用于应该包含数值的输入域。",
+          "summary-en": "Number type for input fields that should contain a numeric value.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TYPE_RANGE",
+          "name": "TYPE_RANGE",
+          "signature": "static TYPE_RANGE: string;",
+          "summary": "range 类型用于应该包含一定范围内数字值的输入域。\n\n\nrange 类型显示为滑动条。\n\n\n您还能够设定对所接受的数字的限定。",
+          "summary-en": "The range type is used for input fields that should contain a range of numerical values.\n\n\nThe range type is shown as a slider.\n\n\nYou can also set a limit on the number you accept.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TYPE_DATE",
+          "name": "TYPE_DATE",
+          "signature": "static TYPE_DATE: string;",
+          "summary": "选取日、月、年。",
+          "summary-en": "Select day, month, and year.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TYPE_MONTH",
+          "name": "TYPE_MONTH",
+          "signature": "static TYPE_MONTH: string;",
+          "summary": "month - 选取月、年。",
+          "summary-en": "Select month and year.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TYPE_WEEK",
+          "name": "TYPE_WEEK",
+          "signature": "static TYPE_WEEK: string;",
+          "summary": "week - 选取周和年。",
+          "summary-en": "Select week and year.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TYPE_TIME",
+          "name": "TYPE_TIME",
+          "signature": "static TYPE_TIME: string;",
+          "summary": "time - 选取时间（小时和分钟）。",
+          "summary-en": "Select time (hours and minutes).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TYPE_DATE_TIME",
+          "name": "TYPE_DATE_TIME",
+          "signature": "static TYPE_DATE_TIME: string;",
+          "summary": "datetime - 选取时间、日、月、年（UTC 时间）。",
+          "summary-en": "Select time, day, month, year (UTC time).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TYPE_DATE_TIME_LOCAL",
+          "name": "TYPE_DATE_TIME_LOCAL",
+          "signature": "static TYPE_DATE_TIME_LOCAL: string;",
+          "summary": "datetime-local - 选取时间、日、月、年（本地时间）。",
+          "summary-en": "Select time, day, month, year (local time).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TYPE_SEARCH",
+          "name": "TYPE_SEARCH",
+          "signature": "static TYPE_SEARCH: string;",
+          "summary": "search 类型用于搜索域，比如站点搜索或 Google 搜索。\n\n\nsearch 域显示为常规的文本域。",
+          "summary-en": "The sort is used to search fields, such as site or Google.\n\n\nThe search field is displayed as a normal text field.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-IOS_IFRAME",
+          "name": "IOS_IFRAME",
+          "signature": "static IOS_IFRAME: boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isInputting",
+          "name": "isInputting",
+          "signature": "static isInputting: boolean;",
+          "summary": "表示是否处于输入状态。",
+          "summary-en": "indicates whether you are in input status.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-multiline",
+          "name": "multiline",
+          "signature": "multiline: boolean;",
+          "summary": "表示是否是多行输入框。",
+          "summary-en": "is a multiline input box.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-nativeInput",
+          "name": "nativeInput",
+          "signature": "readonly nativeInput: any;",
+          "summary": "获取对输入框的引用实例。",
+          "summary-en": "Gets examples of references to the input box.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-focus",
+          "name": "focus",
+          "signature": "focus: boolean;",
+          "summary": "表示焦点是否在此实例上。",
+          "summary-en": "This is an example of whether the focus is on this.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-text",
+          "name": "text",
+          "signature": "text: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-color",
+          "name": "color",
+          "signature": "color: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-restrict",
+          "name": "restrict",
+          "signature": "restrict: string;",
+          "summary": "限制输入的字符。",
+          "summary-en": "The pattern that restricts the input.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-editable",
+          "name": "editable",
+          "signature": "editable: boolean;",
+          "summary": "是否可编辑。",
+          "summary-en": "whether it is editable.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-maxChars",
+          "name": "maxChars",
+          "signature": "maxChars: number;",
+          "summary": "字符数量限制，默认为10000。\n\n\n设置字符数量限制时，小于等于0的值将会限制字符数量为10000。",
+          "summary-en": "Character number limit, default 10,000.\n\n\nWhen you set a limit on the number of characters, a value less than 0 will limit the number of characters to 10,000.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-prompt",
+          "name": "prompt",
+          "signature": "prompt: string;",
+          "summary": "设置输入提示符。",
+          "summary-en": "Sets the input prompt.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-promptColor",
+          "name": "promptColor",
+          "signature": "promptColor: string;",
+          "summary": "设置输入提示符颜色。",
+          "summary-en": "Sets the color for the input prompt.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-type",
+          "name": "type",
+          "signature": "type: string;",
+          "summary": "输入框类型为Input静态常量之一。\n\n<ul>\n<li>TYPE_TEXT</li>\n<li>TYPE_PASSWORD</li>\n<li>TYPE_EMAIL</li>\n<li>TYPE_URL</li>\n<li>TYPE_NUMBER</li>\n<li>TYPE_RANGE</li>\n<li>TYPE_DATE</li>\n<li>TYPE_MONTH</li>\n<li>TYPE_WEEK</li>\n<li>TYPE_TIME</li>\n<li>TYPE_DATE_TIME</li>\n<li>TYPE_DATE_TIME_LOCAL</li>\n</ul>\n\n平台兼容性参见http://www.w3school.com.cn/html5/html_5_form_input_types.asp。",
+          "summary-en": "Enter a box type that is one of the Input static constants.\n\n<ul>\n<li>TYPE_TEXT</li>\n<li>TYPE_PASSWORD</li>\n<li>TYPE_EMAIL</li>\n<li>TYPE_URL</li>\n<li>TYPE_NUMBER</li>\n<li>TYPE_RANGE</li>\n<li>TYPE_DATE</li>\n<li>TYPE_MONTH</li>\n<li>TYPE_WEEK</li>\n<li>TYPE_TIME</li>\n<li>TYPE_DATE_TIME</li>\n<li>TYPE_DATE_TIME_LOCAL</li>\n</ul>\n\nThe Platform ' s compatibility is available at http://www.w3school.com.cn/html5/html_5_form_input_types.asp.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-inputElementXAdjuster",
+          "name": "inputElementXAdjuster",
+          "signature": "inputElementXAdjuster: number;",
+          "summary": "原生输入框 X 轴调整值，用来调整输入框坐标。\n\n\n由于即使设置了该值，在各平台和浏览器之间也不一定一致，inputElementXAdjuster已弃用。",
+          "summary-en": "Native input box X axis adjustments to adjust the input frame coordinates.\n\n\nBecause even if the value is set, there is not necessarily a consistency between the platforms and browsers, inputElementXAdjuster has been discarded.",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "此接口已标记为弃用。",
+              "value-en": "This API is deprecated."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "此接口已标记为弃用。",
+          "deprecatedReason-en": "This API is deprecated."
+        },
+        {
+          "id": "m-inputElementYAdjuster",
+          "name": "inputElementYAdjuster",
+          "signature": "inputElementYAdjuster: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-asPassword",
+          "name": "asPassword",
+          "signature": "asPassword: boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "创建一个新的 Input 类实例。",
+          "summary-en": "Creates a Input instance.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-setSelection",
+          "name": "setSelection",
+          "signature": "setSelection(startIndex: number, endIndex: number): void;",
+          "summary": "设置光标位置和选取字符。",
+          "summary-en": "Set the cursor position and select characters.",
+          "meta": [
+            {
+              "label": "startIndex",
+              "value": "光标起始位置。",
+              "value-en": "The starting position of the cursor."
+            },
+            {
+              "label": "endIndex",
+              "value": "光标结束位置。",
+              "value-en": "The ending position of the cursor."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-select",
+          "name": "select",
+          "signature": "select(): void;",
+          "summary": "选中当前实例的所有文本。",
+          "summary-en": "Selects all the text in the current instance.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-changeText",
+          "name": "changeText",
+          "signature": "changeText(text: string): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Input 类用于创建显示对象以显示和输入文本。 Input 类封装了原生的文本输入框，由于不同浏览器的差异，会导致此对象的默认文本的位置与用户点击输入时的文本的位置有少许的偏差。",
+    "summary-en": "Input class is used to create display objects to display and enter text. Input class encapsulates the original text input box, which results in a slight deviati",
+    "letter": "I",
+    "keywords": "TYPE_EMAIL TYPE_URL TYPE_NUMBER TYPE_RANGE TYPE_DATE TYPE_MONTH TYPE_WEEK TYPE_TIME TYPE_DATE_TIME TYPE_DATE_TIME_LOCAL TYPE_SEARCH IOS_IFRAME isInputting constructor setSelection multiline nativeInput select focus text changeText color restrict editable maxChars prompt promptColor type inputElementXAdjuster inputElementYAdjuster asPassword"
+  }
+}

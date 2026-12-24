@@ -1,0 +1,164 @@
+{
+  "slug": "Bridge3DCamera",
+  "name": "Laya.Bridge3DCamera",
+  "shortName": "Bridge3DCamera",
+  "kind": "类",
+  "signature": "class Bridge3DCamera extends Camera",
+  "signatures": [
+    "class Bridge3DCamera extends Camera"
+  ],
+  "summary": "Bridge3D专用相机，用于2D场景中3D节点的渲染",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Camera",
+      "slug": "Camera"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "构造函数",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-bridge3DRenderProcess",
+          "name": "get bridge3DRenderProcess",
+          "signature": "get bridge3DRenderProcess(): IBridge3DRenderProcess;",
+          "summary": "获取Bridge3D渲染流程",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-fieldOfView",
+          "name": "get fieldOfView",
+          "signature": "get fieldOfView(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-fieldOfView",
+          "name": "set fieldOfView",
+          "signature": "set fieldOfView(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sceneOffsetMatrix",
+          "name": "get sceneOffsetMatrix",
+          "signature": "get sceneOffsetMatrix(): Matrix4x4;",
+          "summary": "读取当前的 Scene→stage 偏移矩阵（只读引用，不要在外部修改）。\n用于把 sceneLocal 3D 世界坐标映射回 stage 像素空间，或反向。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sceneOffsetIsIdentity",
+          "name": "get sceneOffsetIsIdentity",
+          "signature": "get sceneOffsetIsIdentity(): boolean;",
+          "summary": "偏移矩阵是否为单位矩阵（Scene 位于 stage 原点且无缩放/旋转）。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-setSceneOffsetFrom2DMatrix",
+          "name": "setSceneOffsetFrom2DMatrix",
+          "signature": "setSceneOffsetFrom2DMatrix(a: number, b: number, c: number, d: number, tx: number, ty: number, renderHeight: number, sceneHeight?: number): void;",
+          "summary": "设置 Scene → stage 的偏移矩阵。\n\n矩阵推导（设 Scene 2D 全局矩阵为 (a, b, c, d, tx, ty)，stage 高度为 H）：\n```\n| a   -c   0   c*H + tx        |\n| -b   d   0   H*(1-d) - ty    |\n| 0    0   1   0               |\n| 0    0   0   1               |\n```\n注意：H 来自 RenderState2D.height，stage resize 时也需要重算。",
+          "meta": [
+            {
+              "label": "a",
+              "value": "/b/c/d/tx/ty Scene 2D 全局矩阵分量"
+            },
+            {
+              "label": "renderHeight",
+              "value": "当前渲染高度（用于最终 stage/canvas Y-up 空间）"
+            },
+            {
+              "label": "sceneHeight",
+              "value": "Scene 逻辑高度（用于 sceneLocal 自身的 Y 翻转）"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-render",
+          "name": "render",
+          "signature": "render(scene: Scene3D): void;",
+          "summary": "重写Camera.render()，匹配Scene3D Camera.render()的流程：\n  1. 上下文设置\n  2. 相机准备（无条件，保证UBO始终有效）\n  3. 委托 process.fowardRender（context准备+元素收集+阴影）",
+          "meta": [
+            {
+              "label": "scene",
+              "value": "场景对象"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clone",
+          "name": "clone",
+          "signature": "clone(): Bridge3DCamera;",
+          "summary": "克隆Bridge3DCamera",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "克隆的相机实例"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(destroyChild?: boolean): void;",
+          "summary": "销毁Bridge3DCamera",
+          "meta": [
+            {
+              "label": "destroyChild",
+              "value": "是否销毁子节点"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Bridge3D专用相机，用于2D场景中3D节点的渲染",
+    "letter": "B",
+    "keywords": "constructor bridge3DRenderProcess fieldOfView setSceneOffsetFrom2DMatrix sceneOffsetMatrix sceneOffsetIsIdentity render clone destroy"
+  }
+}

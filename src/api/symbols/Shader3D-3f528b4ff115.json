@@ -1,0 +1,264 @@
+{
+  "slug": "Shader3D",
+  "name": "Laya.Shader3D",
+  "shortName": "Shader3D",
+  "kind": "类",
+  "signature": "class Shader3D extends BaseShader",
+  "signatures": [
+    "class Shader3D extends BaseShader"
+  ],
+  "summary": "",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.BaseShader",
+      "slug": "BaseShader"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-PERIOD_RENDERELEMENT",
+          "name": "PERIOD_RENDERELEMENT",
+          "signature": "static PERIOD_RENDERELEMENT: number;",
+          "summary": "shader变量提交周期，逐渲染单元。",
+          "summary-en": "Shader variable submission cycle, rendering module.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-PERIOD_MATERIAL",
+          "name": "PERIOD_MATERIAL",
+          "signature": "static PERIOD_MATERIAL: number;",
+          "summary": "shader变量提交周期，逐材质。",
+          "summary-en": "Shacher variable submission cycle, material by material.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-PERIOD_SPRITE",
+          "name": "PERIOD_SPRITE",
+          "signature": "static PERIOD_SPRITE: number;",
+          "summary": "shader变量提交周期，逐精灵和相机，注：因为精灵包含MVP矩阵，为复合属性，所以摄像机发生变化时也应提交。",
+          "summary-en": "Shacher variable submission cycle, elf by elves and camera, note: because elves contain the MVP matrix and are composite properties, cameras should also be submitted when they change.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-PERIOD_CAMERA",
+          "name": "PERIOD_CAMERA",
+          "signature": "static PERIOD_CAMERA: number;",
+          "summary": "shader变量提交周期，逐相机。",
+          "summary-en": "Shacher variable submission cycle, camera by camera.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-PERIOD_SCENE",
+          "name": "PERIOD_SCENE",
+          "signature": "static PERIOD_SCENE: number;",
+          "summary": "shader变量提交周期，逐场景。",
+          "summary-en": "Shacher variables submit cycles, scenario by scenario.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-nameKey",
+          "name": "nameKey",
+          "signature": "static nameKey: StringKey;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-create",
+          "name": "create",
+          "signature": "static create(vs: string, ps: string, attributeMap: any, sceneUniformMap: any, cameraUniformMap: any, spriteUniformMap: any, materialUniformMap: any, renderElementUniformMap: any): Shader3D;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addInclude",
+          "name": "addInclude",
+          "signature": "static addInclude(fileName: string, txt: string): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-bind",
+          "name": "bind",
+          "signature": "bind(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-uploadAttributes",
+          "name": "uploadAttributes",
+          "signature": "uploadAttributes(attributeShaderValue: Array<any>, _bufferUsage: any): void;",
+          "summary": "按数组的定义提交",
+          "summary-en": "Submitted by array definition",
+          "meta": [
+            {
+              "label": "shaderValue",
+              "value": "数组格式[name,value,...]",
+              "value-en": "array format [name, value,...]"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-uploadAttributesX",
+          "name": "uploadAttributesX",
+          "signature": "uploadAttributesX(attributeShaderValue: Array<any>, vb: VertexBuffer3D): void;",
+          "summary": "按数组的定义提交",
+          "summary-en": "Submitted by array definition",
+          "meta": [
+            {
+              "label": "shaderValue",
+              "value": "数组格式[name,value,...]",
+              "value-en": "array format [name, value,...]"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-uploadSceneUniforms",
+          "name": "uploadSceneUniforms",
+          "signature": "uploadSceneUniforms(shaderValue: Array<any>): void;",
+          "summary": "按数组的定义提交",
+          "summary-en": "Submitted by array definition",
+          "meta": [
+            {
+              "label": "shaderValue",
+              "value": "数组格式[name,value,...]",
+              "value-en": "array format [name, value,...]"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-uploadCameraUniforms",
+          "name": "uploadCameraUniforms",
+          "signature": "uploadCameraUniforms(shaderValue: Array<any>): void;",
+          "summary": "按数组的定义提交",
+          "summary-en": "Submitted by array definition",
+          "meta": [
+            {
+              "label": "shaderValue",
+              "value": "数组格式[name,value,...]",
+              "value-en": "array format [name, value,...]"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-uploadSpriteUniforms",
+          "name": "uploadSpriteUniforms",
+          "signature": "uploadSpriteUniforms(shaderValue: Array<any>): void;",
+          "summary": "按数组的定义提交",
+          "summary-en": "Submitted by array definition",
+          "meta": [
+            {
+              "label": "shaderValue",
+              "value": "数组格式[name,value,...]",
+              "value-en": "array format [name, value,...]"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-uploadMaterialUniforms",
+          "name": "uploadMaterialUniforms",
+          "signature": "uploadMaterialUniforms(shaderValue: Array<any>): void;",
+          "summary": "按数组的定义提交",
+          "summary-en": "Submitted by array definition",
+          "meta": [
+            {
+              "label": "shaderValue",
+              "value": "数组格式[name,value,...]",
+              "value-en": "array format [name, value,...]"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-uploadRenderElementUniforms",
+          "name": "uploadRenderElementUniforms",
+          "signature": "uploadRenderElementUniforms(shaderValue: Array<any>): void;",
+          "summary": "按数组的定义提交",
+          "summary-en": "Submitted by array definition",
+          "meta": [
+            {
+              "label": "shaderValue",
+              "value": "数组格式[name,value,...]",
+              "value-en": "array format [name, value,...]"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(vs: string, ps: string, attributeMap: any, sceneUniformMap: any, cameraUniformMap: any, spriteUniformMap: any, materialUniformMap: any, renderElementUniformMap: any);",
+          "summary": "根据vs和ps信息生成shader对象",
+          "summary-en": "Shader objects generated from vs and ps",
+          "meta": [
+            {
+              "label": "name",
+              "value": ":"
+            },
+            {
+              "label": "nameMap",
+              "value": "帮助里要详细解释为什么需要nameMap",
+              "value-en": "Help explains in detail why the nameMap is needed."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "",
+    "letter": "S",
+    "keywords": "PERIOD_RENDERELEMENT PERIOD_MATERIAL PERIOD_SPRITE PERIOD_CAMERA PERIOD_SCENE nameKey create addInclude constructor bind uploadAttributes uploadAttributesX uploadSceneUniforms uploadCameraUniforms uploadSpriteUniforms uploadMaterialUniforms uploadRenderElementUniforms"
+  }
+}

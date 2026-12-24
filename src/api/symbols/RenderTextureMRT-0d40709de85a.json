@@ -1,0 +1,200 @@
+{
+  "slug": "RenderTextureMRT",
+  "name": "Laya.RenderTextureMRT",
+  "shortName": "RenderTextureMRT",
+  "kind": "类",
+  "signature": "class RenderTextureMRT extends RenderTexture",
+  "signatures": [
+    "class RenderTextureMRT extends RenderTexture"
+  ],
+  "summary": "多颜色附件渲染纹理。绑定目标时使用完整 MRT；采样本对象及继承的纹理属性仅对应附件 0。\n颜色和深度整组入池、销毁，布局不可重建；业务数据由 Shader 写入。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.RenderTexture",
+      "slug": "RenderTexture"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-createFromPool",
+          "name": "createFromPool",
+          "signature": "static createFromPool(options: RenderTextureMRTOptions): RenderTextureMRT;",
+          "summary": "按完整、有序的附件布局借用整组 MRT，使用后调用 RenderTexture.recoverToPool。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createFromPool-2",
+          "name": "createFromPool",
+          "signature": "static createFromPool(...args: Parameters<typeof RenderTexture.createFromPool>): RenderTextureMRT;",
+          "summary": "兼容 RT 的单附件调用形式；MRT 仍限于单采样、无 mipmap、非存储纹理。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getColorTexture",
+          "name": "getColorTexture",
+          "signature": "getColorTexture(index: number): BaseTexture | null;",
+          "summary": "返回稳定的颜色附件借用视图，未分配的槽位返回 null。请统一销毁 owner，不要单独销毁视图。\n引用视图会保护 owner，防止被自动回收。\n整组归池后不得继续使用旧视图；再次借用整组后重新获取。",
+          "meta": [
+            {
+              "label": "index",
+              "value": "从 0 开始的颜色附件索引，不是深度附件或数组层。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getDataAsync",
+          "name": "getDataAsync",
+          "signature": "getDataAsync(xOffset: number, yOffset: number, width: number, height: number, out: Uint8Array | Uint8ClampedArray | Float32Array, attachmentIndex?: number): Promise<ArrayBufferView>;",
+          "summary": "Pass 提交后按附件格式读取紧密排列的数据；字节使用 Uint8Array，浮点使用 Float32Array。",
+          "meta": [
+            {
+              "label": "attachmentIndex",
+              "value": "颜色附件索引，默认为 0。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getData",
+          "name": "getData",
+          "signature": "getData(..._args: Parameters<RenderTexture[\"getData\"]>): Uint8Array | Float32Array;",
+          "summary": "请使用 getDataAsync。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-recreate",
+          "name": "recreate",
+          "signature": "recreate(..._args: Parameters<RenderTexture[\"recreate\"]>): void;",
+          "summary": "尺寸或布局变化时请归还旧组并重新借用。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-isMRT",
+          "name": "get isMRT",
+          "signature": "get isMRT(): boolean;",
+          "summary": "单颜色附件仍属于 MRT，不能与普通 RT 混池。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-colorFormats",
+          "name": "get colorFormats",
+          "signature": "get colorFormats(): readonly (RenderTargetFormat | null)[];",
+          "summary": "不可变的固定槽位格式列表，未分配的槽位为 null。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-colorAttachmentCount",
+          "name": "get colorAttachmentCount",
+          "signature": "get colorAttachmentCount(): number;",
+          "summary": "包含空槽的颜色槽位跨度，用于 Shader 输出位置和逐槽清除参数。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-width",
+          "name": "get width",
+          "signature": "get width(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-width",
+          "name": "set width",
+          "signature": "set width(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-height",
+          "name": "get height",
+          "signature": "get height(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-height",
+          "name": "set height",
+          "signature": "set height(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-generateDepthTexture",
+          "name": "get generateDepthTexture",
+          "signature": "get generateDepthTexture(): boolean;",
+          "summary": "深度采样视图借用组内存储，不能独立销毁。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-generateDepthTexture",
+          "name": "set generateDepthTexture",
+          "signature": "set generateDepthTexture(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(options: RenderTextureMRTOptions);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "多颜色附件渲染纹理。绑定目标时使用完整 MRT；采样本对象及继承的纹理属性仅对应附件 0。 颜色和深度整组入池、销毁，布局不可重建；业务数据由 Shader 写入。",
+    "letter": "R",
+    "keywords": "createFromPool isMRT colorFormats colorAttachmentCount width height generateDepthTexture constructor getColorTexture getDataAsync getData recreate"
+  }
+}

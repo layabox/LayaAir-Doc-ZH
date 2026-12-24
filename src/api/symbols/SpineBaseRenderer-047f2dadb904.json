@@ -1,0 +1,180 @@
+{
+  "slug": "SpineBaseRenderer",
+  "name": "Laya.SpineBaseRenderer",
+  "shortName": "SpineBaseRenderer",
+  "kind": "类",
+  "signature": "abstract class SpineBaseRenderer implements IRender",
+  "signatures": [
+    "abstract class SpineBaseRenderer implements IRender"
+  ],
+  "summary": "所有 Spine 渲染器的基础类。",
+  "summary-en": "Base class for all Spine renderers.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IRender",
+      "slug": "IRender"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-type",
+          "name": "type",
+          "signature": "type: ESpineRenderMode;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-bones",
+          "name": "bones",
+          "signature": "bones: spine.Bone[];",
+          "summary": "Spine 骨骼数组。",
+          "summary-en": "Array of Spine bones.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-slots",
+          "name": "slots",
+          "signature": "slots: spine.Slot[];",
+          "summary": "Spine 插槽数组。",
+          "summary-en": "Array of Spine slots.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updater",
+          "name": "updater",
+          "signature": "updater: SpineRenderUpdater | null;",
+          "summary": "当前更新器",
+          "summary-en": "The current updater.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(shaderData: ShaderData);",
+          "summary": "创建 SpineBaseRenderer 的新实例。",
+          "summary-en": "Create a new instance of SpineBaseRenderer.",
+          "meta": [
+            {
+              "label": "shaderData",
+              "value": "着色器数据。",
+              "value-en": "The shader data."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-bind",
+          "name": "bind",
+          "signature": "bind(updater: SpineRenderUpdater, skeleton: spine.Skeleton): void;",
+          "summary": "更改当前骨骼。",
+          "summary-en": "Change the current skeleton.",
+          "meta": [
+            {
+              "label": "skeleton",
+              "value": "要使用的新骨骼。",
+              "value-en": "The new skeleton to use."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-change",
+          "name": "change",
+          "signature": "abstract change(): void;",
+          "summary": "更改当前渲染上下文的抽象方法。",
+          "summary-en": "Abstract method to change the current render context.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-leave",
+          "name": "leave",
+          "signature": "abstract leave(): void;",
+          "summary": "离开当前渲染状态时调用的抽象方法。",
+          "summary-en": "Abstract method called when leaving the current render state.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-render",
+          "name": "render",
+          "signature": "abstract render(curTime: number, offsetX?: number, offsetY?: number): void;",
+          "summary": "在特定时间渲染当前动画的抽象方法。",
+          "summary-en": "Abstract method to render the current animation at a specific time.",
+          "meta": [
+            {
+              "label": "curTime",
+              "value": "渲染的当前时间。",
+              "value-en": "The current time for rendering."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-afterRender",
+          "name": "afterRender",
+          "signature": "abstract afterRender?(optimizeRender: BaseOptimizeRender): void;",
+          "summary": "渲染后调用，用于更新渲染元素（如果需要）。\n子类可以重写此方法以处理渲染元素更新。",
+          "summary-en": "Called after render to update render elements if needed.\nSubclasses can override this to handle render element updates.",
+          "meta": [
+            {
+              "label": "optimizeRender",
+              "value": "BaseOptimizeRender 实例。",
+              "value-en": "The BaseOptimizeRender instance."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "所有 Spine 渲染器的基础类。",
+    "summary-en": "Base class for all Spine renderers.",
+    "letter": "S",
+    "keywords": "type bones slots updater constructor destroy bind change leave render afterRender"
+  }
+}

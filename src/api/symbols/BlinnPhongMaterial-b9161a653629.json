@@ -1,0 +1,683 @@
+{
+  "slug": "BlinnPhongMaterial",
+  "name": "Laya.BlinnPhongMaterial",
+  "shortName": "BlinnPhongMaterial",
+  "kind": "类",
+  "signature": "class BlinnPhongMaterial extends Material",
+  "signatures": [
+    "class BlinnPhongMaterial extends Material"
+  ],
+  "summary": "BlinnPhongMaterial 类用于实现Blinn-Phong材质。",
+  "summary-en": "The BlinnPhongMaterial class is used to implement Blinn-Phong materials.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Material",
+      "slug": "Material"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-SPECULARSOURCE_DIFFUSEMAPALPHA",
+          "name": "SPECULARSOURCE_DIFFUSEMAPALPHA",
+          "signature": "static SPECULARSOURCE_DIFFUSEMAPALPHA: number;",
+          "summary": "高光强度数据源_漫反射贴图的Alpha通道。",
+          "summary-en": "Alpha channel with high-light intensity data source_plug-reflection sticker.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SPECULARSOURCE_SPECULARMAP",
+          "name": "SPECULARSOURCE_SPECULARMAP",
+          "signature": "static SPECULARSOURCE_SPECULARMAP: number;",
+          "summary": "高光强度数据源_高光贴图的RGB通道。",
+          "summary-en": "High light intensity data source_high light-posted RGB channel",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-RENDERMODE_OPAQUE",
+          "name": "RENDERMODE_OPAQUE",
+          "signature": "static RENDERMODE_OPAQUE: number;",
+          "summary": "渲染状态_不透明。",
+          "summary-en": "Rendering status is not transparent.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-RENDERMODE_CUTOUT",
+          "name": "RENDERMODE_CUTOUT",
+          "signature": "static RENDERMODE_CUTOUT: number;",
+          "summary": "渲染状态_阿尔法测试。",
+          "summary-en": "Rendering state_Alfa test.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-RENDERMODE_TRANSPARENT",
+          "name": "RENDERMODE_TRANSPARENT",
+          "signature": "static RENDERMODE_TRANSPARENT: number;",
+          "summary": "渲染状态_透明混合。",
+          "summary-en": "Render mode for transparent blending.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-defaultMaterial",
+          "name": "defaultMaterial",
+          "signature": "static defaultMaterial: BlinnPhongMaterial;",
+          "summary": "默认材质，禁止修改",
+          "summary-en": "Default material, no modification allowed",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-renderMode",
+          "name": "set renderMode",
+          "signature": "set renderMode(value: number);",
+          "summary": "设置渲染模式。",
+          "summary-en": "Sets the rendering mode.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-enableVertexColor",
+          "name": "get enableVertexColor",
+          "signature": "get enableVertexColor(): boolean;",
+          "summary": "是否支持顶点色。",
+          "summary-en": "Whether to support vertex color.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-enableVertexColor",
+          "name": "set enableVertexColor",
+          "signature": "set enableVertexColor(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-tilingOffsetX",
+          "name": "get tilingOffsetX",
+          "signature": "get tilingOffsetX(): number;",
+          "summary": "纹理平铺和偏移X分量。",
+          "summary-en": "Texture flattens and offset X fractions.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-tilingOffsetX",
+          "name": "set tilingOffsetX",
+          "signature": "set tilingOffsetX(x: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-tilingOffsetY",
+          "name": "get tilingOffsetY",
+          "signature": "get tilingOffsetY(): number;",
+          "summary": "纹理平铺和偏移Y分量。",
+          "summary-en": "Texture flatten and offset Y fractions.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-tilingOffsetY",
+          "name": "set tilingOffsetY",
+          "signature": "set tilingOffsetY(y: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-tilingOffsetZ",
+          "name": "get tilingOffsetZ",
+          "signature": "get tilingOffsetZ(): number;",
+          "summary": "纹理平铺和偏移Z分量。",
+          "summary-en": "Texture flatten and offset the Z fractions.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-tilingOffsetZ",
+          "name": "set tilingOffsetZ",
+          "signature": "set tilingOffsetZ(z: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-tilingOffsetW",
+          "name": "get tilingOffsetW",
+          "signature": "get tilingOffsetW(): number;",
+          "summary": "纹理平铺和偏移W分量。",
+          "summary-en": "Texture flatten and offset W fractions.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-tilingOffsetW",
+          "name": "set tilingOffsetW",
+          "signature": "set tilingOffsetW(w: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-tilingOffset",
+          "name": "get tilingOffset",
+          "signature": "get tilingOffset(): Vector4;",
+          "summary": "纹理平铺和偏移。",
+          "summary-en": "Texture tiling and offsetting.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-tilingOffset",
+          "name": "set tilingOffset",
+          "signature": "set tilingOffset(value: Vector4);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-albedoColorR",
+          "name": "get albedoColorR",
+          "signature": "get albedoColorR(): number;",
+          "summary": "反照率颜色R分量。",
+          "summary-en": "The albino color R fraction.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-albedoColorR",
+          "name": "set albedoColorR",
+          "signature": "set albedoColorR(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-albedoColorG",
+          "name": "get albedoColorG",
+          "signature": "get albedoColorG(): number;",
+          "summary": "反照率颜色G分量。",
+          "summary-en": "The albino color G-point.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-albedoColorG",
+          "name": "set albedoColorG",
+          "signature": "set albedoColorG(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-albedoColorB",
+          "name": "get albedoColorB",
+          "signature": "get albedoColorB(): number;",
+          "summary": "反照率颜色B分量。",
+          "summary-en": "Aerobics color B fraction.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-albedoColorB",
+          "name": "set albedoColorB",
+          "signature": "set albedoColorB(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-albedoColorA",
+          "name": "get albedoColorA",
+          "signature": "get albedoColorA(): number;",
+          "summary": "反照率颜色Z分量。",
+          "summary-en": "Aerobics color of Z fractions.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-albedoColorA",
+          "name": "set albedoColorA",
+          "signature": "set albedoColorA(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-albedoColor",
+          "name": "get albedoColor",
+          "signature": "get albedoColor(): Vector4;",
+          "summary": "反照率颜色。",
+          "summary-en": "The albino color.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-albedoColor",
+          "name": "set albedoColor",
+          "signature": "set albedoColor(value: Vector4);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-albedoIntensity",
+          "name": "get albedoIntensity",
+          "signature": "get albedoIntensity(): number;",
+          "summary": "反照率强度。",
+          "summary-en": "The albino strength.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-albedoIntensity",
+          "name": "set albedoIntensity",
+          "signature": "set albedoIntensity(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-specularColorR",
+          "name": "get specularColorR",
+          "signature": "get specularColorR(): number;",
+          "summary": "高光颜色R轴分量。",
+          "summary-en": "High light color R axis fractions.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-specularColorR",
+          "name": "set specularColorR",
+          "signature": "set specularColorR(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-specularColorG",
+          "name": "get specularColorG",
+          "signature": "get specularColorG(): number;",
+          "summary": "高光颜色G分量。",
+          "summary-en": "High light color G-point.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-specularColorG",
+          "name": "set specularColorG",
+          "signature": "set specularColorG(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-specularColorB",
+          "name": "get specularColorB",
+          "signature": "get specularColorB(): number;",
+          "summary": "高光颜色B分量。",
+          "summary-en": "High light color B fraction.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-specularColorB",
+          "name": "set specularColorB",
+          "signature": "set specularColorB(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-specularColorA",
+          "name": "get specularColorA",
+          "signature": "get specularColorA(): number;",
+          "summary": "高光颜色A分量。",
+          "summary-en": "High light color A-point.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-specularColorA",
+          "name": "set specularColorA",
+          "signature": "set specularColorA(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-specularColor",
+          "name": "get specularColor",
+          "signature": "get specularColor(): Vector4;",
+          "summary": "高光颜色。",
+          "summary-en": "Specular color.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-specularColor",
+          "name": "set specularColor",
+          "signature": "set specularColor(value: Vector4);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-shininess",
+          "name": "get shininess",
+          "signature": "get shininess(): number;",
+          "summary": "高光强度,范围为0到1。",
+          "summary-en": "Specular intensity, ranging from 0 to 1.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-shininess",
+          "name": "set shininess",
+          "signature": "set shininess(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-albedoTexture",
+          "name": "get albedoTexture",
+          "signature": "get albedoTexture(): BaseTexture;",
+          "summary": "反照率贴图。",
+          "summary-en": "Inverted rate sticker.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-albedoTexture",
+          "name": "set albedoTexture",
+          "signature": "set albedoTexture(value: BaseTexture);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-normalTexture",
+          "name": "get normalTexture",
+          "signature": "get normalTexture(): BaseTexture;",
+          "summary": "法线贴图。",
+          "summary-en": "Normal texture.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-normalTexture",
+          "name": "set normalTexture",
+          "signature": "set normalTexture(value: BaseTexture);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-specularTexture",
+          "name": "get specularTexture",
+          "signature": "get specularTexture(): BaseTexture;",
+          "summary": "高光贴图。",
+          "summary-en": "Specular texture.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-specularTexture",
+          "name": "set specularTexture",
+          "signature": "set specularTexture(value: BaseTexture);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-enableTransmission",
+          "name": "get enableTransmission",
+          "signature": "get enableTransmission(): boolean;",
+          "summary": "是否支持透光色。",
+          "summary-en": "Whether to support optics.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-enableTransmission",
+          "name": "set enableTransmission",
+          "signature": "set enableTransmission(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-transmissionRata",
+          "name": "get transmissionRata",
+          "signature": "get transmissionRata(): number;",
+          "summary": "透光率，会影响漫反射以及透光强度",
+          "summary-en": "Transmittance, which affects diffuse reflection and transmittance intensity",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-transmissionRata",
+          "name": "set transmissionRata",
+          "signature": "set transmissionRata(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-backDiffuse",
+          "name": "get backDiffuse",
+          "signature": "get backDiffuse(): number;",
+          "summary": "透射影响范围指数",
+          "summary-en": "Transmission influence range index",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-backDiffuse",
+          "name": "set backDiffuse",
+          "signature": "set backDiffuse(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-backScale",
+          "name": "get backScale",
+          "signature": "get backScale(): number;",
+          "summary": "透射光强度",
+          "summary-en": "Transmitted light intensity",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-backScale",
+          "name": "set backScale",
+          "signature": "set backScale(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-thinknessTexture",
+          "name": "get thinknessTexture",
+          "signature": "get thinknessTexture(): BaseTexture;",
+          "summary": "厚度贴图，会影响透视光，越厚，透射光越弱",
+          "summary-en": "The thicker it is, the thicker it is, the weaker it is.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-thinknessTexture",
+          "name": "set thinknessTexture",
+          "signature": "set thinknessTexture(value: BaseTexture);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-transmissionColor",
+          "name": "get transmissionColor",
+          "signature": "get transmissionColor(): Vector4;",
+          "summary": "透光颜色。模拟透光物质内部颜色吸收率",
+          "summary-en": "Episode color. Simulate internal color absorption rates for optic matter.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-transmissionColor",
+          "name": "set transmissionColor",
+          "signature": "set transmissionColor(value: Vector4);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-transmissionRate",
+          "name": "get transmissionRate",
+          "signature": "get transmissionRate(): number;",
+          "summary": "请使用transmissionRata",
+          "summary-en": "Please use TransmissionRata",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "此接口已标记为弃用。",
+              "value-en": "This API is deprecated."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "此接口已标记为弃用。",
+          "deprecatedReason-en": "This API is deprecated."
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "创建一个 BlinnPhongMaterial 实例。",
+          "summary-en": "Creates a BlinnPhongMaterial instance.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-clone",
+          "name": "clone",
+          "signature": "clone(): any;",
+          "summary": "克隆。",
+          "summary-en": "Clone.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "克隆副本。",
+              "value-en": "Copy of clone."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cloneTo",
+          "name": "cloneTo",
+          "signature": "cloneTo(destObject: any): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "BlinnPhongMaterial 类用于实现Blinn-Phong材质。",
+    "summary-en": "The BlinnPhongMaterial class is used to implement Blinn-Phong materials.",
+    "letter": "B",
+    "keywords": "SPECULARSOURCE_DIFFUSEMAPALPHA SPECULARSOURCE_SPECULARMAP RENDERMODE_OPAQUE RENDERMODE_CUTOUT RENDERMODE_TRANSPARENT defaultMaterial renderMode enableVertexColor tilingOffsetX tilingOffsetY tilingOffsetZ tilingOffsetW tilingOffset albedoColorR albedoColorG albedoColorB albedoColorA albedoColor albedoIntensity specularColorR specularColorG specularColorB specularColorA specularColor shininess albedoTexture normalTexture specularTexture enableTransmission transmissionRata backDiffuse backScale thinknessTexture transmissionColor constructor clone cloneTo transmissionRate"
+  }
+}

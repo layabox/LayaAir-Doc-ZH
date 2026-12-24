@@ -1,0 +1,238 @@
+{
+  "slug": "UniformBufferManager",
+  "name": "Laya.UniformBufferManager",
+  "shortName": "UniformBufferManager",
+  "kind": "类",
+  "signature": "class UniformBufferManager",
+  "signatures": [
+    "class UniformBufferManager"
+  ],
+  "summary": "Uniform内存块管理",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-bufferResourceChangeEpoch",
+          "name": "bufferResourceChangeEpoch",
+          "signature": "bufferResourceChangeEpoch: number;",
+          "summary": "Buffer resource identity change epoch. BindGroup users can compare this\nvalue before scanning their per-buffer versions, keeping the common path\nO(1) when no pooled buffer has moved or been released.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-byteAlign",
+          "name": "byteAlign",
+          "signature": "byteAlign: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clusterMaxBlock",
+          "name": "clusterMaxBlock",
+          "signature": "clusterMaxBlock: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-uploadThreshold",
+          "name": "uploadThreshold",
+          "signature": "uploadThreshold: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeHoleThreshold",
+          "name": "removeHoleThreshold",
+          "signature": "removeHoleThreshold: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-reduceWriteBufferCalls",
+          "name": "reduceWriteBufferCalls",
+          "signature": "reduceWriteBufferCalls: boolean;",
+          "summary": "是否将一个 Cluster 内从首个脏块到最后一个脏块合并为一次上传。\n开启后减少 writeBuffer 调用次数，但会上传脏块之间未变化的数据。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(useBigBuffer: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-startFrame",
+          "name": "startFrame",
+          "signature": "startFrame(): void;",
+          "summary": "开始一帧",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-endFrame",
+          "name": "endFrame",
+          "signature": "endFrame(): void;",
+          "summary": "结束一帧",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getBufferAlone",
+          "name": "getBufferAlone",
+          "signature": "getBufferAlone(size: number, name?: string): any;",
+          "summary": "获取单独的UniformBuffer",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeCluster",
+          "name": "removeCluster",
+          "signature": "removeCluster(size: number, sn: number): void;",
+          "summary": "删除大内存块",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getBlock",
+          "name": "getBlock",
+          "signature": "getBlock(size: number, descriptor: IUniformLayout, owner: ShaderData): UniformBufferBlock;",
+          "summary": "获取小内存块",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-freeBlock",
+          "name": "freeBlock",
+          "signature": "freeBlock(bb: UniformBufferBlock): boolean;",
+          "summary": "释放小内存块",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-upload",
+          "name": "upload",
+          "signature": "upload(): void;",
+          "summary": "上传数据",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-retireBuffer",
+          "name": "retireBuffer",
+          "signature": "retireBuffer(buffer: any): void;",
+          "summary": "将不再使用的 backing buffer 交延迟销毁(下一帧 endFrame 真正 destroy)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clear",
+          "name": "clear",
+          "signature": "clear(): void;",
+          "summary": "清理所有内存",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): boolean;",
+          "summary": "销毁",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createGPUBuffer",
+          "name": "createGPUBuffer",
+          "signature": "createGPUBuffer(size: number, name?: string, data?: ArrayBuffer): any;",
+          "summary": "创建GPU内存对象",
+          "meta": [
+            {
+              "label": "size",
+              "value": "字节长度"
+            },
+            {
+              "label": "name",
+              "value": "名称"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-writeBuffer",
+          "name": "writeBuffer",
+          "signature": "writeBuffer(buffer: any, data: ArrayBuffer, offset: number, size: number): void;",
+          "summary": "将数据写入GPU内存",
+          "meta": [
+            {
+              "label": "buffer",
+              "value": "GPU内存对象"
+            },
+            {
+              "label": "data",
+              "value": "CPU数据对象"
+            },
+            {
+              "label": "offset",
+              "value": "数据在大内存中的偏移量（字节）"
+            },
+            {
+              "label": "size",
+              "value": "写入的数据长度（字节）"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Uniform内存块管理",
+    "letter": "U",
+    "keywords": "bufferResourceChangeEpoch byteAlign clusterMaxBlock uploadThreshold removeHoleThreshold reduceWriteBufferCalls constructor startFrame endFrame getBufferAlone removeCluster getBlock freeBlock upload retireBuffer clear destroy createGPUBuffer writeBuffer"
+  }
+}

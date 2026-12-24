@@ -1,0 +1,221 @@
+{
+  "slug": "HtmlLink",
+  "name": "Laya.HtmlLink",
+  "shortName": "HtmlLink",
+  "kind": "类",
+  "signature": "class HtmlLink implements IHtmlObject, IHitArea",
+  "signatures": [
+    "class HtmlLink implements IHtmlObject, IHitArea"
+  ],
+  "summary": "`HtmlLink` 类表示 HTML 元素内可点击的链接区域。",
+  "summary-en": "The `HtmlLink` class represents a clickable link area within an HTML element.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IHtmlObject",
+      "slug": "IHtmlObject"
+    },
+    {
+      "name": "Laya.IHitArea",
+      "slug": "IHitArea"
+    }
+  ],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "创建  HtmlLink 类的新实例",
+          "summary-en": "Creates a new instance of the `HtmlLink` class.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-element",
+          "name": "get element",
+          "signature": "get element(): HtmlElement;",
+          "summary": "关联的 HTML 元素。",
+          "summary-en": "The associated HTML element.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-width",
+          "name": "get width",
+          "signature": "get width(): number;",
+          "summary": "链接区域的宽度。",
+          "summary-en": "The width of the link area.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-height",
+          "name": "get height",
+          "signature": "get height(): number;",
+          "summary": "链接区域的高度。",
+          "summary-en": "The height of the link area.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-create",
+          "name": "create",
+          "signature": "create(owner: Text, element: HtmlElement): void;",
+          "summary": "使用指定的文本所有者和 HTML 元素创建链接。",
+          "summary-en": "Creates the link with the specified owner text and HTML element.",
+          "meta": [
+            {
+              "label": "owner",
+              "value": "所有者文本对象。",
+              "value-en": "The owner text object."
+            },
+            {
+              "label": "element",
+              "value": "与链接关联的 HTML 元素。",
+              "value-en": "The HTML element associated with the link."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-resetArea",
+          "name": "resetArea",
+          "signature": "resetArea(): void;",
+          "summary": "重置链接区域。",
+          "summary-en": "Resets the link area.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addRect",
+          "name": "addRect",
+          "signature": "addRect(x: number, y: number, width: number, height: number): void;",
+          "summary": "向点击区域添加一个矩形。",
+          "summary-en": "Adds a rectangle to the hit area.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "矩形的 x 坐标。",
+              "value-en": "The x-coordinate of the rectangle."
+            },
+            {
+              "label": "y",
+              "value": "矩形的 y 坐标。",
+              "value-en": "The y-coordinate of the rectangle."
+            },
+            {
+              "label": "width",
+              "value": "矩形的宽度。",
+              "value-en": "The width of the rectangle."
+            },
+            {
+              "label": "height",
+              "value": "矩形的高度。",
+              "value-en": "The height of the rectangle."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-contains",
+          "name": "contains",
+          "signature": "contains(x: number, y: number): boolean;",
+          "summary": "检查指定的点是否在点击区域内。",
+          "summary-en": "Checks if the specified point is within the hit area.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "点的 x 坐标。",
+              "value-en": "The x-coordinate of the point."
+            },
+            {
+              "label": "y",
+              "value": "点的 y 坐标。",
+              "value-en": "The y-coordinate of the point."
+            },
+            {
+              "label": "返回值",
+              "value": "如果点在点击区域内，则返回 `true`，否则返回 `false`。",
+              "value-en": "`true` if the point is within the hit area, otherwise `false`."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-pos",
+          "name": "pos",
+          "signature": "pos(x: number, y: number): void;",
+          "summary": "将链接区域定位到指定的坐标。此方法不执行任何操作。",
+          "summary-en": "Positions the link area at the specified coordinates. This method does nothing.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "x 坐标。",
+              "value-en": "The x-coordinate."
+            },
+            {
+              "label": "y",
+              "value": "y 坐标。",
+              "value-en": "The y-coordinate."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-release",
+          "name": "release",
+          "signature": "release(): void;",
+          "summary": "释放资源并从父容器中移除链接区域。",
+          "summary-en": "Releases resources and removes the link area from its parent container.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "销毁链接区域及其关联的精灵。",
+          "summary-en": "Destroys the link area and its associated sprite.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "`HtmlLink` 类表示 HTML 元素内可点击的链接区域。",
+    "summary-en": "The `HtmlLink` class represents a clickable link area within an HTML element.",
+    "letter": "H",
+    "keywords": "constructor element width height create resetArea addRect contains pos release destroy"
+  }
+}

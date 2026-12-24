@@ -1,0 +1,284 @@
+{
+  "slug": "CameraTAA",
+  "name": "Laya.CameraTAA",
+  "shortName": "CameraTAA",
+  "kind": "类",
+  "signature": "class CameraTAA",
+  "signatures": [
+    "class CameraTAA"
+  ],
+  "summary": "相机 TAA 设置与渲染状态。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-effect",
+          "name": "effect",
+          "signature": "effect: TemporalAAEffect;",
+          "summary": "当前使用的效果；为空时不抖动投影。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-frameIndex",
+          "name": "frameIndex",
+          "signature": "frameIndex: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-newFrame",
+          "name": "newFrame",
+          "signature": "newFrame: boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-jitter",
+          "name": "jitter",
+          "signature": "readonly jitter: Vector2;",
+          "summary": "以物理像素为单位的抖动量。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-viewProjection",
+          "name": "viewProjection",
+          "signature": "readonly viewProjection: Matrix4x4;",
+          "summary": "未抖动的 GPU 视图投影矩阵。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-previousViewProjection",
+          "name": "previousViewProjection",
+          "signature": "readonly previousViewProjection: Matrix4x4;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-invViewProjection",
+          "name": "invViewProjection",
+          "signature": "readonly invViewProjection: Matrix4x4;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-renderProjection",
+          "name": "renderProjection",
+          "signature": "readonly renderProjection: Matrix4x4;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-renderViewProjection",
+          "name": "renderViewProjection",
+          "signature": "readonly renderViewProjection: Matrix4x4;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-active",
+          "name": "get active",
+          "signature": "get active(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-enabled",
+          "name": "get enabled",
+          "signature": "get enabled(): boolean;",
+          "summary": "开启 TAA 时关闭 MSAA。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-enabled",
+          "name": "set enabled",
+          "signature": "set enabled(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-quality",
+          "name": "get quality",
+          "signature": "get quality(): TemporalAAQuality;",
+          "summary": "混合质量，默认 High。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-quality",
+          "name": "set quality",
+          "signature": "set quality(value: TemporalAAQuality);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sharpening",
+          "name": "get sharpening",
+          "signature": "get sharpening(): number;",
+          "summary": "RCAS 锐化强度 [0,1]；0 表示关闭。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-sharpening",
+          "name": "set sharpening",
+          "signature": "set sharpening(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(_camera: Camera);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-cloneTo",
+          "name": "cloneTo",
+          "signature": "cloneTo(target: CameraTAA): void;",
+          "summary": "只复制设置，历史由新相机独立生成。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-resetHistory",
+          "name": "resetHistory",
+          "signature": "resetHistory(): void;",
+          "summary": "切镜或场景跳变后清除历史。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-collectRequirements",
+          "name": "collectRequirements",
+          "signature": "collectRequirements(requirements: readonly CameraOpaqueMRTRequirement[] | null, manualOptions: CameraOpaqueMRTOptions | null): readonly CameraOpaqueMRTRequirement[] | null;",
+          "summary": "将运动矢量绑定到 MRT 槽 4。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setupFrame",
+          "name": "setupFrame",
+          "signature": "setupFrame(context: RenderContext3D): boolean;",
+          "summary": "准备历史矩阵，并设置本帧渲染矩阵。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-prepare",
+          "name": "prepare",
+          "signature": "prepare(context: RenderContext3D): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-jitterProjection",
+          "name": "jitterProjection",
+          "signature": "jitterProjection(projection: Matrix4x4, destination: Matrix4x4, invertY: boolean): Matrix4x4;",
+          "summary": "将相同的像素抖动应用于场景或天空投影。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-beforeRender",
+          "name": "beforeRender",
+          "signature": "beforeRender(context: RenderContext3D): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-afterRender",
+          "name": "afterRender",
+          "signature": "afterRender(success: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-release",
+          "name": "release",
+          "signature": "release(): void;",
+          "summary": "完整释放相机的 TAA 资源。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "相机 TAA 设置与渲染状态。",
+    "letter": "C",
+    "keywords": "effect frameIndex newFrame jitter viewProjection previousViewProjection invViewProjection renderProjection renderViewProjection constructor active enabled quality sharpening cloneTo resetHistory collectRequirements setupFrame prepare jitterProjection beforeRender afterRender release destroy"
+  }
+}

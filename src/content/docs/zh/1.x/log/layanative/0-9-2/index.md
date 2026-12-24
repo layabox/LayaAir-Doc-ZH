@@ -1,0 +1,14 @@
+---
+title: "0 9 2"
+description: "LayaAir 1.x 文档，介绍0 9 2。"
+slug: "log/layanative/0-9-2"
+draft: true
+---
+
+1、增加JS脚本全局错误捕获，当JS语法错误，CP可自行处理错误信息（比如：通过XMLHttpRequest将错误信息上传CP服务器）window.onerror
+
+ 2、修复Audio加载完，不回调JS的bug。
+
+ 3、增加Audio加载失败的回调。
+
+ 4、修复由于dcc错误，导致设备丢失后，图片恢复的bug。

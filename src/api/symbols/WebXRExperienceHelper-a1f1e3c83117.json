@@ -1,0 +1,147 @@
+{
+  "slug": "WebXRExperienceHelper",
+  "name": "Laya.WebXRExperienceHelper",
+  "shortName": "WebXRExperienceHelper",
+  "kind": "类",
+  "signature": "class WebXRExperienceHelper",
+  "signatures": [
+    "class WebXRExperienceHelper"
+  ],
+  "summary": "类用来管理WebXR",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-glInstance",
+          "name": "glInstance",
+          "signature": "static glInstance: any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-xr_Manager",
+          "name": "xr_Manager",
+          "signature": "static xr_Manager: WebXRSessionManager;",
+          "summary": "single XRManager",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-supported",
+          "name": "supported",
+          "signature": "static supported: boolean;",
+          "summary": "support webXR",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-canvasOptions",
+          "name": "canvasOptions",
+          "signature": "static canvasOptions: {\n    antialias: boolean;\n    depth: boolean;\n    stencil: boolean;\n    alpha: boolean;\n    multiview: boolean;\n    framebufferScaleFactor: number;\n};",
+          "summary": "default WebLayer option\nXRWebGLLayerInit",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-supportXR",
+          "name": "supportXR",
+          "signature": "static supportXR(sessionMode: string): Promise<boolean>;",
+          "summary": "支持XRSession模式",
+          "meta": [
+            {
+              "label": "sessionMode",
+              "value": "XRSessionMode = \"inline\" | \"immersive-vr\" | \"immersive-ar\";"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-enterXRAsync",
+          "name": "enterXRAsync",
+          "signature": "static enterXRAsync(sessionMode: string, referenceSpaceType: string, cameraInfo: WebXRCameraInfo): Promise<WebXRSessionManager>;",
+          "summary": "申请WewXR交互",
+          "meta": [
+            {
+              "label": "sessionMode",
+              "value": "XRSessionMode"
+            },
+            {
+              "label": "referenceSpaceType",
+              "value": "referenceType = \"viewer\" | \"local\" | \"local-floor\" | \"unbounded\";"
+            },
+            {
+              "label": "cameraInfo",
+              "value": "WebXRCameraInfo webXRCamera设置"
+            },
+            {
+              "label": "返回值",
+              "value": "Promise<WebXRSessionManager>"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setWebXRCamera",
+          "name": "setWebXRCamera",
+          "signature": "static setWebXRCamera(camera: Camera, manager: WebXRSessionManager): WebXRCameraManager;",
+          "summary": "config WebXRCameraManager",
+          "meta": [
+            {
+              "label": "camera",
+              "value": "Camera"
+            },
+            {
+              "label": "manager",
+              "value": "WebXRSessionManager"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setWebXRInput",
+          "name": "setWebXRInput",
+          "signature": "static setWebXRInput(sessionManager: WebXRSessionManager, cameraManager: WebXRCameraManager): WebXRInputManager;",
+          "summary": "config WebXRInputManager",
+          "meta": [
+            {
+              "label": "sessionManager",
+              "value": "WebXRSessionManager"
+            },
+            {
+              "label": "cameraManager",
+              "value": "WebXRCameraManager"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "类用来管理WebXR",
+    "letter": "W",
+    "keywords": "glInstance xr_Manager supported canvasOptions supportXR enterXRAsync setWebXRCamera setWebXRInput"
+  }
+}

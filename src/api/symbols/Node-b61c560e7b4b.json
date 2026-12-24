@@ -1,0 +1,952 @@
+{
+  "slug": "Node",
+  "name": "Laya.Node",
+  "shortName": "Node",
+  "kind": "类",
+  "signature": "class Node extends EventDispatcher",
+  "signatures": [
+    "class Node extends EventDispatcher"
+  ],
+  "summary": "Node 类是可放在显示列表中的所有对象的基类。该显示列表管理 Laya 运行时中显示的所有对象。使用 Node 类排列显示列表中的显示对象。Node 对象可以有子显示对象。",
+  "summary-en": "Node is the base class for objects that can be placed in the display list. The list manages all objects displayed by the Laya runtime. Use Node to organize display objects in the list. A Node can have child display objects.",
+  "meta": [
+    {
+      "label": "事件 Event.ADDED",
+      "value": "添加到父对象后调度。",
+      "value-en": "Could not close temporary folder: %s"
+    },
+    {
+      "label": "事件 Event.REMOVED",
+      "value": "被父对象移除后调度。",
+      "value-en": "Schedule after being removed from the parent."
+    },
+    {
+      "label": "事件 Event.DISPLAY",
+      "value": "加入节点树时调度。",
+      "value-en": "Schedule when adding node trees."
+    },
+    {
+      "label": "事件 Event.UNDISPLAY",
+      "value": "从节点树移除时调度。",
+      "value-en": "Schedule when you remove the node tree."
+    }
+  ],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.EventDispatcher",
+      "slug": "EventDispatcher"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-name",
+          "name": "name",
+          "signature": "name: string;",
+          "summary": "节点名称。",
+          "summary-en": "Node name.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroyed",
+          "name": "destroyed",
+          "signature": "destroyed: boolean;",
+          "summary": "[只读]是否已经销毁。对象销毁后不能再使用。",
+          "summary-en": "[read-only] is destroyed. The object can no longer be used after destruction.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-numChildren",
+          "name": "get numChildren",
+          "signature": "get numChildren(): number;",
+          "summary": "子对象数量。",
+          "summary-en": "The number of child nodes.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-parent",
+          "name": "get parent",
+          "signature": "get parent(): Node;",
+          "summary": "父节点。",
+          "summary-en": "The parent node.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-displayedInStage",
+          "name": "get displayedInStage",
+          "signature": "get displayedInStage(): boolean;",
+          "summary": "表示是否在显示列表中显示。",
+          "summary-en": "Indicates whether the node is displayed in the scene.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-scene",
+          "name": "get scene",
+          "signature": "get scene(): any;",
+          "summary": "获得所属场景。",
+          "summary-en": "Get the scene.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "场景。",
+              "value-en": "Scene."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-active",
+          "name": "get active",
+          "signature": "get active(): boolean;",
+          "summary": "获取自身是否激活。",
+          "summary-en": "Get yourself active.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "自身是否激活。",
+              "value-en": "Whether or not it's activated."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-active",
+          "name": "set active",
+          "signature": "set active(value: boolean);",
+          "summary": "设置是否激活。",
+          "summary-en": "Sets whether to activate.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "是否激活。",
+              "value-en": "Whether or not to activate."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-activeInHierarchy",
+          "name": "get activeInHierarchy",
+          "signature": "get activeInHierarchy(): boolean;",
+          "summary": "获取在场景中是否激活。",
+          "summary-en": "Get whether to activate in the scene.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "在场景中是否激活。",
+              "value-en": "Whether or not to activate the scene."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-createGLBuffer",
+          "name": "createGLBuffer",
+          "signature": "createGLBuffer(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-on",
+          "name": "on",
+          "signature": "on(type: string, caller: any, listener: Function, args?: any[]): EventDispatcher;",
+          "summary": "增加事件侦听器，以使侦听器能够接收事件通知。\n\r\n\n如果侦听鼠标事件，则会自动设置自己和父亲节点的属性 mouseEnabled 的值为 true(如果父节点mouseEnabled=false，则停止设置父节点mouseEnabled属性)。",
+          "summary-en": "(c) Increase the number of incident detectors to enable them to receive notification of events.\n\r\n\nIf you listen to a mouse event, you automatically set the value of the parent 's and father ' s node 's attribute mouseEnabled 'to true (and stop setting the parent node ' museEnabled=false).",
+          "meta": [
+            {
+              "label": "type",
+              "value": "事件的类型。",
+              "value-en": "Type of event."
+            },
+            {
+              "label": "caller",
+              "value": "事件侦听函数的执行域。",
+              "value-en": "The execution scope of the event listener function."
+            },
+            {
+              "label": "listener",
+              "value": "事件侦听函数。",
+              "value-en": "Event listening function."
+            },
+            {
+              "label": "args",
+              "value": "（可选）事件侦听函数的回调参数。",
+              "value-en": "(Optional) The callback parameters of the event listener function."
+            },
+            {
+              "label": "返回值",
+              "value": "此 EventDispatcher 对象。",
+              "value-en": "This EventDispatcher object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-once",
+          "name": "once",
+          "signature": "once(type: string, caller: any, listener: Function, args?: any[]): EventDispatcher;",
+          "summary": "增加事件侦听器，以使侦听器能够接收事件通知，此侦听事件响应一次后则自动移除侦听。\n\r\n\n如果侦听鼠标事件，则会自动设置自己和父亲节点的属性 mouseEnabled 的值为 true(如果父节点mouseEnabled=false，则停止设置父节点mouseEnabled属性)。",
+          "summary-en": "(b) The event detector is added to enable it to receive notification of the event and automatically removes the interception once the hearing has been responded to.\n\r\n\nIf you listen to a mouse event, you automatically set the value of the parent 's and father ' s node 's attribute mouseEnabled 'to true (and stop setting the parent node ' museEnabled=false).",
+          "meta": [
+            {
+              "label": "type",
+              "value": "事件的类型。",
+              "value-en": "Type of event."
+            },
+            {
+              "label": "caller",
+              "value": "事件侦听函数的执行域。",
+              "value-en": "The execution scope of the event listener function."
+            },
+            {
+              "label": "listener",
+              "value": "事件侦听函数。",
+              "value-en": "Event listening function."
+            },
+            {
+              "label": "args",
+              "value": "（可选）事件侦听函数的回调参数。",
+              "value-en": "(Optional) The callback parameters of the event listener function."
+            },
+            {
+              "label": "返回值",
+              "value": "此 EventDispatcher 对象。",
+              "value-en": "This EventDispatcher object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(destroyChild?: boolean): void;",
+          "summary": "销毁此对象。destroy对象默认会把自己从父节点移除，并且清理自身引用关系，等待js自动垃圾回收机制回收。destroy后不能再使用。\n\r\n\ndestroy时会移除自身的事情监听，自身的timer监听，移除子对象及从父节点移除自己。",
+          "summary-en": "Destroys this object. The destroy object will by default remove itself from the parent node and clears its reference and waits for the js automatic waste recovery mechanism to recover.\n\r\n\nDestroy removes its own bugging, its own timer listening, removes its sub-objects and removes itself from the parent ' s node.",
+          "meta": [
+            {
+              "label": "destroyChild",
+              "value": "（可选）是否同时销毁子节点，若值为true,则销毁子节点，否则不销毁子节点。",
+              "value-en": "(optional) whether to destroy the sub-node at the same time or, if it is value true, to destroy the sub-node without destroying it."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onDestroy",
+          "name": "onDestroy",
+          "signature": "onDestroy(): void;",
+          "summary": "销毁时执行\r\n此方法为虚方法，使用时重写覆盖即可",
+          "summary-en": "Implementation on destruction\nThis is a false method, and rewrite overlays when used.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroyChildren",
+          "name": "destroyChildren",
+          "signature": "destroyChildren(): void;",
+          "summary": "销毁所有子对象，不销毁自己本身。",
+          "summary-en": "Destroy all objects, not themselves.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addChild",
+          "name": "addChild",
+          "signature": "addChild(node: Node): Node;",
+          "summary": "添加子节点。",
+          "summary-en": "Add a child node.",
+          "meta": [
+            {
+              "label": "node",
+              "value": "节点对象",
+              "value-en": "Node Object"
+            },
+            {
+              "label": "返回值",
+              "value": "返回添加的节点",
+              "value-en": "Returns added nodes"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addInputChild",
+          "name": "addInputChild",
+          "signature": "addInputChild(node: Node): Node;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeInputChild",
+          "name": "removeInputChild",
+          "signature": "removeInputChild(node: Node): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addChildren",
+          "name": "addChildren",
+          "signature": "addChildren(...args: any[]): void;",
+          "summary": "批量增加子节点",
+          "summary-en": "Batch Increase Subnode",
+          "meta": [
+            {
+              "label": "...args",
+              "value": "无数子节点。",
+              "value-en": "A variable number of child nodes to be added."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addChildAt",
+          "name": "addChildAt",
+          "signature": "addChildAt(node: Node, index: number): Node;",
+          "summary": "添加子节点到指定的索引位置。",
+          "summary-en": "Adds a subpoint to the specified index position.",
+          "meta": [
+            {
+              "label": "node",
+              "value": "节点对象。",
+              "value-en": "The child node to be inserted."
+            },
+            {
+              "label": "index",
+              "value": "索引位置。",
+              "value-en": "The index at which the child node will be inserted."
+            },
+            {
+              "label": "返回值",
+              "value": "返回添加的节点。",
+              "value-en": "The inserted child node."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getChildIndex",
+          "name": "getChildIndex",
+          "signature": "getChildIndex(node: Node): number;",
+          "summary": "根据子节点对象，获取子节点的索引位置。",
+          "summary-en": "Gets the index position of the sub-point according to the sub-point object.",
+          "meta": [
+            {
+              "label": "node",
+              "value": "子节点。",
+              "value-en": "The child node to query."
+            },
+            {
+              "label": "返回值",
+              "value": "子节点所在的索引位置。",
+              "value-en": "The index of the child node."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getChildByName",
+          "name": "getChildByName",
+          "signature": "getChildByName(name: string): Node;",
+          "summary": "根据子节点的名字，获取子节点对象。",
+          "summary-en": "Get a subpoint object according to the name of the subpoint.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "子节点的名字。",
+              "value-en": "The name of the child node."
+            },
+            {
+              "label": "返回值",
+              "value": "节点对象。",
+              "value-en": "The child node with the specified name, or null if not found."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getChildAt",
+          "name": "getChildAt",
+          "signature": "getChildAt(index: number): Node;",
+          "summary": "根据子节点的索引位置，获取子节点对象。",
+          "summary-en": "Gets a subnode object according to the index position of the subnominal.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "索引位置",
+              "value-en": "The frame index to add the label to."
+            },
+            {
+              "label": "返回值",
+              "value": "子节点",
+              "value-en": "Child node"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setChildIndex",
+          "name": "setChildIndex",
+          "signature": "setChildIndex(node: Node, index: number): Node;",
+          "summary": "设置子节点的索引位置。",
+          "summary-en": "Set the index of a child node.",
+          "meta": [
+            {
+              "label": "node",
+              "value": "子节点。",
+              "value-en": "The child node to set the index for."
+            },
+            {
+              "label": "index",
+              "value": "新的索引。",
+              "value-en": "The new index of the child node."
+            },
+            {
+              "label": "返回值",
+              "value": "返回子节点本身。",
+              "value-en": "The child node itself."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeChild",
+          "name": "removeChild",
+          "signature": "removeChild(node: Node): Node;",
+          "summary": "删除子节点。",
+          "summary-en": "Remove a child node.",
+          "meta": [
+            {
+              "label": "node",
+              "value": "子节点",
+              "value-en": "Child node"
+            },
+            {
+              "label": "返回值",
+              "value": "被删除的节点",
+              "value-en": "Deleted Nodes"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeSelf",
+          "name": "removeSelf",
+          "signature": "removeSelf(): Node;",
+          "summary": "从父容器删除自己，如已经被删除不会抛出异常。",
+          "summary-en": "Remove yourself from the parent container and do not throw out abnormalities if removed.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "当前节点（ Node ）对象。",
+              "value-en": "The current Node object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeChildByName",
+          "name": "removeChildByName",
+          "signature": "removeChildByName(name: string): Node;",
+          "summary": "根据子节点名字删除对应的子节点对象，如果找不到不会抛出异常。",
+          "summary-en": "Removes the corresponding subnominal object from the subnominal name, and if not found, no abnormality will occur.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "对象名字。",
+              "value-en": "The name of the child node."
+            },
+            {
+              "label": "返回值",
+              "value": "查找到的节点（ Node ）对象。",
+              "value-en": "Checks the Node objects found."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeChildAt",
+          "name": "removeChildAt",
+          "signature": "removeChildAt(index: number): Node;",
+          "summary": "根据子节点索引位置，删除对应的子节点对象。",
+          "summary-en": "Deletes the corresponding sub-point object according to the sub-point index position.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "节点索引位置。",
+              "value-en": "The index of the child node."
+            },
+            {
+              "label": "返回值",
+              "value": "被删除的节点。",
+              "value-en": "The removed node."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeChildren",
+          "name": "removeChildren",
+          "signature": "removeChildren(beginIndex?: number, endIndex?: number): Node;",
+          "summary": "删除指定索引区间的所有子对象。",
+          "summary-en": "Remove all children from this node.",
+          "meta": [
+            {
+              "label": "beginIndex",
+              "value": "开始索引。",
+              "value-en": "The begin index."
+            },
+            {
+              "label": "endIndex",
+              "value": "结束索引。",
+              "value-en": "The end index."
+            },
+            {
+              "label": "返回值",
+              "value": "当前节点对象。",
+              "value-en": "The node itself."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-replaceChild",
+          "name": "replaceChild",
+          "signature": "replaceChild(newNode: Node, oldNode: Node): Node;",
+          "summary": "替换子节点。\r\n将传入的新节点对象替换到已有子节点索引位置处。",
+          "summary-en": "Replaces the sub-node.\nReplaces the incoming new node object with an existing subnominal index position.",
+          "meta": [
+            {
+              "label": "newNode",
+              "value": "新节点。",
+              "value-en": "The new node to replace the old one."
+            },
+            {
+              "label": "oldNode",
+              "value": "老节点。",
+              "value-en": "The old node to be replaced."
+            },
+            {
+              "label": "返回值",
+              "value": "返回新节点。",
+              "value-en": "The new node."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-contains",
+          "name": "contains",
+          "signature": "contains(node: Node): boolean;",
+          "summary": "当前容器是否包含指定的 Node 节点对象 。",
+          "summary-en": "Whether the current container contains a specified Node node object.",
+          "meta": [
+            {
+              "label": "node",
+              "value": "指定的 Node 节点对象 。",
+              "value-en": "Specified Node Node object."
+            },
+            {
+              "label": "返回值",
+              "value": "一个布尔值表示是否包含指定的 Node 节点对象 。",
+              "value-en": "A boolean value indicates whether the specified Node node object should be included."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-timerLoop",
+          "name": "timerLoop",
+          "signature": "timerLoop(delay: number, caller: any, method: Function, args?: any[], coverBefore?: boolean, jumpFrame?: boolean): void;",
+          "summary": "定时重复执行某函数。功能同Laya.timer.timerLoop()。",
+          "summary-en": "Repeats a function at a time. The function works with Laya.timer.timerLoop()。",
+          "meta": [
+            {
+              "label": "delay",
+              "value": "间隔时间(单位毫秒)。",
+              "value-en": "The interval time in milliseconds."
+            },
+            {
+              "label": "caller",
+              "value": "执行域(this)。",
+              "value-en": "The scope of the object (this)."
+            },
+            {
+              "label": "method",
+              "value": "结束时的回调方法。",
+              "value-en": "End-of-the-post method."
+            },
+            {
+              "label": "args",
+              "value": "（可选）回调参数。",
+              "value-en": "(optional) echo parameters."
+            },
+            {
+              "label": "coverBefore",
+              "value": "（可选）是否覆盖之前的延迟执行，默认为true。",
+              "value-en": "(optional) Whether to overwrite the delay before it is defaulted to True."
+            },
+            {
+              "label": "jumpFrame",
+              "value": "时钟是否跳帧。基于时间的循环回调，单位时间间隔内，如能执行多次回调，出于性能考虑，引擎默认只执行一次，设置jumpFrame=true后，则回调会连续执行多次",
+              "value-en": "The clock jumps. Time-based loop echoes, within a time interval, the echoes are repeated several times, and the engine defaults only once for performance reasons and sets the jumpFrame=true."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-timerOnce",
+          "name": "timerOnce",
+          "signature": "timerOnce(delay: number, caller: any, method: Function, args?: any[], coverBefore?: boolean): void;",
+          "summary": "定时执行某函数一次。功能同Laya.timer.timerOnce()。",
+          "summary-en": "performs a function once a time. The function is similar to that of Laya.timer.timerOnce().",
+          "meta": [
+            {
+              "label": "delay",
+              "value": "延迟时间(单位毫秒)。",
+              "value-en": "Delay time (ms)."
+            },
+            {
+              "label": "caller",
+              "value": "执行域(this)。",
+              "value-en": "The scope of the object (this)."
+            },
+            {
+              "label": "method",
+              "value": "结束时的回调方法。",
+              "value-en": "End-of-the-post method."
+            },
+            {
+              "label": "args",
+              "value": "（可选）回调参数。",
+              "value-en": "(optional) echo parameters."
+            },
+            {
+              "label": "coverBefore",
+              "value": "（可选）是否覆盖之前的延迟执行，默认为true。",
+              "value-en": "(optional) Whether to overwrite the delay before it is defaulted to True."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-frameLoop",
+          "name": "frameLoop",
+          "signature": "frameLoop(delay: number, caller: any, method: Function, args?: any[], coverBefore?: boolean): void;",
+          "summary": "定时重复执行某函数(基于帧率)。功能同Laya.timer.frameLoop()。",
+          "summary-en": "Repeats a function (based on frame rate) at a time. The function is with Laya.timer.frameLoop().",
+          "meta": [
+            {
+              "label": "delay",
+              "value": "间隔几帧(单位为帧)。",
+              "value-en": "(a) A number of frames (in units)."
+            },
+            {
+              "label": "caller",
+              "value": "执行域(this)。",
+              "value-en": "The scope of the object (this)."
+            },
+            {
+              "label": "method",
+              "value": "结束时的回调方法。",
+              "value-en": "End-of-the-post method."
+            },
+            {
+              "label": "args",
+              "value": "（可选）回调参数。",
+              "value-en": "(optional) echo parameters."
+            },
+            {
+              "label": "coverBefore",
+              "value": "（可选）是否覆盖之前的延迟执行，默认为true。",
+              "value-en": "(optional) Whether to overwrite the delay before it is defaulted to True."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-frameOnce",
+          "name": "frameOnce",
+          "signature": "frameOnce(delay: number, caller: any, method: Function, args?: any[], coverBefore?: boolean): void;",
+          "summary": "定时执行一次某函数(基于帧率)。功能同Laya.timer.frameOnce()。",
+          "summary-en": "Performs a function once a time (based on frame rate). The function is with Laya.timer.frameOnce().",
+          "meta": [
+            {
+              "label": "delay",
+              "value": "延迟几帧(单位为帧)。",
+              "value-en": "Delays in several frames (in units)."
+            },
+            {
+              "label": "caller",
+              "value": "执行域(this)",
+              "value-en": "Execute Fields (this)"
+            },
+            {
+              "label": "method",
+              "value": "结束时的回调方法",
+              "value-en": "End-of-the-life return method"
+            },
+            {
+              "label": "args",
+              "value": "（可选）回调参数",
+              "value-en": "Retrieval parameters (optional)"
+            },
+            {
+              "label": "coverBefore",
+              "value": "（可选）是否覆盖之前的延迟执行，默认为true",
+              "value-en": "(optional) Whether to overwrite the pre-execution delay by default"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearTimer",
+          "name": "clearTimer",
+          "signature": "clearTimer(caller: any, method: Function): void;",
+          "summary": "清理定时器。功能同Laya.timer.clearTimer()。",
+          "summary-en": "Clears the timer. It works with Laya.timer.clearTimer()。",
+          "meta": [
+            {
+              "label": "caller",
+              "value": "执行域(this)。",
+              "value-en": "The scope of the object (this)."
+            },
+            {
+              "label": "method",
+              "value": "结束时的回调方法。",
+              "value-en": "End-of-the-post method."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-callLater",
+          "name": "callLater",
+          "signature": "callLater(method: Function, args?: any[]): void;",
+          "summary": "延迟运行指定的函数。\n\r\n\n在控件被显示在屏幕之前调用，一般用于延迟计算数据。",
+          "summary-en": "Delays running the specified function.\n\r\n\nCall before the control is displayed on the screen, usually to delay the calculation of data.",
+          "meta": [
+            {
+              "label": "method",
+              "value": "要执行的函数的名称。例如，functionName。",
+              "value-en": "Name of the function to be executed. For example, functionName."
+            },
+            {
+              "label": "args",
+              "value": "传递给 method 函数的可选参数列表。",
+              "value-en": "List of optional parameters that are passed on to the method function."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-runCallLater",
+          "name": "runCallLater",
+          "signature": "runCallLater(method: Function): void;",
+          "summary": "如果有需要延迟调用的函数（通过 callLater 函数设置），则立即执行延迟调用函数。",
+          "summary-en": "If there is a need to delay the call (by callLater function setting, you immediately perform the delayed call function.",
+          "meta": [
+            {
+              "label": "method",
+              "value": "要执行的函数名称。例如，functionName。",
+              "value-en": "The function name that you want to execute. For example, functionName."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onAwake",
+          "name": "onAwake",
+          "signature": "onAwake(): void;",
+          "summary": "组件被激活后执行，此时所有节点和组件均已创建完毕，次方法只执行一次\r\n此方法为虚方法，使用时重写覆盖即可",
+          "summary-en": "The components are activated and executed, and all nodes and components are created and the secondary method is implemented only once\nThis is a false method, and rewrite overlays when used.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onEnable",
+          "name": "onEnable",
+          "signature": "onEnable(): void;",
+          "summary": "组件被启用后执行，比如节点被添加到舞台后\r\n此方法为虚方法，使用时重写覆盖即可",
+          "summary-en": "When components are enabled, such as when nodes are added to the stage\nThis is a false method, and rewrite overlays when used.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onDisable",
+          "name": "onDisable",
+          "signature": "onDisable(): void;",
+          "summary": "组件被禁用时执行，比如从节点从舞台移除后\r\n此方法为虚方法，使用时重写覆盖即可",
+          "summary-en": "When components are disabled, e.g. after removal from stage from node\nThis is a false method, and rewrite overlays when used.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addComponentIntance",
+          "name": "addComponentIntance",
+          "signature": "addComponentIntance(component: Component): any;",
+          "summary": "添加组件实例。",
+          "summary-en": "Adds an example of a component.",
+          "meta": [
+            {
+              "label": "component",
+              "value": "组建实例。",
+              "value-en": "Examples of formation."
+            },
+            {
+              "label": "返回值",
+              "value": "组件。",
+              "value-en": "Component."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addComponent",
+          "name": "addComponent",
+          "signature": "addComponent(componentType: typeof Component): any;",
+          "summary": "添加组件。",
+          "summary-en": "Adds a component.",
+          "meta": [
+            {
+              "label": "componentType",
+              "value": "组件类型。",
+              "value-en": "The type of the component."
+            },
+            {
+              "label": "返回值",
+              "value": "组件。",
+              "value-en": "Component."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getComponent",
+          "name": "getComponent",
+          "signature": "getComponent(componentType: typeof Component): any;",
+          "summary": "获得组件实例，如果没有则返回为null",
+          "summary-en": "Obtain component examples, if not return to null",
+          "meta": [
+            {
+              "label": "componentType",
+              "value": "组建类型",
+              "value-en": "Type of formation"
+            },
+            {
+              "label": "返回值",
+              "value": "返回组件",
+              "value-en": "Returns Component"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getComponents",
+          "name": "getComponents",
+          "signature": "getComponents(componentType: typeof Component): any[];",
+          "summary": "获得组件实例，如果没有则返回为null",
+          "summary-en": "Obtain component examples, if not return to null",
+          "meta": [
+            {
+              "label": "componentType",
+              "value": "组建类型",
+              "value-en": "Type of formation"
+            },
+            {
+              "label": "返回值",
+              "value": "返回组件数组",
+              "value-en": "Returns component arrays"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Node 类是可放在显示列表中的所有对象的基类。该显示列表管理 Laya 运行时中显示的所有对象。使用 Node 类排列显示列表中的显示对象。Node 对象可以有子显示对象。",
+    "summary-en": "Node is the base class for objects that can be placed in the display list. The list manages all objects displayed by the Laya runtime. Use Node to organize disp",
+    "letter": "N",
+    "keywords": "name destroyed constructor createGLBuffer on once destroy onDestroy destroyChildren addChild addInputChild removeInputChild addChildren addChildAt getChildIndex getChildByName getChildAt setChildIndex removeChild removeSelf removeChildByName removeChildAt removeChildren replaceChild numChildren parent displayedInStage contains timerLoop timerOnce frameLoop frameOnce clearTimer callLater runCallLater scene active activeInHierarchy onAwake onEnable onDisable addComponentIntance addComponent getComponent getComponents"
+  }
+}

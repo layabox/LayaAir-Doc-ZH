@@ -1,0 +1,275 @@
+---
+title: "Material Types and Output Terminals"
+description: "Details the output end of Shader Blueprint: each input slot, top-point terminal, five combinations, full options for rendering state and template testing for four categories of matrinal equivalents, as well as the use of extra Pass, such as the shadow projection and depth line."
+slug: "shader-blueprint/terminals"
+---
+
+**Terminal node** is the exit of the whole map - the cap terminal determines geometry and the meta- terminal determines pixel colour and surface. Which one is it?
+Terminals in the blueprint**Type**Decision.
+
+<span id="四种材质类型"></span>
+
+## Four types of matrinal
+
+Under the blueprint Inspector `materialType` Larry selects:
+
+| Type | lighting | Applied scene |
+|---|---|---|
+| **PBR** | Completely physically based lighting | The vast majority of the writings: characters, scenes, props. |
+| **Blinnphong** | Traditional learning model | Low-matching devices, style, need to be visible to control high light colours |
+| **Unlit** | ♪ Lighting | Special effects, UI, spontaneous light objects, texture map straight out |
+| **Particle** | Particle-specific | Particle system rendering |
+
+:::caution[Switching the matricial type will replace the terminal node]
+Different types of material are used in **Different Fragmental Terminals**, and the input slots are different. The intermediate transfer type does not automatically migrate the connection to the original terminal.
+New terminal, needs to be repeated. **Determine the type of material before action is taken.**
+:::
+
+<span id="顶点终端"></span>
+
+## Top Terminal
+
+All types of material share the same vertex terminal used to make top animated drawings (winds, water surface fluctuations, swelling, etc.).
+
+| Input slot | Type | illustrate |
+|---|---|---|
+| `positionOS` | vec3 | object space top position. Use original model position when not connected |
+| `normalOS` | vec3 | Object Space Law Line |
+| `tangentOS` | vec4 | Object Space Cut (Auto Enabled after Connecting `CUSTOM_TANGENT` Macro) |
+
+<span id="片元终端的公共槽"></span>
+
+## Public slots at the meta- terminal
+
+All the pieces are here.**Top**A slot with a base type injection:
+
+| Input slot | Type | illustrate |
+|---|---|---|
+| `alphaTest` | float | Transparency cut threshold. **Needs to check inspector `alpha test` It's only available.**, otherwise the slot is disabled |
+
+<span id="pbr-终端"></span>
+
+## PBR Terminal
+
+Current version PBR terminal availability **21 input slots** (plus public `alphaTest` total 22), capable of covering varnish,
+High-level matrinal properties such as fuzzy senses, heterogeneity, transect, rainbow color.
+
+<span id="基础表面属性"></span>
+
+### Base surface
+
+| Input slot | Type | default value | illustrate |
+|---|---|---|---|
+| `NormalTS` | vec3 | (0,0,1) | Toggle the space law line. Connect the normal Map sample results; use model lines instead. |
+| `BaseColor` | vec3 | (1,1,1) | Basic colour (reflex rate), excluding lighting |
+| `Metallic` | float | 0 | Metal. 0 = insulation, 1 = pure metal, real material mostly at two ends |
+| `Specular` | float | 0.5 | The insulation mirror strength. |
+| `SpecularColor` | vec3 | (1,1,1) | Mirror reflection colour |
+| `Smoothness` | float | 0 | Smoothness. The higher the light, the sharper the concentration, the smaller the rougher. |
+| `Occlusion` | float | 1 | The environment is covered with light. The environment light at the cracks and dents increases the volume. |
+| `Opacity` | float | 1 | No opacity. The polymix is required to enter into force in the TRANSPARENT category. |
+
+<span id="自发光"></span>
+
+### Sense.
+
+| Input slot | Type | default value | Enable macros | illustrate |
+|---|---|---|---|---|
+| `EmissionColor` | vec3 | Remove when not connected | `EMISSION` | The spontaneous light color, **It's not going to be enabled until the connection. EMISSION Macro**, HDR depends on it for the glimmer effect. |
+
+:::tip[It's the light that's supposed to be attached to it.]
+If the object is expected to glow after Bloom, the colour must go `EmissionColor` (and the value may exceed 1 means HDR).
+Just bring the light to `BaseColor` is not glowing.
+:::
+
+<span id="各向异性"></span>
+
+### All opposites.
+
+Lass metal, silk, hair are high-direction light.**Anisoropy features need to be enabled on the matrinal** Otherwise the two slots are banned.
+
+| Input slot | Type | default value | Enable macros | illustrate |
+|---|---|---|---|---|
+| `Anisotropy` | float | 0 | `ANISOTROPIC` | Heath intensity, positive or negative. |
+| `AnisotropyRotation` | float | 0 | — | Rotation in opposite directions |
+
+<span id="清漆clear-coat"></span>
+
+### Clear Coat
+
+The two-storey structure of the car paints, lightwoods, paints, etc., "Background matricial coatings of transparent paints".**Clear cool feature to enable**
+
+| Input slot | Type | default value | Enable macros | illustrate |
+|---|---|---|---|---|
+| `ClearCoat` | float | 0 | `CLEARCOAT` | Perimeter strength, 0 = no paint |
+| `ClearCoatRoughness` | float | 0 | `CLEARCOAT` | Pure layer roughness |
+| `ClearCoatNormalTS` | vec3 | Remove when not connected | `CLEARCOAT_NORMAL` | Puzzled lacquer separate lines (e. g. lacquered orange |
+
+<span id="绒感sheen"></span>
+
+### Sheen
+
+velvet, velvet, velvet edge light. **Sheen properties to be enabled**
+
+| Input slot | Type | default value | Enable macros | illustrate |
+|---|---|---|---|---|
+| `SheenColor` | vec3 | (0,0,0) | `SHEEN` | Fluffy colour, black = no fuzzy |
+| `ShenRoughness` | float | 0 | `SHEEN` | Featuring roughness. |
+
+<span id="折射与透射"></span>
+
+### Refraction and translucency
+
+| Input slot | Type | default value | Enable macros | illustrate |
+|---|---|---|---|---|
+| `IOR` | float | Remove when not connected | `IOR` | Refraction rate. Glass approximately 1.5, water about 1.33 |
+| `Transmission` | float | 0 | `TRANSMISSION` | Translucent strength, glass, gem, semi-permeable skin.**The translation feature is required to enable** |
+
+<span id="彩虹色iridescence"></span>
+
+### Iridocence
+
+Soap bubbles, oil membranes, membrane of beetle shells interferometry.**The IIDScence feature to be enabled**
+
+| Input slot | Type | default value | Enable macros | illustrate |
+|---|---|---|---|---|
+| `Iridescence` | float | 0 | `IRIDESCENCE` | Rainbow intensity |
+| `IridescenceIOR` | float | 1.3 | `IRIDESCENCE` | Refraction rate of thin membrane |
+| `IridescenceThickness` | float | 400 | `IRIDESCENCE` | The thin membrane thickness, deciding which interferometry color to display. |
+
+:::note[Old version PBR terminal]
+An earlier creation of blueprints may use the old version of the 8th slot PBR terminal: `NormalTS` / `AlbedoColor` / `metallic` /
+`smoothness` / `occlusion` / `Emission` / `Anisotropy` / `alpha`. The old resources continue to be in the old version of the code and are not affected;
+The new blueprint is defaulted on the new version above. Note that the old version is called `AlbedoColor` and the new version is renamed `BaseColor`.
+:::
+
+<span id="blinnphong-终端"></span>
+
+<span id="blinnpong-terminal"></span>
+
+## BlinnPhong Terminal
+
+| Input slot | Type | default value | illustrate |
+|---|---|---|---|
+| `NormalTS` | vec3 | (0,0,1) | Cut wire space law line |
+| `DiffuseColor` | vec3 | (1,1,1) | Sphere reflection colour (defended by high light) |
+| `SpecularColor` | vec3 | (0.5,0.5,0.5) | High Light Colour |
+| `Shininess` | float | 0.0781 | Surface smoothness. The higher the light, the more concentrated. |
+| `Gloss` | vec3 | (0,0,0) | High light intensity distribution, usually high light |
+| `Alpha` | float | 1 | No, opacity. |
+
+<span id="unlit-终端"></span>
+
+## Unlit Terminal
+
+| Input slot | Type | default value | illustrate |
+|---|---|---|---|
+| `NormalTS` | vec3 | (0,0,1) | Cut wire space law line (Unlit without lighting, usually not connected) |
+| `Color` | vec3 | (1,1,1) | End colour, direct output is not involved in lighting calculations |
+| `Alpha` | float | 1 | No, opacity. |
+
+:::caution[Unlit colours to be answered `Color` Not the first slot.]
+`NormalTS` Line up ahead of `Color`. If the colour is misdirected to the first slot, the image will remain white and unmistakable. This is Unlit.
+The most common " white model" of the blueprints is the reason. The way you judge: whether the value in the product of the compile falls on `surface.color` or `surface.normalTS`.
+:::
+
+<span id="particle-终端"></span>
+
+## Particle Terminal
+
+| Input slot | Type | illustrate |
+|---|---|---|
+| `color` | vec4 | ultimate color of particles (including alpha) |
+
+<span id="混合方式"></span>
+
+## Mixed mode
+
+Inspector `blendModes` Determines how the matrix is synthesized with background:
+
+| Mode | Formula / Behaviour |
+|---|---|
+| **OPAQUE** (untransparent) | Final colour = Source colour, directly overwrite background |
+| **CUTOUT** (infinity) | Alpha is above the threshold to output the source colour, otherwise **Drop the pixel**. |
+| **TRANSPARENT** (semi-transparent) | Source colour × No opacity + target colour × (1 - no opacity) |
+| **ADDTIVE** (colour mix) | Final colour = source colour + target colour. Make light, flame, energy |
+| **ALPHABLENDED** (transparent mix) | `SrcAlpha × SrcColor + (1 − SrcAlpha) × DstColor`, SrcAlpha usually from texture alpha |
+
+<span id="其他-inspector-开关"></span>
+
+## Other Innocent Switches
+
+| Options | default | Role |
+|---|---|---|
+| `enableInstancing` | Open. | Allow GPU Instantiate.**Unable to get the exact value after startup `objectPosition` / `objectScale` none** |
+| `supportReflectionProbe` | Open. | Participate in reflection probe sampling |
+| `supportVFX` | Off | One additional output `VFX_<shaderName>` Variation, passable VFX Graph's. ShaderGraph Output as Custom Shader |
+| `twoSided` | Off | Two-face rendering (not cutting the back). Make fabrics, leaves, single-faced films. |
+| `shadowCaster` | — | Append ShadowCaster Pass, you can project the object. |
+| `depthNormal` | — | Append DepthNormal Pass, output scene line information, partial reprocessing dependent on it |
+| `alpha test` | Off | Enables transparent cropping. The slots of `alphaTest` that open the rear-scene meta terminal are available and alpha is below the threshold for direct pixels `discard` |
+| `scene fog` | Off | Enable scene mist effects and mix fog with the final colour by the depth of screen space |
+| `statefirst` | Off | Expand bottom bottom after opening `renderState` with manual rendering over the default settings of blending |
+
+:::tip[When do you need it shadowCaster]
+As long as the object of the machine needs to be dropped on another object, it will be ticked. `shadowCaster`。**The top animated object is especially attentive.**——
+Shanow Pass will go on to the same vertex, otherwise there will be a "model moving, shadowing".
+:::
+
+<span id="高级渲染状态"></span>
+
+## Advanced Rendering State
+
+Check `statefirst` to specify the render state manually, leaving empty to indicate the default value that follows the hybrid method.
+
+<span id="剔除与混合"></span>
+
+### Cut and mix
+
+| Options | Optional |
+|---|---|
+| `cull` | Back / Front / Off |
+| `blend` | Disable / All（RGB Harmonize with Alpha / Superate (RGB Separate settings with Alpha) |
+| `srcBlend`、`dstBlend` | Mixed factor, effective `blend = All` |
+| `srcBlendRGB`、`dstBlendRGB`、`srcBlendAlpha`、`dstBlendAlpha` | Mixed factor, effective `blend = Seperate` |
+| `blendEquation`、`blendEquationRGB`、`blendEquationAlpha` | Add / Subtract / Reverse_substract / Min / Max |
+
+**Mixed factor optional value**：Zero、One、SourceColor、OneMinusSourceColor、DestinationColor、
+OneMinusDestinationColor、SourceAlpha、OneMinusSourceAlpha、DestinationAlpha、
+OneMinusDestinationAlpha、SourceAlphaSaturate、BlendColor、OneMinusBlendColor。
+
+<span id="深度与模板"></span>
+
+### Depth & Templates
+
+| Options | Optional |
+|---|---|
+| `depthTest` | Never / Less / Equal / LessEqual / Greater / NotEqual / GreaterEqual / Always / Off |
+| `depthWrite` | true / false |
+| `stencilRef` | Template reference value (value) |
+| `stencilTest` | A set of comparison functions with `depthTest` |
+| `stencilWrite` | true / false |
+| `stencilFail`、`stencilZFail`、`stencilZPass` | Keep / Zero / Replace / IncrementSaturate / DecrementSaturate / Invert / IncrementWrap / DecrementWrap |
+
+<span id="附加-pass"></span>
+
+## Attach Pass
+
+In addition to the main rendering of Pass, the blueprint will also produce as required:
+
+| Pass | Trigger Condition | Use |
+|---|---|---|
+| **ShadowCaster** | Check `shadowCaster` | shadow depth writing |
+| **DepthNormal** | Check `depthNormal` | Depth + Line Output for Reprocessing |
+| **META (Breading)** | PBR / Blinnphong automatically attached type | Light baking provides albino, wire, spontaneous light, metal size, roughness |
+
+:::note[Alpha test with scene fog is a tickbox, not none]
+These two are internal nodes classified by `effect`, but **Not in context menu** — they are registered as global blueprints,
+Shows a tick box on the Infoctor. You want to make a transparent crop, tick `alpha test`, instead of looking node in the menu.
+:::
+
+<span id="下一步"></span>
+
+## Next
+
+The terminal's fixed. Next, we're going to pick up the data: [Node Handbook. Input and Coordinates](/shader-blueprint/nodes-input/).

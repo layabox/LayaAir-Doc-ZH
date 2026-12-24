@@ -1,0 +1,35 @@
+{
+  "slug": "VScrollBar",
+  "name": "Laya.VScrollBar",
+  "shortName": "VScrollBar",
+  "kind": "类",
+  "signature": "class VScrollBar extends ScrollBar",
+  "signatures": [
+    "class VScrollBar extends ScrollBar"
+  ],
+  "summary": "使用 VScrollBar （垂直 ScrollBar ）控件，可以在因数据太多而不能在显示区域完全显示时控制显示的数据部分。",
+  "summary-en": "Using the VScrollBar (vertical ScrollBar) control, you can control the data parts shown when the display area is not fully displayed because of too much data.",
+  "meta": [
+    {
+      "label": "示例",
+      "value": "import VScrollBar = laya.ui.VScrollBar;\nimport Handler = laya.utils.Handler;\nclass VScrollBar_Example {\n    private vScrollBar: VScrollBar;\n    constructor() {\n        Laya.init(640, 800);//设置游戏画布宽高、渲染模式。\n        Laya.stage.bgColor = \"#efefef\";//设置画布的背景颜色。\n        Laya.loader.load([\"resource/ui/vscroll.png\", \"resource/ui/vscroll$bar.png\", \"resource/ui/vscroll$down.png\", \"resource/ui/vscroll$up.png\"], Handler.create(this, this.onLoadComplete));\n    }\n    private onLoadComplete(): void {\n        this.vScrollBar = new VScrollBar();//创建一个 vScrollBar 类的实例对象 hScrollBar 。\n        this.vScrollBar.skin = \"resource/ui/vscroll.png\";//设置 vScrollBar 的皮肤。\n        this.vScrollBar.x = 100;//设置 vScrollBar 对象的属性 x 的值，用于控制 vScrollBar 对象的显示位置。\n        this.vScrollBar.y = 100;//设置 vScrollBar 对象的属性 y 的值，用于控制 vScrollBar 对象的显示位置。\n        this.vScrollBar.changeHandler = new Handler(this, this.onChange);//设置 vScrollBar 的滚动变化处理器。\n        Laya.stage.addChild(this.vScrollBar);//将此 vScrollBar 对象添加到显示列表。\n    }\n    private onChange(value: number): void {\n        console.log(\"滚动条的位置： value=\" + value);\n    }\n}",
+      "value-en": "import VScrollBar = laya.ui.VScrollBar;\nimport Handler = laya.utils.Handler;\nclass VScrollBar_Example {\n    private vScrollBar: VScrollBar;\n    constructor() {\nLaya.init (640,800);// set up a wide-banded, rendering mode.\nLaya.staage. bgColor = \"#efefef\";// set the background color for the canvas.\n        Laya.loader.load([\"resource/ui/vscroll.png\", \"resource/ui/vscroll$bar.png\", \"resource/ui/vscroll$down.png\", \"resource/ui/vscroll$up.png\"], Handler.create(this, this.onLoadComplete));\n    }\n    private onLoadComplete(): void {\nThis. vScrollBar = new VScrollBar(); / Creates an example object for vScrollBar class hScrollBar.\nThis.vScrollBar.skin = \"resource/ui/vscroll.png\";// set the skin of vScrollBar.\nThis.vScrollBar.x = 100;// Sets the value x of the properties of the vScrollBar object to control the display position of the vScrollBar object.\nThis. vScrollBar.y = 100;/ sets the value of the properties y of the vScrollBar object to control the display position of the vScrollBar object.\nThis.vScrollBar.changeHandler = new Handler (this, this.onChange); // set up a rolling change processor for vScrollBar.\nLaya.staage.adchild (this. vScrollBar); / Add this vScrollBar object to the display list.\n    }\n    private onChange(value: number): void {\nConsole.log(\"The Position of the Scrollbar: value=\" + value);\n    }\n}"
+    }
+  ],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.ScrollBar",
+      "slug": "ScrollBar"
+    }
+  ],
+  "implements": [],
+  "sections": [],
+  "search": {
+    "summary": "使用 VScrollBar （垂直 ScrollBar ）控件，可以在因数据太多而不能在显示区域完全显示时控制显示的数据部分。",
+    "summary-en": "Using the VScrollBar (vertical ScrollBar) control, you can control the data parts shown when the display area is not fully displayed because of too much data.",
+    "letter": "V",
+    "keywords": ""
+  }
+}

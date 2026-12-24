@@ -1,0 +1,405 @@
+{
+  "slug": "BoundFrustum",
+  "name": "Laya.BoundFrustum",
+  "shortName": "BoundFrustum",
+  "kind": "类",
+  "signature": "class BoundFrustum implements IClone",
+  "signatures": [
+    "class BoundFrustum implements IClone"
+  ],
+  "summary": "BoundFrustum 类用于创建截锥体。",
+  "summary-en": "The BoundFrustum class is used to create a frustum.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IClone",
+      "slug": "IClone"
+    }
+  ],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getPlanesFromMatrix",
+          "name": "getPlanesFromMatrix",
+          "signature": "static getPlanesFromMatrix(m: Matrix4x4, np: Plane, fp: Plane, lp: Plane, rp: Plane, tp: Plane, bp: Plane): void;",
+          "summary": "根据矩阵获取6个包围平面。",
+          "summary-en": "Obtain 6 enclosing planes based on the matrix.",
+          "meta": [
+            {
+              "label": "m",
+              "value": "描述矩阵。",
+              "value-en": "The matrix that describes the frustum."
+            },
+            {
+              "label": "np",
+              "value": "近平面。",
+              "value-en": "The near plane."
+            },
+            {
+              "label": "fp",
+              "value": "远平面。",
+              "value-en": "The far plane."
+            },
+            {
+              "label": "lp",
+              "value": "左平面。",
+              "value-en": "The left plane."
+            },
+            {
+              "label": "rp",
+              "value": "右平面。",
+              "value-en": "The right plane."
+            },
+            {
+              "label": "tp",
+              "value": "顶平面。",
+              "value-en": "The top plane."
+            },
+            {
+              "label": "bp",
+              "value": "底平面。",
+              "value-en": "The bottom plane."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-equalsBoundFrustum",
+          "name": "equalsBoundFrustum",
+          "signature": "equalsBoundFrustum(other: BoundFrustum): boolean;",
+          "summary": "判断这个截锥体是否与另一个截锥体相等。",
+          "summary-en": "Determines whether this bound frustum is equal to another bound frustum.",
+          "meta": [
+            {
+              "label": "other",
+              "value": "要比较的另一个截锥体。",
+              "value-en": "The other bound frustum to compare."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-equalsObj",
+          "name": "equalsObj",
+          "signature": "equalsObj(obj: any): boolean;",
+          "summary": "判断此对象是否等于另一个对象。",
+          "summary-en": "Determines whether this object is equal to another object.",
+          "meta": [
+            {
+              "label": "obj",
+              "value": "要比较的另一个对象。",
+              "value-en": "The object to compare."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getPlane",
+          "name": "getPlane",
+          "signature": "getPlane(index: number): Plane;",
+          "summary": "获取截锥体的特定平面。",
+          "summary-en": "Gets a specific plane of the frustum.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "要检索的平面的索引。索引：\n- 0: 近平面\n- 1: 远平面\n- 2: 左平面\n- 3: 右平面\n- 4: 顶平面\n- 5: 底平面",
+              "value-en": "The index of the plane to retrieve. Indices:\n- 0: Near plane\n- 1: Far plane\n- 2: Left plane\n- 3: Right plane\n- 4: Top plane\n- 5: Bottom plane"
+            },
+            {
+              "label": "返回值",
+              "value": "所请求的平面或 `null` 如果索引超出范围。",
+              "value-en": "The requested plane or `null` if the index is out of range."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get3PlaneInterPoint",
+          "name": "get3PlaneInterPoint",
+          "signature": "static get3PlaneInterPoint(p1: Plane, p2: Plane, p3: Plane, out: Vector3): void;",
+          "summary": "计算截锥体中三个平面的交点。",
+          "summary-en": "Calculates the intersection point of three planes within the frustum.",
+          "meta": [
+            {
+              "label": "p1",
+              "value": "第一个平面。",
+              "value-en": "The first plane."
+            },
+            {
+              "label": "p2",
+              "value": "第二个平面。",
+              "value-en": "The second plane."
+            },
+            {
+              "label": "p3",
+              "value": "第三个平面。",
+              "value-en": "The third plane."
+            },
+            {
+              "label": "out",
+              "value": "存储交点的向量。",
+              "value-en": "The vector to store the intersection point."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getCorners",
+          "name": "getCorners",
+          "signature": "getCorners(corners: Vector3[]): void;",
+          "summary": "获取截锥体的八个角点",
+          "summary-en": "Retrieves the eight corner points of the frustum.",
+          "meta": [
+            {
+              "label": "corners",
+              "value": "存储角点的数组。",
+              "value-en": "The array to store the corner points."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-containsPoint",
+          "name": "containsPoint",
+          "signature": "containsPoint(point: Vector3): number;",
+          "summary": "确定截锥体与点的关系。",
+          "summary-en": "Determines the relationship between the frustum and a point.",
+          "meta": [
+            {
+              "label": "point",
+              "value": "要测试的点。",
+              "value-en": "The point to test."
+            },
+            {
+              "label": "返回值",
+              "value": "点与截锥体之间的关系：\n- 1: 点在截锥体内。\n- 2: 点与截锥体相交。\n- 0: 点在截锥体外且不相交。",
+              "value-en": "The relationship between the point and the frustum:\n- 1: The point is inside the frustum.\n- 2: The point intersects the frustum.\n- 0: The point is outside and does not intersect the frustum."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersects",
+          "name": "intersects",
+          "signature": "intersects(box: BoundBox | Bounds): boolean;",
+          "summary": "判断这个截锥体是否与包围盒相交。",
+          "summary-en": "Determines whether this frustum intersects with a bounding box.",
+          "meta": [
+            {
+              "label": "box",
+              "value": "要测试的包围盒。",
+              "value-en": "The bounding box to test against."
+            },
+            {
+              "label": "返回值",
+              "value": "如果相交返回 `true`；否则返回 `false`。",
+              "value-en": "`true` if they intersect; otherwise, `false`."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-containsBoundBox",
+          "name": "containsBoundBox",
+          "signature": "containsBoundBox(box: BoundBox | Bounds): number;",
+          "summary": "确定这个截锥体和包围盒之间的空间关系。",
+          "summary-en": "Determines the spatial relationship between this frustum and a bounding box.",
+          "meta": [
+            {
+              "label": "box",
+              "value": "要测试的包围盒。",
+              "value-en": "The bounding box to test."
+            },
+            {
+              "label": "返回值",
+              "value": "关系类型：\n- 1: 包围盒在截锥体内。\n- 2: 包围盒与截锥体相交。\n- 0: 包围盒在截锥体外且不相交。",
+              "value-en": "The spatial relationship:\n- 1: The bounding box is inside the frustum.\n- 2: The bounding box intersects the frustum.\n- 0: The bounding box is outside and does not intersect the frustum."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-containsBoundSphere",
+          "name": "containsBoundSphere",
+          "signature": "containsBoundSphere(sphere: BoundSphere): number;",
+          "summary": "确定这个截锥体和包围球之间的空间关系。",
+          "summary-en": "Determines the spatial relationship between this frustum and a bounding sphere.",
+          "meta": [
+            {
+              "label": "sphere",
+              "value": "要测试的包围球。",
+              "value-en": "The bounding sphere to test."
+            },
+            {
+              "label": "返回值",
+              "value": "关系类型：\n- 1: 包围球在截锥体内。\n- 2: 包围球与截锥体相交。\n- 0: 包围球在截锥体外且不相交。",
+              "value-en": "The relationship type:\n- 1: The sphere is inside the frustum.\n- 2: The sphere intersects the frustum.\n- 0: The sphere is outside and does not intersect the frustum."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cloneTo",
+          "name": "cloneTo",
+          "signature": "cloneTo(dest: BoundFrustum): void;",
+          "summary": "克隆这个截锥体到另一个对象。",
+          "summary-en": "Clones this frustum into another object.",
+          "meta": [
+            {
+              "label": "dest",
+              "value": "目标对象，用以复制值。",
+              "value-en": "The destination BoundFrustum to copy the values into."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clone",
+          "name": "clone",
+          "signature": "clone(): BoundFrustum;",
+          "summary": "创建这个截锥体的克隆。",
+          "summary-en": "Creates a clone of this frustum.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "一个克隆自当前截锥体的新的 BoundFrustum。",
+              "value-en": "A new BoundFrustum that is a clone of this one."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(matrix: Matrix4x4);",
+          "summary": "构造方法。",
+          "summary-en": "Constructor method.",
+          "meta": [
+            {
+              "label": "matrix",
+              "value": "锥截体的描述4x4矩阵。",
+              "value-en": "The 4x4 matrix that describes the frustum."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-matrix",
+          "name": "get matrix",
+          "signature": "get matrix(): Matrix4x4;",
+          "summary": "描述矩阵。",
+          "summary-en": "The matrix that describes the frustum.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-matrix",
+          "name": "set matrix",
+          "signature": "set matrix(matrix: Matrix4x4);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-near",
+          "name": "get near",
+          "signature": "get near(): Plane;",
+          "summary": "近平面。",
+          "summary-en": "The near plane.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-far",
+          "name": "get far",
+          "signature": "get far(): Plane;",
+          "summary": "远平面。",
+          "summary-en": "The far plane.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-left",
+          "name": "get left",
+          "signature": "get left(): Plane;",
+          "summary": "左平面。",
+          "summary-en": "The left plane.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-right",
+          "name": "get right",
+          "signature": "get right(): Plane;",
+          "summary": "右平面。",
+          "summary-en": "The right plane.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-top",
+          "name": "get top",
+          "signature": "get top(): Plane;",
+          "summary": "顶平面。",
+          "summary-en": "The top plane.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-bottom",
+          "name": "get bottom",
+          "signature": "get bottom(): Plane;",
+          "summary": "底平面。",
+          "summary-en": "The bottom plane.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "BoundFrustum 类用于创建截锥体。",
+    "summary-en": "The BoundFrustum class is used to create a frustum.",
+    "letter": "B",
+    "keywords": "getPlanesFromMatrix constructor matrix near far left right top bottom equalsBoundFrustum equalsObj getPlane get3PlaneInterPoint getCorners containsPoint intersects containsBoundBox containsBoundSphere cloneTo clone"
+  }
+}

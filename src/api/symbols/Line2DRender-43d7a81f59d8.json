@@ -1,0 +1,299 @@
+{
+  "slug": "Line2DRender",
+  "name": "Laya.Line2DRender",
+  "shortName": "Line2DRender",
+  "kind": "类",
+  "signature": "class Line2DRender extends BaseRenderNode2D",
+  "signatures": [
+    "class Line2DRender extends BaseRenderNode2D"
+  ],
+  "summary": "",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.BaseRenderNode2D",
+      "slug": "BaseRenderNode2D"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-positions",
+          "name": "get positions",
+          "signature": "get positions(): number[];",
+          "summary": "设置线段数据,格式为[beginX,beginY,endX,endY,beginX,beginY,endX,endY,beginX,beginY,endX,endY...],数据必须是4的倍数",
+          "summary-en": "Set the line segment data in the format [beginX, beginY, endX, endY, beginX, beginY, endX, endY, beginX, beginY, endX, endY...].Data must be in multiples of 4",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-positions",
+          "name": "set positions",
+          "signature": "set positions(value: number[]);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-lineWidth",
+          "name": "get lineWidth",
+          "signature": "get lineWidth(): number;",
+          "summary": "线段宽度，单位为像素",
+          "summary-en": "The width of the line segment, in pixels.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-lineWidth",
+          "name": "set lineWidth",
+          "signature": "set lineWidth(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-screenSpaceWidth",
+          "name": "get screenSpaceWidth",
+          "signature": "get screenSpaceWidth(): boolean;",
+          "summary": "线宽是否为屏幕空间宽度。启用后，线宽不受节点变换矩阵的影响，始终保持设定的像素宽度。",
+          "summary-en": "Whether the line width is in screen space. When enabled, the line width remains constant regardless of node transformations.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-screenSpaceWidth",
+          "name": "set screenSpaceWidth",
+          "signature": "set screenSpaceWidth(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-color",
+          "name": "set color",
+          "signature": "set color(value: Color);",
+          "summary": "线段颜色",
+          "summary-en": "The color of the line segment.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-color",
+          "name": "get color",
+          "signature": "get color(): Color;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-enableDashedMode",
+          "name": "set enableDashedMode",
+          "signature": "set enableDashedMode(value: boolean);",
+          "summary": "是否启用虚线模式",
+          "summary-en": "Whether to enable dashed mode.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-enableDashedMode",
+          "name": "get enableDashedMode",
+          "signature": "get enableDashedMode(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-dashedLength",
+          "name": "set dashedLength",
+          "signature": "set dashedLength(value: number);",
+          "summary": "虚线长度，单位为像素",
+          "summary-en": "The length of the dashed line, in pixels.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-dashedLength",
+          "name": "get dashedLength",
+          "signature": "get dashedLength(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-dashedPercent",
+          "name": "set dashedPercent",
+          "signature": "set dashedPercent(value: number);",
+          "summary": "实段占虚线间隔的百分比，取值范围0-1",
+          "summary-en": "The percentage of the dashed line that is a solid line, ranging from 0 to 1.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-dashedPercent",
+          "name": "get dashedPercent",
+          "signature": "get dashedPercent(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-dashedOffset",
+          "name": "set dashedOffset",
+          "signature": "set dashedOffset(value: number);",
+          "summary": "虚线偏移量，单位为像素",
+          "summary-en": "The offset of the dashed line, in pixels.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-dashedOffset",
+          "name": "get dashedOffset",
+          "signature": "get dashedOffset(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-texture",
+          "name": "set texture",
+          "signature": "set texture(value: BaseTexture);",
+          "summary": "渲染纹理，如果2DMesh中没有uv，则不会生效",
+          "summary-en": "Rendering textures will not take effect if there is no UV in 2dmesh",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-texture",
+          "name": "get texture",
+          "signature": "get texture(): BaseTexture;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-tillOffset",
+          "name": "set tillOffset",
+          "signature": "set tillOffset(value: Vector4);",
+          "summary": "设置纹理tiling偏移量",
+          "summary-en": "Set the tiling offset of the texture.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-tillOffset",
+          "name": "get tillOffset",
+          "signature": "get tillOffset(): Vector4;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sharedMaterial",
+          "name": "get sharedMaterial",
+          "signature": "get sharedMaterial(): Material;",
+          "summary": "渲染材质",
+          "summary-en": "Render material",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-sharedMaterial",
+          "name": "set sharedMaterial",
+          "signature": "set sharedMaterial(value: Material);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-addPoint",
+          "name": "addPoint",
+          "signature": "addPoint(startx: number, starty: number, endx: number, endy: number): void;",
+          "summary": "添加线段",
+          "summary-en": "Add a line segment.",
+          "meta": [
+            {
+              "label": "startx",
+              "value": "起点x",
+              "value-en": "starting x position"
+            },
+            {
+              "label": "starty",
+              "value": "起点y",
+              "value-en": "starting y position"
+            },
+            {
+              "label": "endx",
+              "value": "终点x",
+              "value-en": "ending x position"
+            },
+            {
+              "label": "endy",
+              "value": "终点y",
+              "value-en": "ending y position"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clear",
+          "name": "clear",
+          "signature": "clear(): void;",
+          "summary": "清空线段",
+          "summary-en": "Clear all line segments.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onPreRender",
+          "name": "onPreRender",
+          "signature": "onPreRender(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "",
+    "letter": "L",
+    "keywords": "positions lineWidth screenSpaceWidth color enableDashedMode dashedLength dashedPercent dashedOffset texture tillOffset sharedMaterial addPoint clear onPreRender"
+  }
+}

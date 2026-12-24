@@ -1,0 +1,246 @@
+{
+  "slug": "Resource",
+  "name": "Laya.Resource",
+  "shortName": "Resource",
+  "kind": "类",
+  "signature": "class Resource extends EventDispatcher implements ICreateResource,IDestroy",
+  "signatures": [
+    "class Resource extends EventDispatcher implements ICreateResource,IDestroy"
+  ],
+  "summary": "Resource 资源存取类。",
+  "summary-en": "Resource manages resource access.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.EventDispatcher",
+      "slug": "EventDispatcher"
+    }
+  ],
+  "implements": [
+    {
+      "name": "Laya.ICreateResource",
+      "slug": "ICreateResource"
+    },
+    {
+      "name": "Laya.IDestroy",
+      "slug": "IDestroy"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-cpuMemory",
+          "name": "get cpuMemory",
+          "signature": "static get cpuMemory(): number;",
+          "summary": "当前内存，以字节为单位。",
+          "summary-en": "The current CPU memory, in bytes.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-gpuMemory",
+          "name": "get gpuMemory",
+          "signature": "static get gpuMemory(): number;",
+          "summary": "当前显存，以字节为单位。",
+          "summary-en": "The current GPU memory, in bytes.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-lock",
+          "name": "lock",
+          "signature": "lock: boolean;",
+          "summary": "是否加锁，如果true为不能使用自动释放机制。",
+          "summary-en": "Whether to lock the resource, if true, the resource cannot be automatically released.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-name",
+          "name": "name",
+          "signature": "name: string;",
+          "summary": "名称。",
+          "summary-en": "Name.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-id",
+          "name": "get id",
+          "signature": "get id(): number;",
+          "summary": "获取唯一标识ID,通常用于识别。",
+          "summary-en": "Get a unique identifier ID, which is usually used for identification.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-url",
+          "name": "get url",
+          "signature": "get url(): string;",
+          "summary": "获取资源的URL地址。",
+          "summary-en": "The URL of the resource.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "URL地址。",
+              "value-en": "URL address."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-cpuMemory-2",
+          "name": "get cpuMemory",
+          "signature": "get cpuMemory(): number;",
+          "summary": "内存大小。",
+          "summary-en": "CPU memory size.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-gpuMemory-2",
+          "name": "get gpuMemory",
+          "signature": "get gpuMemory(): number;",
+          "summary": "显存大小。",
+          "summary-en": "GPU memory size.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-destroyed",
+          "name": "get destroyed",
+          "signature": "get destroyed(): boolean;",
+          "summary": "是否已处理。",
+          "summary-en": "Has it been dealt with?",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-referenceCount",
+          "name": "get referenceCount",
+          "signature": "get referenceCount(): number;",
+          "summary": "获取资源的引用计数。",
+          "summary-en": "Quotes for accessing resources.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getResourceByID",
+          "name": "getResourceByID",
+          "signature": "static getResourceByID(id: number): Resource;",
+          "summary": "通过资源ID返回已载入资源。",
+          "summary-en": "Returned via resource ID already loaded.",
+          "meta": [
+            {
+              "label": "id",
+              "value": "资源ID",
+              "value-en": "Resource ID"
+            },
+            {
+              "label": "返回值",
+              "value": "资源 Resource 对象。",
+              "value-en": "Resource Resources Object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getResourceByURL",
+          "name": "getResourceByURL",
+          "signature": "static getResourceByURL(url: string, index?: number): Resource;",
+          "summary": "通过url返回已载入资源。",
+          "summary-en": "Returns the loaded resources through the URL.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "资源URL",
+              "value-en": "Resource URL"
+            },
+            {
+              "label": "index",
+              "value": "索引",
+              "value-en": "Index"
+            },
+            {
+              "label": "返回值",
+              "value": "资源 Resource 对象。",
+              "value-en": "Resource Resources Object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroyUnusedResources",
+          "name": "destroyUnusedResources",
+          "signature": "static destroyUnusedResources(): void;",
+          "summary": "销毁当前没有被使用的资源,该函数会忽略lock=true的资源。",
+          "summary-en": "Destroy unused resources, this function will ignore resources with lock=true.",
+          "meta": [
+            {
+              "label": "group",
+              "value": "指定分组。",
+              "value-en": "Specifies the groups."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "销毁资源,销毁后资源不能恢复。",
+          "summary-en": "Destroys the resource, the resource cannot be recovered.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "创建一个 Resource 实例。",
+          "summary-en": "Creates a Resource instance.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Resource 资源存取类。",
+    "summary-en": "Resource manages resource access.",
+    "letter": "R",
+    "keywords": "cpuMemory gpuMemory getResourceByID getResourceByURL destroyUnusedResources lock name id url destroyed referenceCount constructor destroy"
+  }
+}

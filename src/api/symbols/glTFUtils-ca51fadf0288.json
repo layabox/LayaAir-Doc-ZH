@@ -1,0 +1,225 @@
+{
+  "slug": "glTFUtils",
+  "name": "Laya.glTFUtils",
+  "shortName": "glTFUtils",
+  "kind": "类",
+  "signature": "class glTFUtils",
+  "signatures": [
+    "class glTFUtils"
+  ],
+  "summary": "glTFUtils 用于解析 glTF 2.0 对象",
+  "summary-en": "glTFUtils For parsing glTF 2.0 Object",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-Extensions",
+          "name": "Extensions",
+          "signature": "static Extensions: {\n    [name: string]: Handler;\n};",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-Extras",
+          "name": "Extras",
+          "signature": "static Extras: {\n    [name: string]: {\n        [name: string]: Handler;\n    };\n};",
+          "summary": "保存 extra 处理函数对象",
+          "summary-en": "Save extra processing function object",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-RegisterExtra",
+          "name": "RegisterExtra",
+          "signature": "static RegisterExtra(context: string, extraName: string, handler: Handler): void;",
+          "summary": "注册 extra 处理函数",
+          "summary-en": "Register extra processing function",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-UnRegisterExtra",
+          "name": "UnRegisterExtra",
+          "signature": "static UnRegisterExtra(context: string, extraName: string, recoverHandler?: boolean): void;",
+          "summary": "取消注册 extra 处理函数",
+          "summary-en": "Unregistered extra processing function",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getAccessorComponentsNum",
+          "name": "getAccessorComponentsNum",
+          "signature": "static getAccessorComponentsNum(type: glTFAccessorType): number;",
+          "summary": "根据数据类型获取分量",
+          "summary-en": "Acquisition of fractions by data type",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getAttributeNum",
+          "name": "getAttributeNum",
+          "signature": "static getAttributeNum(attriStr: string): number;",
+          "summary": "获取 attribute 分量",
+          "summary-en": "Get antribute fraction",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getBufferwithAccessorIndex",
+          "name": "getBufferwithAccessorIndex",
+          "signature": "static getBufferwithAccessorIndex(accessorIndex: number): Float32Array | Int16Array | Uint8Array | Uint32Array | Uint16Array | Int8Array;",
+          "summary": "获取 accessor buffer 数据",
+          "summary-en": "Fetch accessor buffer data",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getTextureMipmap",
+          "name": "getTextureMipmap",
+          "signature": "static getTextureMipmap(glTFSampler: glTFSampler): boolean;",
+          "summary": "判断 Texture 是否需要 mipmap",
+          "summary-en": "Deciding whether Texture needs micmap",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getTextureFormat",
+          "name": "getTextureFormat",
+          "signature": "static getTextureFormat(glTFImage: glTFImage): number;",
+          "summary": "获取 Texture format",
+          "summary-en": "Get Texture Format",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getTextureFilterMode",
+          "name": "getTextureFilterMode",
+          "signature": "static getTextureFilterMode(glTFSampler: glTFSampler): number;",
+          "summary": "获取 Texture filter mode",
+          "summary-en": "Fetch Texture filter mode",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getTextureWrapMode",
+          "name": "getTextureWrapMode",
+          "signature": "static getTextureWrapMode(mode: glTFTextureWrapMode): number;",
+          "summary": "获取 Texture warp mode",
+          "summary-en": "Get Texture warp mode",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getTextureConstructParams",
+          "name": "getTextureConstructParams",
+          "signature": "static getTextureConstructParams(glTFImage: glTFImage, glTFSampler: glTFSampler): any[];",
+          "summary": "获取 Texture 初始化参数",
+          "summary-en": "Get Texture Initialization Parameter",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getTexturePropertyParams",
+          "name": "getTexturePropertyParams",
+          "signature": "static getTexturePropertyParams(glTFSampler: glTFSampler): any;",
+          "summary": "获取 Texture 属性参数",
+          "summary-en": "Get Texture Properties Parameters",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getTexturewithInfo",
+          "name": "getTexturewithInfo",
+          "signature": "static getTexturewithInfo(glTFTextureInfo: glTFTextureInfo): Texture2D;",
+          "summary": "根据 glTFTextureInfo 获取 Texture2D",
+          "summary-en": "Get Texture2D from glTFTextureInfo",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-applyPBRMetallicRoughness",
+          "name": "applyPBRMetallicRoughness",
+          "signature": "static applyPBRMetallicRoughness(pbrMetallicRoughness: glTFMaterialPbrMetallicRoughness, layaPBRMaterial: PBRStandardMaterial): void;",
+          "summary": "应用 pbrMetallicRoughness 数据",
+          "summary-en": "Apply pbrMetallicRoughness Data",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-pickMeshMaterials",
+          "name": "pickMeshMaterials",
+          "signature": "static pickMeshMaterials(glTFMesh: glTFMesh): Material[];",
+          "summary": "获取 gltf mesh 中 material",
+          "summary-en": "Fetching gltf mesh",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-applyTransform",
+          "name": "applyTransform",
+          "signature": "static applyTransform(glTFNode: glTFNode, sprite: Sprite3D): void;",
+          "summary": "应用 Transform 信息",
+          "summary-en": "Apply Transform Information",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-calSkinnedSpriteLocalBounds",
+          "name": "calSkinnedSpriteLocalBounds",
+          "signature": "static calSkinnedSpriteLocalBounds(skinned: SkinnedMeshSprite3D): void;",
+          "summary": "计算 SkinnedMeshSprite3D local bounds",
+          "summary-en": "Calculate SkinnedMeshSprite3D local bounds",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getAnimationRoot",
+          "name": "getAnimationRoot",
+          "signature": "static getAnimationRoot(channels: glTFAnimationChannel[]): Sprite3D;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "glTFUtils 用于解析 glTF 2.0 对象",
+    "summary-en": "glTFUtils For parsing glTF 2.0 Object",
+    "letter": "G",
+    "keywords": "Extensions Extras RegisterExtra UnRegisterExtra getAccessorComponentsNum getAttributeNum getBufferwithAccessorIndex getTextureMipmap getTextureFormat getTextureFilterMode getTextureWrapMode getTextureConstructParams getTexturePropertyParams getTexturewithInfo applyPBRMetallicRoughness pickMeshMaterials applyTransform calSkinnedSpriteLocalBounds getAnimationRoot"
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "slug": "WebAnimatorFactory",
+  "name": "Laya.WebAnimatorFactory",
+  "shortName": "WebAnimatorFactory",
+  "kind": "类",
+  "signature": "class WebAnimatorFactory implements IAnimatorFactory",
+  "signatures": [
+    "class WebAnimatorFactory implements IAnimatorFactory"
+  ],
+  "summary": "IAnimatorFactory 的 Web 默认实现，每 Scene3D 一个实例。\n\n组合 evaluator / applier 两个 helper（preparer 是 module-level functions，无 instance）。\nSlot 模型：bindAnimator 分配 TaskSlot；flushEvaluate / flushApply 遍历 activeList 全量；flushApply 末尾清 dirtyList。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IAnimatorFactory",
+      "slug": "IAnimatorFactory"
+    }
+  ],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-bindAnimator",
+          "name": "bindAnimator",
+          "signature": "bindAnimator(ctx: AnimatorBindContext): ITaskSlot;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-unbindAnimator",
+          "name": "unbindAnimator",
+          "signature": "unbindAnimator(ctx: AnimatorBindContext): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-prepareStateOwners",
+          "name": "prepareStateOwners",
+          "signature": "prepareStateOwners(ctx: AnimatorBindContext, state: AnimatorState): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-handleSpriteOwnersBySprite",
+          "name": "handleSpriteOwnersBySprite",
+          "signature": "handleSpriteOwnersBySprite(ctx: AnimatorBindContext, isLink: boolean, path: string[], sprite: Sprite3D): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addKeyframeNodeOwner",
+          "name": "addKeyframeNodeOwner",
+          "signature": "addKeyframeNodeOwner(ctx: AnimatorBindContext, clipOwners: KeyframeNodeOwner[], node: KeyframeNode, propertyOwner: any): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeKeyframeNodeOwner",
+          "name": "removeKeyframeNodeOwner",
+          "signature": "removeKeyframeNodeOwner(ctx: AnimatorBindContext, nodeOwners: (KeyframeNodeOwner | null)[], node: KeyframeNode): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-flushEvaluate",
+          "name": "flushEvaluate",
+          "signature": "flushEvaluate(): void;",
+          "summary": "遍历 activeList 全量调 evaluator.evaluateLayer。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-flushApply",
+          "name": "flushApply",
+          "signature": "flushApply(): void;",
+          "summary": "Web 先批量回写全部 Transform，关闭 batch 后统一派发事件，再处理非 Transform 属性。\nRT 复用实例的 scope 为 non-transform-only，保持单阶段处理。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateDefaultValues",
+          "name": "updateDefaultValues",
+          "signature": "updateDefaultValues(owners: KeyframeNodeOwner[]): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-revertDefaultKeyframeNodes",
+          "name": "revertDefaultKeyframeNodes",
+          "signature": "revertDefaultKeyframeNodes(state: AnimatorState): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "IAnimatorFactory 的 Web 默认实现，每 Scene3D 一个实例。 组合 evaluator / applier 两个 helper（preparer 是 module-level functions，无 instance）。 Slot 模型：bindAnimator 分配 TaskSlot；flu",
+    "letter": "W",
+    "keywords": "constructor bindAnimator unbindAnimator prepareStateOwners handleSpriteOwnersBySprite addKeyframeNodeOwner removeKeyframeNodeOwner flushEvaluate flushApply updateDefaultValues revertDefaultKeyframeNodes destroy"
+  }
+}

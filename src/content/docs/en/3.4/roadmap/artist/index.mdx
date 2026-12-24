@@ -1,0 +1,180 @@
+---
+title: "Game Art Learning Roadmap"
+description: "Study lines for artist and technical artist LayaAir3: seven stages, from identification, regulation, production UI, animation to quality, special effects and on-line acceptance, to a complete route to the functional files already in the station."
+slug: "roadmap/artist"
+lastUpdated: 2026-08-03
+banner:
+  content: "🚧 本学习路线正在编辑中，阶段教程链接仍在持续补充。"
+---
+
+<span id="一-前言"></span>
+
+## Introduction
+
+Hello, make friends of artist.
+
+I bet you've heard something like that.
+
+The grass we want is the grass that doesn't feel like it.
+
+The effects of the hard work, the procedure said, "This is too expensive to cut off half.
+
+Project artist style, let's change the version, from cartoons to writing, and finally back to cartoons.
+
+These three things are not really aesthetic issues, yes.**Process issues**。
+
+The lesson in this series is not to write code -- that's the program. How do you do it?**Live in the engine.**: Lead them in, run up the frame, hand over the program directly, and not cut off before they get online.
+
+> Perfectness is not beyond the reach of the equation, but irreducible.
+>
+> — Antoine de San Ekzuperi
+
+All right, my beautiful friend, let's get started.
+
+<span id="二-这条路线怎么用"></span>
+
+## How do we use this route?
+
+I'll tell you one thing before you read it for nothing.
+
+**How does the function work? It's already written.** To learn Shader, there are [An article to learn to customize Shader](/3d/advanced/customshader/); to learn particles, there are [3D particle editor](/ide/particleeditor3d/); to study particles, there are details of the export plugins of the maternal, FairyGUI, Animation Editor, Unity. This route does not rewrite them. It is only responsible for sending them precisely to you when you read them.
+
+**The part of this route where the functional document doesn't speak.**: What's the norm? DCC How it works, how it works, how it works, and how it works. There's no "button" for these things, but it's basically from here.
+
+**Every stage has to come up with something.** It's not "it looks like it's close," it's specific. I'm sure you'll have more at the end of every phase.
+
+Here's the outline of the series, and if you can't wait, let's start right away.
+
+<span id="三-七个阶段"></span>
+
+## III. Seven phases
+
+
+| Phase | Theme | Suggested duration | You'll have it when you're done. |
+|---|---|---|---|
+| 0 | I'm going to give you a first look at the road. | 0.5 Days | Full "Import → Incoming View → Modem Parameters → Preview" |
+| 1 | Set the rules. | 0.5～1 Week | A team can follow the resource code. |
+| 2 | UI Production lines | 1 week | A skin change without structural changes UI page |
+| 3 | Let it move. | 0.5～1 Week | Animator Controller + a name slice for the program |
+| 4 | Where's the quality? | 1～2 Week | A LookDev template + a matrix of channel comparisons |
+| 5 | Special effects and Shader | 0.5～1 Week | Group of standardized special effects assets with performance markers |
+| 6 | The one before the line. | Long-term | A receipt and inspection list + multiple effects versus performance records |
+
+<span id="阶段-0先认认路"></span>
+
+### Stage 0: recognition of the road
+
+**I'll figure it out.**: A resource from a hard disk file, to the scenes, where it went. This link is clear, and then there's a problem before we know where to start.
+
+**Read these.**：[Overview of IDE main modules](/basics/ide/gui/)、[Assets panel](/basics/ide/assets/)、[Hierarchy panel](/basics/ide/hierarchy/)、[Inspector](/basics/ide/inspector/)、[Basic interaction of 3D scene editing](/ide/sceneeditor/basic/)
+
+**You'll have it when you're done.**: The "Importing Resources → to the scene at one time without asking people to do so" is put into the context → property → preview and run.
+
+<span id="阶段-1把规范定下来"></span>
+
+### Phase 1: Set the rules.
+
+**I'll figure it out.**: Naming, catalogs, size slots, atlas how to group, texture presses into what format. The sooner these things are done, the sooner they are done -- a week later, and then they're back to work for a month.
+
+**Read these.**：[Project engineering directory description](/basics/ide/projecfolders/)、[Resource management module](/ide/assets/)、[Texture Resource](/ide/assets/texture/)、[Texture compression](/ide/uieditor/texturecompress/)、[Auto atlas configuration](/ide/assets/atlascfg/)、[Prefab module](/ide/assets/prefab/)、[Model import settings](/ide/assets/model/)
+
+**Resources are moved from Unity or Cocos.**, look at these first: [Unity resource export plug-in](/3d/advanced/unity/), [Export Capabilities at a Glance](/unity-plugin/), [Cocos resource export plugin](/basics/developmentenvironment/cocostolayaair/)
+
+**You'll have it when you're done.**: A resource code that can be directly managed, plus a standard set of texture, prefab, atlas configurations -- newer in group and copy.
+
+<span id="阶段-2ui-生产线"></span>
+
+### Phase 2: UI Production lines
+
+**I'll figure it out.**：LayaAir There's two. UI Classic. UI and FairyGUI It's a new one. UI. Find out what you use for your project, and then practice "no re-engineering of skin".
+
+**Read these.**：[Basic interaction of UI editor](/ide/uieditor/basic/)、[Basic Usage and Structure of UI Components](/ide/uieditor/uicomponent/)、[New UI System in FairyGUI](/ide/uieditor/fairygui/)、[Associated system](/ide/uieditor/fairygui/relation/)、[Pop-up view component (Dialog)](/ide/uieditor/dialog/)、[UI widgets](/ide/uieditor/widgets/)、[2D Area](/ide/uieditor/area2d/)
+
+**You'll have it when you're done.**: A reusable UI page - Main Interface, window, rolling list, with at least one page to be unstructured.
+
+<span id="阶段-3让它动起来"></span>
+
+### Stage 3: Let it move.
+
+**I'll figure it out.**: Static resources become performanceable, relying on the "state - action - transition" idea. The keyframe is only the starting point, and the state machine can be designed to be counted off.
+
+**Read these.**：[Animation editor](/ide/animationeditor/)、[Detailed explanation of timeline animation editing](/ide/animationeditor/timelinegui/)、[Detailed explanation of animation state machine](/ide/animationeditor/anicontroller/)、[Detailed explanation of animation baking](/ide/animationeditor/anibake/)、[Skeletal animation](/ide/uieditor/uicomponent/skeleton/)、[2D animated none](/2d/displayobject/animation/)、[Import and use of 3D models and animations](/3d/usemodel/)
+
+**It saves a lot of time.**：[Spine Animated baker plugin](/ide/layapackage/enterprise/spinebake/)、[3D Skeletal Animation Baking Plugin](/ide/layapackage/layabox/bakeanimation/)
+
+**You'll have it when you're done.**: Animator Controller, with at least a waiting, playing, transition, and a program with a name slice that can be called.
+
+<span id="阶段-4质感从哪来"></span>
+
+### Stage 4: Where does the quality come from?
+
+**I'll figure it out.**: The same model, in the hands of others, is qualitative, in the hands of you, is plastic -- the difference is in the lighting, material parameters and the texture map channel. The goal of this phase is to see an effect, and you can tell which parameters determine it.
+
+**Read these.**：[3D scene environment settings](/ide/sceneeditor/environment/)、[3D light with shadow](/3d/light/)、[Mature Resources](/ide/assets/lmat/)、[Physical Rendering (PBR)](/ide/assets/lmat/pbr/)、[Physics-based rendering (glTF)](/ide/assets/lmat/gltfpbr/)、[Bringfon matrinal](/ide/assets/lmat/blinphong/)、[♪ From the light ♪](/ide/assets/lmat/unlit/)、[Cube](/ide/assets/cubemap/)
+
+**You'll have it when you're done.**: A reusable LookDev template (lighting + reprocessing + mathematical parameter preset), and a control table for "material against which taxture map channel"
+
+<span id="阶段-5特效与-shader"></span>
+
+### Phase 5: Special effects and Shader
+
+**I'll figure it out.**: The special effects are the easiest to make things that are "good but not running." This phase involves learning tools and creating a sense of cost -- each one of them should know how much it's worth.
+
+**Particle and drag tail**：[2D Particle Editor](/ide/particleeditor2d/)、[3D particle editor](/ide/particleeditor3d/)、[Particle](/ide/assets/lmat/particleshuriken/)、[2-D tow tail](/ide/component/2d/2drender/trail2drender/)、[Drag tail Reder (TrailRenderer)](/ide/component/3drender/trailrenderer/)、[CPU particle system](/ide/layapackage/enterprise/cpuparticle/)
+
+**From Unity to Special Effect**：[VFX Graph Teaching Documents Collection](/vfx-graph/)、[IDE Operating process](/vfx-graph/ide-workflow/)、[particle system export](/unity-plugin/particle/)
+
+**Shader and Reprocessing**：[An article to learn to customize Shader](/3d/advanced/customshader/)、[Custom 2D Shader](/2d/advanced/customshader/)、[ShaderBlueprint](/ide/assets/blueprint/shaderblueprint/)、[Blueprint editing module](/ide/shaderblueprint/)、[2D late processing](/ide/uieditor/postprocess/)、[3D reprocessing](/3d/advanced/postprocessing/)
+
+:::tip[You can do it without the code, Shader.]
+[ShaderBlueprint](/ide/assets/blueprint/shaderblueprint/) It's a wired visual editor with the same idea as a node visual of Unity Shader Graph and Blender. artist getting started from here. GLSL Faster.
+:::
+
+**You'll have it when you're done.**: A group of standardized special effects assets - each marked with a name, adjustable parameters, a fit for scene and performance levels, and a blueprint-driven small effect.
+
+<span id="阶段-6上线前的那道关"></span>
+
+### Stage 6: The one before the line.
+
+**I'll figure it out.**: The effect and performance are always fighting. The trick at this stage is to know where to cut before being cut.
+
+**Read these.**：[2D performance optimization](/2d/performanceoptimization/)、[3D performance optimization](/3d/advanced/performanceoptimization/)、[Texture compression](/ide/uieditor/texturecompress/)、[LOD Downside Tool Plugin](/ide/layapackage/layabox/lod/)、[Supermance compliance plugin](/ide/layapackage/enterprise/performanceanalysis/)、[Smart Resource Management Plugin](/ide/layapackage/enterprise/addressable/)、[Web publish](/released/web/)、[Mini game release](/released/minigame/)
+
+**You'll have it when you're done.**: A receiving and inspection list of an article (resolution fit, texture compression, particle budget, DrawCall and memory thresholds), and a record of effectiveness consistency and performance comparison on at least two target platforms.
+
+<span id="四-按工种速查"></span>
+
+## IV. Work-by-work quick inspections
+
+I've already done it. I just want to go straight to my own mess.
+
+| What do you do? | Common entrances |
+|---|---|
+| 2D / UI  artist | [Basic interaction of UI editor](/ide/uieditor/basic/) · [New UI system](/ide/uieditor/fairygui/) · [Auto atlas configuration](/ide/assets/atlascfg/) · [Texture compression](/ide/uieditor/texturecompress/) |
+| 3D scene | [3D scene environment settings](/ide/sceneeditor/environment/) · [3D light with shadow](/3d/light/) · [PBR material](/ide/assets/lmat/pbr/) · [Model import settings](/ide/assets/model/) |
+| Role / Animation | [Animation editor](/ide/animationeditor/) · [Animator Controller](/ide/animationeditor/anicontroller/) · [Skeletal animation](/ide/uieditor/uicomponent/skeleton/) · [Animated baking](/ide/animationeditor/anibake/) |
+| Effects / TA | [3D particle editor](/ide/particleeditor3d/) · [ShaderBlueprint](/ide/assets/blueprint/shaderblueprint/) · [VFX Graph Document Collection](/vfx-graph/) · [3D reprocessing](/3d/advanced/postprocessing/) |
+| Turn from Unity | [Statement of difference from Unity to LayaAir](/basics/unitytolayaair/) · [Export Capabilities at a Glance](/unity-plugin/) · [Export to Metal and Shader](/unity-plugin/material-shader/) · [Unity/Cocos relocation route](/roadmap/migration/) |
+
+<span id="五-这条路线接下来会补什么"></span>
+
+## What's next on this route?
+
+The links above are "How does the function work?" The following are the questions you do not speak of in the functional files, but you see every day in the project, and will be added to the independent articles:
+
+| Project | What is it? | Counterpart phase |
+|---|---|---|
+| anist resource specification template | Name, directory, size slot, atlas group, compression strategy, with a template that can be changed | 1 |
+| From DCC to engine turnover | The export settings for Blender / Maya / 3ds Max, the units correspond to the axis, the material, and the order of the "incursion is not right" | 1 |
+| UI Charting and cutting norms | Nine Palace stretching, atlas grouping, font numbering, multi-resolution figure. | 2 |
+| Role Animation Delivery Standard | Action naming, slices, root movement, baking trade-offs, and call protocol for the program | 3 |
+| LookDev with effect acceptance | What do you check when you change your equipment? | 4 |
+| Performance budget | How do you grade the number of particles, overdraw, after-treatment expenses, and when do you change them to a sequence frame? | 5 |
+| acceptance and inspection list for an artist | Gives the texture Map size, DrawCall, memory thresholds by platform, top of line | 6 |
+
+:::note
+The pages are lined in priority and the titles and splits can be fine-tuned. What you can see in the sidebar is that it's written.
+:::
+
+
+

@@ -1,0 +1,155 @@
+{
+  "slug": "BatchMergeVertexInfo",
+  "name": "Laya.BatchMergeVertexInfo",
+  "shortName": "BatchMergeVertexInfo",
+  "kind": "类",
+  "signature": "class BatchMergeVertexInfo",
+  "signatures": [
+    "class BatchMergeVertexInfo"
+  ],
+  "summary": "用于合并多个 Mesh 的顶点/索引数据到一个大缓冲区，避免频繁创建/切换缓冲区。",
+  "summary-en": "Used to merge multiple mesh vertex/index data into a big buffer, reducing buffer churn.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-VertexBufferExtendCount",
+          "name": "VertexBufferExtendCount",
+          "signature": "static VertexBufferExtendCount: number;",
+          "summary": "顶点缓冲扩展步长。",
+          "summary-en": "Vertex buffer extension step.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-IndexBufferExtendCount",
+          "name": "IndexBufferExtendCount",
+          "signature": "static IndexBufferExtendCount: number;",
+          "summary": "索引缓冲扩展步长。",
+          "summary-en": "Index buffer extension step.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-indexFormat",
+          "name": "indexFormat",
+          "signature": "static indexFormat: IndexFormat;",
+          "summary": "大缓冲索引格式，统一使用 UInt32。",
+          "summary-en": "Index format for big buffers, always UInt32.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-vertexBuffer",
+          "name": "vertexBuffer",
+          "signature": "vertexBuffer: WebGPUVertexBuffer;",
+          "summary": "合并后的顶点缓冲。",
+          "summary-en": "The merged vertex buffer.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-indexBuffer",
+          "name": "indexBuffer",
+          "signature": "indexBuffer: WebGPUIndexBuffer;",
+          "summary": "合并后的索引缓冲。",
+          "summary-en": "The merged index buffer.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-vertexStride",
+          "name": "vertexStride",
+          "signature": "vertexStride: number;",
+          "summary": "顶点步长（Float 个数）。",
+          "summary-en": "Vertex stride (number of floats per vertex).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(vertexLength: number, indexLength: number, oriVertex: WebGPUVertexBuffer);",
+          "summary": "创建一个合并顶点信息对象。",
+          "summary-en": "Create a batch merge vertex info object.",
+          "meta": [
+            {
+              "label": "vertexLength",
+              "value": "初始顶点字节长度。",
+              "value-en": "Initial vertex buffer byte length."
+            },
+            {
+              "label": "indexLength",
+              "value": "初始索引字节长度。",
+              "value-en": "Initial index buffer byte length."
+            },
+            {
+              "label": "oriVertex",
+              "value": "原始顶点缓冲，用于获取顶点声明信息。",
+              "value-en": "The original vertex buffer used to obtain vertex declaration."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-addMesh",
+          "name": "addMesh",
+          "signature": "addMesh(MergVertexBuffer: WebGPUVertexBuffer, MergeIndexBuffer: WebGPUIndexBuffer, indexOffsetCount: Vector2): void;",
+          "summary": "向大缓冲区中添加一个 Mesh 的顶点/索引数据，并返回该 Mesh 在索引缓冲中的偏移。",
+          "summary-en": "Add a mesh's vertex/index data into the big buffer and return its index offset.",
+          "meta": [
+            {
+              "label": "MergVertexBuffer",
+              "value": "要合并的顶点缓冲。",
+              "value-en": "The vertex buffer to merge."
+            },
+            {
+              "label": "MergeIndexBuffer",
+              "value": "要合并的索引缓冲。",
+              "value-en": "The index buffer to merge."
+            },
+            {
+              "label": "indexOffsetCount",
+              "value": "输出索引偏移信息（x 分量为起始偏移）。",
+              "value-en": "Output index offset info (x component is start offset)."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "用于合并多个 Mesh 的顶点/索引数据到一个大缓冲区，避免频繁创建/切换缓冲区。",
+    "summary-en": "Used to merge multiple mesh vertex/index data into a big buffer, reducing buffer churn.",
+    "letter": "B",
+    "keywords": "VertexBufferExtendCount IndexBufferExtendCount indexFormat vertexBuffer indexBuffer vertexStride constructor addMesh"
+  }
+}

@@ -1,0 +1,22 @@
+---
+title: "1 8 3"
+description: "LayaAir 1.x 文档，介绍1 8 3。"
+slug: "log/layaair/1-8-3"
+draft: true
+---
+
+1.8.3开始，我们开始增加OPPO小游戏的支持，LayaAir引擎开发的游戏，可以快速适配OPPO小游戏
+
+- **引擎库**
+
+  **增加OPPO小游戏适配**
+  
+  
+- **适配库**
+
+  **修复了小游戏文字偏移的问题**
+  
+
+- **IDE**
+
+  增加OPPO小游戏发布

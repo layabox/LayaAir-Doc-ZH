@@ -1,0 +1,443 @@
+{
+  "slug": "GLTextureContext",
+  "name": "Laya.GLTextureContext",
+  "shortName": "GLTextureContext",
+  "kind": "类",
+  "signature": "class GLTextureContext extends GLObject implements ITextureContext",
+  "signatures": [
+    "class GLTextureContext extends GLObject implements ITextureContext"
+  ],
+  "summary": "",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.GLObject",
+      "slug": "GLObject"
+    }
+  ],
+  "implements": [
+    {
+      "name": "Laya.ITextureContext",
+      "slug": "ITextureContext"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-needBitmap",
+          "name": "needBitmap",
+          "signature": "needBitmap: boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-currentActiveRT",
+          "name": "currentActiveRT",
+          "signature": "currentActiveRT: WebGLInternalRT;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(engine: WebGLEngine);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-createTexture3DInternal",
+          "name": "createTexture3DInternal",
+          "signature": "createTexture3DInternal(dimension: TextureDimension, width: number, height: number, depth: number, format: TextureFormat, generateMipmap: boolean, sRGB: boolean, premultipliedAlpha: boolean): InternalTexture;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setTexture3DImageData",
+          "name": "setTexture3DImageData",
+          "signature": "setTexture3DImageData(texture: InternalTexture, source: HTMLImageElement[] | HTMLCanvasElement[] | ImageBitmap[], depth: number, premultiplyAlpha: boolean, invertY: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setTexture3DPixelsData",
+          "name": "setTexture3DPixelsData",
+          "signature": "setTexture3DPixelsData(texture: InternalTexture, source: ArrayBufferView, depth: number, premultiplyAlpha: boolean, invertY: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setTexture3DSubPixelsData",
+          "name": "setTexture3DSubPixelsData",
+          "signature": "setTexture3DSubPixelsData(texture: InternalTexture, source: ArrayBufferView, mipmapLevel: number, generateMipmap: boolean, xOffset: number, yOffset: number, zOffset: number, width: number, height: number, depth: number, premultiplyAlpha: boolean, invertY: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-glTextureParam",
+          "name": "glTextureParam",
+          "signature": "glTextureParam(format: TextureFormat, useSRGB: boolean): {\n    internalFormat: number;\n    format: number;\n    type: number;\n};",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-glRenderTextureParam",
+          "name": "glRenderTextureParam",
+          "signature": "glRenderTextureParam(format: RenderTargetFormat, useSRGB: boolean): {\n    internalFormat: number;\n    format: number;\n    type: number;\n};",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-glRenderBufferParam",
+          "name": "glRenderBufferParam",
+          "signature": "glRenderBufferParam(format: RenderTargetFormat, useSRGB: boolean): {\n    internalFormat: number;\n    attachment: number;\n};",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-glRenderTargetAttachment",
+          "name": "glRenderTargetAttachment",
+          "signature": "glRenderTargetAttachment(format: RenderTargetFormat): 36096 | 33306 | 36128 | 36064;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getFormatPixelsParams",
+          "name": "getFormatPixelsParams",
+          "signature": "getFormatPixelsParams(format: TextureFormat): {\n    channels: number;\n    bytesPerPixel: number;\n    dataTypedCons: any;\n    typedSize: number;\n};",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getGLtexMemory",
+          "name": "getGLtexMemory",
+          "signature": "getGLtexMemory(tex: WebGLInternalTex, depth?: number): number;",
+          "summary": "caculate texture memory",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getGLRTTexMemory",
+          "name": "getGLRTTexMemory",
+          "signature": "getGLRTTexMemory(width: number, height: number, colorFormat: RenderTargetFormat, depthStencilFormat: RenderTargetFormat, generateMipmap: boolean, multiSamples: number, cube: boolean): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-supportSRGB",
+          "name": "supportSRGB",
+          "signature": "supportSRGB(format: TextureFormat | RenderTargetFormat, mipmap: boolean): boolean;",
+          "summary": "根据 format 判断是否支持 SRGBload",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-supportGenerateMipmap",
+          "name": "supportGenerateMipmap",
+          "signature": "supportGenerateMipmap(format: TextureFormat | RenderTargetFormat): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isSRGBFormat",
+          "name": "isSRGBFormat",
+          "signature": "isSRGBFormat(format: TextureFormat | RenderTargetFormat): boolean;",
+          "summary": "判断 纹理格式 本身是否是 SRGB格式",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createTextureInternal",
+          "name": "createTextureInternal",
+          "signature": "createTextureInternal(dimension: TextureDimension, width: number, height: number, format: TextureFormat, generateMipmap: boolean, sRGB: boolean, premultipliedAlpha: boolean): InternalTexture;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setTextureImageData",
+          "name": "setTextureImageData",
+          "signature": "setTextureImageData(texture: WebGLInternalTex, source: HTMLImageElement | HTMLCanvasElement | ImageBitmap, premultiplyAlpha: boolean, invertY: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setTextureSubImageData",
+          "name": "setTextureSubImageData",
+          "signature": "setTextureSubImageData(texture: WebGLInternalTex, source: HTMLImageElement | HTMLCanvasElement | ImageBitmap, x: number, y: number, premultiplyAlpha: boolean, invertY: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-initVideoTextureData",
+          "name": "initVideoTextureData",
+          "signature": "initVideoTextureData(texture: WebGLInternalTex): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setTexturePixelsData",
+          "name": "setTexturePixelsData",
+          "signature": "setTexturePixelsData(texture: WebGLInternalTex, source: ArrayBufferView, premultiplyAlpha: boolean, invertY: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setTextureSubPixelsData",
+          "name": "setTextureSubPixelsData",
+          "signature": "setTextureSubPixelsData(texture: WebGLInternalTex, source: ArrayBufferView, mipmapLevel: number, generateMipmap: boolean, xOffset: number, yOffset: number, width: number, height: number, premultiplyAlpha: boolean, invertY: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setTextureDDSData",
+          "name": "setTextureDDSData",
+          "signature": "setTextureDDSData(texture: WebGLInternalTex, ddsInfo: DDSTextureInfo): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setTextureKTXData",
+          "name": "setTextureKTXData",
+          "signature": "setTextureKTXData(texture: WebGLInternalTex, ktxInfo: KTXTextureInfo): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setTextureHDRData",
+          "name": "setTextureHDRData",
+          "signature": "setTextureHDRData(texture: WebGLInternalTex, hdrInfo: HDRTextureInfo): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setCubeImageData",
+          "name": "setCubeImageData",
+          "signature": "setCubeImageData(texture: WebGLInternalTex, sources: (HTMLImageElement | HTMLCanvasElement | ImageBitmap)[], premultiplyAlpha: boolean, invertY: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setCubePixelsData",
+          "name": "setCubePixelsData",
+          "signature": "setCubePixelsData(texture: WebGLInternalTex, source: ArrayBufferView[], premultiplyAlpha: boolean, invertY: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setCubeSubPixelData",
+          "name": "setCubeSubPixelData",
+          "signature": "setCubeSubPixelData(texture: WebGLInternalTex, source: ArrayBufferView[], mipmapLevel: number, generateMipmap: boolean, xOffset: number, yOffset: number, width: number, height: number, premultiplyAlpha: boolean, invertY: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setCubeDDSData",
+          "name": "setCubeDDSData",
+          "signature": "setCubeDDSData(texture: WebGLInternalTex, ddsInfo: DDSTextureInfo): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setCubeKTXData",
+          "name": "setCubeKTXData",
+          "signature": "setCubeKTXData(texture: WebGLInternalTex, ktxInfo: KTXTextureInfo): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setTextureCompareMode",
+          "name": "setTextureCompareMode",
+          "signature": "setTextureCompareMode(texture: WebGLInternalTex, compareMode: TextureCompareMode): TextureCompareMode;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-bindRenderTarget",
+          "name": "bindRenderTarget",
+          "signature": "bindRenderTarget(renderTarget: WebGLInternalRT, faceIndex?: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-bindoutScreenTarget",
+          "name": "bindoutScreenTarget",
+          "signature": "bindoutScreenTarget(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-unbindRenderTarget",
+          "name": "unbindRenderTarget",
+          "signature": "unbindRenderTarget(renderTarget: WebGLInternalRT): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createRenderTextureCubeInternal",
+          "name": "createRenderTextureCubeInternal",
+          "signature": "createRenderTextureCubeInternal(dimension: TextureDimension, size: number, format: RenderTargetFormat, generateMipmap: boolean, sRGB: boolean): WebGLInternalTex;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createRenderTargetInternal",
+          "name": "createRenderTargetInternal",
+          "signature": "createRenderTargetInternal(width: number, height: number, colorFormat: RenderTargetFormat, depthStencilFormat: RenderTargetFormat, generateMipmap: boolean, sRGB: boolean, multiSamples: number): WebGLInternalRT;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createRenderTargetCubeInternal",
+          "name": "createRenderTargetCubeInternal",
+          "signature": "createRenderTargetCubeInternal(size: number, colorFormat: RenderTargetFormat, depthStencilFormat: RenderTargetFormat, generateMipmap: boolean, sRGB: boolean, multiSamples: number): WebGLInternalRT;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createRenderbuffer",
+          "name": "createRenderbuffer",
+          "signature": "createRenderbuffer(width: number, height: number, internalFormat: number, samples: number): WebGLRenderbuffer;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createRenderTargetDepthTexture",
+          "name": "createRenderTargetDepthTexture",
+          "signature": "createRenderTargetDepthTexture(renderTarget: WebGLInternalRT, dimension: TextureDimension, width: number, height: number): WebGLInternalTex;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-readRenderTargetPixelData",
+          "name": "readRenderTargetPixelData",
+          "signature": "readRenderTargetPixelData(renderTarget: WebGLInternalRT, xOffset: number, yOffset: number, width: number, height: number, out: ArrayBufferView): ArrayBufferView;",
+          "summary": "",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "请使用readRenderTargetPixelDataAsync函数代替"
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "请使用readRenderTargetPixelDataAsync函数代替"
+        },
+        {
+          "id": "m-readRenderTargetPixelDataAsync",
+          "name": "readRenderTargetPixelDataAsync",
+          "signature": "readRenderTargetPixelDataAsync(renderTarget: WebGLInternalRT, xOffset: number, yOffset: number, width: number, height: number, out: ArrayBufferView): Promise<ArrayBufferView>;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateVideoTexture",
+          "name": "updateVideoTexture",
+          "signature": "updateVideoTexture(texture: WebGLInternalTex, video: HTMLVideoElement, premultiplyAlpha: boolean, invertY: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "",
+    "letter": "G",
+    "keywords": "needBitmap constructor createTexture3DInternal setTexture3DImageData setTexture3DPixelsData setTexture3DSubPixelsData glTextureParam glRenderTextureParam glRenderBufferParam glRenderTargetAttachment getFormatPixelsParams getGLtexMemory getGLRTTexMemory supportSRGB supportGenerateMipmap isSRGBFormat createTextureInternal setTextureImageData setTextureSubImageData initVideoTextureData setTexturePixelsData setTextureSubPixelsData setTextureDDSData setTextureKTXData setTextureHDRData setCubeImageData setCubePixelsData setCubeSubPixelData setCubeDDSData setCubeKTXData setTextureCompareMode currentActiveRT bindRenderTarget bindoutScreenTarget unbindRenderTarget createRenderTextureCubeInternal createRenderTargetInternal createRenderTargetCubeInternal createRenderbuffer createRenderTargetDepthTexture readRenderTargetPixelData readRenderTargetPixelDataAsync updateVideoTexture"
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "slug": "WebBridge3DRenderProcess",
+  "name": "Laya.WebBridge3DRenderProcess",
+  "shortName": "WebBridge3DRenderProcess",
+  "kind": "类",
+  "signature": "class WebBridge3DRenderProcess implements IBridge3DRenderProcess",
+  "signatures": [
+    "class WebBridge3DRenderProcess implements IBridge3DRenderProcess"
+  ],
+  "summary": "WebBridge3DRenderProcess - Web端Bridge3D统一渲染流程\n\n遵循 WebRender3DProcess 的架构，统一管理阴影和前向渲染:\n  renderShadows (阴影阶段) + render → initBridge3DRenderPass → prepareProjectionCorrection → renderBridge3DForward (前向阶段)",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IBridge3DRenderProcess",
+      "slug": "IBridge3DRenderProcess"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-render3DManager",
+          "name": "render3DManager",
+          "signature": "render3DManager: ISceneRenderManager;",
+          "summary": "场景渲染管理器引用",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-addBridgeElement",
+          "name": "addBridgeElement",
+          "signature": "addBridgeElement(element: IBridgeRenderElement): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeBridgeElement",
+          "name": "removeBridgeElement",
+          "signature": "removeBridgeElement(element: IBridgeRenderElement): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-fowardRender",
+          "name": "fowardRender",
+          "signature": "fowardRender(context3d: IRenderContext3D, camera: Camera): void;",
+          "summary": "统一渲染入口（对标 WebRender3DProcess.fowardRender）\n由 Bridge3DCamera.render() 调用，编排完整流程：\n  1. Bridge3D context 准备\n  2. 元素收集（直接遍历已注册的元素列表）\n  3. 阴影渲染（条件）",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-renderShadows",
+          "name": "renderShadows",
+          "signature": "renderShadows(context: IRenderContext3D, camera: Camera): void;",
+          "summary": "阴影渲染（由 fowardRender 内部调用）\n\n对应 WebRender3DProcess._renderForwardAddCameraPass() 中的阴影部分",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-initBridge3DRenderPass",
+          "name": "initBridge3DRenderPass",
+          "signature": "initBridge3DRenderPass(element: IBridgeRenderElement, context2d: IRenderContext2D, context3d: IRenderContext3D): void;",
+          "summary": "阶段1: 初始化渲染Pass",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-prepareProjectionCorrection",
+          "name": "prepareProjectionCorrection",
+          "signature": "prepareProjectionCorrection(element: IBridgeRenderElement, context2d: IRenderContext2D, context3d: IRenderContext3D): void;",
+          "summary": "阶段2: 投影校正准备",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-renderBridge3DForward",
+          "name": "renderBridge3DForward",
+          "signature": "renderBridge3DForward(element: IBridgeRenderElement, context2d: IRenderContext2D, context3d: IRenderContext3D): void;",
+          "summary": "阶段3: 执行前向渲染",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-render",
+          "name": "render",
+          "signature": "render(element: IBridgeRenderElement, context2d: IRenderContext2D, context3d: IRenderContext3D): void;",
+          "summary": "完整前向渲染流程",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "WebBridge3DRenderProcess - Web端Bridge3D统一渲染流程 遵循 WebRender3DProcess 的架构，统一管理阴影和前向渲染: renderShadows (阴影阶段) + render → initBridge3DRenderPass → prepareProjectionC",
+    "letter": "W",
+    "keywords": "render3DManager constructor addBridgeElement removeBridgeElement fowardRender renderShadows initBridge3DRenderPass prepareProjectionCorrection renderBridge3DForward render destroy"
+  }
+}

@@ -1,0 +1,103 @@
+---
+title: "LayaAir 2.3.0beta1 release notes"
+description: "LayaAir 2.3.0beta1 release notes"
+slug: "log/layaair/2-3-0beta1"
+draft: true
+---
+
+- Repair Mesh Modification Vertex Data Invalid BUG
+
+- Repair and merge BUG
+
+## public
+Adapting vivo to publish new solutions and increasing vivo subcontracting
+Game release adds log level options to facilitate debugging by developers
+
+## 3D
+
+-**Repair bug**
+
+Repair BUG with wrong value when source and out of viewport.protect functions are the same variable
+
+Repair Sky Flash Screen on Some Devices
+
+Repair PixelLineSprite3D method removeLine () BUG
+
+Repairing the Problem of Errors in Touch Mobile Browsers
+
+Fixed decomposeTransRotMatScale function error
+
+Repair the Shuriken ParticleMaterial tilingOffset attribute BUG
+
+Fix StaticBatch and merge multiple calls to BUG that may crash
+
+Shader3D add function compileShaderByDefineNames, which can be pre-compiled by macro definition name
+
+Particles can adjust their emission speed by adding the simulated Speed property.
+
+Added SystemUtils. supportTextureFormat and SystemUtils. supportRenderTextureFormat detection functions
+
+Shader adds global u_SunLight variable to obtain global sunlight variable
+
+Add TextureFormat, RenderTextureFormat, RenderTextureDepthFormat texture format enumeration.
+
+TextureFormat Added R32G32B32A32 Floating Point Texture Format
+
+Adding blend equation to support three enumerations of ADD, SUBTRACT and REVERSE_SUBTRACT
+
+Add PixelLineSprite bounding box
+
+Increasing BaseRender and MarkAsUnStatic Function
+
+Remove the restriction that the StaticBatchManager. combine function must mark Static as true
+
+Simplify the custom Shader process and remove the parameters associated with the wizard and material macro definitions in the SubShader constructor
+
+Adding multi-light source support, scene can add any number of multiple light sources of any type at the same time
+
+-**Instructions for upgrading**
+After upgrading, the macro definition is changed from the original number to the ShaderDefine type, and the acquisition macro definition is changed from the original registerDefine function to the static Shader3D.getDefineByName function, which is more simple to use. You can refer to the latest custom Shader case on the official website.
+
+Three light structure attributes in lighting.glsl are modified to lowercase
+
+Upgraded Shader precompiler recommends using compileShaderByDefineNames. Macro definition characters are more stable than compileShader Mask values, and will not change values due to the adjustment of registration order.
+
+The new engine will turn on multi-source rendering mode by default. If you want to roll back to single-source mode, you can modify Config3D.enbaleMultiLight to false.
+
+The new version removes the restriction that the IOS Wechat Platform cannot merge GPU Instance.
+
+-**3DUnity**
+
+Fixed StartFrame Export Error of Sequential Frame Pictures in Particle Texture Sheet Animation
+
+Export aligment parameters of the trailing component triailRender
+
+Fix bugs in the opposite direction of particle material UV animation
+
+Derived Direction Properties of Capsule Physical Bounding Box
+
+-**UnityPlugin Upgrade Notes**
+
+The recommended version is upgraded to Unity 2018.4.7, and the version below Unity 2018 may not support the new version of Unity plug-in.
+
+For the old version of Unity project, you can directly import Unity 2018.4.7 version for upgrade and use the new version of plug-in.
+
+Exporting illumination maps requires switching the Lightmap Encode of PlayerSetting to normal mode in Unity
+
+## IDE
+
+-**Newly added**
+
+- adapting vivo to publish new solutions and increasing vivo subcontracting
+
+- Game release adds log level options to facilitate debugging by developers
+
+-**optimization**
+
+- JS language, UI editor export code adapted to ES6 language
+
+- optimizing publishing and compressing JS parameters
+
+-**repair**
+
+- Fix known bugs in UI editor

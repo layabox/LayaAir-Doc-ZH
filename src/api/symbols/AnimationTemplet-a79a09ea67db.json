@@ -1,0 +1,385 @@
+{
+  "slug": "AnimationTemplet",
+  "name": "Laya.AnimationTemplet",
+  "shortName": "AnimationTemplet",
+  "kind": "类",
+  "signature": "class AnimationTemplet extends Resource",
+  "signatures": [
+    "class AnimationTemplet extends Resource"
+  ],
+  "summary": "AnimationTemplet类用于动画模板资源。",
+  "summary-en": "The AnimationTemplate class is used for animation template resources.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Resource",
+      "slug": "Resource"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-interpolation",
+          "name": "interpolation",
+          "signature": "static interpolation: any[];",
+          "summary": "插值函数",
+          "summary-en": "Interpolation function",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getAnimationCount",
+          "name": "getAnimationCount",
+          "signature": "getAnimationCount(): number;",
+          "summary": "获取动画的数量。",
+          "summary-en": "Get the number of animations.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getAnimation",
+          "name": "getAnimation",
+          "signature": "getAnimation(aniIndex: number): any;",
+          "summary": "通过索引获取动画。",
+          "summary-en": "Retrieve an animation by its index.",
+          "meta": [
+            {
+              "label": "aniIndex",
+              "value": "要获取的动画的索引。",
+              "value-en": "The index of the animation to retrieve."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getAniDuration",
+          "name": "getAniDuration",
+          "signature": "getAniDuration(aniIndex: number): number;",
+          "summary": "获取动画时长。",
+          "summary-en": "Get the duration of an animation.",
+          "meta": [
+            {
+              "label": "aniIndex",
+              "value": "要检查的动画的索引。",
+              "value-en": "The index of the animation to check."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getNodes",
+          "name": "getNodes",
+          "signature": "getNodes(aniIndex: number): any;",
+          "summary": "获取动画的nodes信息。",
+          "summary-en": "Get information about the nodes involved in an animation.",
+          "meta": [
+            {
+              "label": "aniIndex",
+              "value": "指定动画的索引。",
+              "value-en": "The index of the animation."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getNodeIndexWithName",
+          "name": "getNodeIndexWithName",
+          "signature": "getNodeIndexWithName(aniIndex: number, name: string): number;",
+          "summary": "通过名称获取动画中的骨骼索引。",
+          "summary-en": "Retrieve the index of a bone by its name within an animation.",
+          "meta": [
+            {
+              "label": "aniIndex",
+              "value": "动画的索引。",
+              "value-en": "The index of the animation."
+            },
+            {
+              "label": "name",
+              "value": "要检索的骨骼名称。",
+              "value-en": "The name of the bone to retrieve."
+            },
+            {
+              "label": "返回值",
+              "value": "骨骼的索引。",
+              "value-en": "The index of the bone."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getNodeCount",
+          "name": "getNodeCount",
+          "signature": "getNodeCount(aniIndex: number): number;",
+          "summary": "获取动画中的nodes数量。",
+          "summary-en": "Get the count of nodes in an animation.",
+          "meta": [
+            {
+              "label": "aniIndex",
+              "value": "动画的索引。",
+              "value-en": "The index of the animation."
+            },
+            {
+              "label": "返回值",
+              "value": "动画中的nodes数量。",
+              "value-en": "The number of nodes in the animation."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getTotalkeyframesLength",
+          "name": "getTotalkeyframesLength",
+          "signature": "getTotalkeyframesLength(aniIndex: number): number;",
+          "summary": "获取动画关键帧长度。",
+          "summary-en": "Get the total length of keyframes in an animation.",
+          "meta": [
+            {
+              "label": "aniIndex",
+              "value": "动画的索引。",
+              "value-en": "The index of the animation."
+            },
+            {
+              "label": "返回值",
+              "value": "动画关键帧总数。",
+              "value-en": "The total number of keyframes."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getPublicExtData",
+          "name": "getPublicExtData",
+          "signature": "getPublicExtData(): ArrayBuffer;",
+          "summary": "获取动画的附加数据。",
+          "summary-en": "Get the public extension data associated with the animation.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "包含附加数据的ArrayBuffer。",
+              "value-en": "The ArrayBuffer containing the public extension data."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getAnimationDataWithCache",
+          "name": "getAnimationDataWithCache",
+          "signature": "getAnimationDataWithCache(key: any, cacheDatas: any, aniIndex: number, frameIndex: number): Float32Array;",
+          "summary": "使用缓存机制获取动画数据。",
+          "summary-en": "Retrieve animation data with caching mechanism.",
+          "meta": [
+            {
+              "label": "key",
+              "value": "与要检索的数据关联的键。",
+              "value-en": "The key associated with the data to retrieve."
+            },
+            {
+              "label": "cacheDatas",
+              "value": "缓存数据存储。",
+              "value-en": "The cache data storage."
+            },
+            {
+              "label": "aniIndex",
+              "value": "动画的索引。",
+              "value-en": "The index of the animation."
+            },
+            {
+              "label": "frameIndex",
+              "value": "要检索数据的帧索引。",
+              "value-en": "The index of the frame to retrieve data from."
+            },
+            {
+              "label": "返回值",
+              "value": "包含动画数据的Float32Array，如果未找到则返回null。",
+              "value-en": "The Float32Array containing the animation data, or null if not found."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setAnimationDataWithCache",
+          "name": "setAnimationDataWithCache",
+          "signature": "setAnimationDataWithCache(key: any, cacheDatas: any[], aniIndex: number, frameIndex: number, data: any): void;",
+          "summary": "设置动画数据并使用缓存机制。",
+          "summary-en": "Set animation data with caching mechanism.",
+          "meta": [
+            {
+              "label": "key",
+              "value": "与要设置的数据关联的键。",
+              "value-en": "The key associated with the data to set."
+            },
+            {
+              "label": "cacheDatas",
+              "value": "缓存数据存储数组。",
+              "value-en": "The array of cache data storages."
+            },
+            {
+              "label": "aniIndex",
+              "value": "动画的索引。",
+              "value-en": "The index of the animation."
+            },
+            {
+              "label": "frameIndex",
+              "value": "要设置数据的帧索引。",
+              "value-en": "The index of the frame to set data to."
+            },
+            {
+              "label": "data",
+              "value": "要设置的数据。",
+              "value-en": "The data to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getNodeKeyFrame",
+          "name": "getNodeKeyFrame",
+          "signature": "getNodeKeyFrame(nodeframes: KeyFramesContent[], nodeid: number, tm: number): number;",
+          "summary": "计算当前时间应该对应关键帧的哪一帧。\n- 最后一帧有问题，例如倒数第二帧时间是0.033ms,则后两帧非常靠近，当实际给最后一帧的时候，根据帧数计算出的时间实际上落在倒数第二帧使用与AnimationPlayer一致的累积时间就行",
+          "summary-en": "Calculate which keyframe corresponds to the current time.\n- There is an issue with the last frame. For example, if the time of the second to last frame is 0.033ms,\nthe next two frames are very close together. When the actual last frame is given, the time calculated\nbased on the frame number actually falls on the second to last frame.\nUsing accumulated time consistent with AnimationPlayer will resolve this issue.",
+          "meta": [
+            {
+              "label": "nodeframes",
+              "value": "当前骨骼的关键帧数据。",
+              "value-en": "The keyframe data for the current bone."
+            },
+            {
+              "label": "nodeid",
+              "value": "骨骼ID，用于更新 _boneCurKeyFrm。",
+              "value-en": "The bone ID, used for updating the _boneCurKeyFrm."
+            },
+            {
+              "label": "tm",
+              "value": "当前动画的时间。",
+              "value-en": "The current time in the animation."
+            },
+            {
+              "label": "返回值",
+              "value": "对应当前时间的关键帧的索引。",
+              "value-en": "The index of the keyframe that corresponds to the current time."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getOriginalData",
+          "name": "getOriginalData",
+          "signature": "getOriginalData(aniIndex: number, originalData: Float32Array, nodesFrameIndices: any[], frameIndex: number, playCurTime: number): void;",
+          "summary": "获取并填充特定帧和时间的原始动画数据。",
+          "summary-en": "Retrieve and fill the original animation data for a specific frame and time.",
+          "meta": [
+            {
+              "label": "aniIndex",
+              "value": "动画的索引。",
+              "value-en": "The index of the animation."
+            },
+            {
+              "label": "originalData",
+              "value": "用于存储检索到的动画数据的Float32Array。此数组会被直接修改。",
+              "value-en": "A Float32Array to be filled with the retrieved animation data. This array is modified in-place."
+            },
+            {
+              "label": "nodesFrameIndices",
+              "value": "包含每个节点的帧索引的数组（注意：当前实现中已删除此参数，为保持旧版本兼容而保留）。",
+              "value-en": "An array containing frame indices for each node (Note: This parameter is not used in the current implementation)."
+            },
+            {
+              "label": "frameIndex",
+              "value": "要获取数据的帧索引（注意：当前实现中已删除此参数，为保持旧版本兼容而保留）。",
+              "value-en": "The index of the frame to retrieve data for (Note: This parameter is not used in the current implementation)."
+            },
+            {
+              "label": "playCurTime",
+              "value": "动画的当前播放时间（毫秒）。",
+              "value-en": "The current play time in the animation (in milliseconds)."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getNodesCurrentFrameIndex",
+          "name": "getNodesCurrentFrameIndex",
+          "signature": "getNodesCurrentFrameIndex(aniIndex: number, playCurTime: number): Uint32Array;",
+          "summary": "获取指定动画中每个节点的当前帧索引。",
+          "summary-en": "Get the current frame index for each node in the specified animation.",
+          "meta": [
+            {
+              "label": "aniIndex",
+              "value": "要检索节点信息的动画索引。",
+              "value-en": "The index of the animation to retrieve node information from."
+            },
+            {
+              "label": "playCurTime",
+              "value": "动画的当前播放时间（毫秒）。",
+              "value-en": "The current play time of the animation in milliseconds."
+            },
+            {
+              "label": "返回值",
+              "value": "包含每个节点当前帧索引的Uint32Array。",
+              "value-en": "A Uint32Array containing the current frame index for each node."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getOriginalDataUnfixedRate",
+          "name": "getOriginalDataUnfixedRate",
+          "signature": "getOriginalDataUnfixedRate(aniIndex: number, originalData: Float32Array, playCurTime: number): void;",
+          "summary": "获取并填充指定动画在特定时间的原始动画数据。",
+          "summary-en": "Retrieve and fill the original animation data at a specific time for the given animation.",
+          "meta": [
+            {
+              "label": "aniIndex",
+              "value": "要检索数据的动画索引。",
+              "value-en": "The index of the animation to retrieve data from."
+            },
+            {
+              "label": "originalData",
+              "value": "用于存储检索到的动画数据的Float32Array。此数组会被直接修改。",
+              "value-en": "A Float32Array to be filled with the retrieved animation data. This array is modified in-place."
+            },
+            {
+              "label": "playCurTime",
+              "value": "动画的当前播放时间（毫秒）。",
+              "value-en": "The current play time of the animation in milliseconds."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "AnimationTemplet类用于动画模板资源。",
+    "summary-en": "The AnimationTemplate class is used for animation template resources.",
+    "letter": "A",
+    "keywords": "interpolation getAnimationCount getAnimation getAniDuration getNodes getNodeIndexWithName getNodeCount getTotalkeyframesLength getPublicExtData getAnimationDataWithCache setAnimationDataWithCache getNodeKeyFrame getOriginalData getNodesCurrentFrameIndex getOriginalDataUnfixedRate"
+  }
+}

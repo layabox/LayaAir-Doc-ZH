@@ -1,0 +1,289 @@
+{
+  "slug": "XMLIterator",
+  "name": "Laya.XMLIterator",
+  "shortName": "XMLIterator",
+  "kind": "类",
+  "signature": "class XMLIterator",
+  "signatures": [
+    "class XMLIterator"
+  ],
+  "summary": "XML迭代器类，用于解析XML字符串。",
+  "summary-en": "XMLIterator class for parsing XML strings.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-tagName",
+          "name": "tagName",
+          "signature": "static tagName: string;",
+          "summary": "当前XML标签的名称。",
+          "summary-en": "The name of the current XML tag.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-tagType",
+          "name": "tagType",
+          "signature": "static tagType: XMLTagType;",
+          "summary": "当前XML标签的类型。",
+          "summary-en": "The type of the current XML tag.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-lastTagName",
+          "name": "lastTagName",
+          "signature": "static lastTagName: string;",
+          "summary": "上一个处理的XML标签的名称。",
+          "summary-en": "The name of the last processed XML tag.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-source",
+          "name": "source",
+          "signature": "static source: string;",
+          "summary": "正在解析的源XML字符串。",
+          "summary-en": "The source XML string being parsed.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sourceLen",
+          "name": "sourceLen",
+          "signature": "static sourceLen: number;",
+          "summary": "源XML字符串的长度。",
+          "summary-en": "The length of the source XML string.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-parsePos",
+          "name": "parsePos",
+          "signature": "static parsePos: number;",
+          "summary": "源字符串中的当前解析位置。",
+          "summary-en": "The current parsing position in the source string.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-tagPos",
+          "name": "tagPos",
+          "signature": "static tagPos: number;",
+          "summary": "当前标签在源字符串中的起始位置。",
+          "summary-en": "The starting position of the current tag in the source string.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-tagLength",
+          "name": "tagLength",
+          "signature": "static tagLength: number;",
+          "summary": "当前标签的长度。",
+          "summary-en": "The length of the current tag.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-lastTagEnd",
+          "name": "lastTagEnd",
+          "signature": "static lastTagEnd: number;",
+          "summary": "上一个处理的标签的结束位置。",
+          "summary-en": "The ending position of the last processed tag.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-attrParsed",
+          "name": "attrParsed",
+          "signature": "static attrParsed: boolean;",
+          "summary": "指示是否已解析属性。",
+          "summary-en": "Indicates whether attributes have been parsed.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-lowerCaseName",
+          "name": "lowerCaseName",
+          "signature": "static lowerCaseName: boolean;",
+          "summary": "指示是否应将标签名称转换为小写。",
+          "summary-en": "Indicates whether tag names should be converted to lowercase.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-attributes",
+          "name": "get attributes",
+          "signature": "static get attributes(): any;",
+          "summary": "当前标签解析后的属性。",
+          "summary-en": "The parsed attributes of the current tag.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-begin",
+          "name": "begin",
+          "signature": "static begin(source: string, lowerCaseName?: boolean): void;",
+          "summary": "使用源字符串初始化XMLIterator。",
+          "summary-en": "Initialize the XMLIterator with a source string.",
+          "meta": [
+            {
+              "label": "source",
+              "value": "要解析的XML字符串。",
+              "value-en": "The XML string to parse."
+            },
+            {
+              "label": "lowerCaseName",
+              "value": "可选。是否将标签名称转换为小写。",
+              "value-en": "Optional. Whether to convert tag names to lowercase."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-nextTag",
+          "name": "nextTag",
+          "signature": "static nextTag(): boolean;",
+          "summary": "解析XML源，查找下一个标签并相应地更新迭代器的状态。",
+          "summary-en": "Parses through the XML source to find the next tag and updates the iterator's state accordingly.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "如果找到新标签则返回true；如果到达源的末尾则返回false。",
+              "value-en": "Returns true if a new tag is found; otherwise, false if the end of the source is reached."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getTagSource",
+          "name": "getTagSource",
+          "signature": "static getTagSource(): string;",
+          "summary": "获取当前XML标签的源代码。",
+          "summary-en": "Get the source of the current XML tag.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "当前XML标签的源代码。",
+              "value-en": "The source of the current XML tag."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getRawText",
+          "name": "getRawText",
+          "signature": "static getRawText(trim?: boolean): string;",
+          "summary": "获取上一个标签结束和当前标签位置之间的原始文本。",
+          "summary-en": "Gets the raw text between the last tag end and the current tag position.",
+          "meta": [
+            {
+              "label": "trim",
+              "value": "是否去除文本首尾的空白字符。",
+              "value-en": "Whether to trim the whitespace characters at the beginning and end of the text."
+            },
+            {
+              "label": "返回值",
+              "value": "返回的原始文本，如果指定则去除首尾空白。",
+              "value-en": "The raw text, trimmed if specified."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getText",
+          "name": "getText",
+          "signature": "static getText(trim?: boolean): string;",
+          "summary": "获取XML标签之间的解码文本，可选择是否去除首尾空白字符。",
+          "summary-en": "Get the decoded text between XML tags, optionally trimmed.",
+          "meta": [
+            {
+              "label": "trim",
+              "value": "是否去除文本开头和结尾的空白字符。默认为false。",
+              "value-en": "Whether to trim the whitespace at the beginning and end of the text. Default is false."
+            },
+            {
+              "label": "返回值",
+              "value": "XML标签之间的解码文本。",
+              "value-en": "The decoded text between XML tags."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getAttribute",
+          "name": "getAttribute",
+          "signature": "static getAttribute(attrName: string): string;",
+          "summary": "从当前标签获取指定属性的值。",
+          "summary-en": "Gets the value of the specified attribute from the current tag.",
+          "meta": [
+            {
+              "label": "attrName",
+              "value": "要获取的属性名称。",
+              "value-en": "The name of the attribute to get."
+            },
+            {
+              "label": "返回值",
+              "value": "返回属性的值。",
+              "value-en": "The value of the attribute."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-parseAttributes",
+          "name": "parseAttributes",
+          "signature": "static parseAttributes(attrs: any): void;",
+          "summary": "从源文本解析属性。",
+          "summary-en": "Parses the attributes from the source text.",
+          "meta": [
+            {
+              "label": "attrs",
+              "value": "存储解析后属性的对象。",
+              "value-en": "The object to store the parsed attributes."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "XML迭代器类，用于解析XML字符串。",
+    "summary-en": "XMLIterator class for parsing XML strings.",
+    "letter": "X",
+    "keywords": "tagName tagType lastTagName source sourceLen parsePos tagPos tagLength lastTagEnd attrParsed lowerCaseName begin nextTag getTagSource getRawText getText attributes getAttribute parseAttributes"
+  }
+}

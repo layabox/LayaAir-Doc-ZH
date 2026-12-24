@@ -1,0 +1,234 @@
+{
+  "slug": "SoundChannel",
+  "name": "Laya.SoundChannel",
+  "shortName": "SoundChannel",
+  "kind": "类",
+  "signature": "class SoundChannel extends EventDispatcher",
+  "signatures": [
+    "class SoundChannel extends EventDispatcher"
+  ],
+  "summary": "`SoundChannel` 用来控制程序中的声音。每个声音均分配给一个声道，而且应用程序可以具有混合在一起的多个声道。\n`SoundChannel` 类包含控制声音的播放、暂停、停止、音量的方法，以及获取声音的播放状态、总时间、当前播放时间、总循环次数、播放地址等信息的方法。",
+  "summary-en": "The `SoundChannel` class is used to control sounds in the program. Each sound is assigned to a channel, and an application can have multiple channels mixed together.\nThe `SoundChannel` class contains methods for controlling sound playback, pause, stop, volume, as well as methods for getting information about the sound's playback status, total time, current playback time, total loop count, and playback address.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.EventDispatcher",
+      "slug": "EventDispatcher"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-url",
+          "name": "url",
+          "signature": "readonly url: string;",
+          "summary": "声音地址。",
+          "summary-en": "The URL of the sound.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-loops",
+          "name": "loops",
+          "signature": "loops: number;",
+          "summary": "循环次数。零表示无限循环。",
+          "summary-en": "The number of loops. Zero indicates an infinite loop.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-startTime",
+          "name": "startTime",
+          "signature": "startTime: number;",
+          "summary": "播放声音开始时间。以秒为单位。",
+          "summary-en": "The start time of sound playback. In seconds.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-playbackRate",
+          "name": "get playbackRate",
+          "signature": "get playbackRate(): number;",
+          "summary": "声音播放速率。默认值为1。声音播放期间修改会立即生效。",
+          "summary-en": "Sound playback rate. The default value is 1. Changes take effect immediately while the sound is playing.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-playbackRate",
+          "name": "set playbackRate",
+          "signature": "set playbackRate(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-completeHandler",
+          "name": "completeHandler",
+          "signature": "completeHandler: Handler | ((success: boolean) => void);",
+          "summary": "播放完成处理器。",
+          "summary-en": "The handler for playback completion.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-volume",
+          "name": "get volume",
+          "signature": "get volume(): number;",
+          "summary": "音量。音量范围从 0（静音）至 1（最大音量）。",
+          "summary-en": "The volume. The volume range is from 0 (mute) to 1 (maximum volume).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-volume",
+          "name": "set volume",
+          "signature": "set volume(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-muted",
+          "name": "get muted",
+          "signature": "get muted(): boolean;",
+          "summary": "表示静音开关是否已打开。请注意，这个属性受SoundManager的静音开关控制，因此一般不要直接设置这个值。",
+          "summary-en": "Indicates whether the mute switch is turned on. Note that this property is controlled by the SoundManager's mute switch, so it is generally not recommended to set this value directly.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-muted",
+          "name": "set muted",
+          "signature": "set muted(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-position",
+          "name": "get position",
+          "signature": "get position(): number;",
+          "summary": "当前播放位置，以秒为单位",
+          "summary-en": "The current playback position in seconds",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-duration",
+          "name": "get duration",
+          "signature": "get duration(): number;",
+          "summary": "音频的持续时间，以秒为单位",
+          "summary-en": "The duration of the audio in seconds",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-paused",
+          "name": "get paused",
+          "signature": "get paused(): boolean;",
+          "summary": "表示声音是否已暂停。",
+          "summary-en": "Indicates whether the sound is paused.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-isStopped",
+          "name": "get isStopped",
+          "signature": "get isStopped(): boolean;",
+          "summary": "表示声音是否已停止",
+          "summary-en": "Indicates whether the sound is stopped.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(url: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-play",
+          "name": "play",
+          "signature": "play(): void;",
+          "summary": "播放声音。",
+          "summary-en": "Play the sound.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-stop",
+          "name": "stop",
+          "signature": "stop(): void;",
+          "summary": "停止播放。",
+          "summary-en": "Stop playing the sound.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-pause",
+          "name": "pause",
+          "signature": "pause(): void;",
+          "summary": "暂停播放。",
+          "summary-en": "Pause the sound playback.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-resume",
+          "name": "resume",
+          "signature": "resume(): void;",
+          "summary": "继续播放。",
+          "summary-en": "Resume the sound playback.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "`SoundChannel` 用来控制程序中的声音。每个声音均分配给一个声道，而且应用程序可以具有混合在一起的多个声道。 `SoundChannel` 类包含控制声音的播放、暂停、停止、音量的方法，以及获取声音的播放状态、总时间、当前播放时间、总循环次数、播放地址等信息的方法。",
+    "summary-en": "The `SoundChannel` class is used to control sounds in the program. Each sound is assigned to a channel, and an application can have multiple channels mixed toge",
+    "letter": "S",
+    "keywords": "url loops startTime playbackRate completeHandler constructor volume muted position duration paused isStopped play stop pause resume"
+  }
+}

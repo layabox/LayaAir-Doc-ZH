@@ -1,0 +1,200 @@
+{
+  "slug": "Laya",
+  "name": "Laya",
+  "shortName": "Laya",
+  "kind": "类",
+  "signature": "declare class Laya",
+  "signatures": [
+    "declare class Laya"
+  ],
+  "summary": "Laya是全局对象的引用入口集。\n- Laya类引用了一些常用的全局对象，比如Laya.stage：舞台，Laya.timer：时间管理器，Laya.loader：加载管理器，使用时注意大小写。",
+  "summary-en": "Laya is the reference entry for global objects.\n- The Laya class refers to some commonly used global objects, such as Laya.stage: stage, Laya.timer: time manager, Laya.loader: loading manager. Pay attention to case when using.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-stage",
+          "name": "stage",
+          "signature": "static stage: Laya.Stage;",
+          "summary": "舞台对象的引用。",
+          "summary-en": "Reference to the stage object.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-timer",
+          "name": "timer",
+          "signature": "static timer: Laya.Timer;",
+          "summary": "游戏主时针，同时也是管理场景，动画，缓动等效果时钟，通过控制本时针缩放，达到快进慢播效果。",
+          "summary-en": "Main game timer, also manages scene, animation, tween effects clock. By controlling this timer's scale, fast-forward and slow-motion effects can be achieved.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-loader",
+          "name": "loader",
+          "signature": "static loader: Laya.Loader;",
+          "summary": "加载管理器的引用。",
+          "summary-en": "Reference to the loading manager.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-init",
+          "name": "init",
+          "signature": "static init(stageConfig?: Laya.IStageConfig): Promise<void>;",
+          "summary": "初始化引擎。使用引擎需要先初始化引擎。",
+          "summary-en": "Initialize the engine. To use the engine, you need to initialize it first.",
+          "meta": [
+            {
+              "label": "stageConfig",
+              "value": "初始化引擎的舞台设置。",
+              "value-en": "Stage settings used to initialize the engine"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-init-2",
+          "name": "init",
+          "signature": "static init(width: number, height: number): Promise<void>;",
+          "summary": "初始化引擎。使用引擎需要先初始化引擎。",
+          "summary-en": "Initialize the engine. To use the engine, you need to initialize it first.",
+          "meta": [
+            {
+              "label": "width",
+              "value": "初始化的游戏窗口宽度，又称设计宽度。",
+              "value-en": "The width of the initialized game window, also known as design width."
+            },
+            {
+              "label": "height",
+              "value": "初始化的游戏窗口高度，又称设计高度。",
+              "value-en": "The height of the initialized game window, also known as design height."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-initRender2D",
+          "name": "initRender2D",
+          "signature": "static initRender2D(stageConfig: Laya.IStageConfig): void;",
+          "summary": "初始化2D渲染。",
+          "summary-en": "Initialize 2D rendering.",
+          "meta": [
+            {
+              "label": "stageConfig",
+              "value": "用于初始化2D的设置。",
+              "value-en": "Settings used to initialize 2D rendering."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-alertGlobalError",
+          "name": "alertGlobalError",
+          "signature": "static alertGlobalError(value: boolean): void;",
+          "summary": "弹出错误信息，适用于移动设备等不方便调试的时候，",
+          "summary-en": "Pop up error information, suitable for mobile devices and other convenient debugging.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "表示是否捕获全局错误并弹出提示。设置为true后，如有未知错误，可以弹窗抛出详细错误堆栈,默认为false。",
+              "value-en": "Indicates whether to capture global errors and display a prompt. When set to true, detailed error stacks can be thrown in a pop-up window if unknown errors occur. The default is false."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-enableDebugPanel",
+          "name": "enableDebugPanel",
+          "signature": "static enableDebugPanel(debugJsPath?: string): void;",
+          "summary": "开启DebugPanel。",
+          "summary-en": "Enable DebugPanel.",
+          "meta": [
+            {
+              "label": "debugJsPath",
+              "value": "laya.debugtool.js文件路径。",
+              "value-en": "Path to the laya.debugtool.js file."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addInitCallback",
+          "name": "addInitCallback",
+          "signature": "static addInitCallback(callback: () => void | Promise<void>): void;",
+          "summary": "新增初始化函数，引擎各个模块，例如物理，寻路等，如果有初始化逻辑可以在这里注册初始化函数。\n开发者一般不直接使用。所有注册的回调是并行执行。",
+          "summary-en": "Adds an initialization function. Various engine modules, such as physics, pathfinding, etc., can register their initialization logic here if needed.\nDevelopers typically do not use this directly. All registered callbacks are executed in parallel.",
+          "meta": [
+            {
+              "label": "callback",
+              "value": "模块的初始化函数。",
+              "value-en": "The initialization function of the module."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addBeforeInitCallback",
+          "name": "addBeforeInitCallback",
+          "signature": "static addBeforeInitCallback(callback: (stageConfig: Laya.IStageConfig) => void | Promise<void>): void;",
+          "summary": "在引擎初始化前执行自定义逻辑。\n此时 Stage 尚未创建，可以修改 stageConfig 实现动态舞台配置。所有注册的回调按注册顺序依次执行。",
+          "summary-en": "Execute custom logic before engine initialization. At this time, the Stage has not been created yet, so you can modify stageConfig to implement dynamic stage configuration. All registered callbacks are executed in the order of registration.",
+          "meta": [
+            {
+              "label": "callback",
+              "value": "模块的初始化函数。",
+              "value-en": "The initialization function of the module."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addAfterInitCallback",
+          "name": "addAfterInitCallback",
+          "signature": "static addAfterInitCallback(callback: () => void | Promise<void>): void;",
+          "summary": "在引擎初始化后执行自定义逻辑。所有注册的回调按注册顺序依次执行。",
+          "summary-en": "Execute custom logic after engine initialization. All registered callbacks are executed in the order of registration.",
+          "meta": [
+            {
+              "label": "callback",
+              "value": "模块的初始化函数。",
+              "value-en": "The initialization function of the module."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Laya是全局对象的引用入口集。 - Laya类引用了一些常用的全局对象，比如Laya.stage：舞台，Laya.timer：时间管理器，Laya.loader：加载管理器，使用时注意大小写。",
+    "summary-en": "Laya is the reference entry for global objects. - The Laya class refers to some commonly used global objects, such as Laya.stage: stage, Laya.timer: time manage",
+    "letter": "L",
+    "keywords": "stage timer loader init initRender2D alertGlobalError enableDebugPanel addInitCallback addBeforeInitCallback addAfterInitCallback"
+  }
+}

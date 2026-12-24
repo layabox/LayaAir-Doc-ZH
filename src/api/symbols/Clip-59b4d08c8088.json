@@ -1,0 +1,441 @@
+{
+  "slug": "Clip",
+  "name": "Laya.Clip",
+  "shortName": "Clip",
+  "kind": "类",
+  "signature": "class Clip extends UIComponent",
+  "signatures": [
+    "class Clip extends UIComponent"
+  ],
+  "summary": "Clip 类是位图切片动画。\n\r\n\n Clip 可将一张图片，按横向分割数量 clipX 、竖向分割数量 clipY ，\r\n或横向分割每个切片的宽度 clipWidth 、竖向分割每个切片的高度 clipHeight ，\r\n从左向右，从上到下，分割组合为一个切片动画。\n\r\nImage和Clip组件是唯一支持异步加载的两个组件，比如clip.skin = \"abc/xxx.png\"，其他UI组件均不支持异步加载。",
+  "summary-en": "Clip The class is animated by bits and slices. Clip You can divide a picture by horizontal number. clipX Number of vertical splits clipY, or split the width of each slice horizontally clipWidth, vertically split each slice at the height clipHeight, left to right, top to bottom, split into an animated slice. The Image and Clip components are the only two components that support asymmetric loading, such as clip.skin = \"abc/ \"xxx.png\" No other UI component supports astro-in-the-step loading.",
+  "meta": [
+    {
+      "label": "事件 Event.LOADED",
+      "value": "图片加载完成后调度。",
+      "value-en": "Schedule when the picture is loaded."
+    },
+    {
+      "label": "事件 laya.events.Event",
+      "value": "当前帧发生变化后调度。",
+      "value-en": "Movement control following changes in the current frame."
+    },
+    {
+      "label": "示例",
+      "value": "import Clip = laya.ui.Clip;\rimport Handler = laya.utils.Handler;\rclass Clip_Example {\rprivate clip: Clip;\rconstructor() {\rLaya.init(640, 800);//设置游戏画布宽高。\rLaya.stage.bgColor = \"#efefef\";//设置画布的背景颜色。\rthis.onInit();\r}\rprivate onInit(): void {\rthis.clip = new Clip(\"resource/ui/clip_num.png\", 10, 1);//创建一个 Clip 类的实例对象 clip ,传入它的皮肤skin和横向分割数量、竖向分割数量。\rthis.clip.autoPlay = true;//设置 clip 动画自动播放。\rthis.clip.interval = 100;//设置 clip 动画的播放时间间隔。\rthis.clip.x = 100;//设置 clip 对象的属性 x 的值，用于控制 clip 对象的显示位置。\rthis.clip.y = 100;//设置 clip 对象的属性 y 的值，用于控制 clip 对象的显示位置。\rthis.clip.on(laya.events.Event.CLICK, this, this.onClick);//给 clip 添加点击事件函数侦听。\rLaya.stage.addChild(this.clip);//将此 clip 对象添加到显示列表。\r}\rprivate onClick(): void {\rconsole.log(\"clip 的点击事件侦听处理函数。clip.total=\" + this.clip.total);\rif (this.clip.isPlaying == true) {\rthis.clip.stop();//停止动画。\r} else {\rthis.clip.play();//播放动画。\r}\r}\r}",
+      "value-en": "import Clip = laya.ui.Clip;\nimport Handler = laya.utils.Handler;\nclass Clip_Example {\nprivate clip: Clip;\nconstructor() {\nLaya.init(640, 800);// Sets the layout width of the game.\nLaya.stage.bgColor = \"#efefef\";// Sets the background colour for the canvas.\nthis.onInit();\n}\nprivate onInit(): void {\nthis.clip = new Clip(\"resource/ui/clip_num.png\", 10, 1);// Create Clip Type of example object clip, Put it in the skin. skin and the number of horizontal and vertical partitions.\nthis.clip.autoPlay = true;// Settings clip Animated automatically.\nthis.clip.interval = 100;// Settings clip Animated playtime interval.\nthis.clip.x = 100;// Settings clip Properties of the object x value, for control clip displays the position of the object.\nthis.clip.y = 100;// Settings clip Properties of the object y value, for control clip displays the position of the object.\nthis.clip.on(laya.events.Event.CLICK, this, this.onClick);// Here. clip Adds a click event function to listen to.\nLaya.stage.addChild(this.clip);// Take this clip object is added to the display list.\n}\nprivate onClick(): void {\nconsole.log(\"clip. Click to listen to events.clip.total=\" + this.clip.total);\nif (this.clip.isPlaying == true) {\nthis.clip.stop();// Stop the animation.\n} else {\nthis.clip.play();// Play animated.\n}\n}\n}"
+    }
+  ],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.UIComponent",
+      "slug": "UIComponent"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(url?: string, clipX?: number, clipY?: number);",
+          "summary": "创建一个新的 Clip 示例。",
+          "summary-en": "Creates a new Clip example.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "资源类库名或者地址",
+              "value-en": "Resource library name or address"
+            },
+            {
+              "label": "clipX",
+              "value": "x方向分割个数",
+              "value-en": "Splits in x directions"
+            },
+            {
+              "label": "clipY",
+              "value": "y方向分割个数",
+              "value-en": "split y-direction"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(destroyChild?: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-dispose",
+          "name": "dispose",
+          "signature": "dispose(): void;",
+          "summary": "销毁对象并释放加载的皮肤资源。",
+          "summary-en": "Destroy the object and release the loaded skin resources.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-play",
+          "name": "play",
+          "signature": "play(from?: number, to?: number): void;",
+          "summary": "播放动画。",
+          "summary-en": "Play animated.",
+          "meta": [
+            {
+              "label": "from",
+              "value": "开始索引",
+              "value-en": "Start index."
+            },
+            {
+              "label": "to",
+              "value": "结束索引，-1为不限制",
+              "value-en": "End index, -1 is not limited."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-stop",
+          "name": "stop",
+          "signature": "stop(): void;",
+          "summary": "停止动画。",
+          "summary-en": "Stop the animation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-skin",
+          "name": "get skin",
+          "signature": "get skin(): string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-skin",
+          "name": "set skin",
+          "signature": "set skin(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-clipX",
+          "name": "get clipX",
+          "signature": "get clipX(): number;",
+          "summary": "X轴（横向）切片数量。",
+          "summary-en": "Number of slices on the X-axis (horizontal).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-clipX",
+          "name": "set clipX",
+          "signature": "set clipX(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-clipY",
+          "name": "get clipY",
+          "signature": "get clipY(): number;",
+          "summary": "Y轴(竖向)切片数量。",
+          "summary-en": "Number of slices on the Y-axis (vertical).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-clipY",
+          "name": "set clipY",
+          "signature": "set clipY(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-clipWidth",
+          "name": "get clipWidth",
+          "signature": "get clipWidth(): number;",
+          "summary": "横向分割时每个切片的宽度，与 clipX 同时设置时优先级高于 clipX 。",
+          "summary-en": "The width of each slice when split horizontally is set with clipX with priority higher than clipX.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-clipWidth",
+          "name": "set clipWidth",
+          "signature": "set clipWidth(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-clipHeight",
+          "name": "get clipHeight",
+          "signature": "get clipHeight(): number;",
+          "summary": "竖向分割时每个切片的高度，与 clipY 同时设置时优先级高于 clipY 。",
+          "summary-en": "The height of each slice when vertically splits is higher than the clipY when set at the same time as the clipY.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-clipHeight",
+          "name": "set clipHeight",
+          "signature": "set clipHeight(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sources",
+          "name": "get sources",
+          "signature": "get sources(): any[];",
+          "summary": "源数据。",
+          "summary-en": "Source data.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-sources",
+          "name": "set sources",
+          "signature": "set sources(value: any[]);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-group",
+          "name": "get group",
+          "signature": "get group(): string;",
+          "summary": "资源分组。",
+          "summary-en": "Resource group.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-group",
+          "name": "set group",
+          "signature": "set group(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-width",
+          "name": "set width",
+          "signature": "set width(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-width",
+          "name": "get width",
+          "signature": "get width(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-height",
+          "name": "set height",
+          "signature": "set height(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-height",
+          "name": "get height",
+          "signature": "get height(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sizeGrid",
+          "name": "get sizeGrid",
+          "signature": "get sizeGrid(): string;",
+          "summary": "当前实例的位图 AutoImage 实例的有效缩放网格数据。\n\r\n\n数据格式：\"上边距,右边距,下边距,左边距,是否重复填充(值为0：不重复填充，1：重复填充)\"，以逗号分隔。\r\n<ul><li>例如：\"4,4,4,4,1\"</li></ul>",
+          "summary-en": "A valid scaling grid data for the AutoImage example of the current example.\n\r\n\nData format: \"Up margin, right margin, lower margin, left margin, whether to double fill (value 0: no repeat fill, 1: repeated fill)\", separated by comma.\nLike: \"4,4,4,1,\" </li> </ul>",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-sizeGrid",
+          "name": "set sizeGrid",
+          "signature": "set sizeGrid(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-index",
+          "name": "get index",
+          "signature": "get index(): number;",
+          "summary": "当前帧索引。",
+          "summary-en": "Current frame index.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-index",
+          "name": "set index",
+          "signature": "set index(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-total",
+          "name": "get total",
+          "signature": "get total(): number;",
+          "summary": "切片动画的总帧数。",
+          "summary-en": "Total frames of the slice animation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-autoPlay",
+          "name": "get autoPlay",
+          "signature": "get autoPlay(): boolean;",
+          "summary": "表示是否自动播放动画，若自动播放值为true,否则值为false;\r\n\n可控制切片动画的播放、停止。",
+          "summary-en": "indicates whether to automatically play animated drawings, if the value is True, otherwise the value is False;\n\nControls the play of the animated slices and stops.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-autoPlay",
+          "name": "set autoPlay",
+          "signature": "set autoPlay(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-interval",
+          "name": "get interval",
+          "signature": "get interval(): number;",
+          "summary": "表示动画播放间隔时间(以毫秒为单位)。",
+          "summary-en": "represents the interval between animated play (in milliseconds).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-interval",
+          "name": "set interval",
+          "signature": "set interval(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-isPlaying",
+          "name": "get isPlaying",
+          "signature": "get isPlaying(): boolean;",
+          "summary": "表示动画的当前播放状态。\r\n如果动画正在播放中，则为true，否则为flash。",
+          "summary-en": "is the current state of the animated play.\nIf animated is playing, it's true, otherwise it's flash.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-isPlaying",
+          "name": "set isPlaying",
+          "signature": "set isPlaying(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-dataSource",
+          "name": "set dataSource",
+          "signature": "set dataSource(value: any);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-dataSource",
+          "name": "get dataSource",
+          "signature": "get dataSource(): any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-bitmap",
+          "name": "get bitmap",
+          "signature": "get bitmap(): AutoBitmap;",
+          "summary": "AutoBitmap 位图实例。",
+          "summary-en": "An example of the AutoBitmap bitmap.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Clip 类是位图切片动画。 Clip 可将一张图片，按横向分割数量 clipX 、竖向分割数量 clipY ， 或横向分割每个切片的宽度 clipWidth 、竖向分割每个切片的高度 clipHeight ， 从左向右，从上到下，分割组合为一个切片动画。 Image和Clip组件是唯一支持异步加载的两个组件，比如cl",
+    "summary-en": "Clip The class is animated by bits and slices. Clip You can divide a picture by horizontal number. clipX Number of vertical splits clipY, or split the width of ",
+    "letter": "C",
+    "keywords": "constructor destroy dispose skin clipX clipY clipWidth clipHeight sources group width height sizeGrid index total autoPlay interval isPlaying play stop dataSource bitmap"
+  }
+}

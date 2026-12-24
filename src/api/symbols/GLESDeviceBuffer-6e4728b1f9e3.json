@@ -1,0 +1,214 @@
+{
+  "slug": "GLESDeviceBuffer",
+  "name": "Laya.GLESDeviceBuffer",
+  "shortName": "GLESDeviceBuffer",
+  "kind": "类",
+  "signature": "class GLESDeviceBuffer implements IDeviceBuffer, IGPUBuffer",
+  "signatures": [
+    "class GLESDeviceBuffer implements IDeviceBuffer, IGPUBuffer"
+  ],
+  "summary": "OpenGL ES设备缓冲区实现\n用于在GPU中创建各种各样的Buffer，支持计算着色器和间接渲染",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IDeviceBuffer",
+      "slug": "IDeviceBuffer"
+    },
+    {
+      "name": "Laya.IGPUBuffer",
+      "slug": "IGPUBuffer"
+    }
+  ],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(usage: EDeviceBufferUsage);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getNativeBuffer",
+          "name": "getNativeBuffer",
+          "signature": "getNativeBuffer(): any;",
+          "summary": "获取原生缓冲区对象",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "原生缓冲区对象"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setData",
+          "name": "setData",
+          "signature": "setData(buffer: ArrayBuffer, bufferOffset: number, dataStartIndex: number, dataCount: number): void;",
+          "summary": "设置缓冲区数据",
+          "meta": [
+            {
+              "label": "buffer",
+              "value": "源数据缓冲区"
+            },
+            {
+              "label": "bufferOffset",
+              "value": "目标缓冲区偏移量（字节）"
+            },
+            {
+              "label": "dataStartIndex",
+              "value": "源数据起始偏移量（字节）"
+            },
+            {
+              "label": "dataCount",
+              "value": "数据长度（字节）"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setDataLength",
+          "name": "setDataLength",
+          "signature": "setDataLength(byteLength: number): void;",
+          "summary": "设置缓冲区数据长度",
+          "meta": [
+            {
+              "label": "byteLength",
+              "value": "字节长度"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-copyToBuffer",
+          "name": "copyToBuffer",
+          "signature": "copyToBuffer(buffer: GLESVertexBuffer | GLESDeviceBuffer, sourceOffset: number, destOffset: number, byteLength: number): void;",
+          "summary": "复制数据到另一个缓冲区",
+          "meta": [
+            {
+              "label": "buffer",
+              "value": "目标缓冲区"
+            },
+            {
+              "label": "sourceOffset",
+              "value": "源偏移量（字节）"
+            },
+            {
+              "label": "destOffset",
+              "value": "目标偏移量（字节）"
+            },
+            {
+              "label": "byteLength",
+              "value": "复制长度（字节）"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-copyToTexture",
+          "name": "copyToTexture",
+          "signature": "copyToTexture(): void;",
+          "summary": "复制数据到纹理（未实现）",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-readData",
+          "name": "readData",
+          "signature": "readData(dest: ArrayBuffer, destOffset: number, srcOffset: number, byteLength: number): Promise<void>;",
+          "summary": "从缓冲区读取数据",
+          "meta": [
+            {
+              "label": "dest",
+              "value": "目标缓冲区"
+            },
+            {
+              "label": "destOffset",
+              "value": "目标偏移量（字节）"
+            },
+            {
+              "label": "srcOffset",
+              "value": "源偏移量（字节）"
+            },
+            {
+              "label": "byteLength",
+              "value": "读取长度（字节）"
+            },
+            {
+              "label": "返回值",
+              "value": "Promise，异步读取完成"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "销毁缓冲区",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-destroyed",
+          "name": "get destroyed",
+          "signature": "get destroyed(): boolean;",
+          "summary": "检查缓冲区是否已销毁",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-size",
+          "name": "get size",
+          "signature": "get size(): number;",
+          "summary": "获取缓冲区大小",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-usage",
+          "name": "get usage",
+          "signature": "get usage(): EDeviceBufferUsage;",
+          "summary": "获取缓冲区用途",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "OpenGL ES设备缓冲区实现 用于在GPU中创建各种各样的Buffer，支持计算着色器和间接渲染",
+    "letter": "G",
+    "keywords": "constructor getNativeBuffer setData setDataLength copyToBuffer copyToTexture readData destroy destroyed size usage"
+  }
+}

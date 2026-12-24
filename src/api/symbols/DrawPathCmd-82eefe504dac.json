@@ -1,0 +1,194 @@
+{
+  "slug": "DrawPathCmd",
+  "name": "Laya.DrawPathCmd",
+  "shortName": "DrawPathCmd",
+  "kind": "类",
+  "signature": "class DrawPathCmd",
+  "signatures": [
+    "class DrawPathCmd"
+  ],
+  "summary": "根据路径绘制矢量图形",
+  "summary-en": "Draw vector graphics based on the path",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-ID",
+          "name": "ID",
+          "signature": "static ID: string;",
+          "summary": "根据路径绘制矢量图形命令的标识符",
+          "summary-en": "Identifier for the DrawPathCmd",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-x",
+          "name": "x",
+          "signature": "x: number;",
+          "summary": "开始绘制的 X 轴位置。",
+          "summary-en": "The X-axis position to start drawing.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-y",
+          "name": "y",
+          "signature": "y: number;",
+          "summary": "开始绘制的 Y 轴位置。",
+          "summary-en": "The Y-axis position to start drawing.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-paths",
+          "name": "paths",
+          "signature": "paths: any[] | null;",
+          "summary": "路径集合，路径支持以下格式：[[\"moveTo\",x,y],[\"lineTo\",x,y],[\"arcTo\",x1,y1,x2,y2,r],[\"closePath\"]]。",
+          "summary-en": "Path collection. Paths support the following formats: [[\"moveTo\",x,y],[\"lineTo\",x,y],[\"arcTo\",x1,y1,x2,y2,r],[\"closePath\"]].",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-brush",
+          "name": "brush",
+          "signature": "brush: any;",
+          "summary": "（可选）刷子定义，支持以下设置：{fillStyle:\"#FF0000\"}。",
+          "summary-en": "(Optional) Brush definition, supports the following settings: {fillStyle:\"#FF0000\"}.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-pen",
+          "name": "pen",
+          "signature": "pen: any;",
+          "summary": "（可选）画笔定义，支持以下设置：{strokeStyle,lineWidth,lineJoin:\"bevel|round|miter\",lineCap:\"butt|round|square\",miterLimit}。",
+          "summary-en": "(Optional) Pen definition, supports the following settings: {strokeStyle,lineWidth,lineJoin:\"bevel|round|miter\",lineCap:\"butt|round|square\",miterLimit}.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-cmdID",
+          "name": "get cmdID",
+          "signature": "get cmdID(): string;",
+          "summary": "根据路径绘制矢量图形命令的标识符",
+          "summary-en": "The identifier for the DrawPathCmd",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-create",
+          "name": "create",
+          "signature": "static create(x: number, y: number, paths: any[], brush: any, pen: any): DrawPathCmd;",
+          "summary": "创建一个根据路径绘制矢量图形命令实例",
+          "summary-en": "Create a DrawPathCmd instance",
+          "meta": [
+            {
+              "label": "x",
+              "value": "开始绘制的 X 轴位置",
+              "value-en": "The X-axis position to start drawing"
+            },
+            {
+              "label": "y",
+              "value": "开始绘制的 Y 轴位置",
+              "value-en": "The Y-axis position to start drawing"
+            },
+            {
+              "label": "paths",
+              "value": "路径集合",
+              "value-en": "Path collection"
+            },
+            {
+              "label": "brush",
+              "value": "刷子定义",
+              "value-en": "Brush definition"
+            },
+            {
+              "label": "pen",
+              "value": "画笔定义",
+              "value-en": "Pen definition"
+            },
+            {
+              "label": "返回值",
+              "value": "DrawPathCmd 实例",
+              "value-en": "DrawPathCmd instance"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-recover",
+          "name": "recover",
+          "signature": "recover(): void;",
+          "summary": "回收到对象池",
+          "summary-en": "Recycle to the object pool",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-run",
+          "name": "run",
+          "signature": "run(context: Context, gx: number, gy: number): void;",
+          "summary": "执行绘制命令",
+          "summary-en": "Execute the drawing command",
+          "meta": [
+            {
+              "label": "context",
+              "value": "渲染上下文",
+              "value-en": "The rendering context"
+            },
+            {
+              "label": "gx",
+              "value": "全局 X 偏移",
+              "value-en": "Global X offset"
+            },
+            {
+              "label": "gy",
+              "value": "全局 Y 偏移",
+              "value-en": "Global Y offset"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getBoundPoints",
+          "name": "getBoundPoints",
+          "signature": "getBoundPoints(): number[];",
+          "summary": "获取路径的边界点",
+          "summary-en": "Get the boundary points of the path",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "根据路径绘制矢量图形",
+    "summary-en": "Draw vector graphics based on the path",
+    "letter": "D",
+    "keywords": "ID x y paths brush pen create recover run cmdID getBoundPoints"
+  }
+}

@@ -1,0 +1,355 @@
+{
+  "slug": "SpriteUtils",
+  "name": "Laya.SpriteUtils",
+  "shortName": "SpriteUtils",
+  "kind": "类",
+  "signature": "class SpriteUtils",
+  "signatures": [
+    "class SpriteUtils"
+  ],
+  "summary": "SpriteUtils 类提供了用于处理 LayaAir 中的 Sprite 对象的实用方法。",
+  "summary-en": "The SpriteUtils class provides utility methods for working with Sprite objects in LayaAir.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getGlobalRecByPoints",
+          "name": "getGlobalRecByPoints",
+          "signature": "static getGlobalRecByPoints(sprite: Sprite, x0: number, y0: number, x1: number, y1: number, out?: Rectangle): Rectangle;",
+          "summary": "根据传入的显示对象 Sprite 和此显示对象上的两个点，返回这两点在舞台坐标系上组成的最小矩形区域对象。",
+          "summary-en": "Returns the smallest rectangular area object composed of two points on the stage coordinate system for the given display object Sprite.",
+          "meta": [
+            {
+              "label": "sprite",
+              "value": "显示对象 Sprite。",
+              "value-en": "The display object Sprite."
+            },
+            {
+              "label": "x0",
+              "value": "点一的 X 轴坐标。",
+              "value-en": "The X-axis coordinate of the first point."
+            },
+            {
+              "label": "y0",
+              "value": "点一的 Y 轴坐标。",
+              "value-en": "The Y-axis coordinate of the first point."
+            },
+            {
+              "label": "x1",
+              "value": "点二的 X 轴坐标。",
+              "value-en": "The X-axis coordinate of the second point."
+            },
+            {
+              "label": "y1",
+              "value": "点二的 Y 轴坐标。",
+              "value-en": "The Y-axis coordinate of the second point."
+            },
+            {
+              "label": "out",
+              "value": "返回的矩形对象。如果不提供，则创建一个新的矩形对象。",
+              "value-en": "The rectangle object to be returned. If not provided, a new rectangle object will be created."
+            },
+            {
+              "label": "返回值",
+              "value": "两个点在舞台坐标系组成的矩形对象 Rectangle。",
+              "value-en": "The rectangle object Rectangle composed of the two points on the stage coordinate system."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getGlobalPosAndScale",
+          "name": "getGlobalPosAndScale",
+          "signature": "static getGlobalPosAndScale(sprite: Sprite): {\n    x: number;\n    y: number;\n    scaleX: number;\n    scaleY: number;\n};",
+          "summary": "计算传入的显示对象 Sprite 在全局坐标系中的坐标和缩放值，返回一个对象，存放计算出的坐标 X 值、Y 值、ScaleX 值和 ScaleY 值。",
+          "summary-en": "Calculates the global coordinates and scaling values of the specified Sprite display object, and returns a object containing the calculated X and Y coordinates as well as the scaleX and scaleY values.",
+          "meta": [
+            {
+              "label": "sprite",
+              "value": "Sprite 对象。",
+              "value-en": "The Sprite object to calculate."
+            },
+            {
+              "label": "返回值",
+              "value": "包含计算出的坐标 X 值、Y 值、ScaleX 值和 ScaleY 值的对象。",
+              "value-en": "The object with the calculated values."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getTransformRelativeToWindow",
+          "name": "getTransformRelativeToWindow",
+          "signature": "static getTransformRelativeToWindow(coordinateSpace: Sprite, x: number, y: number): {\n    x: number;\n    y: number;\n    scaleX: number;\n    scaleY: number;\n};",
+          "summary": "获取指定区域内相对于窗口左上角的transform。",
+          "summary-en": "Retrieves the transform of a specified area relative to the top-left corner of the window.",
+          "meta": [
+            {
+              "label": "coordinateSpace",
+              "value": "坐标空间，不能是Stage引用",
+              "value-en": "The coordinate space, must not be a Stage reference."
+            },
+            {
+              "label": "x",
+              "value": "相对于coordinateSpace的x坐标",
+              "value-en": "The x coordinate relative to the `coordinateSpace`."
+            },
+            {
+              "label": "y",
+              "value": "相对于coordinateSpace的y坐标",
+              "value-en": "The y coordinate relative to the `coordinateSpace`."
+            },
+            {
+              "label": "返回值",
+              "value": "包含转换后的x、y坐标以及缩放因子的对象",
+              "value-en": "An object containing the transformed x, y coordinates, and scale factor."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-fitDOMElementInArea",
+          "name": "fitDOMElementInArea",
+          "signature": "static fitDOMElementInArea(dom: any, coordinateSpace: Sprite, x: number, y: number, width: number, height: number): void;",
+          "summary": "使DOM元素适应舞台内指定区域。",
+          "summary-en": "Make a DOM element fit within a specific area of the stage.",
+          "meta": [
+            {
+              "label": "dom",
+              "value": "DOM元素引用",
+              "value-en": "The reference to the DOM element."
+            },
+            {
+              "label": "coordinateSpace",
+              "value": "坐标空间，不能是Stage引用",
+              "value-en": "The coordinate space. It should not be a reference to Stage."
+            },
+            {
+              "label": "x",
+              "value": "相对于coordinateSpace的x坐标",
+              "value-en": "The x coordinate relative to the coordinateSpace."
+            },
+            {
+              "label": "y",
+              "value": "相对于coordinateSpace的y坐标",
+              "value-en": "The y coordinate relative to the coordinateSpace."
+            },
+            {
+              "label": "width",
+              "value": "宽度",
+              "value-en": "The width of the area."
+            },
+            {
+              "label": "height",
+              "value": "高度",
+              "value-en": "The height of the area."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-localToGlobalRect",
+          "name": "localToGlobalRect",
+          "signature": "static localToGlobalRect(sp: Sprite, rect: Rectangle, out?: Rectangle): Rectangle;",
+          "summary": "将矩形从本地坐标转换为全局坐标。",
+          "summary-en": "Converts a rectangle from local coordinates to global coordinates.",
+          "meta": [
+            {
+              "label": "sp",
+              "value": "要转换本地矩形的 Sprite 对象。",
+              "value-en": "The Sprite object whose local rectangle is to be converted."
+            },
+            {
+              "label": "rect",
+              "value": "要转换的本地矩形。",
+              "value-en": "The local rectangle to be converted."
+            },
+            {
+              "label": "out",
+              "value": "可选的 Rectangle 对象，用于存储结果。如果未提供，将创建一个新的 Rectangle 对象。",
+              "value-en": "An optional Rectangle object to store the result. If not provided, a new Rectangle object will be created."
+            },
+            {
+              "label": "返回值",
+              "value": "转换结果。",
+              "value-en": "The converted rectangle in global coordinates."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-globalToLocalRect",
+          "name": "globalToLocalRect",
+          "signature": "static globalToLocalRect(sp: Sprite, rect: Rectangle, out?: Rectangle): Rectangle;",
+          "summary": "将矩形从全局坐标转换为本地坐标。",
+          "summary-en": "Converts a rectangle from global coordinates to local coordinates.",
+          "meta": [
+            {
+              "label": "sp",
+              "value": "要转换全局矩形的 Sprite 对象。",
+              "value-en": "The Sprite object whose global rectangle is to be converted."
+            },
+            {
+              "label": "rect",
+              "value": "要转换的全局矩形。",
+              "value-en": "The global rectangle to be converted."
+            },
+            {
+              "label": "out",
+              "value": "可选的 Rectangle 对象，用于存储结果。如果未提供，将创建一个新的 Rectangle 对象。",
+              "value-en": "An optional Rectangle object to store the result. If not provided, a new Rectangle object will be created."
+            },
+            {
+              "label": "返回值",
+              "value": "转换结果。",
+              "value-en": "The converted rectangle in local coordinates."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-transformRect",
+          "name": "transformRect",
+          "signature": "static transformRect(sp: Sprite, rect: Rectangle, targetSpace?: Sprite, out?: Rectangle): Rectangle;",
+          "summary": "将矩形从 Sprite 的本地坐标空间转换为另一个目标坐标空间。",
+          "summary-en": "Transforms a rectangle from the local coordinate space of a Sprite to another target coordinate space.",
+          "meta": [
+            {
+              "label": "sp",
+              "value": "要转换本地矩形的 Sprite 对象。",
+              "value-en": "The Sprite object whose local rectangle is to be transformed."
+            },
+            {
+              "label": "rect",
+              "value": "要转换的本地矩形。",
+              "value-en": "The local rectangle to be transformed."
+            },
+            {
+              "label": "targetSpace",
+              "value": "目标 Sprite 对象，表示矩形应转换到的坐标空间。如果未提供，则转换将在全局坐标空间中进行。",
+              "value-en": "The target Sprite object representing the coordinate space to which the rectangle should be transformed. If not provided, the transformation will be done in the global coordinate space."
+            },
+            {
+              "label": "out",
+              "value": "An optional Rectangle object to store the result. If not provided, a new Rectangle object will be created."
+            },
+            {
+              "label": "返回值",
+              "value": "转换结果。",
+              "value-en": "The transformed rectangle in the target coordinate space."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getRect",
+          "name": "getRect",
+          "signature": "static getRect(sprite: Sprite, sizeOnly?: boolean, out?: Rectangle): Rectangle;",
+          "summary": "获取包含精灵的边界矩形，基于精灵自身的坐标空间。",
+          "summary-en": "Retrieves the rectangle that bounds the sprite, based on the sprite's own coordinate space.",
+          "meta": [
+            {
+              "label": "sprite",
+              "value": "要获取边界矩形的 Sprite 对象。",
+              "value-en": "The Sprite object for which to retrieve the bounding rectangle."
+            },
+            {
+              "label": "sizeOnly",
+              "value": "如果为 true，则仅考虑精灵的大小，忽略图形和子对象。默认值为 true。",
+              "value-en": "If true, only the size of the sprite is considered, ignoring the graphics and children. Default is true."
+            },
+            {
+              "label": "out",
+              "value": "可选的 Rectangle 对象，用于存储结果。如果未提供，将创建一个新的 Rectangle 对象。",
+              "value-en": "An optional Rectangle object to store the result. If not provided, a new Rectangle object will be created."
+            },
+            {
+              "label": "返回值",
+              "value": "一个 Rectangle 对象，表示精灵的边界矩形。",
+              "value-en": "A Rectangle object representing the bounding rectangle of the sprite."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setRect",
+          "name": "setRect",
+          "signature": "static setRect(sprite: Sprite, rect: Readonly<Rectangle>): void;",
+          "summary": "根据给定的矩形设置 Sprite 的位置和大小。",
+          "summary-en": "Sets the position and size of a Sprite based on a given rectangle.",
+          "meta": [
+            {
+              "label": "sprite",
+              "value": "要设置位置和大小的 Sprite 对象。",
+              "value-en": "The Sprite object to set the position and size for."
+            },
+            {
+              "label": "rect",
+              "value": "包含要设置的位置和大小的矩形对象。",
+              "value-en": "The rectangle object containing the position and size to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getChildrenBounds",
+          "name": "getChildrenBounds",
+          "signature": "static getChildrenBounds(sprite: Sprite, recursive?: boolean, ignoreInvisibles?: boolean, ignoreScale?: boolean, out?: Rectangle): Rectangle;",
+          "summary": "获取孩子的包围盒",
+          "summary-en": "Get the bounding box of the child",
+          "meta": [
+            {
+              "label": "recursive",
+              "value": "是否递归获取所有子对象的包围盒",
+              "value-en": "Whether to get the bounding box of the child object recursively"
+            },
+            {
+              "label": "ignoreInvisibles",
+              "value": "是否忽略不可见对象",
+              "value-en": "Whether to ignore invisible objects"
+            },
+            {
+              "label": "ignoreScale",
+              "value": "是否忽略缩放",
+              "value-en": "Whether to ignore scaling"
+            },
+            {
+              "label": "out",
+              "value": "（可选）计算结果输出对象",
+              "value-en": "(Optional) Output object for calculation results"
+            },
+            {
+              "label": "返回值",
+              "value": "包围盒",
+              "value-en": "Bounding box"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "SpriteUtils 类提供了用于处理 LayaAir 中的 Sprite 对象的实用方法。",
+    "summary-en": "The SpriteUtils class provides utility methods for working with Sprite objects in LayaAir.",
+    "letter": "S",
+    "keywords": "getGlobalRecByPoints getGlobalPosAndScale getTransformRelativeToWindow fitDOMElementInArea localToGlobalRect globalToLocalRect transformRect getRect setRect getChildrenBounds"
+  }
+}

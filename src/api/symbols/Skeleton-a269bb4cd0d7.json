@@ -1,0 +1,554 @@
+{
+  "slug": "Skeleton",
+  "name": "Laya.Skeleton",
+  "shortName": "Skeleton",
+  "kind": "类",
+  "signature": "class Skeleton extends Sprite",
+  "signatures": [
+    "class Skeleton extends Sprite"
+  ],
+  "summary": "骨骼动画由Templet，AnimationPlayer，Skeleton三部分组成。",
+  "summary-en": "Skeleton animation consists of three parts: Template, AnimationPlayer, and Skeleton.",
+  "meta": [
+    {
+      "label": "事件 Event.PLAYED",
+      "value": ""
+    },
+    {
+      "label": "事件 Event.STOPPED",
+      "value": ""
+    },
+    {
+      "label": "事件 Event.PAUSED",
+      "value": ""
+    },
+    {
+      "label": "事件 Event.LABEL",
+      "value": ""
+    }
+  ],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Sprite",
+      "slug": "Sprite"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(aniMode?: number);",
+          "summary": "骨骼动画的构造方法",
+          "summary-en": "Constructs method of Skeleton animation.",
+          "meta": [
+            {
+              "label": "aniMode",
+              "value": "动画模式，0不支持换装，1、2支持换装",
+              "value-en": "- Animation mode, 0 for no costume changes support, 1 or 2 for costume changes support."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-total",
+          "name": "get total",
+          "signature": "get total(): number;",
+          "summary": "总帧数。",
+          "summary-en": "The total number of frames.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-player",
+          "name": "get player",
+          "signature": "get player(): AnimationPlayer;",
+          "summary": "动画播放器的引用。",
+          "summary-en": "The reference to the animation player.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-skinName",
+          "name": "get skinName",
+          "signature": "get skinName(): string;",
+          "summary": "皮肤名称。",
+          "summary-en": "The skin name.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-skinName",
+          "name": "set skinName",
+          "signature": "set skinName(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-animationName",
+          "name": "get animationName",
+          "signature": "get animationName(): string;",
+          "summary": "动画名称。",
+          "summary-en": "The animation name.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-animationName",
+          "name": "set animationName",
+          "signature": "set animationName(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-loop",
+          "name": "get loop",
+          "signature": "get loop(): boolean;",
+          "summary": "动画是否循环播放。",
+          "summary-en": "Whether the animation is looped.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-loop",
+          "name": "set loop",
+          "signature": "set loop(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-templet",
+          "name": "get templet",
+          "signature": "get templet(): Templet;",
+          "summary": "动画模板的引用。",
+          "summary-en": "The reference to the animation template.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-templet",
+          "name": "set templet",
+          "signature": "set templet(value: Templet);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-source",
+          "name": "get source",
+          "signature": "get source(): string;",
+          "summary": "动画地址",
+          "summary-en": "Animation address",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-source",
+          "name": "set source",
+          "signature": "set source(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-aniMode",
+          "name": "get aniMode",
+          "signature": "get aniMode(): number;",
+          "summary": "动画类型及其描述。\n- 模式 0: 使用模板缓冲数据，不允许修改。（内存开销小，计算开销小，不支持换装）\n- 模式 1: 使用动画自己的缓冲区，每个动画都有自己的缓冲区，相当耗费内存。（内存开销大，计算开销小，支持换装）\n- 模式 2: 使用动态方式进行实时绘制。（内存开销小，计算开销大，支持换装，不建议使用）",
+          "summary-en": "Animation types with their descriptions.\n- Mode 0: Uses template buffer data which cannot be modified. (Low memory overhead, low computation overhead, does not support costume changes)\n- Mode 1: Uses the animation's own buffer. Each animation has its own buffer, which is quite memory-intensive. (High memory overhead, low computation overhead, supports costume changes)\n- Mode 2: Uses a dynamic approach for real-time drawing. (Low memory overhead, high computation overhead, supports costume changes, not recommended)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-aniMode",
+          "name": "set aniMode",
+          "signature": "set aniMode(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-load",
+          "name": "load",
+          "signature": "load(path: string, complete?: Handler): void;",
+          "summary": "通过路径直接加载并创建动画。",
+          "summary-en": "Load and create an animation directly from a path.",
+          "meta": [
+            {
+              "label": "path",
+              "value": "要加载的动画文件路径。",
+              "value-en": "The path of the animation file to load."
+            },
+            {
+              "label": "complete",
+              "value": "加载完成后的回调函数。",
+              "value-en": "The callback function when the loading is complete."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getAnimNum",
+          "name": "getAnimNum",
+          "signature": "getAnimNum(): number;",
+          "summary": "获取当前动画的数量。",
+          "summary-en": "Get the number of current animations.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "当前动画的数量",
+              "value-en": "The number of current animations."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getAniNameByIndex",
+          "name": "getAniNameByIndex",
+          "signature": "getAniNameByIndex(index: number): string;",
+          "summary": "通过索引获取动画的名称。",
+          "summary-en": "Get the name of the animation by its index.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "动画的索引",
+              "value-en": "The index of the animation."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getSlotByName",
+          "name": "getSlotByName",
+          "signature": "getSlotByName(name: string): BoneSlot;",
+          "summary": "通过名称获取插槽的引用。",
+          "summary-en": "Get the reference to a bone slot by its name.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "动画的名字",
+              "value-en": "The name of the bone slot."
+            },
+            {
+              "label": "返回值",
+              "value": "插槽的引用",
+              "value-en": "The reference to the bone slot."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-showSkinByName",
+          "name": "showSkinByName",
+          "signature": "showSkinByName(name: string, freshSlotIndex?: boolean): void;",
+          "summary": "通过名称显示一套皮肤。",
+          "summary-en": "Display a set of skins by name.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "皮肤的名字",
+              "value-en": "The name of the skin."
+            },
+            {
+              "label": "freshSlotIndex",
+              "value": "是否将插槽纹理重置到初始状态，默认为true。",
+              "value-en": "Whether to reset the slot textures to the initial state, default is true."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-showSkinByIndex",
+          "name": "showSkinByIndex",
+          "signature": "showSkinByIndex(skinIndex: number, freshSlotIndex?: boolean): void;",
+          "summary": "通过索引显示一套皮肤。",
+          "summary-en": "Display a set of skins by index.",
+          "meta": [
+            {
+              "label": "skinIndex",
+              "value": "皮肤索引",
+              "value-en": "The index of the skin."
+            },
+            {
+              "label": "freshSlotIndex",
+              "value": "是否将插槽纹理重置到初始状态，默认为true。",
+              "value-en": "Whether to reset the slot textures to the initial state, default is true."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-showSlotSkinByIndex",
+          "name": "showSlotSkinByIndex",
+          "signature": "showSlotSkinByIndex(slotName: string, index: number): void;",
+          "summary": "通过索引设置某插槽的皮肤。",
+          "summary-en": "Set the skin for a specific slot by index.",
+          "meta": [
+            {
+              "label": "slotName",
+              "value": "插槽名称",
+              "value-en": "The name of the slot."
+            },
+            {
+              "label": "index",
+              "value": "插槽的皮肤索引",
+              "value-en": "The index of the slot's skin."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-showSlotSkinByName",
+          "name": "showSlotSkinByName",
+          "signature": "showSlotSkinByName(slotName: string, name: string): void;",
+          "summary": "通过名称设置某插槽的皮肤。",
+          "summary-en": "Set the skin for a specific slot by name.",
+          "meta": [
+            {
+              "label": "slotName",
+              "value": "插槽名称",
+              "value-en": "The name of the slot."
+            },
+            {
+              "label": "name",
+              "value": "皮肤名称",
+              "value-en": "The name of the skin."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-replaceSlotSkinName",
+          "name": "replaceSlotSkinName",
+          "signature": "replaceSlotSkinName(slotName: string, oldName: string, newName: string): void;",
+          "summary": "替换插槽的贴图名称。",
+          "summary-en": "Replace the texture name of a slot.",
+          "meta": [
+            {
+              "label": "slotName",
+              "value": "插槽名称",
+              "value-en": "The name of the slot."
+            },
+            {
+              "label": "oldName",
+              "value": "要替换的贴图名",
+              "value-en": "The old texture name that will be replaced."
+            },
+            {
+              "label": "newName",
+              "value": "替换后的贴图名",
+              "value-en": "The new texture name to replace with."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-replaceSlotSkinByIndex",
+          "name": "replaceSlotSkinByIndex",
+          "signature": "replaceSlotSkinByIndex(slotName: string, oldIndex: number, newIndex: number): void;",
+          "summary": "替换插槽的贴图索引。",
+          "summary-en": "Replace the texture index of a slot.",
+          "meta": [
+            {
+              "label": "slotName",
+              "value": "插槽名称",
+              "value-en": "The name of the slot."
+            },
+            {
+              "label": "oldIndex",
+              "value": "要替换的索引",
+              "value-en": "The old texture index that will be replaced."
+            },
+            {
+              "label": "newIndex",
+              "value": "替换后的索引",
+              "value-en": "The new texture index to replace with."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setSlotSkin",
+          "name": "setSlotSkin",
+          "signature": "setSlotSkin(slotName: string, texture: Texture): void;",
+          "summary": "为指定的插槽设置自定义皮肤。",
+          "summary-en": "Set custom skin for a slot.",
+          "meta": [
+            {
+              "label": "slotName",
+              "value": "插糟的名字",
+              "value-en": "The name of the slot."
+            },
+            {
+              "label": "texture",
+              "value": "自定义的纹理",
+              "value-en": "The custom texture to be applied."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-play",
+          "name": "play",
+          "signature": "play(nameOrIndex: any, loop: boolean, force?: boolean, start?: number, end?: number, freshSkin?: boolean, playAudio?: boolean): void;",
+          "summary": "播放动画。",
+          "summary-en": "Play an animation.",
+          "meta": [
+            {
+              "label": "nameOrIndex",
+              "value": "动画名字或者索引",
+              "value-en": "The name or index of the animation to play."
+            },
+            {
+              "label": "loop",
+              "value": "是否循环播放",
+              "value-en": "Whether to loop the animation."
+            },
+            {
+              "label": "force",
+              "value": "false,如果要播的动画跟上一个相同就不生效,true,强制生效",
+              "value-en": "If false, the animation will not take effect if the same one is already playing. If true, it will force the animation to play."
+            },
+            {
+              "label": "start",
+              "value": "起始时间",
+              "value-en": "The start time of the animation."
+            },
+            {
+              "label": "end",
+              "value": "结束时间",
+              "value-en": "The end time of the animation."
+            },
+            {
+              "label": "freshSkin",
+              "value": "是否刷新皮肤数据",
+              "value-en": "Whether to refresh the skin data."
+            },
+            {
+              "label": "playAudio",
+              "value": "是否播放音频",
+              "value-en": "Whether to play the animation's audio."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-stop",
+          "name": "stop",
+          "signature": "stop(): void;",
+          "summary": "停止动画。",
+          "summary-en": "Stop the animation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-playbackRate",
+          "name": "playbackRate",
+          "signature": "playbackRate(value: number): void;",
+          "summary": "设置动画的播放速率。",
+          "summary-en": "Set the playback rate of the animation.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "1为标准速率",
+              "value-en": "The playback rate, where 1 is the standard rate."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-paused",
+          "name": "paused",
+          "signature": "paused(): void;",
+          "summary": "暂停动画。",
+          "summary-en": "Pause the animation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-resume",
+          "name": "resume",
+          "signature": "resume(): void;",
+          "summary": "恢复动画的播放。",
+          "summary-en": "Resume playing the animation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(destroyChild?: boolean): void;",
+          "summary": "销毁当前动画节点。",
+          "summary-en": "Destroy the current animation node.",
+          "meta": [
+            {
+              "label": "destroyChild",
+              "value": "是否销毁子节点",
+              "value-en": "Whether to destroy child nodes."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "骨骼动画由Templet，AnimationPlayer，Skeleton三部分组成。",
+    "summary-en": "Skeleton animation consists of three parts: Template, AnimationPlayer, and Skeleton.",
+    "letter": "S",
+    "keywords": "constructor total player skinName animationName loop templet source aniMode load getAnimNum getAniNameByIndex getSlotByName showSkinByName showSkinByIndex showSlotSkinByIndex showSlotSkinByName replaceSlotSkinName replaceSlotSkinByIndex setSlotSkin play stop playbackRate paused resume destroy"
+  }
+}

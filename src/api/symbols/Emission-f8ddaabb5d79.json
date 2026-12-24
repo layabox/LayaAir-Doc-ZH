@@ -1,0 +1,265 @@
+{
+  "slug": "Emission",
+  "name": "Laya.Emission",
+  "shortName": "Emission",
+  "kind": "类",
+  "signature": "class Emission implements IClone,IDestroy",
+  "signatures": [
+    "class Emission implements IClone,IDestroy"
+  ],
+  "summary": "Emission 类用于粒子发射器。",
+  "summary-en": "The Emission class is used for particle emitters.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IClone",
+      "slug": "IClone"
+    },
+    {
+      "name": "Laya.IDestroy",
+      "slug": "IDestroy"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-enable",
+          "name": "enable",
+          "signature": "enable: boolean;",
+          "summary": "是否启用。",
+          "summary-en": "Whether the emission is enabled.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-emissionRate",
+          "name": "set emissionRate",
+          "signature": "set emissionRate(value: number);",
+          "summary": "设置粒子发射速率。",
+          "summary-en": "Sets the particle launch rate.",
+          "meta": [
+            {
+              "label": "emissionRate",
+              "value": "粒子发射速率 (个/秒)。",
+              "value-en": "Particle launch rate (sec/s)."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-emissionRate",
+          "name": "get emissionRate",
+          "signature": "get emissionRate(): number;",
+          "summary": "获取粒子发射速率。",
+          "summary-en": "Get particle launch rates.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "粒子发射速率 (个/秒)。",
+              "value-en": "Particle launch rate (sec/s)."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-emissionRateOverDistance",
+          "name": "get emissionRateOverDistance",
+          "signature": "get emissionRateOverDistance(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-emissionRateOverDistance",
+          "name": "set emissionRateOverDistance",
+          "signature": "set emissionRateOverDistance(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-destroyed",
+          "name": "get destroyed",
+          "signature": "get destroyed(): boolean;",
+          "summary": "获取是否已销毁。",
+          "summary-en": "Acquisitions have been destroyed.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "是否已销毁。",
+              "value-en": "Has it been destroyed."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "创建一个 Emission 实例。",
+          "summary-en": "Creates a Emission instance.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getBurstsCount",
+          "name": "getBurstsCount",
+          "signature": "getBurstsCount(): number;",
+          "summary": "获取粒子爆裂个数。",
+          "summary-en": "Get the number of particles bursting.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "粒子爆裂个数。",
+              "value-en": "The number of particles bursting."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getBurstByIndex",
+          "name": "getBurstByIndex",
+          "signature": "getBurstByIndex(index: number): Burst;",
+          "summary": "通过索引获取粒子爆裂。",
+          "summary-en": "Obtain particle bursting through the index.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "爆裂索引。",
+              "value-en": "Blast index."
+            },
+            {
+              "label": "返回值",
+              "value": "粒子爆裂。",
+              "value-en": "Particle bursting."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addBurst",
+          "name": "addBurst",
+          "signature": "addBurst(burst: Burst): void;",
+          "summary": "增加粒子爆裂。",
+          "summary-en": "Increase particle bursting.",
+          "meta": [
+            {
+              "label": "burst",
+              "value": "爆裂。",
+              "value-en": "Blast."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeBurst",
+          "name": "removeBurst",
+          "signature": "removeBurst(burst: Burst): void;",
+          "summary": "移除粒子爆裂。",
+          "summary-en": "Remove the particle bursting.",
+          "meta": [
+            {
+              "label": "burst",
+              "value": "爆裂。",
+              "value-en": "Blast."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeBurstByIndex",
+          "name": "removeBurstByIndex",
+          "signature": "removeBurstByIndex(index: number): void;",
+          "summary": "通过索引移除粒子爆裂。",
+          "summary-en": "Removes particles from the index.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "爆裂索引。",
+              "value-en": "Blast index."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearBurst",
+          "name": "clearBurst",
+          "signature": "clearBurst(): void;",
+          "summary": "清空粒子爆裂。",
+          "summary-en": "Empty particles burst.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cloneTo",
+          "name": "cloneTo",
+          "signature": "cloneTo(destObject: any): void;",
+          "summary": "克隆。",
+          "summary-en": "Cloning.",
+          "meta": [
+            {
+              "label": "destObject",
+              "value": "克隆源。",
+              "value-en": "Cloning source."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clone",
+          "name": "clone",
+          "signature": "clone(): any;",
+          "summary": "克隆。",
+          "summary-en": "Clone.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "克隆副本。",
+              "value-en": "Clone copy."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Emission 类用于粒子发射器。",
+    "summary-en": "The Emission class is used for particle emitters.",
+    "letter": "E",
+    "keywords": "enable emissionRate emissionRateOverDistance destroyed constructor getBurstsCount getBurstByIndex addBurst removeBurst removeBurstByIndex clearBurst cloneTo clone"
+  }
+}

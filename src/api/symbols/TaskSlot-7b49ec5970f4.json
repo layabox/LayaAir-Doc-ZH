@@ -1,0 +1,103 @@
+{
+  "slug": "TaskSlot",
+  "name": "Laya.TaskSlot",
+  "shortName": "TaskSlot",
+  "kind": "类",
+  "signature": "class TaskSlot implements ITaskSlot",
+  "signatures": [
+    "class TaskSlot implements ITaskSlot"
+  ],
+  "summary": "Animator 对应的任务槽。一个 Animator 一个 slot，跨帧稳定。\n\nSlot 内部维护 `_layers: LayerTask[]`（长度 = animator.controllerLayerCount），以及 `_activeLayerCount`\n（非 Idle 的 layer 数量）。Slot 自身持有 factory 的 activeList / dirtyList 引用，submit 内部直接维护。\n\n- activeList 跨帧维护：slot 至少一个 layer 非 Idle 时入列；全 Idle 时出列。\n- dirtyList 跨帧维护：本帧结构性字段变化时入列；flushApply 末尾清空。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.ITaskSlot",
+      "slug": "ITaskSlot"
+    }
+  ],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(ctx: AnimatorBindContext, activeList: FastSinglelist<TaskSlot>, dirtyList: FastSinglelist<TaskSlot>);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-resizeLayers",
+          "name": "resizeLayers",
+          "signature": "resizeLayers(count: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-submitAllIdle",
+          "name": "submitAllIdle",
+          "signature": "submitAllIdle(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-submitLayerIdle",
+          "name": "submitLayerIdle",
+          "signature": "submitLayerIdle(layerIndex: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-submitLayerNormal",
+          "name": "submitLayerNormal",
+          "signature": "submitLayerNormal(layerIndex: number, state: AnimatorState, playState: AnimatorPlayState, weight: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-submitLayerCross",
+          "name": "submitLayerCross",
+          "signature": "submitLayerCross(layerIndex: number, srcState: AnimatorState, srcPlayState: AnimatorPlayState, destState: AnimatorState, destPlayState: AnimatorPlayState, crossWeight: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-submitLayerFixedCross",
+          "name": "submitLayerFixedCross",
+          "signature": "submitLayerFixedCross(layerIndex: number, destState: AnimatorState, destPlayState: AnimatorPlayState, crossWeight: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Animator 对应的任务槽。一个 Animator 一个 slot，跨帧稳定。 Slot 内部维护 `_layers: LayerTask[]`（长度 = animator.controllerLayerCount），以及 `_activeLayerCount` （非 Idle 的 layer 数量）。Slot 自",
+    "letter": "T",
+    "keywords": "constructor resizeLayers submitAllIdle submitLayerIdle submitLayerNormal submitLayerCross submitLayerFixedCross"
+  }
+}

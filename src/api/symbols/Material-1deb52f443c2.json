@@ -1,0 +1,1400 @@
+{
+  "slug": "Material",
+  "name": "Laya.Material",
+  "shortName": "Material",
+  "kind": "类",
+  "signature": "class Material extends Resource implements IClone",
+  "signatures": [
+    "class Material extends Resource implements IClone"
+  ],
+  "summary": "Material 类用于创建材质。",
+  "summary-en": "The Material class is used to create materials.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Resource",
+      "slug": "Resource"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-RENDERQUEUE_OPAQUE",
+          "name": "RENDERQUEUE_OPAQUE",
+          "signature": "static RENDERQUEUE_OPAQUE: number;",
+          "summary": "渲染队列_不透明。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-RENDERQUEUE_ALPHATEST",
+          "name": "RENDERQUEUE_ALPHATEST",
+          "signature": "static RENDERQUEUE_ALPHATEST: number;",
+          "summary": "渲染队列_阿尔法裁剪。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-RENDERQUEUE_TRANSPARENT",
+          "name": "RENDERQUEUE_TRANSPARENT",
+          "signature": "static RENDERQUEUE_TRANSPARENT: number;",
+          "summary": "渲染队列_透明。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ALPHATESTVALUE",
+          "name": "ALPHATESTVALUE",
+          "signature": "static ALPHATESTVALUE: number;",
+          "summary": "着色器变量,透明测试值。",
+          "summary-en": "Shader variables, transparent test values.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADERDEFINE_ALPHATEST",
+          "name": "SHADERDEFINE_ALPHATEST",
+          "signature": "static SHADERDEFINE_ALPHATEST: ShaderDefine;",
+          "summary": "材质级着色器宏定义,透明测试。",
+          "summary-en": "Material grade shader macro definition, transparency testing.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADERDEFINE_MAINTEXTURE",
+          "name": "SHADERDEFINE_MAINTEXTURE",
+          "signature": "static SHADERDEFINE_MAINTEXTURE: ShaderDefine;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SHADERDEFINE_ADDTIVEFOG",
+          "name": "SHADERDEFINE_ADDTIVEFOG",
+          "signature": "static SHADERDEFINE_ADDTIVEFOG: ShaderDefine;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-renderQueue",
+          "name": "renderQueue",
+          "signature": "renderQueue: number;",
+          "summary": "所属渲染队列.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-shaderData",
+          "name": "get shaderData",
+          "signature": "get shaderData(): ShaderData;",
+          "summary": "着色器数据。",
+          "summary-en": "The shader data.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-alphaTestValue",
+          "name": "get alphaTestValue",
+          "signature": "get alphaTestValue(): number;",
+          "summary": "透明测试模式裁剪值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-alphaTestValue",
+          "name": "set alphaTestValue",
+          "signature": "set alphaTestValue(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-alphaTest",
+          "name": "get alphaTest",
+          "signature": "get alphaTest(): boolean;",
+          "summary": "是否透明裁剪。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-alphaTest",
+          "name": "set alphaTest",
+          "signature": "set alphaTest(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-depthWrite",
+          "name": "get depthWrite",
+          "signature": "get depthWrite(): boolean;",
+          "summary": "是否写入深度。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-depthWrite",
+          "name": "set depthWrite",
+          "signature": "set depthWrite(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-cull",
+          "name": "get cull",
+          "signature": "get cull(): number;",
+          "summary": "剔除方式。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-cull",
+          "name": "set cull",
+          "signature": "set cull(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-blend",
+          "name": "get blend",
+          "signature": "get blend(): number;",
+          "summary": "混合方式。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-blend",
+          "name": "set blend",
+          "signature": "set blend(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-blendSrc",
+          "name": "get blendSrc",
+          "signature": "get blendSrc(): number;",
+          "summary": "混合源。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-blendSrc",
+          "name": "set blendSrc",
+          "signature": "set blendSrc(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-blendDst",
+          "name": "get blendDst",
+          "signature": "get blendDst(): number;",
+          "summary": "混合目标。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-blendDst",
+          "name": "set blendDst",
+          "signature": "set blendDst(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-blendSrcAlpha",
+          "name": "get blendSrcAlpha",
+          "signature": "get blendSrcAlpha(): number;",
+          "summary": "混合目标 alpha",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-blendSrcAlpha",
+          "name": "set blendSrcAlpha",
+          "signature": "set blendSrcAlpha(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-blendSrcRGB",
+          "name": "get blendSrcRGB",
+          "signature": "get blendSrcRGB(): number;",
+          "summary": "混合原 RGB",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-blendSrcRGB",
+          "name": "set blendSrcRGB",
+          "signature": "set blendSrcRGB(value: number);",
+          "summary": "混合原 RGB",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-blendDstRGB",
+          "name": "get blendDstRGB",
+          "signature": "get blendDstRGB(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-blendDstRGB",
+          "name": "set blendDstRGB",
+          "signature": "set blendDstRGB(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-blendDstAlpha",
+          "name": "get blendDstAlpha",
+          "signature": "get blendDstAlpha(): number;",
+          "summary": "混合目标 alpha",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-blendDstAlpha",
+          "name": "set blendDstAlpha",
+          "signature": "set blendDstAlpha(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-blendEquation",
+          "name": "get blendEquation",
+          "signature": "get blendEquation(): number;",
+          "summary": "混合方程",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-blendEquation",
+          "name": "set blendEquation",
+          "signature": "set blendEquation(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-blendEquationRGB",
+          "name": "get blendEquationRGB",
+          "signature": "get blendEquationRGB(): number;",
+          "summary": "混合方式 RGB",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-blendEquationRGB",
+          "name": "set blendEquationRGB",
+          "signature": "set blendEquationRGB(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-blendEquationAlpha",
+          "name": "get blendEquationAlpha",
+          "signature": "get blendEquationAlpha(): number;",
+          "summary": "混合方式 Alpha",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-blendEquationAlpha",
+          "name": "set blendEquationAlpha",
+          "signature": "set blendEquationAlpha(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-depthTest",
+          "name": "get depthTest",
+          "signature": "get depthTest(): number;",
+          "summary": "深度测试方式。",
+          "summary-en": "The depth test mode.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-depthTest",
+          "name": "set depthTest",
+          "signature": "set depthTest(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-stencilTest",
+          "name": "get stencilTest",
+          "signature": "get stencilTest(): number;",
+          "summary": "模板测试方式",
+          "summary-en": "The stencil test mode.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-stencilTest",
+          "name": "set stencilTest",
+          "signature": "set stencilTest(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-stencilWrite",
+          "name": "get stencilWrite",
+          "signature": "get stencilWrite(): boolean;",
+          "summary": "是否写入模板。",
+          "summary-en": "Whether to write it into the stencil",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-stencilWrite",
+          "name": "set stencilWrite",
+          "signature": "set stencilWrite(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-stencilRef",
+          "name": "set stencilRef",
+          "signature": "set stencilRef(value: number);",
+          "summary": "写入模板值",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-stencilRef",
+          "name": "get stencilRef",
+          "signature": "get stencilRef(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-stencilOp",
+          "name": "set stencilOp",
+          "signature": "set stencilOp(value: Vector3);",
+          "summary": "写入模板测试设置\nvector(fail, zfail, zpass)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-stencilOp",
+          "name": "get stencilOp",
+          "signature": "get stencilOp(): Vector3;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-MaterialProperty",
+          "name": "get MaterialProperty",
+          "signature": "get MaterialProperty(): any;",
+          "summary": "获得材质属性",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-MaterialDefine",
+          "name": "get MaterialDefine",
+          "signature": "get MaterialDefine(): Array<string>;",
+          "summary": "获得材质宏",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-materialRenderMode",
+          "name": "set materialRenderMode",
+          "signature": "set materialRenderMode(value: MaterialRenderMode);",
+          "summary": "渲染模式。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-materialRenderMode",
+          "name": "get materialRenderMode",
+          "signature": "get materialRenderMode(): MaterialRenderMode;",
+          "summary": "获得材质渲染状态",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-load",
+          "name": "load",
+          "signature": "static load(url: string, complete: Handler): void;",
+          "summary": "加载材质。",
+          "meta": [
+            {
+              "label": "url",
+              "value": "材质地址。"
+            },
+            {
+              "label": "complete",
+              "value": "完成回掉。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addDefine",
+          "name": "addDefine",
+          "signature": "addDefine(define: ShaderDefine): void;",
+          "summary": "增加Shader宏定义。",
+          "meta": [
+            {
+              "label": "value",
+              "value": "宏定义。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeDefine",
+          "name": "removeDefine",
+          "signature": "removeDefine(define: ShaderDefine): void;",
+          "summary": "移除Shader宏定义。",
+          "meta": [
+            {
+              "label": "value",
+              "value": "宏定义。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setDefine",
+          "name": "setDefine",
+          "signature": "setDefine(define: ShaderDefine, value: boolean): void;",
+          "summary": "开启 或 关闭 shader 宏定义",
+          "meta": [
+            {
+              "label": "value",
+              "value": "true: addDefine, false: removeDefine"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-hasDefine",
+          "name": "hasDefine",
+          "signature": "hasDefine(define: ShaderDefine): boolean;",
+          "summary": "是否包含Shader宏定义。",
+          "meta": [
+            {
+              "label": "value",
+              "value": "宏定义。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-effectiveProperty",
+          "name": "effectiveProperty",
+          "signature": "effectiveProperty(): Map<string, ShaderDataType>;",
+          "summary": "get all material uniform property",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setShaderName",
+          "name": "setShaderName",
+          "signature": "setShaderName(name: string): void;",
+          "summary": "设置使用Shader名字。",
+          "meta": [
+            {
+              "label": "name",
+              "value": "名称。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getBoolByIndex",
+          "name": "getBoolByIndex",
+          "signature": "getBoolByIndex(uniformIndex: number): boolean;",
+          "summary": "获得bool属性值",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "属性索引"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setBoolByIndex",
+          "name": "setBoolByIndex",
+          "signature": "setBoolByIndex(uniformIndex: number, value: boolean): void;",
+          "summary": "设置bool值",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "属性索引"
+            },
+            {
+              "label": "value",
+              "value": "值"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getBool",
+          "name": "getBool",
+          "signature": "getBool(name: string): boolean;",
+          "summary": "活得bool值",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setBool",
+          "name": "setBool",
+          "signature": "setBool(name: string, value: boolean): void;",
+          "summary": "设置bool值",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称"
+            },
+            {
+              "label": "value",
+              "value": "值"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getFloatByIndex",
+          "name": "getFloatByIndex",
+          "signature": "getFloatByIndex(uniformIndex: number): number;",
+          "summary": "获得Float值",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "属性索引"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setFloatByIndex",
+          "name": "setFloatByIndex",
+          "signature": "setFloatByIndex(uniformIndex: number, value: number): void;",
+          "summary": "设置Float值",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "属性索引"
+            },
+            {
+              "label": "value",
+              "value": "值"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getFloat",
+          "name": "getFloat",
+          "signature": "getFloat(name: string): number;",
+          "summary": "获得Float值",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setFloat",
+          "name": "setFloat",
+          "signature": "setFloat(name: string, value: number): void;",
+          "summary": "设置Float值",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称"
+            },
+            {
+              "label": "value",
+              "value": "值"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getIntByIndex",
+          "name": "getIntByIndex",
+          "signature": "getIntByIndex(uniformIndex: number): number;",
+          "summary": "获得Int值",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "属性索引"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setIntByIndex",
+          "name": "setIntByIndex",
+          "signature": "setIntByIndex(uniformIndex: number, value: number): void;",
+          "summary": "设置Int值",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "属性索引"
+            },
+            {
+              "label": "value",
+              "value": "值"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getInt",
+          "name": "getInt",
+          "signature": "getInt(name: string): number;",
+          "summary": "获得Int值",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setInt",
+          "name": "setInt",
+          "signature": "setInt(name: string, value: number): void;",
+          "summary": "设置Int值",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称"
+            },
+            {
+              "label": "value",
+              "value": "值"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getVector2ByIndex",
+          "name": "getVector2ByIndex",
+          "signature": "getVector2ByIndex(uniformIndex: number): Vector2;",
+          "summary": "获得Vector2",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "属性索引"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setVector2ByIndex",
+          "name": "setVector2ByIndex",
+          "signature": "setVector2ByIndex(uniformIndex: number, value: Vector2): void;",
+          "summary": "设置Vector2",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "属性索引"
+            },
+            {
+              "label": "value",
+              "value": "值"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getVector2",
+          "name": "getVector2",
+          "signature": "getVector2(name: string): Vector2;",
+          "summary": "获得Vector2",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setVector2",
+          "name": "setVector2",
+          "signature": "setVector2(name: string, value: Vector2): void;",
+          "summary": "设置Vector2",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称"
+            },
+            {
+              "label": "value",
+              "value": "值"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getVector3ByIndex",
+          "name": "getVector3ByIndex",
+          "signature": "getVector3ByIndex(uniformIndex: number): Vector3;",
+          "summary": "获得Vector3",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "属性索引"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setVector3ByIndex",
+          "name": "setVector3ByIndex",
+          "signature": "setVector3ByIndex(uniformIndex: number, value: Vector3): void;",
+          "summary": "设置Vector3",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "属性索引"
+            },
+            {
+              "label": "value",
+              "value": "值"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getVector3",
+          "name": "getVector3",
+          "signature": "getVector3(name: string): Vector3;",
+          "summary": "获得Vector3",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setVector3",
+          "name": "setVector3",
+          "signature": "setVector3(name: string, value: Vector3): void;",
+          "summary": "设置Vector3",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称"
+            },
+            {
+              "label": "value",
+              "value": "值"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setVector4ByIndex",
+          "name": "setVector4ByIndex",
+          "signature": "setVector4ByIndex(uniformIndex: number, value: Vector4): void;",
+          "summary": "获得Vector4",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "属性索引"
+            },
+            {
+              "label": "value",
+              "value": "值"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getVector4ByIndex",
+          "name": "getVector4ByIndex",
+          "signature": "getVector4ByIndex(uniformIndex: number): Vector4;",
+          "summary": "设置Vector4",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "属性索引"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setVector4",
+          "name": "setVector4",
+          "signature": "setVector4(name: string, value: Vector4): void;",
+          "summary": "设置Vector4",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称"
+            },
+            {
+              "label": "value",
+              "value": "值"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getVector4",
+          "name": "getVector4",
+          "signature": "getVector4(name: string): Vector4;",
+          "summary": "获得Vector4",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getColorByIndex",
+          "name": "getColorByIndex",
+          "signature": "getColorByIndex(uniformIndex: number): Color;",
+          "summary": "获得Color",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "属性索引"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setColorByIndex",
+          "name": "setColorByIndex",
+          "signature": "setColorByIndex(uniformIndex: number, value: Color): void;",
+          "summary": "设置Color",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "属性索引"
+            },
+            {
+              "label": "value",
+              "value": "值"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getColor",
+          "name": "getColor",
+          "signature": "getColor(name: string): Color;",
+          "summary": "获得Color",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setColor",
+          "name": "setColor",
+          "signature": "setColor(name: string, value: Color): void;",
+          "summary": "设置Color",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称"
+            },
+            {
+              "label": "value",
+              "value": "值"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getMatrix4x4ByIndex",
+          "name": "getMatrix4x4ByIndex",
+          "signature": "getMatrix4x4ByIndex(uniformIndex: number): Matrix4x4;",
+          "summary": "获得Matrix4x4",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "属性索引"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setMatrix4x4ByIndex",
+          "name": "setMatrix4x4ByIndex",
+          "signature": "setMatrix4x4ByIndex(uniformIndex: number, value: Matrix4x4): void;",
+          "summary": "设置Matrix4x4",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "属性索引"
+            },
+            {
+              "label": "value",
+              "value": "值"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getMatrix4x4",
+          "name": "getMatrix4x4",
+          "signature": "getMatrix4x4(name: string): Matrix4x4;",
+          "summary": "获得Matrix4x4",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setMatrix4x4",
+          "name": "setMatrix4x4",
+          "signature": "setMatrix4x4(name: string, value: Matrix4x4): void;",
+          "summary": "设置Matrix4x4",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称"
+            },
+            {
+              "label": "value",
+              "value": "值"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setTextureByIndex",
+          "name": "setTextureByIndex",
+          "signature": "setTextureByIndex(uniformIndex: number, texture: BaseTexture): void;",
+          "summary": "设置纹理",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "属性索引"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getTextureByIndex",
+          "name": "getTextureByIndex",
+          "signature": "getTextureByIndex(uniformIndex: number): BaseTexture;",
+          "summary": "获得纹理",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "属性索引"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setTexture",
+          "name": "setTexture",
+          "signature": "setTexture(name: string, texture: BaseTexture): void;",
+          "summary": "设置纹理",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getTexture",
+          "name": "getTexture",
+          "signature": "getTexture(name: string): BaseTexture;",
+          "summary": "获得纹理",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getBufferByIndex",
+          "name": "getBufferByIndex",
+          "signature": "getBufferByIndex(uniformIndex: number): Float32Array;",
+          "summary": "获得Buffer",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "属性索引"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setBufferByIndex",
+          "name": "setBufferByIndex",
+          "signature": "setBufferByIndex(uniformIndex: number, value: Float32Array): void;",
+          "summary": "设置Buffer",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "属性索引"
+            },
+            {
+              "label": "value",
+              "value": "值"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getBuffer",
+          "name": "getBuffer",
+          "signature": "getBuffer(name: string): Float32Array;",
+          "summary": "获得Buffer",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setBuffer",
+          "name": "setBuffer",
+          "signature": "setBuffer(name: string, value: Float32Array): void;",
+          "summary": "设置Buffer",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称"
+            },
+            {
+              "label": "value",
+              "value": "值"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setShaderDataByIndex",
+          "name": "setShaderDataByIndex",
+          "signature": "setShaderDataByIndex(uniformIndex: number, type: ShaderDataType, value: ShaderDataItem): void;",
+          "summary": "设置ShaderData的属性值",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "属性索引"
+            },
+            {
+              "label": "type",
+              "value": "值类型"
+            },
+            {
+              "label": "value",
+              "value": "值"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setShaderData",
+          "name": "setShaderData",
+          "signature": "setShaderData(name: string, type: ShaderDataType, value: ShaderDataItem): void;",
+          "summary": "设置ShaderData的属性值",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称"
+            },
+            {
+              "label": "type",
+              "value": "值类型"
+            },
+            {
+              "label": "value",
+              "value": "值"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getShaderData",
+          "name": "getShaderData",
+          "signature": "getShaderData(name: string, type: ShaderDataType): ShaderDataItem;",
+          "summary": "获得ShaderData的属性值",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性名称"
+            },
+            {
+              "label": "type",
+              "value": "值类型"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getShaderDataByIndex",
+          "name": "getShaderDataByIndex",
+          "signature": "getShaderDataByIndex(uniformIndex: number, type: ShaderDataType): ShaderDataItem;",
+          "summary": "获得ShaderData的属性值",
+          "meta": [
+            {
+              "label": "uniformIndex",
+              "value": "属性索引"
+            },
+            {
+              "label": "type",
+              "value": "值类型"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cloneTo",
+          "name": "cloneTo",
+          "signature": "cloneTo(destObject: any): void;",
+          "summary": "克隆。",
+          "meta": [
+            {
+              "label": "destObject",
+              "value": "克隆源。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clone",
+          "name": "clone",
+          "signature": "clone(): any;",
+          "summary": "克隆。",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "克隆副本。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setShaderPropertyValue",
+          "name": "setShaderPropertyValue",
+          "signature": "setShaderPropertyValue(name: string, value: any): void;",
+          "summary": "设置属性值",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "此接口已标记为弃用。",
+              "value-en": "This API is deprecated."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "此接口已标记为弃用。",
+          "deprecatedReason-en": "This API is deprecated."
+        },
+        {
+          "id": "m-getShaderPropertyValue",
+          "name": "getShaderPropertyValue",
+          "signature": "getShaderPropertyValue(name: string): any;",
+          "summary": "获取属性值",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "此接口已标记为弃用。",
+              "value-en": "This API is deprecated."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "此接口已标记为弃用。",
+          "deprecatedReason-en": "This API is deprecated."
+        },
+        {
+          "id": "m-oldparseEndEvent",
+          "name": "oldparseEndEvent",
+          "signature": "oldparseEndEvent(): void;",
+          "summary": "override it",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "创建一个 Material 实例。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Material 类用于创建材质。",
+    "summary-en": "The Material class is used to create materials.",
+    "letter": "M",
+    "keywords": "RENDERQUEUE_OPAQUE RENDERQUEUE_ALPHATEST RENDERQUEUE_TRANSPARENT ALPHATESTVALUE SHADERDEFINE_ALPHATEST SHADERDEFINE_MAINTEXTURE SHADERDEFINE_ADDTIVEFOG load renderQueue shaderData alphaTestValue alphaTest addDefine removeDefine setDefine hasDefine depthWrite cull blend blendSrc blendDst blendSrcAlpha blendSrcRGB blendDstRGB blendDstAlpha blendEquation blendEquationRGB blendEquationAlpha depthTest stencilTest stencilWrite stencilRef stencilOp MaterialProperty MaterialDefine materialRenderMode constructor effectiveProperty setShaderName getBoolByIndex setBoolByIndex getBool setBool getFloatByIndex setFloatByIndex getFloat setFloat getIntByIndex setIntByIndex getInt setInt getVector2ByIndex setVector2ByIndex getVector2 setVector2 getVector3ByIndex setVector3ByIndex getVector3 setVector3 setVector4ByIndex getVector4ByIndex setVector4 getVector4 getColorByIndex setColorByIndex getColor setColor getMatrix4x4ByIndex setMatrix4x4ByIndex getMatrix4x4 setMatrix4x4 setTextureByIndex getTextureByIndex setTexture getTexture getBufferByIndex setBufferByIndex getBuffer setBuffer setShaderDataByIndex setShaderData getShaderData getShaderDataByIndex cloneTo clone setShaderPropertyValue getShaderPropertyValue oldparseEndEvent"
+  }
+}

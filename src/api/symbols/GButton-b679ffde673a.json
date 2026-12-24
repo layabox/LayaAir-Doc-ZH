@@ -1,0 +1,312 @@
+{
+  "slug": "GButton",
+  "name": "Laya.GButton",
+  "shortName": "GButton",
+  "kind": "类",
+  "signature": "class GButton extends GLabel",
+  "signatures": [
+    "class GButton extends GLabel"
+  ],
+  "summary": "GButton 是一个按钮小部件，可以显示标题和图标，并支持不同的模式，如常规、复选和单选。\n按钮自身不带有任何视觉效果，如果需要显示标题，需要通过titleWidget绑定一个孩子节点（通常是GTextField），如果需要显示图标，则通过iconWidget绑定孩子节点（通常是GImage或者GLoader）。\n如果按钮需要有按下效果，可以通过downEffect属性设置按下时的效果，目前支持变暗、向下缩放和向上缩放三种效果。\n按钮也可以通过切换3态图实现高级视觉效果，具体做法是给按钮添加一个名称为button的控制器，控制器需要有如下页面：up、over、down、selectedOver。\n然后图片可以通过GearDisplay与控制器联动，设置图片在哪些页面下显示，从而实现不同状态下的视觉效果。",
+  "summary-en": "GButton is a button widget that can display a title and an icon, and supports different modes such as common, check, and radio.\nThe button itself does not have any visual effects. If you want to display a title, you need to bind a child node (usually a GTextField) through the titleWidget; if you want to display an icon, you bind a child node (usually a GImage or GLoader) through the iconWidget.\nIf the button needs to have a press-down effect, you can set the effect when pressed through the downEffect property. Currently, three effects are supported: darken, scale down, and scale up.\nThe button can also achieve advanced visual effects by switching 3-state images. The specific method is to add a controller named \"button\" to the button. The controller needs to have the following pages: up, over, down, selectedOver.\nThen the image can be linked with the controller by GearDisplay, setting which pages the image is displayed on, thereby achieving visual effects in different states.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.GLabel",
+      "slug": "GLabel"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-title",
+          "name": "get title",
+          "signature": "get title(): string;",
+          "summary": "按钮的标题。",
+          "summary-en": "The title of the button.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-title",
+          "name": "set title",
+          "signature": "set title(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-selectedTitle",
+          "name": "get selectedTitle",
+          "signature": "get selectedTitle(): string;",
+          "summary": "按钮被选中时的标题。",
+          "summary-en": "The title of the button when it is selected.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-selectedTitle",
+          "name": "set selectedTitle",
+          "signature": "set selectedTitle(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-icon",
+          "name": "get icon",
+          "signature": "get icon(): string;",
+          "summary": "按钮的图标。",
+          "summary-en": "The icon of the button.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-icon",
+          "name": "set icon",
+          "signature": "set icon(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-selectedIcon",
+          "name": "get selectedIcon",
+          "signature": "get selectedIcon(): string;",
+          "summary": "按钮被选中时的图标。",
+          "summary-en": "The icon of the button when it is selected.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-selectedIcon",
+          "name": "set selectedIcon",
+          "signature": "set selectedIcon(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-downEffect",
+          "name": "get downEffect",
+          "signature": "get downEffect(): ButtonDownEffect;",
+          "summary": "按钮按下时应用的效果。",
+          "summary-en": "The effect applied when the button is pressed down.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-downEffect",
+          "name": "set downEffect",
+          "signature": "set downEffect(value: ButtonDownEffect);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sound",
+          "name": "get sound",
+          "signature": "get sound(): string;",
+          "summary": "按钮点击时播放的声音。",
+          "summary-en": "The sound played when the button is clicked.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-sound",
+          "name": "set sound",
+          "signature": "set sound(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-soundVolumeScale",
+          "name": "get soundVolumeScale",
+          "signature": "get soundVolumeScale(): number;",
+          "summary": "按钮点击时播放的声音的音量缩放。",
+          "summary-en": "The volume scale for the sound played when the button is clicked.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-soundVolumeScale",
+          "name": "set soundVolumeScale",
+          "signature": "set soundVolumeScale(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-selected",
+          "name": "get selected",
+          "signature": "get selected(): boolean;",
+          "summary": "按钮当前是否被选中。",
+          "summary-en": "Indicates whether the button is currently selected.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-selected",
+          "name": "set selected",
+          "signature": "set selected(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-mode",
+          "name": "get mode",
+          "signature": "get mode(): ButtonMode;",
+          "summary": "按钮的模式，可以是 Common、Check 或 Radio。",
+          "summary-en": "The mode of the button, which can be Common, Check, or Radio.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-mode",
+          "name": "set mode",
+          "signature": "set mode(value: ButtonMode);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-selectedController",
+          "name": "get selectedController",
+          "signature": "get selectedController(): ControllerRef;",
+          "summary": "按钮可以联动一个控制器，当按钮状态改变时，控制器的选中状态也会随之改变。 反之亦然。",
+          "summary-en": "The button can be linked to a controller, so when the button state changes, the controller's selected state will also change, and vice versa.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-selectedController",
+          "name": "set selectedController",
+          "signature": "set selectedController(value: ControllerRef);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-selectedPage",
+          "name": "get selectedPage",
+          "signature": "get selectedPage(): number;",
+          "summary": "当选中控制器处于此页面时，按钮将被选中。",
+          "summary-en": "When the selected controller is on this page, the button will be selected.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-selectedPage",
+          "name": "set selectedPage",
+          "signature": "set selectedPage(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-changeStateOnClick",
+          "name": "get changeStateOnClick",
+          "signature": "get changeStateOnClick(): boolean;",
+          "summary": "当按钮被点击时，是否自动改变选中状态。默认是true。",
+          "summary-en": "When the button is clicked, whether to automatically change the selected state. Default is true.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-changeStateOnClick",
+          "name": "set changeStateOnClick",
+          "signature": "set changeStateOnClick(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-mouseEnabled",
+          "name": "set mouseEnabled",
+          "signature": "set mouseEnabled(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-fireClick",
+          "name": "fireClick",
+          "signature": "fireClick(downEffect?: boolean, clickCall?: boolean): void;",
+          "summary": "Simulates a click on the button, optionally applying a down effect and triggering a click call.",
+          "meta": [
+            {
+              "label": "downEffect",
+              "value": "Whether to apply a down effect when simulating the click. Default is false."
+            },
+            {
+              "label": "clickCall",
+              "value": "Whether to trigger the click event after the down effect. Default is true."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "GButton 是一个按钮小部件，可以显示标题和图标，并支持不同的模式，如常规、复选和单选。 按钮自身不带有任何视觉效果，如果需要显示标题，需要通过titleWidget绑定一个孩子节点（通常是GTextField），如果需要显示图标，则通过iconWidget绑定孩子节点（通常是GImage或者GLoader）。 如",
+    "summary-en": "GButton is a button widget that can display a title and an icon, and supports different modes such as common, check, and radio. The button itself does not have ",
+    "letter": "G",
+    "keywords": "constructor title selectedTitle icon selectedIcon downEffect sound soundVolumeScale selected mode selectedController selectedPage changeStateOnClick mouseEnabled fireClick"
+  }
+}

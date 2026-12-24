@@ -1,0 +1,221 @@
+{
+  "slug": "Config",
+  "name": "Laya.Config",
+  "shortName": "Config",
+  "kind": "类",
+  "signature": "class Config",
+  "signatures": [
+    "class Config"
+  ],
+  "summary": "Config类用于配置一些全局参数。如需更改，请在初始化引擎之前设置。",
+  "summary-en": "Config is used to set some global parameters. If you need to change them, please set them before initializing the engine.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-isAntialias",
+          "name": "isAntialias",
+          "signature": "static isAntialias: boolean;",
+          "summary": "画布设置是否抗锯齿，只对2D(WebGL)有效,3D抗锯齿在camera或RT上面控制。",
+          "summary-en": "Canvas setting for anti-aliasing, only effective for 2D(WebGL). 3D anti-aliasing is controlled on the camera or RT.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-useWebGL2",
+          "name": "useWebGL2",
+          "signature": "static useWebGL2: boolean;",
+          "summary": "是否使用WebGL2",
+          "summary-en": "Whether to use WebGL2",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-FPS",
+          "name": "FPS",
+          "signature": "static FPS: number;",
+          "summary": "限制FPS",
+          "summary-en": "FPS limit",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-useRetinalCanvas",
+          "name": "useRetinalCanvas",
+          "signature": "static useRetinalCanvas: boolean;",
+          "summary": "是否使用视网膜模式，在iOS上面可能会创建更大的RT，来达到更佳的效果",
+          "summary-en": "Whether to use retina mode, which may create larger RT on iOS for better effects",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-animationInterval",
+          "name": "animationInterval",
+          "signature": "static animationInterval: number;",
+          "summary": "2D动画 Animation 的默认播放时间间隔，单位为毫秒。",
+          "summary-en": "Default playback interval for 2D animation, in milliseconds.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-webGL2D_MeshAllocMaxMem",
+          "name": "webGL2D_MeshAllocMaxMem",
+          "signature": "static webGL2D_MeshAllocMaxMem: boolean;",
+          "summary": "当使用WebGL渲染2D的时候，每次创建VB是否直接分配足够64k个顶点的缓存。这样可以提高效率。",
+          "summary-en": "When using WebGL to render 2D, whether to allocate enough cache for 64k vertices each time a VB is created. This can improve efficiency.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-defaultFontSize",
+          "name": "defaultFontSize",
+          "signature": "static defaultFontSize: number;",
+          "summary": "默认文本大小，默认为12",
+          "summary-en": "Default text size, default is 12",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-defaultFont",
+          "name": "defaultFont",
+          "signature": "static defaultFont: string;",
+          "summary": "默认文本字体，默认为Arial",
+          "summary-en": "Default font, default is Arial",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isAlpha",
+          "name": "isAlpha",
+          "signature": "static isAlpha: boolean;",
+          "summary": "设置画布是否透明，只对2D(WebGL)、3D有效。",
+          "summary-en": "Set whether the canvas is transparent, only effective for 2D(WebGL) and 3D.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isDepth",
+          "name": "isDepth",
+          "signature": "static isDepth: boolean;",
+          "summary": "设置画布是否包含深度",
+          "summary-en": "Set whether the canvas contains depth",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isfailIfMajorPerformanceCaveat",
+          "name": "isfailIfMajorPerformanceCaveat",
+          "signature": "static isfailIfMajorPerformanceCaveat: boolean;",
+          "summary": "表明在一个系统性能低的环境是否创建该上下文",
+          "summary-en": "Boolean value indicating whether to create this context in a system with low performance",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-powerPreference",
+          "name": "powerPreference",
+          "signature": "static powerPreference: WebGLPowerPreference;",
+          "summary": "图形（WebGL/WebGPU）上下文的电源偏好设置。向浏览器提示所需的 GPU 配置。\n- \"default\"：让浏览器决定。在 WebGPU 模式下，`default`会让引擎自动设置为`high-performance`。\n- \"high-performance\"：倾向于高性能 GPU。用于图形密集型应用。\n- \"low-power\"：倾向于低功耗 GPU。适用于节能的应用。",
+          "summary-en": "Power preference for the WebGL/WebGPU context. Hints the browser about the desired GPU configuration.\n- \"default\": Let the browser decide. In WebGPU mode, this is automatically set to \"high-performance\".\n- \"high-performance\": Prefer high-performance GPU. Use for graphically intensive applications.\n- \"low-power\": Prefer low-power GPU. Suitable for energy-efficient applications.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-premultipliedAlpha",
+          "name": "premultipliedAlpha",
+          "signature": "static premultipliedAlpha: boolean;",
+          "summary": "设置画布是否预乘，只对2D(WebGL)、3D有效。",
+          "summary-en": "Set whether the canvas is pre-multiplied, only effective for 2D(WebGL) and 3D.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isStencil",
+          "name": "isStencil",
+          "signature": "static isStencil: boolean;",
+          "summary": "设置画布的是否开启模板缓冲，只对2D(WebGL)、3D有效。",
+          "summary-en": "Set whether to enable stencil buffer for the canvas, only effective for 2D(WebGL) and 3D.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-preserveDrawingBuffer",
+          "name": "preserveDrawingBuffer",
+          "signature": "static preserveDrawingBuffer: boolean;",
+          "summary": "是否保留渲染缓冲区。",
+          "summary-en": "Whether to preserve the drawing buffer.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-printWebglOrder",
+          "name": "printWebglOrder",
+          "signature": "static printWebglOrder: boolean;",
+          "summary": "是否打印WebGL指令，同时定位WebGL报错",
+          "summary-en": "Whether to print WebGL instructions and locate WebGL errors",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-fontFamilyMap",
+          "name": "fontFamilyMap",
+          "signature": "static fontFamilyMap: any;",
+          "summary": "在iOS下，一些字体会找不到，引擎提供了字体映射功能，比如默认会把 \"黑体\" 映射为 \"黑体-简\"，更多映射，可以自己添加",
+          "summary-en": "On iOS, some fonts may not be found. The engine provides font mapping functionality. For example, by default, \"黑体\" is mapped to \"黑体-简\". More mappings can be added.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-fixedFrames",
+          "name": "fixedFrames",
+          "signature": "static fixedFrames: boolean;",
+          "summary": "是否使用固定帧率进行渲染和更新。\n- 当为 true 时：渲染和逻辑更新被限制在由 Config.FPS 定义的帧率内。确保在不同设备上应用程序运行速度一致。\n- 当为 false 时：在每次 requestAnimationFrame 回调时进行更新。可能导致在不同设备上应用程序运行速度不同。",
+          "summary-en": "Whether to use a fixed frame rate for rendering and updates.\n- When true: Rendering and logic updates are limited to the frame rate defined by Config.FPS. Ensures consistent application speed across different devices.\n- When false: Updates occur on every requestAnimationFrame callback. Can lead to varying application speeds on different devices.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroyResourceImmediatelyDefault",
+          "name": "destroyResourceImmediatelyDefault",
+          "signature": "static destroyResourceImmediatelyDefault: boolean;",
+          "summary": "资源引用参数为0是否立即删除资源，如果不立即删除请调用DestrotyUnUse",
+          "summary-en": "Whether to immediately delete resources when the reference parameter is 0. If not immediate deletion, please call DestrotyUnUse",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Config类用于配置一些全局参数。如需更改，请在初始化引擎之前设置。",
+    "summary-en": "Config is used to set some global parameters. If you need to change them, please set them before initializing the engine.",
+    "letter": "C",
+    "keywords": "isAntialias useWebGL2 FPS useRetinalCanvas animationInterval webGL2D_MeshAllocMaxMem defaultFontSize defaultFont isAlpha isDepth isfailIfMajorPerformanceCaveat powerPreference premultipliedAlpha isStencil preserveDrawingBuffer printWebglOrder fontFamilyMap fixedFrames destroyResourceImmediatelyDefault"
+  }
+}

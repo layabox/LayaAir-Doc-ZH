@@ -1,0 +1,65 @@
+{
+  "slug": "IOwnerData",
+  "name": "Laya.IOwnerData",
+  "shortName": "IOwnerData",
+  "kind": "接口",
+  "signature": "interface IOwnerData",
+  "signatures": [
+    "interface IOwnerData"
+  ],
+  "summary": "运行时 owner 数据，每帧热路径：\n  - Evaluator 求值后写 value\n  - Cross 合并器读 srcVal/dstVal 后写 value\n  - Applier 读 value/defaultValue 回写 Transform3D",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-value",
+          "name": "value",
+          "signature": "value: any;",
+          "summary": "当前帧求值/合并结果，类型由 KeyframeNodeOwner.type 决定（Vector3 / Vec4 / Quat / number 等）。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-defaultValue",
+          "name": "defaultValue",
+          "signature": "defaultValue: any;",
+          "summary": "默认值，updateDefaultValues 刷新；revert 时写回 Transform。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-crossFixedValue",
+          "name": "crossFixedValue",
+          "signature": "crossFixedValue: any;",
+          "summary": "Cross / FixedCross 用的固定 src 值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-maskActive",
+          "name": "maskActive",
+          "signature": "maskActive: boolean;",
+          "summary": "AvatarMask 预解析：当前 owner 是否激活，false 时 evaluator/applier 跳过。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "运行时 owner 数据，每帧热路径： - Evaluator 求值后写 value - Cross 合并器读 srcVal/dstVal 后写 value - Applier 读 value/defaultValue 回写 Transform3D",
+    "letter": "I",
+    "keywords": "value defaultValue crossFixedValue maskActive"
+  }
+}

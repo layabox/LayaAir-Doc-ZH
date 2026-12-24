@@ -1,0 +1,169 @@
+{
+  "slug": "ILoadOptions",
+  "name": "Laya.ILoadOptions",
+  "shortName": "ILoadOptions",
+  "kind": "接口",
+  "signature": "interface ILoadOptions",
+  "signatures": [
+    "interface ILoadOptions"
+  ],
+  "summary": "",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-type",
+          "name": "type",
+          "signature": "type?: string;",
+          "summary": "要加载的资源类型。如果未指定，将根据文件扩展名确定。",
+          "summary-en": "The type of resource to load. If not specified, it will be determined based on the file extension.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-maybeType",
+          "name": "maybeType",
+          "signature": "maybeType?: string;",
+          "summary": "只有当无法从扩展名获取资源类型时，才使用这里指定的类型。",
+          "summary-en": "Only used when the resource type cannot be determined from the extension.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-priority",
+          "name": "priority",
+          "signature": "priority?: number;",
+          "summary": "加载任务的优先级。数字越大，优先级越高。默认为 0。",
+          "summary-en": "The priority of the loading task. Higher numbers indicate higher priority. Default is 0.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-group",
+          "name": "group",
+          "signature": "group?: string;",
+          "summary": "资源分组名称，用于资源管理。同一组中的资源可以一起加载或进行集体管理。",
+          "summary-en": "The group name for resource management. Resources in the same group can be loaded together or managed collectively.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cache",
+          "name": "cache",
+          "signature": "cache?: boolean;",
+          "summary": "加载后是否缓存资源。默认为 true。",
+          "summary-en": "Whether to cache the resource after loading. Default is true.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ignoreCache",
+          "name": "ignoreCache",
+          "signature": "ignoreCache?: boolean;",
+          "summary": "是否忽略缓存，始终从网络加载资源。默认为 false。",
+          "summary-en": "Whether to ignore the cache and always load the resource from the network. Default is false.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-noRetry",
+          "name": "noRetry",
+          "signature": "noRetry?: boolean;",
+          "summary": "加载失败时是否重试。默认为 true。",
+          "summary-en": "Whether to retry loading if it fails. Default is true.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-silent",
+          "name": "silent",
+          "signature": "silent?: boolean;",
+          "summary": "加载失败时是否不在控制台显示错误信息。默认为 false。",
+          "summary-en": "Whether not to display error messages in the console if loading fails. Default is false.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-useWorkerLoader",
+          "name": "useWorkerLoader",
+          "signature": "useWorkerLoader?: boolean;",
+          "summary": "是否使用 worker 进行加载。仅对 IMAGE 类型有效，且浏览器支持时生效。默认为 false。",
+          "summary-en": "Whether to use a worker for loading. This is only effective for IMAGE types, and only if the browser supports it. Default is false.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-constructParams",
+          "name": "constructParams",
+          "signature": "constructParams?: TextureConstructParams;",
+          "summary": "用于构造 Texture 的参数。仅对 TEXTURE2D、TEXTURECUBE 和 TEXTURE2DARRAY 类型有效。",
+          "summary-en": "Parameters for constructing a Texture. This is only effective for TEXTURE2D, TEXTURECUBE, and TEXTURE2DARRAY types.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-propertyParams",
+          "name": "propertyParams",
+          "signature": "propertyParams?: TexturePropertyParams;",
+          "summary": "用于设置纹理属性的参数。仅对 TEXTURE2D、TEXTURECUBE 和 TEXTURE2DARRAY 类型有效。",
+          "summary-en": "Parameters for setting texture properties. This is only effective for TEXTURE2D, TEXTURECUBE, and TEXTURE2DARRAY types.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-blob",
+          "name": "blob",
+          "signature": "blob?: ArrayBuffer;",
+          "summary": "从数组缓冲区创建图像位图。",
+          "summary-en": "Create an image bitmap from the array buffer.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-initiator",
+          "name": "initiator",
+          "signature": "initiator?: ILoadTask;",
+          "summary": "加载任务的发起者。可以用于跟踪哪个任务发起了加载，或传递其他上下文信息。",
+          "summary-en": "The initiator of the loading task. This can be used to track which task initiated the load, or to pass additional context information.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-",
+          "name": "索引签名",
+          "signature": "[key: string]: any;",
+          "summary": "自定义数据，可以用于向加载器传递额外的信息或参数。",
+          "summary-en": "Custom data that can be used to pass additional information or parameters to the loader.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "",
+    "letter": "I",
+    "keywords": "type maybeType priority group cache ignoreCache noRetry silent useWorkerLoader constructParams propertyParams blob initiator 索引签名"
+  }
+}

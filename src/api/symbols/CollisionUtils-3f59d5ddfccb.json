@@ -1,0 +1,1104 @@
+{
+  "slug": "CollisionUtils",
+  "name": "Laya.CollisionUtils",
+  "shortName": "CollisionUtils",
+  "kind": "类",
+  "signature": "class CollisionUtils",
+  "signatures": [
+    "class CollisionUtils"
+  ],
+  "summary": "Collision 类用于检测碰撞。",
+  "summary-en": "Collision class is used to detect collisions",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "构造方法",
+          "summary-en": "constructor",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-distancePlaneToPoint",
+          "name": "distancePlaneToPoint",
+          "signature": "static distancePlaneToPoint(plane: Plane, point: Vector3): number;",
+          "summary": "计算空间中点到平面的距离。",
+          "summary-en": "Calculates the distance from a point to a plane in space.",
+          "meta": [
+            {
+              "label": "plane",
+              "value": "平面。",
+              "value-en": "The plane."
+            },
+            {
+              "label": "point",
+              "value": "点。",
+              "value-en": "The point."
+            },
+            {
+              "label": "返回值",
+              "value": "点到平面的距离。",
+              "value-en": "The distance from the point to the plane."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-distanceBoxToPoint",
+          "name": "distanceBoxToPoint",
+          "signature": "static distanceBoxToPoint(box: BoundBox, point: Vector3): number;",
+          "summary": "计算空间中点到包围盒的距离。",
+          "summary-en": "Calculates the distance from a point to a bounding box in space.",
+          "meta": [
+            {
+              "label": "box",
+              "value": "包围盒。",
+              "value-en": "The bounding box."
+            },
+            {
+              "label": "point",
+              "value": "点。",
+              "value-en": "The point."
+            },
+            {
+              "label": "返回值",
+              "value": "点到包围盒的距离。",
+              "value-en": "The distance from the point to the bounding box."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-distanceBoxToBox",
+          "name": "distanceBoxToBox",
+          "signature": "static distanceBoxToBox(box1: BoundBox, box2: BoundBox): number;",
+          "summary": "计算空间中两个包围盒之间的距离。",
+          "summary-en": "Calculates the distance between two bounding boxes in space.",
+          "meta": [
+            {
+              "label": "box1",
+              "value": "第一个包围盒。",
+              "value-en": "The first bounding box."
+            },
+            {
+              "label": "box2",
+              "value": "第二个包围盒。",
+              "value-en": "The second bounding box."
+            },
+            {
+              "label": "返回值",
+              "value": "两个包围盒之间的距离。",
+              "value-en": "The distance between the two bounding boxes."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-distanceSphereToPoint",
+          "name": "distanceSphereToPoint",
+          "signature": "static distanceSphereToPoint(sphere: BoundSphere, point: Vector3): number;",
+          "summary": "计算空间中点到包围球的距离。",
+          "summary-en": "Calculates the distance from a point to a bounding sphere in space.",
+          "meta": [
+            {
+              "label": "sphere",
+              "value": "包围球。",
+              "value-en": "The bounding sphere."
+            },
+            {
+              "label": "point",
+              "value": "空间中的点。",
+              "value-en": "The point in space."
+            },
+            {
+              "label": "返回值",
+              "value": "点到包围球的距离",
+              "value-en": "The distance from the point to the bounding sphere."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-distanceSphereToSphere",
+          "name": "distanceSphereToSphere",
+          "signature": "static distanceSphereToSphere(sphere1: BoundSphere, sphere2: BoundSphere): number;",
+          "summary": "计算空间中两个包围球之间的距离。",
+          "summary-en": "Calculates the distance between two bounding spheres in space.",
+          "meta": [
+            {
+              "label": "sphere1",
+              "value": "第一个包围球。",
+              "value-en": "The first bounding sphere."
+            },
+            {
+              "label": "sphere2",
+              "value": "第二个包围球。",
+              "value-en": "The second bounding sphere."
+            },
+            {
+              "label": "返回值",
+              "value": "两个包围球之间的距离。",
+              "value-en": "The distance between the two bounding spheres."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsRayAndTriangleRD",
+          "name": "intersectsRayAndTriangleRD",
+          "signature": "static intersectsRayAndTriangleRD(ray: Ray, vertex1: Vector3, vertex2: Vector3, vertex3: Vector3, out: number): boolean;",
+          "summary": "判断射线是否与三角形相交，并输出到交点的距离。",
+          "summary-en": "Determines whether a ray intersects with a triangle and outputs the distance to the intersection.",
+          "meta": [
+            {
+              "label": "ray",
+              "value": "射线。",
+              "value-en": "The ray."
+            },
+            {
+              "label": "vertex1",
+              "value": "三角形的第一个顶点。",
+              "value-en": "The first vertex of the triangle."
+            },
+            {
+              "label": "vertex2",
+              "value": "三角形的第二个顶点。",
+              "value-en": "The second vertex of the triangle."
+            },
+            {
+              "label": "vertex3",
+              "value": "三角形的第三个顶点。",
+              "value-en": "The third vertex of the triangle."
+            },
+            {
+              "label": "out",
+              "value": "点和三角面间距离。",
+              "value-en": "The distance to the intersection point."
+            },
+            {
+              "label": "返回值",
+              "value": "如果相交返回真，否则返回假。",
+              "value-en": "True if there is an intersection, otherwise false."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsRayAndTriangleRP",
+          "name": "intersectsRayAndTriangleRP",
+          "signature": "static intersectsRayAndTriangleRP(ray: Ray, vertex1: Vector3, vertex2: Vector3, vertex3: Vector3, out: Vector3): boolean;",
+          "summary": "判断射线是否与三角形相交，并输出交点。",
+          "summary-en": "Determines whether a ray intersects with a triangle and outputs the intersection point.",
+          "meta": [
+            {
+              "label": "ray",
+              "value": "射线。",
+              "value-en": "The ray."
+            },
+            {
+              "label": "vertex1",
+              "value": "三角形的第一个顶点。",
+              "value-en": "The first vertex of the triangle."
+            },
+            {
+              "label": "vertex2",
+              "value": "三角形的第二个顶点。",
+              "value-en": "The second vertex of the triangle."
+            },
+            {
+              "label": "vertex3",
+              "value": "三角形的第三个顶点。",
+              "value-en": "The third vertex of the triangle."
+            },
+            {
+              "label": "out",
+              "value": "交点。",
+              "value-en": "The intersection point."
+            },
+            {
+              "label": "返回值",
+              "value": "如果相交返回真，否则返回假。",
+              "value-en": "True if there is an intersection, otherwise false."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsRayAndPoint",
+          "name": "intersectsRayAndPoint",
+          "signature": "static intersectsRayAndPoint(ray: Ray, point: Vector3): boolean;",
+          "summary": "判断射线是否与点相交。",
+          "summary-en": "Determines whether a ray intersects with a point.",
+          "meta": [
+            {
+              "label": "ray",
+              "value": "射线。",
+              "value-en": "The ray."
+            },
+            {
+              "label": "point",
+              "value": "点。",
+              "value-en": "The point."
+            },
+            {
+              "label": "返回值",
+              "value": "如果相交返回真，否则返回假。",
+              "value-en": "True if there is an intersection, otherwise false."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsRayAndRay",
+          "name": "intersectsRayAndRay",
+          "signature": "static intersectsRayAndRay(ray1: Ray, ray2: Ray, out: Vector3): boolean;",
+          "summary": "判断两条射线是否相交，并输出交点。",
+          "summary-en": "Determines whether two rays intersect and outputs the intersection point.",
+          "meta": [
+            {
+              "label": "ray1",
+              "value": "第一个射线。",
+              "value-en": "The first ray."
+            },
+            {
+              "label": "ray2",
+              "value": "第二个射线。",
+              "value-en": "The second ray."
+            },
+            {
+              "label": "out",
+              "value": "交点。",
+              "value-en": "The intersection point."
+            },
+            {
+              "label": "返回值",
+              "value": "如果相交返回真，否则返回假。",
+              "value-en": "True if there is an intersection, otherwise false."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsPlaneAndTriangle",
+          "name": "intersectsPlaneAndTriangle",
+          "signature": "static intersectsPlaneAndTriangle(plane: Plane, vertex1: Vector3, vertex2: Vector3, vertex3: Vector3): number;",
+          "summary": "判断空间中的平面是否与三角形相交，并返回空间位置关系。",
+          "summary-en": "Determines whether a plane intersects with a triangle in space and returns the spatial relationship.",
+          "meta": [
+            {
+              "label": "plane",
+              "value": "平面。",
+              "value-en": "The plane."
+            },
+            {
+              "label": "vertex1",
+              "value": "三角形的第一个顶点。",
+              "value-en": "The first vertex of the triangle."
+            },
+            {
+              "label": "vertex2",
+              "value": "三角形的第二个顶点。",
+              "value-en": "The second vertex of the triangle."
+            },
+            {
+              "label": "vertex3",
+              "value": "三角形的第三个顶点。",
+              "value-en": "The third vertex of the triangle."
+            },
+            {
+              "label": "返回值",
+              "value": "平面与三角面的相交类型：\n- 0(PlaneIntersectionType_Back): 背面，\n- 1(PlaneIntersectionType_Front): 正面，\n- 2(PlaneIntersectionType_Intersecting): 相交。",
+              "value-en": "The spatial relationship between the plane and the triangle：\n- 0(PlaneIntersectionType_Back): back,\n- 1(PlaneIntersectionType_Front): front,\n- 2(PlaneIntersectionType_Intersecting): intersecting."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsRayAndPlaneRD",
+          "name": "intersectsRayAndPlaneRD",
+          "signature": "static intersectsRayAndPlaneRD(ray: Ray, plane: Plane): number;",
+          "summary": "判断射线是否与平面相交，并返回到交点的距离。",
+          "summary-en": "Determines whether a ray intersects with a plane and returns the distance to the intersection.",
+          "meta": [
+            {
+              "label": "ray",
+              "value": "射线。",
+              "value-en": "The ray."
+            },
+            {
+              "label": "plane",
+              "value": "平面。",
+              "value-en": "The plane."
+            },
+            {
+              "label": "返回值",
+              "value": "到交点的距离，如果没有交点则为 -1。",
+              "value-en": "The distance to the intersection point, or -1 if there is no intersection."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsRayAndPlaneRP",
+          "name": "intersectsRayAndPlaneRP",
+          "signature": "static intersectsRayAndPlaneRP(ray: Ray, plane: Plane, out: Vector3): boolean;",
+          "summary": "判断射线是否与平面相交，并输出交点。",
+          "summary-en": "Determines whether a ray intersects with a plane and outputs the intersection point.",
+          "meta": [
+            {
+              "label": "ray",
+              "value": "射线。",
+              "value-en": "The ray."
+            },
+            {
+              "label": "plane",
+              "value": "平面。",
+              "value-en": "The plane."
+            },
+            {
+              "label": "out",
+              "value": "交点。",
+              "value-en": "The intersection point."
+            },
+            {
+              "label": "返回值",
+              "value": "如果相交返回真，否则返回假。",
+              "value-en": "True if there is an intersection, otherwise false."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsRayAndBoxRD",
+          "name": "intersectsRayAndBoxRD",
+          "signature": "static intersectsRayAndBoxRD(ray: Ray, box: BoundBox): number;",
+          "summary": "判断射线是否与包围盒相交，并输出到交点的距离。",
+          "summary-en": "Determines whether a ray intersects with a bounding box and outputs the distance to the intersection.",
+          "meta": [
+            {
+              "label": "ray",
+              "value": "射线。",
+              "value-en": "The ray."
+            },
+            {
+              "label": "box",
+              "value": "包围盒。",
+              "value-en": "The bounding box."
+            },
+            {
+              "label": "返回值",
+              "value": "到交点的距离，如果没有交点则为 -1。",
+              "value-en": "The distance to the intersection point, or -1 if there is no intersection."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsRayAndBoxRP",
+          "name": "intersectsRayAndBoxRP",
+          "signature": "static intersectsRayAndBoxRP(ray: Ray, box: BoundBox, out: Vector3): number;",
+          "summary": "判断射线是否与包围盒相交，并返回交点。",
+          "summary-en": "Determines whether a ray intersects with a bounding box and returns the intersection point.",
+          "meta": [
+            {
+              "label": "ray",
+              "value": "射线。",
+              "value-en": "The ray."
+            },
+            {
+              "label": "box",
+              "value": "包围盒。",
+              "value-en": "The bounding box."
+            },
+            {
+              "label": "out",
+              "value": "交点。",
+              "value-en": "The intersection point."
+            },
+            {
+              "label": "返回值",
+              "value": "到交点的距离，如果没有交点则为 -1。",
+              "value-en": "The distance to the intersection, or -1 if there is no intersection."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsRayAndSphereRD",
+          "name": "intersectsRayAndSphereRD",
+          "signature": "static intersectsRayAndSphereRD(ray: Ray, sphere: BoundSphere): number;",
+          "summary": "判断射线是否与包围球相交，并返回到交点的距离。",
+          "summary-en": "Determines whether a ray intersects with a bounding sphere and returns the distance to the intersection.",
+          "meta": [
+            {
+              "label": "ray",
+              "value": "射线。",
+              "value-en": "The ray."
+            },
+            {
+              "label": "sphere",
+              "value": "包围球。",
+              "value-en": "The bounding sphere."
+            },
+            {
+              "label": "返回值",
+              "value": "到交点的距离，如果没有交点则为 -1。",
+              "value-en": "The distance to the intersection point, or -1 if there is no intersection."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsRayAndSphereRP",
+          "name": "intersectsRayAndSphereRP",
+          "signature": "static intersectsRayAndSphereRP(ray: Ray, sphere: BoundSphere, out: Vector3): number;",
+          "summary": "判断射线是否与包围球相交并返回到交点的距离。",
+          "summary-en": "Determines whether a ray intersects with a bounding sphere and returns the distance to the intersection.",
+          "meta": [
+            {
+              "label": "ray",
+              "value": "射线。",
+              "value-en": "The ray."
+            },
+            {
+              "label": "sphere",
+              "value": "包围球。",
+              "value-en": "The bounding sphere."
+            },
+            {
+              "label": "out",
+              "value": "交点。",
+              "value-en": "The intersection point."
+            },
+            {
+              "label": "返回值",
+              "value": "到交点的距离，如果没有交点则为 -1。",
+              "value-en": "The distance to the intersection, or -1 if there is no intersection."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsSphereAndTriangle",
+          "name": "intersectsSphereAndTriangle",
+          "signature": "static intersectsSphereAndTriangle(sphere: BoundSphere, vertex1: Vector3, vertex2: Vector3, vertex3: Vector3): boolean;",
+          "summary": "判断包围球是否与三角形相交。",
+          "summary-en": "Determines whether a bounding sphere intersects with a triangle.",
+          "meta": [
+            {
+              "label": "sphere",
+              "value": "包围球。",
+              "value-en": "The bounding sphere."
+            },
+            {
+              "label": "vertex1",
+              "value": "三角形的第一个顶点。",
+              "value-en": "The first vertex of the triangle."
+            },
+            {
+              "label": "vertex2",
+              "value": "三角形的第二个顶点。",
+              "value-en": "The second vertex of the triangle."
+            },
+            {
+              "label": "vertex3",
+              "value": "三角形的第三个顶点。",
+              "value-en": "The third vertex of the triangle."
+            },
+            {
+              "label": "返回值",
+              "value": "如果相交返回真，否则返回假。",
+              "value-en": "True if they intersect, otherwise false."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsPlaneAndPoint",
+          "name": "intersectsPlaneAndPoint",
+          "signature": "static intersectsPlaneAndPoint(plane: Plane, point: Vector3): number;",
+          "summary": "判断点与平面之间的相交状态。",
+          "summary-en": "Determines the intersection status between a point and a plane.",
+          "meta": [
+            {
+              "label": "plane",
+              "value": "平面。",
+              "value-en": "The plane."
+            },
+            {
+              "label": "point",
+              "value": "点。",
+              "value-en": "The point."
+            },
+            {
+              "label": "返回值",
+              "value": "点与平面的相交类型：\n- 0(PlaneIntersectionType_Back): 背面，\n- 1(PlaneIntersectionType_Front): 正面，\n- 2(PlaneIntersectionType_Intersecting): 相交。",
+              "value-en": "The type of intersection between a point and a plane:\n- 0(PlaneIntersectionType_Back): back,\n- 1(PlaneIntersectionType_Front): front,\n- 2(PlaneIntersectionType_Intersecting): intersecting."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsPlaneAndPlane",
+          "name": "intersectsPlaneAndPlane",
+          "signature": "static intersectsPlaneAndPlane(plane1: Plane, plane2: Plane): boolean;",
+          "summary": "判断两个平面是否相交。",
+          "summary-en": "Determines whether two planes intersect.",
+          "meta": [
+            {
+              "label": "plane1",
+              "value": "第一个平面。",
+              "value-en": "The first plane."
+            },
+            {
+              "label": "plane2",
+              "value": "第二个平面。",
+              "value-en": "The second plane."
+            },
+            {
+              "label": "返回值",
+              "value": "如果相交返回真，否则返回假。",
+              "value-en": "True if they intersect, otherwise false."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsPlaneAndPlaneRL",
+          "name": "intersectsPlaneAndPlaneRL",
+          "signature": "static intersectsPlaneAndPlaneRL(plane1: Plane, plane2: Plane, line: Ray): boolean;",
+          "summary": "判断两个平面是否相交并输出相交线。",
+          "summary-en": "Determines whether two planes intersect and outputs the line of intersection.",
+          "meta": [
+            {
+              "label": "plane1",
+              "value": "第一个平面。",
+              "value-en": "The first plane."
+            },
+            {
+              "label": "plane2",
+              "value": "第二个平面。",
+              "value-en": "The second plane."
+            },
+            {
+              "label": "line",
+              "value": "相交线。",
+              "value-en": "The line representing the intersection."
+            },
+            {
+              "label": "返回值",
+              "value": "如果相交返回真，否则返回假。",
+              "value-en": "True if they intersect, otherwise false."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsPlaneAndBox",
+          "name": "intersectsPlaneAndBox",
+          "signature": "static intersectsPlaneAndBox(plane: Plane, box: BoundBox): number;",
+          "summary": "判断平面与包围盒之间的相交状态。",
+          "summary-en": "Determines the intersection status between a plane and a bounding box.",
+          "meta": [
+            {
+              "label": "plane",
+              "value": "平面。",
+              "value-en": "The plane."
+            },
+            {
+              "label": "box",
+              "value": "包围盒。",
+              "value-en": "The bounding box."
+            },
+            {
+              "label": "返回值",
+              "value": "平面与包围盒的相交类型:\n- 0(PlaneIntersectionType_Back): 背面，\n- 1(PlaneIntersectionType_Front): 正面，\n- 2(PlaneIntersectionType_Intersecting): 相交。",
+              "value-en": "The intersection type of the plane and the bounding box:\n- 0(PlaneIntersectionType_Back): back,\n- 1(PlaneIntersectionType_Front): front,\n- 2(PlaneIntersectionType_Intersecting): intersecting."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsPlaneAndSphere",
+          "name": "intersectsPlaneAndSphere",
+          "signature": "static intersectsPlaneAndSphere(plane: Plane, sphere: BoundSphere): number;",
+          "summary": "判断平面与包围球之间的相交状态。",
+          "summary-en": "Determines the intersection status between a plane and a bounding sphere.",
+          "meta": [
+            {
+              "label": "plane",
+              "value": "平面。",
+              "value-en": "The plane."
+            },
+            {
+              "label": "sphere",
+              "value": "包围球。",
+              "value-en": "The bounding sphere."
+            },
+            {
+              "label": "返回值",
+              "value": "平面与包围球的相交类型:  0-背面，1-正面，2-相交。",
+              "value-en": "The intersection type of the plane and the bounding sphere: 0-back, 1-front, 2-intersecting."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsBoxAndBox",
+          "name": "intersectsBoxAndBox",
+          "signature": "static intersectsBoxAndBox(box1: BoundBox, box2: BoundBox): boolean;",
+          "summary": "判断两个包围盒是否相交。",
+          "summary-en": "Determines whether two bounding boxes intersect.",
+          "meta": [
+            {
+              "label": "box1",
+              "value": "第一个包围盒。",
+              "value-en": "The first bounding box."
+            },
+            {
+              "label": "box2",
+              "value": "第二个包围盒。",
+              "value-en": "The second bounding box."
+            },
+            {
+              "label": "返回值",
+              "value": "如果相交返回真，否则返回假。",
+              "value-en": "True if they intersect, otherwise false."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsBoxAndSphere",
+          "name": "intersectsBoxAndSphere",
+          "signature": "static intersectsBoxAndSphere(box: BoundBox, sphere: BoundSphere): boolean;",
+          "summary": "判断包围盒是否与包围球是否相交。",
+          "summary-en": "Determines whether a bounding box intersects with a bounding sphere.",
+          "meta": [
+            {
+              "label": "box",
+              "value": "包围盒。",
+              "value-en": "The bounding box."
+            },
+            {
+              "label": "sphere",
+              "value": "包围球。",
+              "value-en": "The bounding sphere."
+            },
+            {
+              "label": "返回值",
+              "value": "如果相交返回真，否则返回假。",
+              "value-en": "True if they intersect, otherwise false."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-intersectsSphereAndSphere",
+          "name": "intersectsSphereAndSphere",
+          "signature": "static intersectsSphereAndSphere(sphere1: BoundSphere, sphere2: BoundSphere): boolean;",
+          "summary": "判断一个包围球是否与另一个包围球相交。",
+          "summary-en": "Determines whether one bounding sphere intersects with another bounding sphere.",
+          "meta": [
+            {
+              "label": "sphere1",
+              "value": "第一个包围球。",
+              "value-en": "The first bounding sphere."
+            },
+            {
+              "label": "sphere2",
+              "value": "第二个包围球。",
+              "value-en": "The second bounding sphere."
+            },
+            {
+              "label": "返回值",
+              "value": "如果相交返回真，否则返回假。",
+              "value-en": "True if they intersect, otherwise false."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-boxContainsPoint",
+          "name": "boxContainsPoint",
+          "signature": "static boxContainsPoint(box: BoundBox, point: Vector3): number;",
+          "summary": "确定包围盒和点之间的空间关系。",
+          "summary-en": "Determines the spatial relationship between a bounding box and a point.",
+          "meta": [
+            {
+              "label": "box",
+              "value": "包围盒。",
+              "value-en": "The bounding box."
+            },
+            {
+              "label": "point",
+              "value": "点。",
+              "value-en": "The point."
+            },
+            {
+              "label": "返回值",
+              "value": "位置关系：0 表示不相交，1 表示包含，2 表示相交。",
+              "value-en": "The relationship type: 0 for disjoint, 1 for contains, 2 for intersecting."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-boxContainsBox",
+          "name": "boxContainsBox",
+          "signature": "static boxContainsBox(box1: BoundBox, box2: BoundBox): number;",
+          "summary": "确定两个包围盒之间的空间关系。",
+          "summary-en": "Determines the spatial relationship between two bounding boxes.",
+          "meta": [
+            {
+              "label": "box1",
+              "value": "第一个包围盒。",
+              "value-en": "The first bounding box."
+            },
+            {
+              "label": "box2",
+              "value": "第二个包围盒。",
+              "value-en": "The second bounding box."
+            },
+            {
+              "label": "返回值",
+              "value": "位置关系：0 表示不相交，1 表示包含，2 表示相交。",
+              "value-en": "The relationship type: 0 for disjoint, 1 for contains, 2 for intersecting."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-boxContainsSphere",
+          "name": "boxContainsSphere",
+          "signature": "static boxContainsSphere(box: BoundBox, sphere: BoundSphere): number;",
+          "summary": "确定包围盒和包围球之间的空间关系。",
+          "summary-en": "Determines the spatial relationship between a bounding box and a bounding sphere.",
+          "meta": [
+            {
+              "label": "box",
+              "value": "包围盒。",
+              "value-en": "The bounding box."
+            },
+            {
+              "label": "sphere",
+              "value": "包围球。",
+              "value-en": "The bounding sphere."
+            },
+            {
+              "label": "返回值",
+              "value": "位置关系: 0 表示不相交，1 表示包含，2 表示相交。",
+              "value-en": "The relationship type:  0 for disjoint, 1 for contains, 2 for intersecting."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sphereContainsPoint",
+          "name": "sphereContainsPoint",
+          "signature": "static sphereContainsPoint(sphere: BoundSphere, point: Vector3): number;",
+          "summary": "确定包围球和点之间的空间关系。",
+          "summary-en": "Determines the spatial relationship between a bounding sphere and a point.",
+          "meta": [
+            {
+              "label": "sphere",
+              "value": "包围球。",
+              "value-en": "The bounding sphere."
+            },
+            {
+              "label": "point",
+              "value": "点。",
+              "value-en": "The point."
+            },
+            {
+              "label": "返回值",
+              "value": "位置关系：0 表示不相交，1 表示包含，2 表示相交。",
+              "value-en": "The relationship type: 0 for disjoint, 1 for contains, 2 for intersecting."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sphereContainsTriangle",
+          "name": "sphereContainsTriangle",
+          "signature": "static sphereContainsTriangle(sphere: BoundSphere, vertex1: Vector3, vertex2: Vector3, vertex3: Vector3): number;",
+          "summary": "确定包围球和三角形之间的空间关系。",
+          "summary-en": "Determines the spatial relationship between a bounding sphere and a triangle.",
+          "meta": [
+            {
+              "label": "sphere",
+              "value": "包围球。",
+              "value-en": "The bounding sphere."
+            },
+            {
+              "label": "vertex1",
+              "value": "第一个顶点。",
+              "value-en": "The first vertex of the triangle."
+            },
+            {
+              "label": "vertex2",
+              "value": "第二个顶点。",
+              "value-en": "The second vertex of the triangle."
+            },
+            {
+              "label": "vertex3",
+              "value": "第三个顶点。",
+              "value-en": "The third vertex of the triangle."
+            },
+            {
+              "label": "返回值",
+              "value": "位置关系：0 表示不相交，1 表示包含，2 表示相交。",
+              "value-en": "The relationship type:  0 for disjoint, 1 for contains, 2 for intersecting."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sphereContainsBox",
+          "name": "sphereContainsBox",
+          "signature": "static sphereContainsBox(sphere: BoundSphere, box: BoundBox): number;",
+          "summary": "判断包围球是否包含包围盒。",
+          "summary-en": "Determines whether a bounding sphere contains a bounding box.",
+          "meta": [
+            {
+              "label": "sphere",
+              "value": "包围球。",
+              "value-en": "The bounding sphere."
+            },
+            {
+              "label": "box",
+              "value": "包围盒。",
+              "value-en": "The bounding box."
+            },
+            {
+              "label": "返回值",
+              "value": "位置关系：0 表示不相交，1 表示包含，2 表示相交。",
+              "value-en": "The spatial relationship: 0 for disjoint, 1 for contains, 2 for intersecting."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sphereContainsSphere",
+          "name": "sphereContainsSphere",
+          "signature": "static sphereContainsSphere(sphere1: BoundSphere, sphere2: BoundSphere): number;",
+          "summary": "判断一个包围球是否包含另一个包围球。",
+          "summary-en": "Determines whether one bounding sphere contains another bounding sphere.",
+          "meta": [
+            {
+              "label": "sphere1",
+              "value": "第一个包围球。",
+              "value-en": "The first bounding sphere."
+            },
+            {
+              "label": "sphere2",
+              "value": "第二个包围球。",
+              "value-en": "The second bounding sphere."
+            },
+            {
+              "label": "返回值",
+              "value": "位置关系：0 表示不相交，1 表示包含，2 表示相交。",
+              "value-en": "The spatial relationship: 0 for disjoint, 1 for contains, 2 for intersecting."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-closestPointPointTriangle",
+          "name": "closestPointPointTriangle",
+          "signature": "static closestPointPointTriangle(point: Vector3, vertex1: Vector3, vertex2: Vector3, vertex3: Vector3, out: Vector3): void;",
+          "summary": "找到空间中点到三角形的最近点。",
+          "summary-en": "Finds the closest point on a triangle to a given point in space.",
+          "meta": [
+            {
+              "label": "point",
+              "value": "空间中的点。",
+              "value-en": "The point in space."
+            },
+            {
+              "label": "vertex1",
+              "value": "三角形的第一个顶点。",
+              "value-en": "The first vertex of the triangle."
+            },
+            {
+              "label": "vertex2",
+              "value": "三角形的第二个顶点。",
+              "value-en": "The second vertex of the triangle."
+            },
+            {
+              "label": "vertex3",
+              "value": "三角形的第三个顶点。",
+              "value-en": "The third vertex of the triangle."
+            },
+            {
+              "label": "out",
+              "value": "三角形上的最近点。",
+              "value-en": "The closest point on the triangle."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-closestPointPlanePoint",
+          "name": "closestPointPlanePoint",
+          "signature": "static closestPointPlanePoint(plane: Plane, point: Vector3, out: Vector3): void;",
+          "summary": "找到空间中点到平面的最近点。",
+          "summary-en": "Finds the closest point on a plane to a given point in space.",
+          "meta": [
+            {
+              "label": "plane",
+              "value": "平面。",
+              "value-en": "The plane."
+            },
+            {
+              "label": "point",
+              "value": "空间中的点。",
+              "value-en": "The point in space."
+            },
+            {
+              "label": "out",
+              "value": "平面上的最近点。",
+              "value-en": "The closest point on the plane."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-closestPointBoxPoint",
+          "name": "closestPointBoxPoint",
+          "signature": "static closestPointBoxPoint(box: BoundBox, point: Vector3, out: Vector3): void;",
+          "summary": "找到空间中点到包围盒的最近点。",
+          "summary-en": "Finds the closest point on a bounding box to a given point in space.",
+          "meta": [
+            {
+              "label": "box",
+              "value": "包围盒。",
+              "value-en": "The bounding box."
+            },
+            {
+              "label": "point",
+              "value": "空间中的点。",
+              "value-en": "The point in space."
+            },
+            {
+              "label": "out",
+              "value": "包围盒上的最近点。",
+              "value-en": "The closest point on the bounding box."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-closestPointSpherePoint",
+          "name": "closestPointSpherePoint",
+          "signature": "static closestPointSpherePoint(sphere: BoundSphere, point: Vector3, out: Vector3): void;",
+          "summary": "找到空间中点到包围球的最近点。",
+          "summary-en": "Finds the closest point on a bounding sphere to a given point in space.",
+          "meta": [
+            {
+              "label": "sphere",
+              "value": "包围球。",
+              "value-en": "The bounding sphere."
+            },
+            {
+              "label": "point",
+              "value": "空间中的点。",
+              "value-en": "The point in space."
+            },
+            {
+              "label": "out",
+              "value": "包围球上的最近点。",
+              "value-en": "The closest point on the bounding sphere."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-closestPointSphereSphere",
+          "name": "closestPointSphereSphere",
+          "signature": "static closestPointSphereSphere(sphere1: BoundSphere, sphere2: BoundSphere, out: Vector3): void;",
+          "summary": "找到两个包围球之间的最近点。",
+          "summary-en": "Finds the closest points between two bounding spheres.",
+          "meta": [
+            {
+              "label": "sphere1",
+              "value": "第一个包围球。",
+              "value-en": "The first bounding sphere."
+            },
+            {
+              "label": "sphere2",
+              "value": "第二个包围球。",
+              "value-en": "The second bounding sphere."
+            },
+            {
+              "label": "out",
+              "value": "第一个包围球上到第二个包围球的最近点。",
+              "value-en": "The closest point on the first bounding sphere to the second."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Collision 类用于检测碰撞。",
+    "summary-en": "Collision class is used to detect collisions",
+    "letter": "C",
+    "keywords": "constructor distancePlaneToPoint distanceBoxToPoint distanceBoxToBox distanceSphereToPoint distanceSphereToSphere intersectsRayAndTriangleRD intersectsRayAndTriangleRP intersectsRayAndPoint intersectsRayAndRay intersectsPlaneAndTriangle intersectsRayAndPlaneRD intersectsRayAndPlaneRP intersectsRayAndBoxRD intersectsRayAndBoxRP intersectsRayAndSphereRD intersectsRayAndSphereRP intersectsSphereAndTriangle intersectsPlaneAndPoint intersectsPlaneAndPlane intersectsPlaneAndPlaneRL intersectsPlaneAndBox intersectsPlaneAndSphere intersectsBoxAndBox intersectsBoxAndSphere intersectsSphereAndSphere boxContainsPoint boxContainsBox boxContainsSphere sphereContainsPoint sphereContainsTriangle sphereContainsBox sphereContainsSphere closestPointPointTriangle closestPointPlanePoint closestPointBoxPoint closestPointSpherePoint closestPointSphereSphere"
+  }
+}

@@ -1,0 +1,296 @@
+{
+  "slug": "AnimatorControllerLayer2D",
+  "name": "Laya.AnimatorControllerLayer2D",
+  "shortName": "AnimatorControllerLayer2D",
+  "kind": "类",
+  "signature": "class AnimatorControllerLayer2D implements IClone",
+  "signatures": [
+    "class AnimatorControllerLayer2D implements IClone"
+  ],
+  "summary": "2D动画控制器层",
+  "summary-en": "Layer of 2D animation controllers",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IClone",
+      "slug": "IClone"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-BLENDINGMODE_OVERRIDE",
+          "name": "BLENDINGMODE_OVERRIDE",
+          "signature": "static readonly BLENDINGMODE_OVERRIDE: number;",
+          "summary": "混合模式_覆盖。",
+          "summary-en": "Mixed Mode: Overwrite",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BLENDINGMODE_ADDTIVE",
+          "name": "BLENDINGMODE_ADDTIVE",
+          "signature": "static readonly BLENDINGMODE_ADDTIVE: number;",
+          "summary": "混合模式_叠加。",
+          "summary-en": "Mixed Mode: Stacking",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-name",
+          "name": "name",
+          "signature": "name: string;",
+          "summary": "层的名字",
+          "summary-en": "layer name",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-playOnWake",
+          "name": "playOnWake",
+          "signature": "playOnWake: boolean;",
+          "summary": "是否开始时播放",
+          "summary-en": "Whether to play when the layer is started.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-defaultWeight",
+          "name": "defaultWeight",
+          "signature": "defaultWeight: number;",
+          "summary": "默认权重",
+          "summary-en": "Default weight",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-blendingMode",
+          "name": "blendingMode",
+          "signature": "blendingMode: number;",
+          "summary": "混合模式",
+          "summary-en": "Mixed Mode",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-enable",
+          "name": "enable",
+          "signature": "enable: boolean;",
+          "summary": "是否开启",
+          "summary-en": "Is it enabled",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-states",
+          "name": "get states",
+          "signature": "get states(): ReadonlyArray<AnimatorState2D>;",
+          "summary": "状态机",
+          "summary-en": "State machine",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-states",
+          "name": "set states",
+          "signature": "set states(states: ReadonlyArray<AnimatorState2D>);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-defaultStateName",
+          "name": "get defaultStateName",
+          "signature": "get defaultStateName(): string;",
+          "summary": "默认状态名称。",
+          "summary-en": "The default state name.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-defaultStateName",
+          "name": "set defaultStateName",
+          "signature": "set defaultStateName(str: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-defaultState",
+          "name": "get defaultState",
+          "signature": "get defaultState(): AnimatorState2D;",
+          "summary": "默认动画状态机。",
+          "summary-en": "Default animation state machine",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-defaultState",
+          "name": "set defaultState",
+          "signature": "set defaultState(value: AnimatorState2D);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(name: string);",
+          "summary": "2D动画控制器层的构造方法",
+          "summary-en": "Constructor method of 2D animator controller Layer.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getCurrentPlayState",
+          "name": "getCurrentPlayState",
+          "signature": "getCurrentPlayState(): AnimatorPlayState2D;",
+          "summary": "获取当前的动画播放状态。",
+          "summary-en": "Gets the current play state of the animator.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "动画的播放状态。",
+              "value-en": "The play state of the animation."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getStateByName",
+          "name": "getStateByName",
+          "signature": "getStateByName(str: string): AnimatorState2D;",
+          "summary": "通过状态机名称获取动画状态对象。",
+          "summary-en": "Gets an animator state by its name.",
+          "meta": [
+            {
+              "label": "str",
+              "value": "要检索的状态名称。",
+              "value-en": "The name of the state to retrieve."
+            },
+            {
+              "label": "返回值",
+              "value": "如果找到，返回 AnimatorState2D 对象，否则返回 null。",
+              "value-en": "The AnimatorState2D object if found, otherwise null."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addState",
+          "name": "addState",
+          "signature": "addState(state: AnimatorState2D): void;",
+          "summary": "向动画机添加动画状态。",
+          "summary-en": "Adds an animation state to the animator.",
+          "meta": [
+            {
+              "label": "state",
+              "value": "要添加的 AnimatorState2D。",
+              "value-en": "The AnimatorState2D to add."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeState",
+          "name": "removeState",
+          "signature": "removeState(state: AnimatorState2D): void;",
+          "summary": "移除动画状态。",
+          "summary-en": "Removes an animation state.",
+          "meta": [
+            {
+              "label": "state",
+              "value": "要移除的 AnimatorState2D。",
+              "value-en": "The AnimatorState2D to remove."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clone",
+          "name": "clone",
+          "signature": "clone(): AnimatorControllerLayer2D;",
+          "summary": "克隆当前的动画控制器层。",
+          "summary-en": "Clones the current animator controller layer.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "当前动画控制器层的克隆副本。",
+              "value-en": "A clone of the current animator controller layer."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cloneTo",
+          "name": "cloneTo",
+          "signature": "cloneTo(destObject: AnimatorControllerLayer2D): void;",
+          "summary": "克隆当前的动画控制器层到目标对象。",
+          "summary-en": "Clones the current animator controller layer to a destination object.",
+          "meta": [
+            {
+              "label": "destObject",
+              "value": "克隆到的目标对象。",
+              "value-en": "The destination object to clone to."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "销毁动画控制器层及其所有状态。",
+          "summary-en": "Destroys the animator controller layer and all its states.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "2D动画控制器层",
+    "summary-en": "Layer of 2D animation controllers",
+    "letter": "A",
+    "keywords": "BLENDINGMODE_OVERRIDE BLENDINGMODE_ADDTIVE name playOnWake defaultWeight blendingMode enable constructor states defaultStateName defaultState getCurrentPlayState getStateByName addState removeState clone cloneTo destroy"
+  }
+}

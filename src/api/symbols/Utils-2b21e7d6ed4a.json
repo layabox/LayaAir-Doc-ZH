@@ -1,0 +1,263 @@
+{
+  "slug": "Utils",
+  "name": "Laya.Utils",
+  "shortName": "Utils",
+  "kind": "类",
+  "signature": "class Utils",
+  "signatures": [
+    "class Utils"
+  ],
+  "summary": "Utils 是工具类。",
+  "summary-en": "Utils is a utility class.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-toRadian",
+          "name": "toRadian",
+          "signature": "static toRadian(angle: number): number;",
+          "summary": "将角度转换为弧度。",
+          "summary-en": "Converts an angle to radians.",
+          "meta": [
+            {
+              "label": "angle",
+              "value": "角度值。",
+              "value-en": "The angle value."
+            },
+            {
+              "label": "返回值",
+              "value": "返回弧度值。",
+              "value-en": "The radian value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-toAngle",
+          "name": "toAngle",
+          "signature": "static toAngle(radian: number): number;",
+          "summary": "将弧度转换为角度。",
+          "summary-en": "Converts radians to an angle.",
+          "meta": [
+            {
+              "label": "radian",
+              "value": "弧度值。",
+              "value-en": "The radian value."
+            },
+            {
+              "label": "返回值",
+              "value": "返回角度值。",
+              "value-en": "The angle value in degrees."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-toHexColor",
+          "name": "toHexColor",
+          "signature": "static toHexColor(color: number): string;",
+          "summary": "将 uint 类型的颜色值转换为字符串型颜色值。",
+          "summary-en": "Converts an unsigned integer color value to a string representation.",
+          "meta": [
+            {
+              "label": "color",
+              "value": "颜色值。",
+              "value-en": "The color value."
+            },
+            {
+              "label": "返回值",
+              "value": "字符串型颜色值。",
+              "value-en": "A string representation of the color value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-fromStringColor",
+          "name": "fromStringColor",
+          "signature": "static fromStringColor(value: string): number;",
+          "summary": "将字符串型颜色值转换为数字型颜色值。",
+          "summary-en": "Converts a string color value to a number color.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "字符串颜色值",
+              "value-en": "The string color value."
+            },
+            {
+              "label": "返回值",
+              "value": "作为数字的颜色值",
+              "value-en": "The color value as a number."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getGID",
+          "name": "getGID",
+          "signature": "static getGID(): number;",
+          "summary": "获取一个全局唯一ID。",
+          "summary-en": "Gets a globally unique ID.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-parseInt",
+          "name": "parseInt",
+          "signature": "static parseInt(str: string, radix?: number): number;",
+          "summary": "解析字符串并返回一个整数。与 JavaScript 原生的 parseInt 不同，如果字符串为空或非数字，这里返回 0 而不是 NaN。",
+          "summary-en": "Parses a string and returns an integer. Unlike the native JavaScript parseInt, if the string is empty or not a number, this method returns 0 instead of NaN.",
+          "meta": [
+            {
+              "label": "str",
+              "value": "要被解析的字符串。",
+              "value-en": "The string to be parsed."
+            },
+            {
+              "label": "radix",
+              "value": "表示要解析的数字的基数。默认值为0，表示10进制，其他值介于 2 ~ 36 之间。如果它以 “0x” 或 “0X” 开头，将以 16 为基数。如果该参数不在上述范围内，则此方法返回 0。",
+              "value-en": "The radix for parsing the number (between 2 and 36). Defaults to 0, which means decimal. The other values range from 2 to 36. If it starts with \"0xX\" or \"0X\", it will be based on 16. If the parameter is not within the above range, this method returns 0."
+            },
+            {
+              "label": "返回值",
+              "value": "返回解析后的数字。",
+              "value-en": "The parsed number."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getBaseName",
+          "name": "getBaseName",
+          "signature": "static getBaseName(path: string): string;",
+          "summary": "从指定路径中获取文件名（包含扩展名）。",
+          "summary-en": "Gets the base name of the file from the specified path, including the extension.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getFileExtension",
+          "name": "getFileExtension",
+          "signature": "static getFileExtension(path: string): string;",
+          "summary": "从指定路径获取文件扩展名，并转换为小写字母。例如\"1.abc\"将返回abc。",
+          "summary-en": "Gets the file extension from the specified path and converts it to lowercase. For example, \"1. abc\" will return abc.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-replaceFileExtension",
+          "name": "replaceFileExtension",
+          "signature": "static replaceFileExtension(path: string, newExt: string, excludeDot?: boolean): string;",
+          "summary": "更改指定路径的文件扩展名。",
+          "summary-en": "Changes the file extension of the specified path.",
+          "meta": [
+            {
+              "label": "path",
+              "value": "文件路径。",
+              "value-en": "The file path."
+            },
+            {
+              "label": "newExt",
+              "value": "新的文件扩展名。",
+              "value-en": "The new file extension."
+            },
+            {
+              "label": "excludeDot",
+              "value": "是否在新扩展中排除点前缀。默认值为false。",
+              "value-en": "Whether to exclude the dot prefix in the new extension. Default is false."
+            },
+            {
+              "label": "返回值",
+              "value": "具有新文件扩展名的路径。",
+              "value-en": "The path with the new file extension."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isUUID",
+          "name": "isUUID",
+          "signature": "static isUUID(str: string): boolean;",
+          "summary": "",
+          "meta": [
+            {
+              "label": "str",
+              "value": "判断一个字符串是否UUID格式",
+              "value-en": "The string to check."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-uint8ArrayToArrayBuffer",
+          "name": "uint8ArrayToArrayBuffer",
+          "signature": "static uint8ArrayToArrayBuffer(rendertexture: RenderTexture | RenderTexture2D): string;",
+          "summary": "将RenderTexture转换为Base64",
+          "summary-en": "Converts a RenderTexture to a Base64 encoded string.",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "请使用uint8ArrayToArrayBufferAsync函数代替"
+            },
+            {
+              "label": "rendertexture",
+              "value": "要转换的RenderTexture",
+              "value-en": "The RenderTexture to convert."
+            },
+            {
+              "label": "返回值",
+              "value": "转换后的Base64字符串",
+              "value-en": "The converted Base64 string"
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "请使用uint8ArrayToArrayBufferAsync函数代替"
+        },
+        {
+          "id": "m-uint8ArrayToArrayBufferAsync",
+          "name": "uint8ArrayToArrayBufferAsync",
+          "signature": "static uint8ArrayToArrayBufferAsync(rendertexture: RenderTexture | RenderTexture2D): Promise<string>;",
+          "summary": "将 RenderTexture 转换为 Base64 编码的字符串。",
+          "summary-en": "Converts a RenderTexture to a Base64 encoded string.",
+          "meta": [
+            {
+              "label": "rendertexture",
+              "value": "要转换的 RenderTexture。",
+              "value-en": "The RenderTexture to convert."
+            },
+            {
+              "label": "返回值",
+              "value": "一个 Promise，该 Promise 将解析为表示 RenderTexture 的 Base64 字符串。",
+              "value-en": "A promise that resolves to a Base64 string representing the RenderTexture."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Utils 是工具类。",
+    "summary-en": "Utils is a utility class.",
+    "letter": "U",
+    "keywords": "toRadian toAngle toHexColor fromStringColor getGID parseInt getBaseName getFileExtension replaceFileExtension isUUID uint8ArrayToArrayBuffer uint8ArrayToArrayBufferAsync"
+  }
+}

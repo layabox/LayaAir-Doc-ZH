@@ -1,0 +1,12 @@
+---
+title: "Repair Bug"
+description: "LayaAir 1.x documentation for Repair Bug."
+slug: "log/layanative/0-9-11"
+draft: true
+---
+
+1. Bug solves the drawPath problem and masked.
+
+2. image adds releaseTexture interface, you can release the graphics card resources, once image drawing again, you can automatically restore.
+
+3. In the process of engine initialization and loading game script, a custom window.onLayaInitError (error) function is called if a network error occurs. See documentation for details : https://github.com/layabox/layaair-doc/tree/master/English/LayaNative/Other_settings

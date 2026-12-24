@@ -1,0 +1,729 @@
+{
+  "slug": "RenderState",
+  "name": "Laya.RenderState",
+  "shortName": "RenderState",
+  "kind": "类",
+  "signature": "class RenderState implements IClone",
+  "signatures": [
+    "class RenderState implements IClone"
+  ],
+  "summary": "RenderState 类用于控制渲染状态。",
+  "summary-en": "The RenderState class is used to control the rendering state.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IClone",
+      "slug": "IClone"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-CULL_NONE",
+          "name": "CULL_NONE",
+          "signature": "static CULL_NONE: number;",
+          "summary": "剔除枚举_不剔除。",
+          "summary-en": "Remove the enumerator_not the enumerator.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-CULL_FRONT",
+          "name": "CULL_FRONT",
+          "signature": "static CULL_FRONT: number;",
+          "summary": "剔除枚举_剔除正面。",
+          "summary-en": "Remove the enumerator. Remove the front.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-CULL_BACK",
+          "name": "CULL_BACK",
+          "signature": "static CULL_BACK: number;",
+          "summary": "剔除枚举_剔除背面。",
+          "summary-en": "Cut the enumeration. Cut the back.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BLEND_DISABLE",
+          "name": "BLEND_DISABLE",
+          "signature": "static BLEND_DISABLE: number;",
+          "summary": "混合枚举_禁用。",
+          "summary-en": "Mixed list_deactivated.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BLEND_ENABLE_ALL",
+          "name": "BLEND_ENABLE_ALL",
+          "signature": "static BLEND_ENABLE_ALL: number;",
+          "summary": "混合枚举_启用_RGB和Alpha统一混合。",
+          "summary-en": "Mixed enumerations_enable a uniform mix of_RGB and Alpha.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BLEND_ENABLE_SEPERATE",
+          "name": "BLEND_ENABLE_SEPERATE",
+          "signature": "static BLEND_ENABLE_SEPERATE: number;",
+          "summary": "混合枚举_启用_RGB和Alpha单独混合。",
+          "summary-en": "Mixed emulations_enable separate mixing of_RGB and Alpha.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BLENDPARAM_ZERO",
+          "name": "BLENDPARAM_ZERO",
+          "signature": "static BLENDPARAM_ZERO: number;",
+          "summary": "混合参数枚举_零,例：RGB(0,0,0),Alpha:(1)。",
+          "summary-en": "List of mixed parameters - zero, for example: RGB (0,0,0), Alpha (1).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BLENDPARAM_ONE",
+          "name": "BLENDPARAM_ONE",
+          "signature": "static BLENDPARAM_ONE: number;",
+          "summary": "混合参数枚举_一,例：RGB(1,1,1),Alpha:(1)。",
+          "summary-en": "List of hybrid parameters, e.g. RGB (1,1,1), Alpha (1).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BLENDPARAM_SRC_COLOR",
+          "name": "BLENDPARAM_SRC_COLOR",
+          "signature": "static BLENDPARAM_SRC_COLOR: number;",
+          "summary": "混合参数枚举_源颜色,例：RGB(Rs, Gs, Bs)，Alpha(As)。",
+          "summary-en": "Mixed argument list_source color, for example: RGB (Rs, Gs, Bs), Alpha (As).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BLENDPARAM_ONE_MINUS_SRC_COLOR",
+          "name": "BLENDPARAM_ONE_MINUS_SRC_COLOR",
+          "signature": "static BLENDPARAM_ONE_MINUS_SRC_COLOR: number;",
+          "summary": "混合参数枚举_一减源颜色,例：RGB(1-Rs, 1-Gs, 1-Bs)，Alpha(1-As)。",
+          "summary-en": "The list of the mixed parameters is given as a color for the source reduction, for example RGB (1-Rs, 1-Gs, 1-Bs), Alpha (1-As).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BLENDPARAM_DST_COLOR",
+          "name": "BLENDPARAM_DST_COLOR",
+          "signature": "static BLENDPARAM_DST_COLOR: number;",
+          "summary": "混合参数枚举_目标颜色,例：RGB(Rd, Gd, Bd),Alpha(Ad)。",
+          "summary-en": "Mixed parameter list_target color, for example: RGB (Rd, Gd, Bd), Alpha (Ad).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BLENDPARAM_ONE_MINUS_DST_COLOR",
+          "name": "BLENDPARAM_ONE_MINUS_DST_COLOR",
+          "signature": "static BLENDPARAM_ONE_MINUS_DST_COLOR: number;",
+          "summary": "混合参数枚举_一减目标颜色,例：RGB(1-Rd, 1-Gd, 1-Bd)，Alpha(1-Ad)。",
+          "summary-en": "Mixed parameter list_a reduction in target color, for example: RGB (1-Rd, 1-Gd, 1-Bd), Alpha (1-Ad).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BLENDPARAM_SRC_ALPHA",
+          "name": "BLENDPARAM_SRC_ALPHA",
+          "signature": "static BLENDPARAM_SRC_ALPHA: number;",
+          "summary": "混合参数枚举_源透明,例:RGB(As, As, As),Alpha(1-As)。",
+          "summary-en": "The list of hybrid parameters is transparent, for example: RGB (As, As, As), Alpha (1-As).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BLENDPARAM_ONE_MINUS_SRC_ALPHA",
+          "name": "BLENDPARAM_ONE_MINUS_SRC_ALPHA",
+          "signature": "static BLENDPARAM_ONE_MINUS_SRC_ALPHA: number;",
+          "summary": "混合参数枚举_一减源阿尔法,例:RGB(1-As, 1-As, 1-As),Alpha(1-As)。",
+          "summary-en": "List of mixed parameters _ Alfa, Example: RGB (1-As, 1-As, 1-As), Alpha (1-As).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BLENDPARAM_DST_ALPHA",
+          "name": "BLENDPARAM_DST_ALPHA",
+          "signature": "static BLENDPARAM_DST_ALPHA: number;",
+          "summary": "混合参数枚举_目标阿尔法，例：RGB(Ad, Ad, Ad),Alpha(Ad)。",
+          "summary-en": "List of mixed parameters _ Target Alpha, Example: RGB (Ad, Ad, Ad), Alpha (Ad).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BLENDPARAM_ONE_MINUS_DST_ALPHA",
+          "name": "BLENDPARAM_ONE_MINUS_DST_ALPHA",
+          "signature": "static BLENDPARAM_ONE_MINUS_DST_ALPHA: number;",
+          "summary": "混合参数枚举_一减目标阿尔法,例：RGB(1-Ad, 1-Ad, 1-Ad),Alpha(Ad)。",
+          "summary-en": "List of mixed parameters_a reduction of target Alpha, for example RGB (1-Ad, 1-Ad, 1-Ad), Alpha (Ad).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BLENDPARAM_SRC_ALPHA_SATURATE",
+          "name": "BLENDPARAM_SRC_ALPHA_SATURATE",
+          "signature": "static BLENDPARAM_SRC_ALPHA_SATURATE: number;",
+          "summary": "混合参数枚举_阿尔法饱和，例：RGB(min(As, 1 - Ad), min(As, 1 - Ad), min(As, 1 - Ad)),Alpha(1)。",
+          "summary-en": "List of mixed parameters _ Alpha saturation, for example RGB (As, 1-Ad), Min (As, 1-Ad), Min (As, 1-Ad), Alpha (1).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BLENDEQUATION_ADD",
+          "name": "BLENDEQUATION_ADD",
+          "signature": "static BLENDEQUATION_ADD: number;",
+          "summary": "混合方程枚举_加法,例：source + destination",
+          "summary-en": "Mixed equations_plus, for example: source + design",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BLENDEQUATION_SUBTRACT",
+          "name": "BLENDEQUATION_SUBTRACT",
+          "signature": "static BLENDEQUATION_SUBTRACT: number;",
+          "summary": "混合方程枚举_减法，例：source - destination",
+          "summary-en": "Mixed equation list_minus, for example: source - design",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BLENDEQUATION_REVERSE_SUBTRACT",
+          "name": "BLENDEQUATION_REVERSE_SUBTRACT",
+          "signature": "static BLENDEQUATION_REVERSE_SUBTRACT: number;",
+          "summary": "混合方程枚举_反序减法，例：destination - source",
+          "summary-en": "Mixed equations_inverse subtraction, for example: description-source",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-DEPTHTEST_OFF",
+          "name": "DEPTHTEST_OFF",
+          "signature": "static DEPTHTEST_OFF: number;",
+          "summary": "深度测试函数枚举_关闭深度测试。",
+          "summary-en": "The depth test function list_Close the depth test.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-DEPTHTEST_NEVER",
+          "name": "DEPTHTEST_NEVER",
+          "signature": "static DEPTHTEST_NEVER: number;",
+          "summary": "深度测试函数枚举_从不通过。",
+          "summary-en": "The list of depth test functions is never passed.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-DEPTHTEST_LESS",
+          "name": "DEPTHTEST_LESS",
+          "signature": "static DEPTHTEST_LESS: number;",
+          "summary": "深度测试函数枚举_小于时通过。",
+          "summary-en": "The list of the depth test function(s) _ is less than the time it is passed.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-DEPTHTEST_EQUAL",
+          "name": "DEPTHTEST_EQUAL",
+          "signature": "static DEPTHTEST_EQUAL: number;",
+          "summary": "深度测试函数枚举_等于时通过。",
+          "summary-en": "The list of the depth test function(s) equals the amount of time passed.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-DEPTHTEST_LEQUAL",
+          "name": "DEPTHTEST_LEQUAL",
+          "signature": "static DEPTHTEST_LEQUAL: number;",
+          "summary": "深度测试函数枚举_小于等于时通过。",
+          "summary-en": "Passes the list of the depth test function if it is less than the equivalent.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-DEPTHTEST_GREATER",
+          "name": "DEPTHTEST_GREATER",
+          "signature": "static DEPTHTEST_GREATER: number;",
+          "summary": "深度测试函数枚举_大于时通过。",
+          "summary-en": "Passes when the list of the depth test function is larger.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-DEPTHTEST_NOTEQUAL",
+          "name": "DEPTHTEST_NOTEQUAL",
+          "signature": "static DEPTHTEST_NOTEQUAL: number;",
+          "summary": "深度测试函数枚举_不等于时通过。",
+          "summary-en": "The list of the depth test function(s) does not equal the number of times passed.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-DEPTHTEST_GEQUAL",
+          "name": "DEPTHTEST_GEQUAL",
+          "signature": "static DEPTHTEST_GEQUAL: number;",
+          "summary": "深度测试函数枚举_大于等于时通过。",
+          "summary-en": "Passes when the list of the depth test function is greater than or equal to.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-DEPTHTEST_ALWAYS",
+          "name": "DEPTHTEST_ALWAYS",
+          "signature": "static DEPTHTEST_ALWAYS: number;",
+          "summary": "深度测试函数枚举_总是通过。",
+          "summary-en": "The list of the depth test function(s) is always passed.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-STENCILTEST_OFF",
+          "name": "STENCILTEST_OFF",
+          "signature": "static STENCILTEST_OFF: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-STENCILTEST_NEVER",
+          "name": "STENCILTEST_NEVER",
+          "signature": "static STENCILTEST_NEVER: number;",
+          "summary": "深度测试函数枚举_从不通过。",
+          "summary-en": "The list of depth test functions is never passed.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-STENCILTEST_LESS",
+          "name": "STENCILTEST_LESS",
+          "signature": "static STENCILTEST_LESS: number;",
+          "summary": "深度测试函数枚举_小于时通过。",
+          "summary-en": "The list of the depth test function(s) _ is less than the time it is passed.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-STENCILTEST_EQUAL",
+          "name": "STENCILTEST_EQUAL",
+          "signature": "static STENCILTEST_EQUAL: number;",
+          "summary": "深度测试函数枚举_等于时通过。",
+          "summary-en": "The list of the depth test function(s) equals the amount of time passed.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-STENCILTEST_LEQUAL",
+          "name": "STENCILTEST_LEQUAL",
+          "signature": "static STENCILTEST_LEQUAL: number;",
+          "summary": "深度测试函数枚举_小于等于时通过。",
+          "summary-en": "Passes the list of the depth test function if it is less than the equivalent.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-STENCILTEST_GREATER",
+          "name": "STENCILTEST_GREATER",
+          "signature": "static STENCILTEST_GREATER: number;",
+          "summary": "深度测试函数枚举_大于时通过。",
+          "summary-en": "Passes when the list of the depth test function is larger.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-STENCILTEST_NOTEQUAL",
+          "name": "STENCILTEST_NOTEQUAL",
+          "signature": "static STENCILTEST_NOTEQUAL: number;",
+          "summary": "深度测试函数枚举_不等于时通过。",
+          "summary-en": "The list of the depth test function(s) does not equal the number of times passed.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-STENCILTEST_GEQUAL",
+          "name": "STENCILTEST_GEQUAL",
+          "signature": "static STENCILTEST_GEQUAL: number;",
+          "summary": "深度测试函数枚举_大于等于时通过。",
+          "summary-en": "Passes when the list of the depth test function is greater than or equal to.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-STENCILTEST_ALWAYS",
+          "name": "STENCILTEST_ALWAYS",
+          "signature": "static STENCILTEST_ALWAYS: number;",
+          "summary": "深度测试函数枚举_总是通过。",
+          "summary-en": "The list of the depth test function(s) is always passed.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-STENCILOP_KEEP",
+          "name": "STENCILOP_KEEP",
+          "signature": "static STENCILOP_KEEP: number;",
+          "summary": "保持当前值",
+          "summary-en": "Keep current value",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-STENCILOP_ZERO",
+          "name": "STENCILOP_ZERO",
+          "signature": "static STENCILOP_ZERO: number;",
+          "summary": "将模板缓冲区值设置为0",
+          "summary-en": "Set template buffer value to 0",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-STENCILOP_REPLACE",
+          "name": "STENCILOP_REPLACE",
+          "signature": "static STENCILOP_REPLACE: number;",
+          "summary": "将模具缓冲区值设置为指定的参考值",
+          "summary-en": "Set the template buffer value to the specified reference value",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-STENCILOP_INCR",
+          "name": "STENCILOP_INCR",
+          "signature": "static STENCILOP_INCR: number;",
+          "summary": "增加当前模具缓冲区值+1",
+          "summary-en": "Increase the value of the current template buffer zone +1",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-STENCILOP_INCR_WRAP",
+          "name": "STENCILOP_INCR_WRAP",
+          "signature": "static STENCILOP_INCR_WRAP: number;",
+          "summary": "增加当前模具缓冲区值,超过最大值的时候循环",
+          "summary-en": "Increase the value of the current template buffer zone to loop when the maximum value is exceeded",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-STENCILOP_DECR",
+          "name": "STENCILOP_DECR",
+          "signature": "static STENCILOP_DECR: number;",
+          "summary": "递减当前模板缓冲区的值",
+          "summary-en": "Retract the value of the current template buffer",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-STENCILOP_DECR_WRAP",
+          "name": "STENCILOP_DECR_WRAP",
+          "signature": "static STENCILOP_DECR_WRAP: number;",
+          "summary": "递减当前模板缓冲去的值，小于0时会循环",
+          "summary-en": "Reverses the value of the current template buffers, which are looped at less than 0",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-STENCILOP_INVERT",
+          "name": "STENCILOP_INVERT",
+          "signature": "static STENCILOP_INVERT: number;",
+          "summary": "按位反转当前的模板缓冲区的值",
+          "summary-en": "Reverse the value of the current template buffer by bit",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cull",
+          "name": "cull",
+          "signature": "cull: number;",
+          "summary": "渲染剔除状态。",
+          "summary-en": "Rendering decomposition.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-blend",
+          "name": "blend",
+          "signature": "blend: number;",
+          "summary": "透明混合。",
+          "summary-en": "Transparency mix.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-srcBlend",
+          "name": "srcBlend",
+          "signature": "srcBlend: number;",
+          "summary": "源混合参数,在blend为BLEND_ENABLE_ALL时生效。",
+          "summary-en": "Source mix parameters, effective when brand is BLEND_ENABLE_AL.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-dstBlend",
+          "name": "dstBlend",
+          "signature": "dstBlend: number;",
+          "summary": "目标混合参数,在blend为BLEND_ENABLE_ALL时生效。",
+          "summary-en": "The target mix parameter is effective when the brand is BLEND_ENABLE_AL.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-srcBlendRGB",
+          "name": "srcBlendRGB",
+          "signature": "srcBlendRGB: number;",
+          "summary": "RGB源混合参数,在blend为BLEND_ENABLE_SEPERATE时生效。",
+          "summary-en": "RGB source mix parameters, effective when brand is BLEND_ENABLE_SEPERATE.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-dstBlendRGB",
+          "name": "dstBlendRGB",
+          "signature": "dstBlendRGB: number;",
+          "summary": "RGB目标混合参数,在blend为BLEND_ENABLE_SEPERATE时生效。",
+          "summary-en": "The RGB target mix parameters are effective when the BLEND_ENABLE_SEPERATE is a BLEND.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-srcBlendAlpha",
+          "name": "srcBlendAlpha",
+          "signature": "srcBlendAlpha: number;",
+          "summary": "Alpha源混合参数,在blend为BLEND_ENABLE_SEPERATE时生效。",
+          "summary-en": "The alpha source mix parameters are effective when the brand is BLEND_ENABLE_SEPERATE.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-dstBlendAlpha",
+          "name": "dstBlendAlpha",
+          "signature": "dstBlendAlpha: number;",
+          "summary": "Alpha目标混合参数,在blend为BLEND_ENABLE_SEPERATE时生效。",
+          "summary-en": "Alpha target mix parameters, effective when brand is BLEND_ENABLE_SEPERATE.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-blendConstColor",
+          "name": "blendConstColor",
+          "signature": "blendConstColor: Vector4;",
+          "summary": "混合常量颜色。",
+          "summary-en": "Mixed constant colours.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-blendEquation",
+          "name": "blendEquation",
+          "signature": "blendEquation: number;",
+          "summary": "混合方程。",
+          "summary-en": "Mixed equation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-blendEquationRGB",
+          "name": "blendEquationRGB",
+          "signature": "blendEquationRGB: number;",
+          "summary": "RGB混合方程。",
+          "summary-en": "RGB mixed equation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-blendEquationAlpha",
+          "name": "blendEquationAlpha",
+          "signature": "blendEquationAlpha: number;",
+          "summary": "Alpha混合方程。",
+          "summary-en": "Alpha mixed equation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-depthTest",
+          "name": "depthTest",
+          "signature": "depthTest: number;",
+          "summary": "深度测试函数。",
+          "summary-en": "The function for depth testing.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-depthWrite",
+          "name": "depthWrite",
+          "signature": "depthWrite: boolean;",
+          "summary": "是否深度测试。",
+          "summary-en": "Whether or not the depth is tested.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-stencilWrite",
+          "name": "stencilWrite",
+          "signature": "stencilWrite: boolean;",
+          "summary": "是否模板写入",
+          "summary-en": "Whether templates are written",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-stencilTest",
+          "name": "stencilTest",
+          "signature": "stencilTest: number;",
+          "summary": "是否开启模板测试",
+          "summary-en": "Whether to open the template test",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-stencilRef",
+          "name": "stencilRef",
+          "signature": "stencilRef: number;",
+          "summary": "模板值 一般会在0-255",
+          "summary-en": "Template values are usually 0-255.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-stencilOp",
+          "name": "stencilOp",
+          "signature": "stencilOp: Vector3;",
+          "summary": "模板设置值",
+          "summary-en": "Template Settings",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "创建一个 RenderState 实例。",
+          "summary-en": "Creates a RenderState instance.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-cloneTo",
+          "name": "cloneTo",
+          "signature": "cloneTo(dest: any): void;",
+          "summary": "克隆。",
+          "summary-en": "Cloning.",
+          "meta": [
+            {
+              "label": "destObject",
+              "value": "克隆源。",
+              "value-en": "Cloning source."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clone",
+          "name": "clone",
+          "signature": "clone(): any;",
+          "summary": "克隆。",
+          "summary-en": "Cloning.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "克隆副本。",
+              "value-en": "Copy of clone."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "RenderState 类用于控制渲染状态。",
+    "summary-en": "The RenderState class is used to control the rendering state.",
+    "letter": "R",
+    "keywords": "CULL_NONE CULL_FRONT CULL_BACK BLEND_DISABLE BLEND_ENABLE_ALL BLEND_ENABLE_SEPERATE BLENDPARAM_ZERO BLENDPARAM_ONE BLENDPARAM_SRC_COLOR BLENDPARAM_ONE_MINUS_SRC_COLOR BLENDPARAM_DST_COLOR BLENDPARAM_ONE_MINUS_DST_COLOR BLENDPARAM_SRC_ALPHA BLENDPARAM_ONE_MINUS_SRC_ALPHA BLENDPARAM_DST_ALPHA BLENDPARAM_ONE_MINUS_DST_ALPHA BLENDPARAM_SRC_ALPHA_SATURATE BLENDEQUATION_ADD BLENDEQUATION_SUBTRACT BLENDEQUATION_REVERSE_SUBTRACT DEPTHTEST_OFF DEPTHTEST_NEVER DEPTHTEST_LESS DEPTHTEST_EQUAL DEPTHTEST_LEQUAL DEPTHTEST_GREATER DEPTHTEST_NOTEQUAL DEPTHTEST_GEQUAL DEPTHTEST_ALWAYS STENCILTEST_OFF STENCILTEST_NEVER STENCILTEST_LESS STENCILTEST_EQUAL STENCILTEST_LEQUAL STENCILTEST_GREATER STENCILTEST_NOTEQUAL STENCILTEST_GEQUAL STENCILTEST_ALWAYS STENCILOP_KEEP STENCILOP_ZERO STENCILOP_REPLACE STENCILOP_INCR STENCILOP_INCR_WRAP STENCILOP_DECR STENCILOP_DECR_WRAP STENCILOP_INVERT cull blend srcBlend dstBlend srcBlendRGB dstBlendRGB srcBlendAlpha dstBlendAlpha blendConstColor blendEquation blendEquationRGB blendEquationAlpha depthTest depthWrite stencilWrite stencilTest stencilRef stencilOp constructor cloneTo clone"
+  }
+}

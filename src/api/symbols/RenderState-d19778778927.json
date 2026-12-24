@@ -1,0 +1,937 @@
+{
+  "slug": "RenderState",
+  "name": "Laya.RenderState",
+  "shortName": "RenderState",
+  "kind": "类",
+  "signature": "class RenderState",
+  "signatures": [
+    "class RenderState"
+  ],
+  "summary": "<code>RenderState</code> 类用于控制渲染状态。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-CULL_NONE",
+          "name": "CULL_NONE",
+          "signature": "static CULL_NONE: number;",
+          "summary": "剔除枚举_不剔除。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-CULL_FRONT",
+          "name": "CULL_FRONT",
+          "signature": "static CULL_FRONT: number;",
+          "summary": "剔除枚举_剔除正面。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-CULL_BACK",
+          "name": "CULL_BACK",
+          "signature": "static CULL_BACK: number;",
+          "summary": "剔除枚举_剔除背面。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BLEND_DISABLE",
+          "name": "BLEND_DISABLE",
+          "signature": "static BLEND_DISABLE: number;",
+          "summary": "混合枚举_禁用。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BLEND_ENABLE_ALL",
+          "name": "BLEND_ENABLE_ALL",
+          "signature": "static BLEND_ENABLE_ALL: number;",
+          "summary": "混合枚举_启用_RGB和Alpha统一混合。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BLEND_ENABLE_SEPERATE",
+          "name": "BLEND_ENABLE_SEPERATE",
+          "signature": "static BLEND_ENABLE_SEPERATE: number;",
+          "summary": "混合枚举_启用_RGB和Alpha单独混合。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BLENDPARAM_ZERO",
+          "name": "BLENDPARAM_ZERO",
+          "signature": "static BLENDPARAM_ZERO: number;",
+          "summary": "混合参数枚举_零,例：RGB(0,0,0),Alpha:(1)。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BLENDPARAM_ONE",
+          "name": "BLENDPARAM_ONE",
+          "signature": "static BLENDPARAM_ONE: number;",
+          "summary": "混合参数枚举_一,例：RGB(1,1,1),Alpha:(1)。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BLENDPARAM_SRC_COLOR",
+          "name": "BLENDPARAM_SRC_COLOR",
+          "signature": "static BLENDPARAM_SRC_COLOR: number;",
+          "summary": "混合参数枚举_源颜色,例：RGB(Rs, Gs, Bs)，Alpha(As)。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BLENDPARAM_ONE_MINUS_SRC_COLOR",
+          "name": "BLENDPARAM_ONE_MINUS_SRC_COLOR",
+          "signature": "static BLENDPARAM_ONE_MINUS_SRC_COLOR: number;",
+          "summary": "混合参数枚举_一减源颜色,例：RGB(1-Rs, 1-Gs, 1-Bs)，Alpha(1-As)。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BLENDPARAM_DST_COLOR",
+          "name": "BLENDPARAM_DST_COLOR",
+          "signature": "static BLENDPARAM_DST_COLOR: number;",
+          "summary": "混合参数枚举_目标颜色,例：RGB(Rd, Gd, Bd),Alpha(Ad)。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BLENDPARAM_ONE_MINUS_DST_COLOR",
+          "name": "BLENDPARAM_ONE_MINUS_DST_COLOR",
+          "signature": "static BLENDPARAM_ONE_MINUS_DST_COLOR: number;",
+          "summary": "混合参数枚举_一减目标颜色,例：RGB(1-Rd, 1-Gd, 1-Bd)，Alpha(1-Ad)。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BLENDPARAM_SRC_ALPHA",
+          "name": "BLENDPARAM_SRC_ALPHA",
+          "signature": "static BLENDPARAM_SRC_ALPHA: number;",
+          "summary": "混合参数枚举_源透明,例:RGB(As, As, As),Alpha(1-As)。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BLENDPARAM_ONE_MINUS_SRC_ALPHA",
+          "name": "BLENDPARAM_ONE_MINUS_SRC_ALPHA",
+          "signature": "static BLENDPARAM_ONE_MINUS_SRC_ALPHA: number;",
+          "summary": "混合参数枚举_一减源阿尔法,例:RGB(1-As, 1-As, 1-As),Alpha(1-As)。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BLENDPARAM_DST_ALPHA",
+          "name": "BLENDPARAM_DST_ALPHA",
+          "signature": "static BLENDPARAM_DST_ALPHA: number;",
+          "summary": "混合参数枚举_目标阿尔法，例：RGB(Ad, Ad, Ad),Alpha(Ad)。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BLENDPARAM_ONE_MINUS_DST_ALPHA",
+          "name": "BLENDPARAM_ONE_MINUS_DST_ALPHA",
+          "signature": "static BLENDPARAM_ONE_MINUS_DST_ALPHA: number;",
+          "summary": "混合参数枚举_一减目标阿尔法,例：RGB(1-Ad, 1-Ad, 1-Ad),Alpha(Ad)。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BLENDPARAM_SRC_ALPHA_SATURATE",
+          "name": "BLENDPARAM_SRC_ALPHA_SATURATE",
+          "signature": "static BLENDPARAM_SRC_ALPHA_SATURATE: number;",
+          "summary": "混合参数枚举_阿尔法饱和，例：RGB(min(As, 1 - Ad), min(As, 1 - Ad), min(As, 1 - Ad)),Alpha(1)。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BLENDPARAM_BLENDCOLOR",
+          "name": "BLENDPARAM_BLENDCOLOR",
+          "signature": "static BLENDPARAM_BLENDCOLOR: number;",
+          "summary": "混合参数枚举_混合设置颜色",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BLENDPARAM_BLEND_ONEMINUS_COLOR",
+          "name": "BLENDPARAM_BLEND_ONEMINUS_COLOR",
+          "signature": "static BLENDPARAM_BLEND_ONEMINUS_COLOR: number;",
+          "summary": "很合参数枚举_混合颜色取反",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BLENDEQUATION_ADD",
+          "name": "BLENDEQUATION_ADD",
+          "signature": "static BLENDEQUATION_ADD: number;",
+          "summary": "混合方程枚举_加法,例：source + destination",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BLENDEQUATION_SUBTRACT",
+          "name": "BLENDEQUATION_SUBTRACT",
+          "signature": "static BLENDEQUATION_SUBTRACT: number;",
+          "summary": "混合方程枚举_减法，例：source - destination",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BLENDEQUATION_REVERSE_SUBTRACT",
+          "name": "BLENDEQUATION_REVERSE_SUBTRACT",
+          "signature": "static BLENDEQUATION_REVERSE_SUBTRACT: number;",
+          "summary": "混合方程枚举_反序减法，例：destination - source",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BLENDEQUATION_MIN",
+          "name": "BLENDEQUATION_MIN",
+          "signature": "static BLENDEQUATION_MIN: number;",
+          "summary": "混合方程枚举_取最小 TODO",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BLENDEQUATION_MAX",
+          "name": "BLENDEQUATION_MAX",
+          "signature": "static BLENDEQUATION_MAX: number;",
+          "summary": "混合方程枚举_取最大 TODO",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-DEPTHTEST_OFF",
+          "name": "DEPTHTEST_OFF",
+          "signature": "static DEPTHTEST_OFF: number;",
+          "summary": "深度测试函数枚举_关闭深度测试。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-DEPTHTEST_NEVER",
+          "name": "DEPTHTEST_NEVER",
+          "signature": "static DEPTHTEST_NEVER: number;",
+          "summary": "深度测试函数枚举_从不通过。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-DEPTHTEST_LESS",
+          "name": "DEPTHTEST_LESS",
+          "signature": "static DEPTHTEST_LESS: number;",
+          "summary": "深度测试函数枚举_小于时通过。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-DEPTHTEST_EQUAL",
+          "name": "DEPTHTEST_EQUAL",
+          "signature": "static DEPTHTEST_EQUAL: number;",
+          "summary": "深度测试函数枚举_等于时通过。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-DEPTHTEST_LEQUAL",
+          "name": "DEPTHTEST_LEQUAL",
+          "signature": "static DEPTHTEST_LEQUAL: number;",
+          "summary": "深度测试函数枚举_小于等于时通过。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-DEPTHTEST_GREATER",
+          "name": "DEPTHTEST_GREATER",
+          "signature": "static DEPTHTEST_GREATER: number;",
+          "summary": "深度测试函数枚举_大于时通过。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-DEPTHTEST_NOTEQUAL",
+          "name": "DEPTHTEST_NOTEQUAL",
+          "signature": "static DEPTHTEST_NOTEQUAL: number;",
+          "summary": "深度测试函数枚举_不等于时通过。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-DEPTHTEST_GEQUAL",
+          "name": "DEPTHTEST_GEQUAL",
+          "signature": "static DEPTHTEST_GEQUAL: number;",
+          "summary": "深度测试函数枚举_大于等于时通过。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-DEPTHTEST_ALWAYS",
+          "name": "DEPTHTEST_ALWAYS",
+          "signature": "static DEPTHTEST_ALWAYS: number;",
+          "summary": "深度测试函数枚举_总是通过。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-STENCILTEST_OFF",
+          "name": "STENCILTEST_OFF",
+          "signature": "static STENCILTEST_OFF: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-STENCILTEST_NEVER",
+          "name": "STENCILTEST_NEVER",
+          "signature": "static STENCILTEST_NEVER: number;",
+          "summary": "深度测试函数枚举_从不通过。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-STENCILTEST_LESS",
+          "name": "STENCILTEST_LESS",
+          "signature": "static STENCILTEST_LESS: number;",
+          "summary": "深度测试函数枚举_小于时通过。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-STENCILTEST_EQUAL",
+          "name": "STENCILTEST_EQUAL",
+          "signature": "static STENCILTEST_EQUAL: number;",
+          "summary": "深度测试函数枚举_等于时通过。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-STENCILTEST_LEQUAL",
+          "name": "STENCILTEST_LEQUAL",
+          "signature": "static STENCILTEST_LEQUAL: number;",
+          "summary": "深度测试函数枚举_小于等于时通过。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-STENCILTEST_GREATER",
+          "name": "STENCILTEST_GREATER",
+          "signature": "static STENCILTEST_GREATER: number;",
+          "summary": "深度测试函数枚举_大于时通过。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-STENCILTEST_NOTEQUAL",
+          "name": "STENCILTEST_NOTEQUAL",
+          "signature": "static STENCILTEST_NOTEQUAL: number;",
+          "summary": "深度测试函数枚举_不等于时通过。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-STENCILTEST_GEQUAL",
+          "name": "STENCILTEST_GEQUAL",
+          "signature": "static STENCILTEST_GEQUAL: number;",
+          "summary": "深度测试函数枚举_大于等于时通过。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-STENCILTEST_ALWAYS",
+          "name": "STENCILTEST_ALWAYS",
+          "signature": "static STENCILTEST_ALWAYS: number;",
+          "summary": "深度测试函数枚举_总是通过。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-STENCILOP_KEEP",
+          "name": "STENCILOP_KEEP",
+          "signature": "static STENCILOP_KEEP: number;",
+          "summary": "保持当前值",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-STENCILOP_ZERO",
+          "name": "STENCILOP_ZERO",
+          "signature": "static STENCILOP_ZERO: number;",
+          "summary": "将模板缓冲区值设置为0",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-STENCILOP_REPLACE",
+          "name": "STENCILOP_REPLACE",
+          "signature": "static STENCILOP_REPLACE: number;",
+          "summary": "将模具缓冲区值设置为指定的参考值",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-STENCILOP_INCR",
+          "name": "STENCILOP_INCR",
+          "signature": "static STENCILOP_INCR: number;",
+          "summary": "增加当前模具缓冲区值+1",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-STENCILOP_INCR_WRAP",
+          "name": "STENCILOP_INCR_WRAP",
+          "signature": "static STENCILOP_INCR_WRAP: number;",
+          "summary": "增加当前模具缓冲区值,超过最大值的时候循环",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-STENCILOP_DECR",
+          "name": "STENCILOP_DECR",
+          "signature": "static STENCILOP_DECR: number;",
+          "summary": "递减当前模板缓冲区的值",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-STENCILOP_DECR_WRAP",
+          "name": "STENCILOP_DECR_WRAP",
+          "signature": "static STENCILOP_DECR_WRAP: number;",
+          "summary": "递减当前模板缓冲去的值，小于0时会循环",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-STENCILOP_INVERT",
+          "name": "STENCILOP_INVERT",
+          "signature": "static STENCILOP_INVERT: number;",
+          "summary": "按位反转当前的模板缓冲区的值",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-cull",
+          "name": "get cull",
+          "signature": "get cull(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-cull",
+          "name": "set cull",
+          "signature": "set cull(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-blend",
+          "name": "get blend",
+          "signature": "get blend(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-blend",
+          "name": "set blend",
+          "signature": "set blend(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-srcBlend",
+          "name": "get srcBlend",
+          "signature": "get srcBlend(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-srcBlend",
+          "name": "set srcBlend",
+          "signature": "set srcBlend(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-dstBlend",
+          "name": "get dstBlend",
+          "signature": "get dstBlend(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-dstBlend",
+          "name": "set dstBlend",
+          "signature": "set dstBlend(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-srcBlendRGB",
+          "name": "get srcBlendRGB",
+          "signature": "get srcBlendRGB(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-srcBlendRGB",
+          "name": "set srcBlendRGB",
+          "signature": "set srcBlendRGB(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-dstBlendRGB",
+          "name": "get dstBlendRGB",
+          "signature": "get dstBlendRGB(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-dstBlendRGB",
+          "name": "set dstBlendRGB",
+          "signature": "set dstBlendRGB(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-srcBlendAlpha",
+          "name": "get srcBlendAlpha",
+          "signature": "get srcBlendAlpha(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-srcBlendAlpha",
+          "name": "set srcBlendAlpha",
+          "signature": "set srcBlendAlpha(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-dstBlendAlpha",
+          "name": "get dstBlendAlpha",
+          "signature": "get dstBlendAlpha(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-dstBlendAlpha",
+          "name": "set dstBlendAlpha",
+          "signature": "set dstBlendAlpha(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-blendEquation",
+          "name": "get blendEquation",
+          "signature": "get blendEquation(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-blendEquation",
+          "name": "set blendEquation",
+          "signature": "set blendEquation(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-blendEquationRGB",
+          "name": "get blendEquationRGB",
+          "signature": "get blendEquationRGB(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-blendEquationRGB",
+          "name": "set blendEquationRGB",
+          "signature": "set blendEquationRGB(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-blendEquationAlpha",
+          "name": "get blendEquationAlpha",
+          "signature": "get blendEquationAlpha(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-blendEquationAlpha",
+          "name": "set blendEquationAlpha",
+          "signature": "set blendEquationAlpha(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-depthTest",
+          "name": "get depthTest",
+          "signature": "get depthTest(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-depthTest",
+          "name": "set depthTest",
+          "signature": "set depthTest(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-depthWrite",
+          "name": "get depthWrite",
+          "signature": "get depthWrite(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-depthWrite",
+          "name": "set depthWrite",
+          "signature": "set depthWrite(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-stencilWrite",
+          "name": "get stencilWrite",
+          "signature": "get stencilWrite(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-stencilWrite",
+          "name": "set stencilWrite",
+          "signature": "set stencilWrite(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-stencilTest",
+          "name": "get stencilTest",
+          "signature": "get stencilTest(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-stencilTest",
+          "name": "set stencilTest",
+          "signature": "set stencilTest(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-stencilWriteMask",
+          "name": "get stencilWriteMask",
+          "signature": "get stencilWriteMask(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-stencilWriteMask",
+          "name": "set stencilWriteMask",
+          "signature": "set stencilWriteMask(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-stencilReadMask",
+          "name": "get stencilReadMask",
+          "signature": "get stencilReadMask(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-stencilReadMask",
+          "name": "set stencilReadMask",
+          "signature": "set stencilReadMask(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-stencilRef",
+          "name": "get stencilRef",
+          "signature": "get stencilRef(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-stencilRef",
+          "name": "set stencilRef",
+          "signature": "set stencilRef(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-stencilOp",
+          "name": "get stencilOp",
+          "signature": "get stencilOp(): Vector3;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-stencilOp",
+          "name": "set stencilOp",
+          "signature": "set stencilOp(value: Vector3);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-depthBias",
+          "name": "get depthBias",
+          "signature": "get depthBias(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-depthBias",
+          "name": "set depthBias",
+          "signature": "set depthBias(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-depthBiasConstant",
+          "name": "get depthBiasConstant",
+          "signature": "get depthBiasConstant(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-depthBiasConstant",
+          "name": "set depthBiasConstant",
+          "signature": "set depthBiasConstant(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-depthBiasSlopeScale",
+          "name": "get depthBiasSlopeScale",
+          "signature": "get depthBiasSlopeScale(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-depthBiasSlopeScale",
+          "name": "set depthBiasSlopeScale",
+          "signature": "set depthBiasSlopeScale(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-depthBiasClamp",
+          "name": "get depthBiasClamp",
+          "signature": "get depthBiasClamp(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-depthBiasClamp",
+          "name": "set depthBiasClamp",
+          "signature": "set depthBiasClamp(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "创建一个 <code>RenderState</code> 实例。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-cloneTo",
+          "name": "cloneTo",
+          "signature": "cloneTo(dest: RenderState): void;",
+          "summary": "克隆",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clone",
+          "name": "clone",
+          "signature": "clone(): RenderState;",
+          "summary": "克隆。",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "克隆副本。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "<code>RenderState</code> 类用于控制渲染状态。",
+    "letter": "R",
+    "keywords": "CULL_NONE CULL_FRONT CULL_BACK BLEND_DISABLE BLEND_ENABLE_ALL BLEND_ENABLE_SEPERATE BLENDPARAM_ZERO BLENDPARAM_ONE BLENDPARAM_SRC_COLOR BLENDPARAM_ONE_MINUS_SRC_COLOR BLENDPARAM_DST_COLOR BLENDPARAM_ONE_MINUS_DST_COLOR BLENDPARAM_SRC_ALPHA BLENDPARAM_ONE_MINUS_SRC_ALPHA BLENDPARAM_DST_ALPHA BLENDPARAM_ONE_MINUS_DST_ALPHA BLENDPARAM_SRC_ALPHA_SATURATE BLENDPARAM_BLENDCOLOR BLENDPARAM_BLEND_ONEMINUS_COLOR BLENDEQUATION_ADD BLENDEQUATION_SUBTRACT BLENDEQUATION_REVERSE_SUBTRACT BLENDEQUATION_MIN BLENDEQUATION_MAX DEPTHTEST_OFF DEPTHTEST_NEVER DEPTHTEST_LESS DEPTHTEST_EQUAL DEPTHTEST_LEQUAL DEPTHTEST_GREATER DEPTHTEST_NOTEQUAL DEPTHTEST_GEQUAL DEPTHTEST_ALWAYS STENCILTEST_OFF STENCILTEST_NEVER STENCILTEST_LESS STENCILTEST_EQUAL STENCILTEST_LEQUAL STENCILTEST_GREATER STENCILTEST_NOTEQUAL STENCILTEST_GEQUAL STENCILTEST_ALWAYS STENCILOP_KEEP STENCILOP_ZERO STENCILOP_REPLACE STENCILOP_INCR STENCILOP_INCR_WRAP STENCILOP_DECR STENCILOP_DECR_WRAP STENCILOP_INVERT cull blend srcBlend dstBlend srcBlendRGB dstBlendRGB srcBlendAlpha dstBlendAlpha blendEquation blendEquationRGB blendEquationAlpha depthTest depthWrite stencilWrite stencilTest stencilWriteMask stencilReadMask stencilRef stencilOp depthBias depthBiasConstant depthBiasSlopeScale depthBiasClamp constructor cloneTo clone"
+  }
+}

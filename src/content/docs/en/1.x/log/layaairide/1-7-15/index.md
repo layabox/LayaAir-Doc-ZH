@@ -1,0 +1,27 @@
+---
+title: "1 7 15"
+description: "LayaAir 1.x documentation for 1 7 15."
+slug: "log/layaairide/1-7-15"
+draft: true
+---
+
+Add a new release panel (beta), replacing the old publishing functionalities
+
+Major update features :
+
+- Add QQ to play a game of release support, easy to release ordinary  projects for QQ play
+- Improve WeChat mini-game release support, one key solution to merge JS and TS projects into JS file release
+- Improve the old publishing process, improve png, jpg compression, increase json compression, increase js confusion
+- Improve the old release process, improve PNG, JPG compression, increase JSON compression, and adding JS obfuscation
+
+In addition, the old publishing system is also moved to the Project menu, follow-up will further optimize the release function capabilities to make it more intelligent.
+
+Publish detailed tutorials: https://ldc.layabox.com/doc/?nav=zh-as-2-0-4
+
+
+
+![publish](/zh/1.x/log/layaairide-publish-642ae642.png)
+
+QQ play a emulator display
+
+![qqwanyiwan](/zh/1.x/log/layaairide-qqwanyiwan-ceee8d8c.png)

@@ -1,0 +1,456 @@
+{
+  "slug": "VideoTexture",
+  "name": "Laya.VideoTexture",
+  "shortName": "VideoTexture",
+  "kind": "类",
+  "signature": "class VideoTexture extends BaseTexture",
+  "signatures": [
+    "class VideoTexture extends BaseTexture"
+  ],
+  "summary": "VideoTexture 多媒体纹理",
+  "summary-en": "VideoTexture Multimedia texture",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.BaseTexture",
+      "slug": "BaseTexture"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-element",
+          "name": "element",
+          "signature": "readonly element: HTMLVideoElement;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-videoEvent_update",
+          "name": "videoEvent_update",
+          "signature": "static videoEvent_update: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-updateFrame",
+          "name": "set updateFrame",
+          "signature": "set updateFrame(value: number);",
+          "summary": "视频纹理更新帧率",
+          "summary-en": "videoTexture update frame",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-updateFrame",
+          "name": "get updateFrame",
+          "signature": "get updateFrame(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-useFrame",
+          "name": "set useFrame",
+          "signature": "set useFrame(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-useFrame",
+          "name": "get useFrame",
+          "signature": "get useFrame(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-gammaCorrection",
+          "name": "get gammaCorrection",
+          "signature": "get gammaCorrection(): number;",
+          "summary": "gamma 校正值",
+          "summary-en": "The gamma correction value",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-source",
+          "name": "get source",
+          "signature": "get source(): string;",
+          "summary": "视频的源 URL",
+          "summary-en": "The source URL for the video",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-source",
+          "name": "set source",
+          "signature": "set source(url: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-frameRender",
+          "name": "get frameRender",
+          "signature": "get frameRender(): boolean;",
+          "summary": "是否每一帧都渲染",
+          "summary-en": "Whether to render every frame",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-frameRender",
+          "name": "set frameRender",
+          "signature": "set frameRender(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-defaultTexture",
+          "name": "get defaultTexture",
+          "signature": "get defaultTexture(): Texture2D;",
+          "summary": "默认纹理",
+          "summary-en": "The default texture",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-buffered",
+          "name": "get buffered",
+          "signature": "get buffered(): any;",
+          "summary": "获取表示音视频已缓冲部分的 TimeRanges 对象\nTimeRanges 对象表示用户的音视频缓冲范围。缓冲范围指的是已缓冲音视频的时间范围。如果用户在音视频中跳跃播放，会得到多个缓冲范围。\nbuffered.length 返回缓冲范围个数。如获取第一个缓冲范围则是 buffered.start(0) 和 buffered.end(0)。以秒计。",
+          "summary-en": "Get the TimeRanges object representing the buffered parts of the audio/video\nThe TimeRanges object represents the buffered time ranges of the audio/video. If the user skips around in the audio/video, multiple buffered ranges may be created.\nbuffered.length returns the number of buffered ranges.\nTo get the first buffered range, use buffered.start(0) and buffered.end(0). Values are in seconds.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "TimeRanges(JS)对象",
+              "value-en": "The TimeRanges object"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-currentSrc",
+          "name": "get currentSrc",
+          "signature": "get currentSrc(): string;",
+          "summary": "当前播放源路径",
+          "summary-en": "The current source URL of the video",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-currentTime",
+          "name": "get currentTime",
+          "signature": "get currentTime(): number;",
+          "summary": "当前播放头位置（以秒为单位）",
+          "summary-en": "The current playback position in seconds",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-currentTime",
+          "name": "set currentTime",
+          "signature": "set currentTime(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-volume",
+          "name": "get volume",
+          "signature": "get volume(): number;",
+          "summary": "当前音量",
+          "summary-en": "The current volume level",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-volume",
+          "name": "set volume",
+          "signature": "set volume(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-readyState",
+          "name": "get readyState",
+          "signature": "get readyState(): any;",
+          "summary": "视频元素的就绪状态：\n- 0 = HAVE_NOTHING - 没有关于音频/视频是否就绪的信息\n- 1 = HAVE_METADATA - 关于音频/视频就绪的元数据\n- 2 = HAVE_CURRENT_DATA - 关于当前播放位置的数据是可用的，但没有足够的数据来播放下一帧/毫秒\n- 3 = HAVE_FUTURE_DATA - 当前及至少下一帧的数据是可用的\n- 4 = HAVE_ENOUGH_DATA - 可用数据足以开始播放",
+          "summary-en": "The readiness state of the video element:\n- 0 = HAVE_NOTHING - No information is available about the audio/video\n- 1 = HAVE_METADATA - Metadata for the audio/video is ready\n- 2 = HAVE_CURRENT_DATA - Data for the current playback position is available, but not enough to play the next frame/millisecond\n- 3 = HAVE_FUTURE_DATA - Data for the current and at least the next frame is available\n- 4 = HAVE_ENOUGH_DATA - Enough data is available to start playing",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-videoWidth",
+          "name": "get videoWidth",
+          "signature": "get videoWidth(): number;",
+          "summary": "视频源宽度。ready 事件触发后可用。",
+          "summary-en": "The width of the video source. Available after the ready event is triggered.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-videoHeight",
+          "name": "get videoHeight",
+          "signature": "get videoHeight(): number;",
+          "summary": "视频源高度。ready 事件触发后可用。",
+          "summary-en": "The height of the video source. Available after the ready event is triggered.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-duration",
+          "name": "get duration",
+          "signature": "get duration(): number;",
+          "summary": "视频长度（秒）。ready 事件触发后可用。",
+          "summary-en": "The duration of the video in seconds. Available after the ready event is triggered.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-ended",
+          "name": "get ended",
+          "signature": "get ended(): boolean;",
+          "summary": "音频/视频的播放是否已结束",
+          "summary-en": "If the playback of the audio/video has ended",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-error",
+          "name": "get error",
+          "signature": "get error(): MediaError;",
+          "summary": "返回表示音频/视频错误状态的 MediaError 对象",
+          "summary-en": "Return the MediaError object representing the error state of the audio/video",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-loop",
+          "name": "get loop",
+          "signature": "get loop(): boolean;",
+          "summary": "音频/视频是否应在结束时重新播放",
+          "summary-en": "Whether the audio/video should loop when it reaches the end",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-loop",
+          "name": "set loop",
+          "signature": "set loop(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-playbackRate",
+          "name": "get playbackRate",
+          "signature": "get playbackRate(): number;",
+          "summary": "音频/视频的当前播放速度。如：\n- 1.0：正常速度\n- 0.5：半速（更慢）\n- 2.0：倍速（更快）\n- -1.0：向后，正常速度\n- -0.5：向后，半速\n注意：只有 Google Chrome 和 Safari 支持 playbackRate 属性。",
+          "summary-en": "The current playback speed of the audio/video. For example:\n- 1.0: Normal speed\n- 0.5: Half speed (slower)\n- 2.0: Double speed (faster)\n- -1.0: Backwards, normal speed\n- -0.5: Backwards, half speed\nNote: Only Google Chrome and Safari support the playbackRate property.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-playbackRate",
+          "name": "set playbackRate",
+          "signature": "set playbackRate(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-muted",
+          "name": "get muted",
+          "signature": "get muted(): boolean;",
+          "summary": "视频的静音状态",
+          "summary-en": "The muted state of the video",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-muted",
+          "name": "set muted",
+          "signature": "set muted(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-paused",
+          "name": "get paused",
+          "signature": "get paused(): boolean;",
+          "summary": "视频是否暂停",
+          "summary-en": "If the video is paused",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-preload",
+          "name": "get preload",
+          "signature": "get preload(): string;",
+          "summary": "视频的预加载属性。可赋值如下：\n- \"auto\"：指示一旦页面加载，则开始加载视频\n- \"metadata\"：指示当页面加载后仅加载音频/视频的元数据\n- \"none\"：指示页面加载后不应加载音频/视频",
+          "summary-en": "The preload attribute of the video. Possible values:\n- \"auto\": Indicates that the video should be loaded as soon as the page loads\n- \"metadata\": Indicates that only metadata should be loaded when the page loads\n- \"none\": Indicates that the video should not be loaded when the page loads",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-preload",
+          "name": "set preload",
+          "signature": "set preload(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-seekable",
+          "name": "get seekable",
+          "signature": "get seekable(): any;",
+          "summary": "参见：http://www.w3school.com.cn/tags/av_prop_seekable.asp",
+          "summary-en": "see: http://www.w3school.com.cn/tags/av_prop_seekable.asp象",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-seeking",
+          "name": "get seeking",
+          "signature": "get seeking(): boolean;",
+          "summary": "返回用户目前是否在音频/视频中寻址。\n寻址（Seeking）指的是用户在音频/视频中移动/跳跃到新的位置。",
+          "summary-en": "Returns whether the user is currently seeking in the audio/video.\nSeeking refers to the user moving/jumping to a new position in the audio/video.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-loadedmetadata",
+          "name": "loadedmetadata",
+          "signature": "loadedmetadata(): void;",
+          "summary": "视频元素的 loadedmetadata 事件的回调方法。\n处理视频资源加载完毕后的初始化工作，用于在视频正确加载后，做必要的纹理和播放设置，确保视频能在渲染时被正确处理。",
+          "summary-en": "Handle the loadedmetadata event of the video element.\nProcesses the initialization work after the video resource is loaded, ensuring that necessary texture and playback settings are made so that the video can be properly handled during rendering.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-play",
+          "name": "play",
+          "signature": "play(): void;",
+          "summary": "开始播放视频",
+          "summary-en": "Start playing the video",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-pause",
+          "name": "pause",
+          "signature": "pause(): void;",
+          "summary": "暂停播放视频",
+          "summary-en": "Pause the video playback",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-load",
+          "name": "load",
+          "signature": "load(): void;",
+          "summary": "重新加载视频",
+          "summary-en": "Reload the video",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-canPlayType",
+          "name": "canPlayType",
+          "signature": "canPlayType(type: string): CanPlayTypeResult;",
+          "summary": "检测是否支持播放指定格式视频",
+          "summary-en": "Check if the specified video format is supported for playback",
+          "meta": [
+            {
+              "label": "type",
+              "value": "视频格式类型 \"mp4\",\"ogg\",\"webm\",\"m3u8\"等。",
+              "value-en": "Video format type, such as \"mp4\", \"ogg\", \"webm\", \"m3u8\", etc."
+            },
+            {
+              "label": "返回值",
+              "value": "表示支持的级别。可能的值：\n- \"probably\": 浏览器最可能支持该音频/视频类型\n- \"maybe\": 浏览器也许支持该音频/视频类型\n- \"\": （空字符串）浏览器不支持该音频/视频类型",
+              "value-en": "The level of support. Possible values:\n- \"probably\": The browser most likely supports this audio/video type\n- \"maybe\": The browser might support this audio/video type\n- \"\": (empty string) The browser does not support this audio/video type"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "销毁当前实例并释放资源。",
+          "summary-en": "Destroys the current instance and releases resources.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "VideoTexture 多媒体纹理",
+    "summary-en": "VideoTexture Multimedia texture",
+    "letter": "V",
+    "keywords": "element videoEvent_update updateFrame useFrame loadedmetadata gammaCorrection source frameRender play defaultTexture pause load canPlayType buffered currentSrc currentTime volume readyState videoWidth videoHeight duration ended error loop playbackRate muted paused preload seekable seeking destroy"
+  }
+}

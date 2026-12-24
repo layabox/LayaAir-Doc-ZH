@@ -1,0 +1,109 @@
+{
+  "slug": "AutoBitmap",
+  "name": "Laya.AutoBitmap",
+  "shortName": "AutoBitmap",
+  "kind": "类",
+  "signature": "class AutoBitmap extends Graphics",
+  "signatures": [
+    "class AutoBitmap extends Graphics"
+  ],
+  "summary": "AutoBitmap 类是用于表示位图图像或绘制图形的显示对象。\n\n封装了位置，宽高及九宫格的处理，供UI组件使用。",
+  "summary-en": "AutoBitmap class is the display object that is used to display bitmap images or to draw graphics.\n\nSealed positions, wide and nine-mode processing for use by UI components.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Graphics",
+      "slug": "Graphics"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-autoCacheCmd",
+          "name": "autoCacheCmd",
+          "signature": "autoCacheCmd: boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sizeGrid",
+          "name": "sizeGrid",
+          "signature": "sizeGrid: Array<any>;",
+          "summary": "当前实例的有效缩放网格数据。\n\n如果设置为null,则在应用任何缩放转换时，将正常缩放整个显示对象。\n\n\n数据格式：[上边距,右边距,下边距,左边距,是否重复填充(值为0：不重复填充，1：重复填充)]。\n<ul><li>例如：[4,4,4,4,1]</li></ul>\n\n\n sizeGrid 的值如下所示：\n<ol>\n<li>上边距</li>\n<li>右边距</li>\n<li>下边距</li>\n<li>左边距</li>\n<li>是否重复填充(值为0：不重复填充，1：重复填充)</li>\n</ol>\n\n\n当定义 sizeGrid 属性时，该显示对象被分割到以 sizeGrid 数据中的\"上边距,右边距,下边距,左边距\" 组成的矩形为基础的具有九个区域的网格中，该矩形定义网格的中心区域。网格的其它八个区域如下所示：\n<ul>\n<li>矩形上方的区域</li>\n<li>矩形外的右上角</li>\n<li>矩形左侧的区域</li>\n<li>矩形右侧的区域</li>\n<li>矩形外的左下角</li>\n<li>矩形下方的区域</li>\n<li>矩形外的右下角</li>\n<li>矩形外的左上角</li>\n</ul>\n同时也支持3宫格，比如0,4,0,4,1为水平3宫格，4,0,4,0,1为垂直3宫格，3宫格性能比9宫格高。",
+          "summary-en": "Scale-grid data for this instance. If null, scaling applies to the entire display object. The array contains the top, right, bottom and left margins, followed by a repeat flag (0 to stretch, 1 to tile). For example, [4,4,4,4,1] splits the display object into a center rectangle and eight surrounding regions. The setting also supports horizontal three-slice scaling with [0,4,0,4,1] and vertical three-slice scaling with [4,0,4,0,1]. Three-slice scaling is faster than nine-slice scaling.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-width",
+          "name": "width",
+          "signature": "width: number;",
+          "summary": "表示显示对象的宽度，以像素为单位。",
+          "summary-en": "The width of the display object, in pixels.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-height",
+          "name": "height",
+          "signature": "height: number;",
+          "summary": "表示显示对象的高度，以像素为单位。",
+          "summary-en": "The height of the display object, in pixels.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-source",
+          "name": "source",
+          "signature": "source: Texture;",
+          "summary": "对象的纹理资源。",
+          "summary-en": "The texture resource of the object.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clear",
+          "name": "clear",
+          "signature": "clear(recoverCmds?: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "AutoBitmap 类是用于表示位图图像或绘制图形的显示对象。 封装了位置，宽高及九宫格的处理，供UI组件使用。",
+    "summary-en": "AutoBitmap class is the display object that is used to display bitmap images or to draw graphics. Sealed positions, wide and nine-mode processing for use by UI ",
+    "letter": "A",
+    "keywords": "autoCacheCmd destroy sizeGrid width height source clear"
+  }
+}

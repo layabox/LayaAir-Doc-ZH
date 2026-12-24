@@ -1,0 +1,342 @@
+{
+  "slug": "URL",
+  "name": "Laya.URL",
+  "shortName": "URL",
+  "kind": "类",
+  "signature": "class URL",
+  "signatures": [
+    "class URL"
+  ],
+  "summary": "`URL` 类提供URL格式化和版本管理功能。\n- 引擎加载资源时，会自动调用formatURL函数格式化URL路径。\n- 通过basePath属性可以设置网络基础路径。\n- 通过设置customFormat函数，可以自定义URL格式化的方式。",
+  "summary-en": "The `URL` class provides URL formatting and version management.\n- The engine automatically calls the formatURL function to format URL paths when loading resources.\n- You can set the network base path through the basePath property.\n- By setting the customFormat function, you can customize the way URLs are formatted.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-version",
+          "name": "version",
+          "signature": "static version: Record<string, string>;",
+          "summary": "URL地址版本映射表。例如，{\"aaa/bb.png\":\"edcba\",\"aaa/bb.png\":\"1342a\"}。默认情况下，通过formatURL格式化后，会自动生成为\"aaa/bb-1342a.png\"的地址。",
+          "summary-en": "URL address version mapping table. For example, {\"aaa/bb.png\":\"edcba\",\"aaa/bb.png\":\"1342a\"}. By default, after formatting through formatURL, it will automatically generate an address like \"aaa/bb-1342a.png\".",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-basePath",
+          "name": "basePath",
+          "signature": "static basePath: string;",
+          "summary": "基础路径。如果不设置，默认为当前网页的路径。最终地址将被格式化为 basePath + 相对URL地址。",
+          "summary-en": "Base path. If not set, it defaults to the path of the current web page. The final address will be formatted as basePath + relative URL address.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-basePaths",
+          "name": "basePaths",
+          "signature": "static basePaths: Record<string, string>;",
+          "summary": "扩展的基础路径映射表。例如，{\"aa/\":\"http://abc.com/\"}，则把路径以aa/开头的资源映射到http://abc.com/下。",
+          "summary-en": "Extended base path mapping table. For example, {\"aa/\":\"http://abc.com/\"}, then resources with paths starting with aa/ will be mapped to http://abc.com/.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-url",
+          "name": "get url",
+          "signature": "get url(): string;",
+          "summary": "格式化后的地址。",
+          "summary-en": "The formatted address.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-path",
+          "name": "get path",
+          "signature": "get path(): string;",
+          "summary": "地址的文件夹路径（不包括文件名）。",
+          "summary-en": "The folder path of the address (excluding the file name).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-customFormat",
+          "name": "customFormat",
+          "signature": "static customFormat: Function;",
+          "summary": "自定义URL格式化的方式。例如：customFormat = function(url:String):String{}",
+          "summary-en": "Custom URL formatting function. For example: customFormat = function(url:String):String{}",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-rootPath",
+          "name": "get rootPath",
+          "signature": "static get rootPath(): string;",
+          "summary": "指以'~/'开头的的url路径的映射。\n不推荐使用，应该使用basePaths。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-rootPath",
+          "name": "set rootPath",
+          "signature": "static set rootPath(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-initMiniGameExtensionOverrides",
+          "name": "initMiniGameExtensionOverrides",
+          "signature": "static initMiniGameExtensionOverrides(): void;",
+          "summary": "初始化小游戏的文件扩展名覆盖。",
+          "summary-en": "Initialize file extension overrides for mini-game.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-formatURL",
+          "name": "formatURL",
+          "signature": "static formatURL(url: string, base?: string): string;",
+          "summary": "包含normalizedURL功能，并且合并base，如果base没有提供，则使用URL.basePath或者URL.rootPath。",
+          "meta": [
+            {
+              "label": "url",
+              "value": "地址。"
+            },
+            {
+              "label": "base",
+              "value": "基础路径，如果没有，则使用URL.basePath或者URL.rootPath。"
+            },
+            {
+              "label": "返回值",
+              "value": "格式化处理后的地址。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-postFormatURL",
+          "name": "postFormatURL",
+          "signature": "static postFormatURL(url: string): string;",
+          "summary": "处理扩展名的自动转换。",
+          "summary-en": "Process automatic conversion of file extensions.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "要处理的地址。",
+              "value-en": "The address to be processed."
+            },
+            {
+              "label": "返回值",
+              "value": "处理后的地址。",
+              "value-en": "The processed address."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-normalize",
+          "name": "normalize",
+          "signature": "static normalize(url: string): string;",
+          "summary": "格式化相对路径。主要是处理 '.' 和 '..' 这些情况。",
+          "summary-en": "Normalize a relative path. Mainly handles cases with '.' and '..'.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "要格式化的路径。",
+              "value-en": "The URL to normalize."
+            },
+            {
+              "label": "返回值",
+              "value": "格式化后的路径。",
+              "value-en": "The normalized URL."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getResURLByUUID",
+          "name": "getResURLByUUID",
+          "signature": "static getResURLByUUID(url: string): string;",
+          "summary": "通过 UUID 获取资源 URL。",
+          "summary-en": "Get the resource URL by UUID.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "输入的 URL 或 UUID。",
+              "value-en": "The input URL or UUID."
+            },
+            {
+              "label": "返回值",
+              "value": "资源 URL。",
+              "value-en": "The resource URL."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-join",
+          "name": "join",
+          "signature": "static join(base: string, path: string): string;",
+          "summary": "组合相对路径并格式化。",
+          "summary-en": "Combine and normalize relative paths.",
+          "meta": [
+            {
+              "label": "base",
+              "value": "基础路径。",
+              "value-en": "The base path."
+            },
+            {
+              "label": "path",
+              "value": "要合并的路径。",
+              "value-en": "The path to join."
+            },
+            {
+              "label": "返回值",
+              "value": "合并并格式化后的路径。",
+              "value-en": "The combined and normalized path."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getPath",
+          "name": "getPath",
+          "signature": "static getPath(url: string): string;",
+          "summary": "获取指定 URL 的文件夹路径（不包括文件名）。注意：末尾有斜杠（/）。",
+          "summary-en": "Get the folder path of the specified URL (excluding the file name). Note: the returned path has a trailing slash (/).",
+          "meta": [
+            {
+              "label": "url",
+              "value": "地址。",
+              "value-en": "The URL address."
+            },
+            {
+              "label": "返回值",
+              "value": "文件夹路径。",
+              "value-en": "The folder path with a trailing slash (/)."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getFileName",
+          "name": "getFileName",
+          "signature": "static getFileName(url: string): string;",
+          "summary": "获取指定 URL 的文件名。",
+          "summary-en": "Get the file name of the specified URL.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "地址。",
+              "value-en": "The URL address."
+            },
+            {
+              "label": "返回值",
+              "value": "文件名。",
+              "value-en": "The file name."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getURLVerion",
+          "name": "getURLVerion",
+          "signature": "static getURLVerion(url: string): string;",
+          "summary": "获取 URL 版本字符。",
+          "summary-en": "Get the version string of the URL.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "要检查的 URL。",
+              "value-en": "The URL to check."
+            },
+            {
+              "label": "返回值",
+              "value": "版本字符串或 null（如果未找到）。",
+              "value-en": "The version string or null if not found."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-overrideExtension",
+          "name": "overrideExtension",
+          "signature": "static overrideExtension(originalExts: Array<string>, targetExt: string, miniGameOnly?: boolean): void;",
+          "summary": "下载时，转换 URL 的扩展名。",
+          "summary-en": "Override the file extension for downloading.",
+          "meta": [
+            {
+              "label": "originalExts",
+              "value": "原始扩展名。例如[\"scene\"]。",
+              "value-en": "The original extensions. For example, [\"scene\"]."
+            },
+            {
+              "label": "targetExt",
+              "value": "要转换为的扩展名。例如\"json\"。",
+              "value-en": "The target extension to convert to. For example, \"json\"."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(url: string);",
+          "summary": "创建一个新的 `URL` 实例。",
+          "summary-en": "Create a new `URL` instance.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "要格式化的URL地址。",
+              "value-en": "The URL to be formatted."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "`URL` 类提供URL格式化和版本管理功能。 - 引擎加载资源时，会自动调用formatURL函数格式化URL路径。 - 通过basePath属性可以设置网络基础路径。 - 通过设置customFormat函数，可以自定义URL格式化的方式。",
+    "summary-en": "The `URL` class provides URL formatting and version management. - The engine automatically calls the formatURL function to format URL paths when loading resourc",
+    "letter": "U",
+    "keywords": "version basePath basePaths initMiniGameExtensionOverrides constructor url path customFormat rootPath formatURL postFormatURL normalize getResURLByUUID join getPath getFileName getURLVerion overrideExtension"
+  }
+}

@@ -1,0 +1,70 @@
+name: Publish documentation
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Build and inspect locally, compare COS, upload, or refresh
+        type: choice
+        default: local-plan
+        options:
+          - local-plan
+          - dry-run
+          - cos-only
+          - deploy
+          - refresh-only
+      refresh_directory:
+        description: Refresh the complete /docs/ directory after a cutover
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: layaair-docs-production
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v5
+        if: inputs.mode != 'refresh-only'
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: npm run test:deploy
+      - if: inputs.mode != 'refresh-only'
+        run: npm run build:website
+      - uses: actions/cache/restore@v4
+        if: inputs.mode != 'local-plan'
+        with:
+          path: releases/docs/*.json
+          key: docs-release-state-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: docs-release-state-
+      - name: Plan or publish
+        env:
+          DOC_DEPLOY_MODE: ${{ inputs.mode }}
+          DOC_REFRESH_DIRECTORY: ${{ inputs.refresh_directory }}
+          TENCENTCLOUD_SECRET_ID: ${{ secrets.TENCENTCLOUD_SECRET_ID }}
+          TENCENTCLOUD_SECRET_KEY: ${{ secrets.TENCENTCLOUD_SECRET_KEY }}
+          TENCENTCLOUD_TOKEN: ${{ secrets.TENCENTCLOUD_TOKEN }}
+        run: |
+          args=()
+          if [[ "$DOC_DEPLOY_MODE" != deploy ]]; then
+            args+=("--$DOC_DEPLOY_MODE")
+          fi
+          if [[ "$DOC_REFRESH_DIRECTORY" == true ]]; then
+            args+=(--refresh-directory)
+          fi
+          npm run deploy -- "${args[@]}"
+      - uses: actions/cache/save@v4
+        if: always() && inputs.mode != 'local-plan' && inputs.mode != 'dry-run' && hashFiles('releases/docs/*.json') != ''
+        with:
+          path: releases/docs/*.json
+          key: docs-release-state-${{ github.run_id }}-${{ github.run_attempt }}

@@ -1,0 +1,22 @@
+{
+  "slug": "prepareStateOwners",
+  "name": "Laya.prepareStateOwners",
+  "shortName": "prepareStateOwners",
+  "kind": "函数",
+  "signature": "function prepareStateOwners(ctx: AnimatorBindContext, clipStateInfo: AnimatorState): void;",
+  "signatures": [
+    "function prepareStateOwners(ctx: AnimatorBindContext, clipStateInfo: AnimatorState): void;"
+  ],
+  "summary": "解析 state._clip 的每条曲线到 state._nodeOwners。\n步骤：\n  1) 把 state._nodeOwners 长度设为 frameNodes.count；\n  2) 逐 node：沿 nodePath 在 sprite 树里 getChild 定位 propertyOwner；\n  3) 若 node.propertyOwner（指定属性名）非空，再读一层；缺失则回退 AnimatorResource 注册表；\n  4) 调 addKeyframeNodeOwner 建/复用 owner。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [],
+  "search": {
+    "summary": "解析 state._clip 的每条曲线到 state._nodeOwners。 步骤： 1) 把 state._nodeOwners 长度设为 frameNodes.count； 2) 逐 node：沿 nodePath 在 sprite 树里 getChild 定位 propertyOwner； 3) 若 node",
+    "letter": "P",
+    "keywords": ""
+  }
+}

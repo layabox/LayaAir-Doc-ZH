@@ -1,0 +1,233 @@
+{
+  "slug": "PostProcess2D",
+  "name": "Laya.PostProcess2D",
+  "shortName": "PostProcess2D",
+  "kind": "类",
+  "signature": "class PostProcess2D extends EventDispatcher",
+  "signatures": [
+    "class PostProcess2D extends EventDispatcher"
+  ],
+  "summary": "2D 渲染的后期处理效果。",
+  "summary-en": "Post-process effects for 2D rendering.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.EventDispatcher",
+      "slug": "EventDispatcher"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-enabled",
+          "name": "get enabled",
+          "signature": "get enabled(): boolean;",
+          "summary": "是否启用后期处理效果。",
+          "summary-en": "Whether the post-processing effect is enabled.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-enabled",
+          "name": "set enabled",
+          "signature": "set enabled(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-owner",
+          "name": "get owner",
+          "signature": "get owner(): Sprite;",
+          "summary": "后期处理效果的拥有者。",
+          "summary-en": "The owner of the post-processing effect.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-owner",
+          "name": "set owner",
+          "signature": "set owner(value: Sprite);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-effects",
+          "name": "get effects",
+          "signature": "get effects(): PostProcess2DEffect[];",
+          "summary": "设置后期处理效果数组。",
+          "summary-en": "Set the array of post-process effects.IDE main",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-effects",
+          "name": "set effects",
+          "signature": "set effects(value: PostProcess2DEffect[]);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getEffect",
+          "name": "getEffect",
+          "signature": "getEffect<T extends PostProcess2DEffect>(classReg: new () => T): T;",
+          "summary": "根据类型获取后期处理实例。",
+          "summary-en": "Get a post-processing instance based on its type.",
+          "meta": [
+            {
+              "label": "classReg",
+              "value": "注册的后期处理类型",
+              "value-en": "The registered post-processing class type."
+            },
+            {
+              "label": "返回值",
+              "value": "后期处理效果实例，如果没有找到则返回null",
+              "value-en": "The post-processing effect instance, or null if not found."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setResource",
+          "name": "setResource",
+          "signature": "setResource(value: RenderTexture2D): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getDestRT",
+          "name": "getDestRT",
+          "signature": "getDestRT(): RenderTexture2D;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addEffect",
+          "name": "addEffect",
+          "signature": "addEffect<T extends PostProcess2DEffect>(effect: T): T | null;",
+          "summary": "添加一个后期处理效果。",
+          "summary-en": "Add a post-processing effect.",
+          "meta": [
+            {
+              "label": "effect",
+              "value": "要添加的后期处理效果。",
+              "value-en": "The post-processing effect to add."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeEffect",
+          "name": "removeEffect",
+          "signature": "removeEffect(effect: PostProcess2DEffect): void;",
+          "summary": "移除一个后期处理效果。",
+          "summary-en": "Remove a post-processing effect.",
+          "meta": [
+            {
+              "label": "effect",
+              "value": "要移除的后期处理效果。",
+              "value-en": "The post-processing effect to remove."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clear",
+          "name": "clear",
+          "signature": "clear(): void;",
+          "summary": "清除所有后期处理效果。",
+          "summary-en": "Clear all post-processing effects.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearCMD",
+          "name": "clearCMD",
+          "signature": "clearCMD(): void;",
+          "summary": "清除后期处理指令流。",
+          "summary-en": "Clear the post-processing command buffer.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-recoverAllRTS",
+          "name": "recoverAllRTS",
+          "signature": "recoverAllRTS(): void;",
+          "summary": "回收后处理效果中使用的所有RT。",
+          "summary-en": "Recover all RTs used in post-processing effects.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-apply",
+          "name": "apply",
+          "signature": "apply(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "2D 渲染的后期处理效果。",
+    "summary-en": "Post-process effects for 2D rendering.",
+    "letter": "P",
+    "keywords": "enabled constructor owner getEffect setResource getDestRT effects addEffect removeEffect clear clearCMD recoverAllRTS apply destroy"
+  }
+}

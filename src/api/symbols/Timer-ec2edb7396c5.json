@@ -1,0 +1,377 @@
+{
+  "slug": "Timer",
+  "name": "Laya.Timer",
+  "shortName": "Timer",
+  "kind": "类",
+  "signature": "class Timer",
+  "signatures": [
+    "class Timer"
+  ],
+  "summary": "Timer 是时钟管理类。它是一个单例，不要手动实例化此类，应该通过 Laya.timer 访问。",
+  "summary-en": "The `Timer` class is responsible for time management. It is a singleton and should not be instantiated manually. Access it via `Laya.timer`",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-scale",
+          "name": "scale",
+          "signature": "scale: number;",
+          "summary": "时针缩放。",
+          "summary-en": "Timewise Zoom.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-currTimer",
+          "name": "currTimer",
+          "signature": "currTimer: number;",
+          "summary": "当前帧开始的时间。",
+          "summary-en": "The current frame starts at the time.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-currFrame",
+          "name": "currFrame",
+          "signature": "currFrame: number;",
+          "summary": "当前的帧数。",
+          "summary-en": "The current frame count.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-delta",
+          "name": "get delta",
+          "signature": "get delta(): number;",
+          "summary": "两帧之间的时间间隔,单位毫秒。",
+          "summary-en": "Time interval between frames, milliseconds.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(autoActive?: boolean);",
+          "summary": "创建 Timer 类的一个实例。",
+          "summary-en": "Creates an example of the Timer class.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-once",
+          "name": "once",
+          "signature": "once(delay: number, caller: any, method: Function, args?: any[], coverBefore?: boolean): void;",
+          "summary": "定时执行一次。",
+          "summary-en": "Executes once after a delay.",
+          "meta": [
+            {
+              "label": "delay",
+              "value": "延迟时间(单位为毫秒)。",
+              "value-en": "The delay time in milliseconds."
+            },
+            {
+              "label": "caller",
+              "value": "执行域(this)。",
+              "value-en": "The scope of the object (this)."
+            },
+            {
+              "label": "method",
+              "value": "定时器回调函数。",
+              "value-en": "The callback function to be executed by the timer."
+            },
+            {
+              "label": "args",
+              "value": "回调参数。",
+              "value-en": "The arguments to pass to the callback function."
+            },
+            {
+              "label": "coverBefore",
+              "value": "是否覆盖之前的延迟执行，默认为 true 。",
+              "value-en": "Whether to overwrite previous delayed execution, default is true."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-loop",
+          "name": "loop",
+          "signature": "loop(delay: number, caller: any, method: Function, args?: any[], coverBefore?: boolean, jumpFrame?: boolean): void;",
+          "summary": "定时重复执行。",
+          "summary-en": "Repeatedly executes at intervals.",
+          "meta": [
+            {
+              "label": "delay",
+              "value": "间隔时间(单位毫秒)。",
+              "value-en": "The interval time in milliseconds."
+            },
+            {
+              "label": "caller",
+              "value": "执行域(this)。",
+              "value-en": "The scope of the object (this)."
+            },
+            {
+              "label": "method",
+              "value": "定时器回调函数。",
+              "value-en": "The callback function to be executed by the timer."
+            },
+            {
+              "label": "args",
+              "value": "回调参数。",
+              "value-en": "The arguments to pass to the callback function."
+            },
+            {
+              "label": "coverBefore",
+              "value": "是否覆盖之前的延迟执行，默认为 true 。",
+              "value-en": "Whether to overwrite previous delayed execution, default is true."
+            },
+            {
+              "label": "jumpFrame",
+              "value": "时钟是否跳帧。基于时间的循环回调，单位时间间隔内，如能执行多次回调，出于性能考虑，引擎默认只执行一次，设置jumpFrame=true后，则回调会连续执行多次",
+              "value-en": "The clock jumps. Time-based loop echoes, within a time interval, the echoes are repeated several times, and the engine defaults only once for performance reasons and sets the jumpFrame=true."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-frameOnce",
+          "name": "frameOnce",
+          "signature": "frameOnce(delay: number, caller: any, method: Function, args?: any[], coverBefore?: boolean): void;",
+          "summary": "定时执行一次(基于帧率)。",
+          "summary-en": "A time-bound implementation (based on frame rates).",
+          "meta": [
+            {
+              "label": "delay",
+              "value": "延迟几帧(单位为帧)。",
+              "value-en": "Delays in several frames (in units)."
+            },
+            {
+              "label": "caller",
+              "value": "执行域(this)。",
+              "value-en": "The scope of the object (this)."
+            },
+            {
+              "label": "method",
+              "value": "定时器回调函数。",
+              "value-en": "The callback function to be executed by the timer."
+            },
+            {
+              "label": "args",
+              "value": "回调参数。",
+              "value-en": "The arguments to pass to the callback function."
+            },
+            {
+              "label": "coverBefore",
+              "value": "是否覆盖之前的延迟执行，默认为 true 。",
+              "value-en": "Whether to overwrite previous delayed execution, default is true."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-frameLoop",
+          "name": "frameLoop",
+          "signature": "frameLoop(delay: number, caller: any, method: Function, args?: any[], coverBefore?: boolean): void;",
+          "summary": "定时重复执行(基于帧率)。",
+          "summary-en": "Repeated execution timed (based on frame rates).",
+          "meta": [
+            {
+              "label": "delay",
+              "value": "间隔几帧(单位为帧)。",
+              "value-en": "(a) A number of frames (in units)."
+            },
+            {
+              "label": "caller",
+              "value": "执行域(this)。",
+              "value-en": "The scope of the object (this)."
+            },
+            {
+              "label": "method",
+              "value": "定时器回调函数。",
+              "value-en": "The callback function to be executed by the timer."
+            },
+            {
+              "label": "args",
+              "value": "回调参数。",
+              "value-en": "The arguments to pass to the callback function."
+            },
+            {
+              "label": "coverBefore",
+              "value": "是否覆盖之前的延迟执行，默认为 true 。",
+              "value-en": "Whether to overwrite previous delayed execution, default is true."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-toString",
+          "name": "toString",
+          "signature": "toString(): string;",
+          "summary": "返回统计信息。",
+          "summary-en": "Returns the statistical information.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clear",
+          "name": "clear",
+          "signature": "clear(caller: any, method: Function): void;",
+          "summary": "清理定时器。",
+          "summary-en": "Cleaning the timer.",
+          "meta": [
+            {
+              "label": "caller",
+              "value": "执行域(this)。",
+              "value-en": "The scope of the object (this)."
+            },
+            {
+              "label": "method",
+              "value": "定时器回调函数。",
+              "value-en": "Timer callback function."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearAll",
+          "name": "clearAll",
+          "signature": "clearAll(caller: any): void;",
+          "summary": "清理对象身上的所有定时器。",
+          "summary-en": "Clears all timers associated with the object.",
+          "meta": [
+            {
+              "label": "caller",
+              "value": "执行域(this)。",
+              "value-en": "The scope of the object (this)."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-callLater",
+          "name": "callLater",
+          "signature": "callLater(caller: any, method: Function, args?: any[]): void;",
+          "summary": "延迟执行。",
+          "summary-en": "Delays the execution.",
+          "meta": [
+            {
+              "label": "caller",
+              "value": "执行域(this)。",
+              "value-en": "The scope of the object (this)."
+            },
+            {
+              "label": "method",
+              "value": "定时器回调函数。",
+              "value-en": "The timer callback function."
+            },
+            {
+              "label": "args",
+              "value": "回调参数。",
+              "value-en": "The callback arguments."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-runCallLater",
+          "name": "runCallLater",
+          "signature": "runCallLater(caller: any, method: Function): void;",
+          "summary": "立即执行 callLater 。",
+          "summary-en": "Immediately. callLater 。",
+          "meta": [
+            {
+              "label": "caller",
+              "value": "执行域(this)。",
+              "value-en": "The scope of the object (this)."
+            },
+            {
+              "label": "method",
+              "value": "定时器回调函数。",
+              "value-en": "The callback function for the timer."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-runTimer",
+          "name": "runTimer",
+          "signature": "runTimer(caller: any, method: Function): void;",
+          "summary": "立即提前执行定时器，执行之后从队列中删除",
+          "summary-en": "Execute the timer in advance and remove it from the queue after execution",
+          "meta": [
+            {
+              "label": "caller",
+              "value": "执行域(this)。",
+              "value-en": "The scope of the object (this)."
+            },
+            {
+              "label": "method",
+              "value": "定时器回调函数。",
+              "value-en": "Timer callback function."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-pause",
+          "name": "pause",
+          "signature": "pause(): void;",
+          "summary": "暂停时钟",
+          "summary-en": "Pause Clock",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-resume",
+          "name": "resume",
+          "signature": "resume(): void;",
+          "summary": "恢复时钟",
+          "summary-en": "Restore Clock",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Timer 是时钟管理类。它是一个单例，不要手动实例化此类，应该通过 Laya.timer 访问。",
+    "summary-en": "The `Timer` class is responsible for time management. It is a singleton and should not be instantiated manually. Access it via `Laya.timer`",
+    "letter": "T",
+    "keywords": "scale currTimer currFrame constructor delta once loop frameOnce frameLoop toString clear clearAll callLater runCallLater runTimer pause resume"
+  }
+}

@@ -1,0 +1,325 @@
+{
+  "slug": "WebGPUBatch_CullDataSet",
+  "name": "Laya.WebGPUBatch_CullDataSet",
+  "shortName": "WebGPUBatch_CullDataSet",
+  "kind": "类",
+  "signature": "class WebGPUBatch_CullDataSet",
+  "signatures": [
+    "class WebGPUBatch_CullDataSet"
+  ],
+  "summary": "用于填充 GPU 裁剪数据的帮助类。",
+  "summary-en": "Helper class for filling GPU culling data.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-fillPlaneCullData",
+          "name": "fillPlaneCullData",
+          "signature": "static fillPlaneCullData(plane: Plane, index: number, data: Float32Array): void;",
+          "summary": "将裁剪平面数据写入指定的 Float32Array。",
+          "summary-en": "Write a culling plane into a Float32Array at the given index.",
+          "meta": [
+            {
+              "label": "plane",
+              "value": "需要写入的裁剪平面。",
+              "value-en": "The culling plane to write."
+            },
+            {
+              "label": "index",
+              "value": "写入的起始位置索引（float 单位）。",
+              "value-en": "The start index in the float array."
+            },
+            {
+              "label": "data",
+              "value": "目标数据数组。",
+              "value-en": "The target float array."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-fillCameraCullData",
+          "name": "fillCameraCullData",
+          "signature": "static fillCameraCullData(cameraCullInfo: CameraCullInfo, index: number, data: Float32Array, dataUint32: Uint32Array): void;",
+          "summary": "使用相机裁剪信息填充裁剪数据（包含视锥体和相机位置）。",
+          "summary-en": "Fill culling data from camera cull info (frustum planes and camera position).",
+          "meta": [
+            {
+              "label": "cameraCullInfo",
+              "value": "相机裁剪信息。",
+              "value-en": "Camera cull info."
+            },
+            {
+              "label": "index",
+              "value": "写入的起始位置索引（float 单位）。",
+              "value-en": "The start index in the float array."
+            },
+            {
+              "label": "data",
+              "value": "目标 float 数据数组。",
+              "value-en": "Target float array."
+            },
+            {
+              "label": "dataUint32",
+              "value": "目标 uint32 数据数组（用于标记）。",
+              "value-en": "Target uint32 array (for flags)."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-fillDirCullData",
+          "name": "fillDirCullData",
+          "signature": "static fillDirCullData(cullInfo: ShadowCullInfo, index: number, data: Float32Array, dataUint32: Uint32Array): void;",
+          "summary": "使用方向光裁剪信息填充裁剪数据（包含裁剪平面 + 光源位置 + 阴影标记）。",
+          "summary-en": "Fill culling data from directional light cull info (including planes, light position and shadow flag).",
+          "meta": [
+            {
+              "label": "cullInfo",
+              "value": "方向光裁剪信息。",
+              "value-en": "Directional light cull info."
+            },
+            {
+              "label": "index",
+              "value": "写入的起始位置索引（float 单位）。",
+              "value-en": "The start index in the float array."
+            },
+            {
+              "label": "data",
+              "value": "目标 float 数据数组。",
+              "value-en": "Target float array."
+            },
+            {
+              "label": "dataUint32",
+              "value": "目标 uint32 数据数组（用于标记）。",
+              "value-en": "Target uint32 array (for flags)."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-fillNOCullData",
+          "name": "fillNOCullData",
+          "signature": "static fillNOCullData(index: number, dataUint32: Uint32Array): void;",
+          "summary": "填充不进行裁剪的标记数据（用于跳过裁剪）。",
+          "summary-en": "Fill data indicating no culling should be performed (skip culling).",
+          "meta": [
+            {
+              "label": "index",
+              "value": "写入的起始位置索引（float 单位）。",
+              "value-en": "The start index in the float array."
+            },
+            {
+              "label": "dataUint32",
+              "value": "目标 uint32 数据数组（用于标记）。",
+              "value-en": "Target uint32 array (for flags)."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-fillSpotCullData",
+          "name": "fillSpotCullData",
+          "signature": "static fillSpotCullData(spotCullInfo: CameraCullInfo, index: number, data: Float32Array, dataUint32: Uint32Array): void;",
+          "summary": "使用聚光灯裁剪信息填充裁剪数据（视锥体 + 相机位置 + 阴影标记）。",
+          "summary-en": "Fill culling data from spot light cull info (frustum + camera position + shadow flag).",
+          "meta": [
+            {
+              "label": "spotCullInfo",
+              "value": "聚光灯裁剪信息。",
+              "value-en": "Spot light cull info."
+            },
+            {
+              "label": "index",
+              "value": "写入的起始位置索引（float 单位）。",
+              "value-en": "The start index in the float array."
+            },
+            {
+              "label": "data",
+              "value": "目标 float 数据数组。",
+              "value-en": "Target float array."
+            },
+            {
+              "label": "dataUint32",
+              "value": "目标 uint32 数据数组（用于标记）。",
+              "value-en": "Target uint32 array (for flags)."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cullByCameraCullInfo2",
+          "name": "cullByCameraCullInfo2",
+          "signature": "static cullByCameraCullInfo2(cameraCullInfo: CameraCullInfo, cullNodeManager: WebGPUMeshBatchCPUCullNodeList, cullOutResoult: WebGPUMeshBatchCPUCullResult, transparent: RenderListQueue, context: IRenderContext3D): void;",
+          "summary": "使用相机裁剪信息进行合批裁剪（动态/静态/预合批）。",
+          "summary-en": "Perform batching culling using camera cull info (dynamic/static/one-batch pre-pass).",
+          "meta": [
+            {
+              "label": "cameraCullInfo",
+              "value": "相机裁剪信息。",
+              "value-en": "Camera cull info."
+            },
+            {
+              "label": "cullNodeManager",
+              "value": "裁剪节点管理器。",
+              "value-en": "Cull node manager."
+            },
+            {
+              "label": "cullOutResoult",
+              "value": "裁剪结果对象。",
+              "value-en": "Culling result object."
+            },
+            {
+              "label": "transparent",
+              "value": "透明物体渲染队列。",
+              "value-en": "Transparent render queue."
+            },
+            {
+              "label": "context",
+              "value": "渲染上下文。",
+              "value-en": "Render context."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cullDirectLightShadow2",
+          "name": "cullDirectLightShadow2",
+          "signature": "static cullDirectLightShadow2(shadowCullInfo: ShadowCullInfo, cullNodeManager: WebGPUMeshBatchCPUCullNodeList, cullOutResoult: WebGPUMeshBatchCPUCullResult, context: IRenderContext3D): void;",
+          "summary": "使用方向光阴影信息进行合批裁剪（动态/静态/预合批）。",
+          "summary-en": "Perform batching culling using directional light shadow info (dynamic/static/one-batch pre-pass).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cullSpotLightShadow2",
+          "name": "cullSpotLightShadow2",
+          "signature": "static cullSpotLightShadow2(spotCullInfo: CameraCullInfo, cullNodeManager: WebGPUMeshBatchCPUCullNodeList, cullOutResoult: WebGPUMeshBatchCPUCullResult, context: IRenderContext3D): void;",
+          "summary": "使用聚光灯阴影信息进行合批裁剪（动态/静态/预合批）。",
+          "summary-en": "Perform batching culling using spot light shadow info (dynamic/static/one-batch pre-pass).",
+          "meta": [
+            {
+              "label": "spotCullInfo",
+              "value": "聚光灯阴影裁剪信息。",
+              "value-en": "Spot light shadow cull info."
+            },
+            {
+              "label": "cullNodeManager",
+              "value": "裁剪节点管理器。",
+              "value-en": "Cull node manager."
+            },
+            {
+              "label": "cullOutResoult",
+              "value": "裁剪结果对象。",
+              "value-en": "Culling result object."
+            },
+            {
+              "label": "context",
+              "value": "渲染上下文。",
+              "value-en": "Render context."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-quickOneMarkBatchCull",
+          "name": "quickOneMarkBatchCull",
+          "signature": "static quickOneMarkBatchCull(batch: OneBatchMark, cullMode: BatchCullMode, cullData: any, cullMask: number, cullInfoIndex: number): boolean;",
+          "summary": "快速执行一次合批裁剪，判断当前批次中的任何一个节点是否可通过裁剪条件（相机/主光/聚光）。",
+          "summary-en": "Quickly perform a single batch cull pass, checking whether any node in the batch passes culling conditions (camera/direct/spot).",
+          "meta": [
+            {
+              "label": "batch",
+              "value": "待裁剪的合批标记。",
+              "value-en": "The batch mark to cull."
+            },
+            {
+              "label": "cullMode",
+              "value": "裁剪模式（相机/主光/聚光）。",
+              "value-en": "Culling mode (camera/direct/spot)."
+            },
+            {
+              "label": "cullData",
+              "value": "裁剪信息对象。",
+              "value-en": "The culling info object."
+            },
+            {
+              "label": "cullMask",
+              "value": "裁剪掩码，用于避免重复裁剪。",
+              "value-en": "Culling mask used to avoid repeated culls."
+            },
+            {
+              "label": "cullInfoIndex",
+              "value": "裁剪信息索引。",
+              "value-en": "Culling info index."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cullSpotShadow",
+          "name": "cullSpotShadow",
+          "signature": "static cullSpotShadow(cameraCullInfo: CameraCullInfo, list: SingletonList<WebGPUBaseRenderNode>, count: number, opaqueList: FastSinglelist<WebGPURenderElement3D>, context: IRenderContext3D, cullOutResoult: WebGPUMeshBatchCPUCullResult): void;",
+          "summary": "聚光灯裁剪（仅用于阴影合批），将符合条件的渲染元素加入不透明列表。",
+          "summary-en": "Spot light culling (for shadow batching), adding eligible render elements to the opaque list.",
+          "meta": [
+            {
+              "label": "cameraCullInfo",
+              "value": "聚光灯裁剪信息。",
+              "value-en": "Spot light cull info."
+            },
+            {
+              "label": "list",
+              "value": "渲染节点列表。",
+              "value-en": "List of render nodes."
+            },
+            {
+              "label": "count",
+              "value": "节点数量。",
+              "value-en": "Number of nodes."
+            },
+            {
+              "label": "opaqueList",
+              "value": "输出的不透明渲染元素列表。",
+              "value-en": "Output opaque render element list."
+            },
+            {
+              "label": "context",
+              "value": "渲染上下文。",
+              "value-en": "Render context."
+            },
+            {
+              "label": "cullOutResoult",
+              "value": "裁剪结果对象。",
+              "value-en": "Culling result object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "用于填充 GPU 裁剪数据的帮助类。",
+    "summary-en": "Helper class for filling GPU culling data.",
+    "letter": "W",
+    "keywords": "fillPlaneCullData fillCameraCullData fillDirCullData fillNOCullData fillSpotCullData cullByCameraCullInfo2 cullDirectLightShadow2 cullSpotLightShadow2 quickOneMarkBatchCull cullSpotShadow"
+  }
+}

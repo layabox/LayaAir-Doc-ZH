@@ -1,0 +1,583 @@
+{
+  "slug": "ColorGradEffect",
+  "name": "Laya.ColorGradEffect",
+  "shortName": "ColorGradEffect",
+  "kind": "类",
+  "signature": "class ColorGradEffect extends PostProcessEffect",
+  "signatures": [
+    "class ColorGradEffect extends PostProcessEffect"
+  ],
+  "summary": "ColorGradEffect 类用于创建调色效果",
+  "summary-en": "Class of ColorGradEffect used to create tone mapping effect.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.PostProcessEffect",
+      "slug": "PostProcessEffect"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-toneMapping",
+          "name": "get toneMapping",
+          "signature": "get toneMapping(): ToneMappingType;",
+          "summary": "色调映射类型",
+          "summary-en": "the tone mapping type.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-toneMapping",
+          "name": "set toneMapping",
+          "signature": "set toneMapping(value: ToneMappingType);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-enableSplitTone",
+          "name": "get enableSplitTone",
+          "signature": "get enableSplitTone(): boolean;",
+          "summary": "是否启用分离色调效果。",
+          "summary-en": "Whether split tone effect is enabled.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-enableSplitTone",
+          "name": "set enableSplitTone",
+          "signature": "set enableSplitTone(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-splitShadow",
+          "name": "get splitShadow",
+          "signature": "get splitShadow(): Vector3;",
+          "summary": "分离色调效果中阴影的颜色。",
+          "summary-en": "The color of shadows in split tone effect.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-splitShadow",
+          "name": "set splitShadow",
+          "signature": "set splitShadow(value: Vector3);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-splithighlights",
+          "name": "get splithighlights",
+          "signature": "get splithighlights(): Vector3;",
+          "summary": "分离色调效果中高光的颜色。",
+          "summary-en": "The color of highlights in split tone effect.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-splithighlights",
+          "name": "set splithighlights",
+          "signature": "set splithighlights(value: Vector3);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-splitBalance",
+          "name": "get splitBalance",
+          "signature": "get splitBalance(): number;",
+          "summary": "分离色调效果中阴影和高光着色的平衡。",
+          "summary-en": "The balance between shadow and highlight coloring in split tone effect.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-splitBalance",
+          "name": "set splitBalance",
+          "signature": "set splitBalance(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-enableSMH",
+          "name": "get enableSMH",
+          "signature": "get enableSMH(): boolean;",
+          "summary": "是否启用阴影，中亮，高亮调节",
+          "summary-en": "wheather to enable shadows, midtones, highlights",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-enableSMH",
+          "name": "set enableSMH",
+          "signature": "set enableSMH(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-shadows",
+          "name": "get shadows",
+          "signature": "get shadows(): Vector3;",
+          "summary": "阴影值，取值范围0-5",
+          "summary-en": "Shadows value, range 0-5.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-shadows",
+          "name": "set shadows",
+          "signature": "set shadows(value: Vector3);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-midtones",
+          "name": "get midtones",
+          "signature": "get midtones(): Vector3;",
+          "summary": "中亮值，取值范围0-5",
+          "summary-en": "Midtones value, range 0-5.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-midtones",
+          "name": "set midtones",
+          "signature": "set midtones(value: Vector3);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-highlights",
+          "name": "get highlights",
+          "signature": "get highlights(): Vector3;",
+          "summary": "高亮值，取值范围0-5",
+          "summary-en": "Highlights value, range 0-5.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-highlights",
+          "name": "set highlights",
+          "signature": "set highlights(value: Vector3);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-shadowLimitStart",
+          "name": "get shadowLimitStart",
+          "signature": "get shadowLimitStart(): number;",
+          "summary": "阴影限界起点，取值范围0-1",
+          "summary-en": "Shadow limit start 0-1",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-shadowLimitStart",
+          "name": "set shadowLimitStart",
+          "signature": "set shadowLimitStart(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-shadowLimitEnd",
+          "name": "get shadowLimitEnd",
+          "signature": "get shadowLimitEnd(): number;",
+          "summary": "阴影限界终点，取值范围0-1",
+          "summary-en": "Shadow limit end 0-1",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-shadowLimitEnd",
+          "name": "set shadowLimitEnd",
+          "signature": "set shadowLimitEnd(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-highLightLimitStart",
+          "name": "get highLightLimitStart",
+          "signature": "get highLightLimitStart(): number;",
+          "summary": "高光限界起点，取值范围0-1",
+          "summary-en": "HighLight limit start 0-1",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-highLightLimitStart",
+          "name": "set highLightLimitStart",
+          "signature": "set highLightLimitStart(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-highLightLimitEnd",
+          "name": "get highLightLimitEnd",
+          "signature": "get highLightLimitEnd(): number;",
+          "summary": "高光限界终点，取值范围0-1",
+          "summary-en": "HighLight limit end 0-1",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-highLightLimitEnd",
+          "name": "set highLightLimitEnd",
+          "signature": "set highLightLimitEnd(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-enableLiftGammaGain",
+          "name": "get enableLiftGammaGain",
+          "signature": "get enableLiftGammaGain(): boolean;",
+          "summary": "是否启用暗部、中间调、亮部调整。",
+          "summary-en": "Whether lift, gamma, gain adjustments are enabled.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-enableLiftGammaGain",
+          "name": "set enableLiftGammaGain",
+          "signature": "set enableLiftGammaGain(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-lift",
+          "name": "get lift",
+          "signature": "get lift(): Vector3;",
+          "summary": "暗部调整值。主要影响图像的阴影区域，范围 -1-1",
+          "summary-en": "The lift adjustment value. Primarily affects the shadow areas of the image, with a range of -1-1.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-lift",
+          "name": "set lift",
+          "signature": "set lift(value: Vector3);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-gamma",
+          "name": "get gamma",
+          "signature": "get gamma(): Vector3;",
+          "summary": "中间调调整值。影响图像的中间调，范围 999-0.5",
+          "summary-en": "The gamma adjustment value. Affects the midtones of the image, but also influences shadows and highlights. with a range of 999-0.5.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-gamma",
+          "name": "set gamma",
+          "signature": "set gamma(value: Vector3);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-gain",
+          "name": "get gain",
+          "signature": "get gain(): Vector3;",
+          "summary": "亮部调整值。主要影响图像的高光区域，范围 0-2",
+          "summary-en": "The gain adjustment value. Primarily affects the highlight areas of the image, with a range of 0-2.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-gain",
+          "name": "set gain",
+          "signature": "set gain(value: Vector3);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-enableBalance",
+          "name": "get enableBalance",
+          "signature": "get enableBalance(): boolean;",
+          "summary": "Wheather to enable white balance.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-enableBalance",
+          "name": "set enableBalance",
+          "signature": "set enableBalance(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-tint",
+          "name": "get tint",
+          "signature": "get tint(): number;",
+          "summary": "白平衡颜色，用于补偿绿色或品红色。范围 -100-100。",
+          "summary-en": "Controls the white balance color to compensate for a green or magenta tint. Range -100-100.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-tint",
+          "name": "set tint",
+          "signature": "set tint(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-temperature",
+          "name": "get temperature",
+          "signature": "get temperature(): number;",
+          "summary": "白平衡色温。范围 -100-100.",
+          "summary-en": "White Balance Temperature. Range -100-100.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-temperature",
+          "name": "set temperature",
+          "signature": "set temperature(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-enableColorAdjust",
+          "name": "get enableColorAdjust",
+          "signature": "get enableColorAdjust(): boolean;",
+          "summary": "是否开启颜色调整",
+          "summary-en": "Whether color adjust is enabled.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-enableColorAdjust",
+          "name": "set enableColorAdjust",
+          "signature": "set enableColorAdjust(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-postExposure",
+          "name": "get postExposure",
+          "signature": "get postExposure(): number;",
+          "summary": "场景的整体曝光",
+          "summary-en": "The overall exposure of the scene.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-postExposure",
+          "name": "set postExposure",
+          "signature": "set postExposure(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-contrast",
+          "name": "get contrast",
+          "signature": "get contrast(): number;",
+          "summary": "颜色对比度，范围 0-2",
+          "summary-en": "Color Contrast. Range 0-2.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-contrast",
+          "name": "set contrast",
+          "signature": "set contrast(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-colorFilter",
+          "name": "get colorFilter",
+          "signature": "get colorFilter(): Color;",
+          "summary": "颜色过滤器",
+          "summary-en": "The color filter.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-colorFilter",
+          "name": "set colorFilter",
+          "signature": "set colorFilter(value: Color);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-HueShift",
+          "name": "get HueShift",
+          "signature": "get HueShift(): number;",
+          "summary": "色相偏移，范围 -0.5-0.5",
+          "summary-en": "The Hue Shift. Range -0.5-0.5.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-HueShift",
+          "name": "set HueShift",
+          "signature": "set HueShift(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-saturation",
+          "name": "get saturation",
+          "signature": "get saturation(): number;",
+          "summary": "饱和度",
+          "summary-en": "Saturation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-saturation",
+          "name": "set saturation",
+          "signature": "set saturation(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "初始化调色效果实例",
+          "summary-en": "initialize the color grad effect instance.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-effectInit",
+          "name": "effectInit",
+          "signature": "effectInit(postprocess: PostProcess): void;",
+          "summary": "在添加到后期处理栈时调用。",
+          "summary-en": "Called when added to the post-processing stack.",
+          "meta": [
+            {
+              "label": "postprocess",
+              "value": "后期处理节点。",
+              "value-en": "The post-processing node."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-release",
+          "name": "release",
+          "signature": "release(postprocess: PostProcess): void;",
+          "summary": "释放Effect。",
+          "summary-en": "Release the Effect.",
+          "meta": [
+            {
+              "label": "postprocess",
+              "value": "后期处理节点。",
+              "value-en": "The post-processing node."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "ColorGradEffect 类用于创建调色效果",
+    "summary-en": "Class of ColorGradEffect used to create tone mapping effect.",
+    "letter": "C",
+    "keywords": "toneMapping enableSplitTone splitShadow splithighlights splitBalance enableSMH shadows midtones highlights shadowLimitStart shadowLimitEnd highLightLimitStart highLightLimitEnd enableLiftGammaGain lift gamma gain enableBalance tint temperature enableColorAdjust postExposure contrast colorFilter HueShift saturation constructor effectInit release"
+  }
+}

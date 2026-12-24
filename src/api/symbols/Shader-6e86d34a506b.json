@@ -1,0 +1,257 @@
+{
+  "slug": "Shader",
+  "name": "Laya.Shader",
+  "shortName": "Shader",
+  "kind": "类",
+  "signature": "class Shader extends BaseShader",
+  "signatures": [
+    "class Shader extends BaseShader"
+  ],
+  "summary": "",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.BaseShader",
+      "slug": "BaseShader"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-SHADERNAME2ID",
+          "name": "SHADERNAME2ID",
+          "signature": "static SHADERNAME2ID: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-nameKey",
+          "name": "nameKey",
+          "signature": "static nameKey: StringKey;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sharders",
+          "name": "sharders",
+          "signature": "static sharders: Array<any>;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-tag",
+          "name": "tag",
+          "signature": "tag: any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getShader",
+          "name": "getShader",
+          "signature": "static getShader(name: any): Shader;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-create",
+          "name": "create",
+          "signature": "static create(vs: string, ps: string, saveName?: any, nameMap?: any): Shader;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-withCompile",
+          "name": "withCompile",
+          "signature": "static withCompile(nameID: number, define: any, shaderName: any, createShader: Function): Shader;",
+          "summary": "根据宏动态生成shader文件，支持#include?COLOR_FILTER \"parts/ColorFilter_ps_logic.glsl\";条件嵌入文件",
+          "summary-en": "Generate Shader files according to macro dynamics, supporting #include?COLOR_FILTER \"parts/ColorFilter_ps_logic.glsl\"; conditions embedded in files",
+          "meta": [
+            {
+              "label": "define",
+              "value": "宏定义，格式:",
+              "value-en": "Macro definition, format:"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-withCompile2D",
+          "name": "withCompile2D",
+          "signature": "static withCompile2D(nameID: number, mainID: number, define: any, shaderName: any, createShader: Function): Shader;",
+          "summary": "根据宏动态生成shader文件，支持#include?COLOR_FILTER \"parts/ColorFilter_ps_logic.glsl\";条件嵌入文件",
+          "summary-en": "Generate Shader files according to macro dynamics, supporting #include?COLOR_FILTER \"parts/ColorFilter_ps_logic.glsl\"; conditions embedded in files",
+          "meta": [
+            {
+              "label": "define",
+              "value": "宏定义，格式:",
+              "value-en": "Macro definition, format:"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addInclude",
+          "name": "addInclude",
+          "signature": "static addInclude(fileName: string, txt: string): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-preCompile",
+          "name": "preCompile",
+          "signature": "static preCompile(nameID: number, vs: string, ps: string, nameMap: any): void;",
+          "summary": "预编译shader文件，主要是处理宏定义",
+          "summary-en": "Pre-compiled Shader files, mainly for macro definitions",
+          "meta": [
+            {
+              "label": "nameID",
+              "value": ",一般是特殊宏+shaderNameID*0.0002组成的一个浮点数当做唯一标识",
+              "value-en": ", typically special macros+shaderNameID*0.0002 A floating number of points formed as the only marking."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-preCompile2D",
+          "name": "preCompile2D",
+          "signature": "static preCompile2D(nameID: number, mainID: number, vs: string, ps: string, nameMap: any): void;",
+          "summary": "预编译shader文件，主要是处理宏定义",
+          "summary-en": "Pre-compiled Shader files, mainly for macro definitions",
+          "meta": [
+            {
+              "label": "nameID",
+              "value": ",一般是特殊宏+shaderNameID*0.0002组成的一个浮点数当做唯一标识",
+              "value-en": ", typically special macros+shaderNameID*0.0002 A floating number of points formed as the only marking."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getUniform",
+          "name": "getUniform",
+          "signature": "getUniform(name: string): any;",
+          "summary": "根据变量名字获得",
+          "summary-en": "By Variable Name",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-uploadOne",
+          "name": "uploadOne",
+          "signature": "uploadOne(name: string, value: any): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-uploadTexture2D",
+          "name": "uploadTexture2D",
+          "signature": "uploadTexture2D(value: any): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-upload",
+          "name": "upload",
+          "signature": "upload(shaderValue: ShaderValue, params?: Array<any>): void;",
+          "summary": "提交shader到GPU",
+          "summary-en": "Submit Shader to GPU",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-uploadArray",
+          "name": "uploadArray",
+          "signature": "uploadArray(shaderValue: Array<any>, length: number, _bufferUsage: any): void;",
+          "summary": "按数组的定义提交",
+          "summary-en": "Submitted by array definition",
+          "meta": [
+            {
+              "label": "shaderValue",
+              "value": "数组格式[name,value,...]",
+              "value-en": "array format [name, value,...]"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getParams",
+          "name": "getParams",
+          "signature": "getParams(): Array<any>;",
+          "summary": "得到编译后的变量及相关预定义",
+          "summary-en": "Compiled variables and associated predefined definitions",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(vs: string, ps: string, saveName?: any, nameMap?: any);",
+          "summary": "根据vs和ps信息生成shader对象",
+          "summary-en": "Shader objects generated from vs and ps",
+          "meta": [
+            {
+              "label": "name",
+              "value": ":"
+            },
+            {
+              "label": "nameMap",
+              "value": "帮助里要详细解释为什么需要nameMap",
+              "value-en": "Help explains in detail why the nameMap is needed."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "",
+    "letter": "S",
+    "keywords": "SHADERNAME2ID nameKey sharders getShader create withCompile withCompile2D addInclude preCompile preCompile2D tag constructor getUniform uploadOne uploadTexture2D upload uploadArray getParams"
+  }
+}

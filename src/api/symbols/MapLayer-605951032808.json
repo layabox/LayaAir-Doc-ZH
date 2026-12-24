@@ -1,0 +1,295 @@
+{
+  "slug": "MapLayer",
+  "name": "Laya.MapLayer",
+  "shortName": "MapLayer",
+  "kind": "类",
+  "signature": "class MapLayer extends Sprite",
+  "signatures": [
+    "class MapLayer extends Sprite"
+  ],
+  "summary": "地图支持多层渲染（例如，地表层，植被层，建筑层等）\n本类就是层级类",
+  "summary-en": "Maps support multi-layer rendering (e.g. surface, vegetation, construction, etc.)\nThis is a hierarchy.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Sprite",
+      "slug": "Sprite"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-tarLayer",
+          "name": "tarLayer",
+          "signature": "tarLayer: MapLayer;",
+          "summary": "被合到的层",
+          "summary-en": "♪ The layer that's closed ♪",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-layerName",
+          "name": "layerName",
+          "signature": "layerName: string;",
+          "summary": "当前Layer的名称",
+          "summary-en": "Name of the current Layer",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-init",
+          "name": "init",
+          "signature": "init(layerData: any, map: TiledMap): void;",
+          "summary": "解析LAYER数据，以及初始化一些数据",
+          "summary-en": "Parsing Layer data and initializing some data",
+          "meta": [
+            {
+              "label": "layerData",
+              "value": "地图数据中，layer数据的引用",
+              "value-en": "Map data, reference to thelayer data"
+            },
+            {
+              "label": "map",
+              "value": "地图的引用",
+              "value-en": "Reference to the map"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getObjectByName",
+          "name": "getObjectByName",
+          "signature": "getObjectByName(objName: string): GridSprite;",
+          "summary": "通过名字获取控制对象，如果找不到返回为null",
+          "summary-en": "Get control object by name, return to null if not found",
+          "meta": [
+            {
+              "label": "objName",
+              "value": "所要获取对象的名字",
+              "value-en": "The name of the object to be fetched"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getObjectDataByName",
+          "name": "getObjectDataByName",
+          "signature": "getObjectDataByName(objName: string): GridSprite;",
+          "summary": "通过名字获取数据，如果找不到返回为null",
+          "summary-en": "Get data by name, return to null if not found",
+          "meta": [
+            {
+              "label": "objName",
+              "value": "所要获取对象的名字",
+              "value-en": "The name of the object to be fetched"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getLayerProperties",
+          "name": "getLayerProperties",
+          "signature": "getLayerProperties(name: string): any;",
+          "summary": "得到地图层的自定义属性",
+          "summary-en": "Get a custom attribute for the map layer",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getTileData",
+          "name": "getTileData",
+          "signature": "getTileData(tileX: number, tileY: number): number;",
+          "summary": "得到指定格子的数据",
+          "summary-en": "Get data from the specified grid",
+          "meta": [
+            {
+              "label": "tileX",
+              "value": "格子坐标X",
+              "value-en": "The X coordinate of the tile."
+            },
+            {
+              "label": "tileY",
+              "value": "格子坐标Y",
+              "value-en": "The Y coordinate of the tile."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getScreenPositionByTilePos",
+          "name": "getScreenPositionByTilePos",
+          "signature": "getScreenPositionByTilePos(tileX: number, tileY: number, screenPos?: Point): void;",
+          "summary": "通过地图坐标得到屏幕坐标",
+          "summary-en": "Get screen coordinates through map coordinates",
+          "meta": [
+            {
+              "label": "tileX",
+              "value": "格子坐标X",
+              "value-en": "The X coordinate on the map grid."
+            },
+            {
+              "label": "tileY",
+              "value": "格子坐标Y",
+              "value-en": "The Y coordinate on the map grid."
+            },
+            {
+              "label": "screenPos",
+              "value": "把计算好的屏幕坐标数据，放到此对象中",
+              "value-en": "The Point object to store the calculated screen coordinates."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getTileDataByScreenPos",
+          "name": "getTileDataByScreenPos",
+          "signature": "getTileDataByScreenPos(screenX: number, screenY: number): number;",
+          "summary": "通过屏幕坐标来获取选中格子的数据",
+          "summary-en": "To get data from the selected grid through screen coordinates",
+          "meta": [
+            {
+              "label": "screenX",
+              "value": "屏幕坐标x",
+              "value-en": "The x-coordinate on the screen."
+            },
+            {
+              "label": "screenY",
+              "value": "屏幕坐标y",
+              "value-en": "The y-coordinate on the screen."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getTilePositionByScreenPos",
+          "name": "getTilePositionByScreenPos",
+          "signature": "getTilePositionByScreenPos(screenX: number, screenY: number, result?: Point): boolean;",
+          "summary": "通过屏幕坐标来获取选中格子的索引",
+          "summary-en": "To get index of the selected grid through screen coordinates",
+          "meta": [
+            {
+              "label": "screenX",
+              "value": "屏幕坐标x",
+              "value-en": "The x-coordinate on the screen."
+            },
+            {
+              "label": "screenY",
+              "value": "屏幕坐标y",
+              "value-en": "The y-coordinate on the screen."
+            },
+            {
+              "label": "result",
+              "value": "把计算好的格子坐标，放到此对象中",
+              "value-en": "Place the calculated grid coordinates in this object"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getDrawSprite",
+          "name": "getDrawSprite",
+          "signature": "getDrawSprite(gridX: number, gridY: number): GridSprite;",
+          "summary": "得到一个GridSprite",
+          "summary-en": "Got a GridSprite",
+          "meta": [
+            {
+              "label": "gridX",
+              "value": "当前Grid的X轴索引",
+              "value-en": "X-axis index for the current Grid"
+            },
+            {
+              "label": "gridY",
+              "value": "当前Grid的Y轴索引",
+              "value-en": "Current Grid's Y-axis Index"
+            },
+            {
+              "label": "返回值",
+              "value": "一个GridSprite对象",
+              "value-en": "A GridSprite object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-showGridSprite",
+          "name": "showGridSprite",
+          "signature": "showGridSprite(gridSprite: GridSprite): void;",
+          "summary": "将gridSprite设为显示状态",
+          "summary-en": "Set gridSprite to display status",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-hideGridSprite",
+          "name": "hideGridSprite",
+          "signature": "hideGridSprite(gridSprite: GridSprite): void;",
+          "summary": "将gridSprite设为隐藏状态",
+          "summary-en": "Set gridSprite as a hidden state",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateGridPos",
+          "name": "updateGridPos",
+          "signature": "updateGridPos(): void;",
+          "summary": "更新此层中块的坐标\n手动刷新的目的是，保持层级的宽和高保持最小，加快渲染",
+          "summary-en": "Update the coordinates of the middle block of this layer\nManually refreshed to keep the hierarchy as wide and as high as possible and to speed up the rendering",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateAloneObject",
+          "name": "updateAloneObject",
+          "signature": "updateAloneObject(): void;",
+          "summary": "更新此层中的活动对象",
+          "summary-en": "Update active objects in this layer",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-render",
+          "name": "render",
+          "signature": "render(context: RenderContext, x: number, y: number): void;",
+          "summary": "渲染时使用需要更新的列表进行渲染，减少遍历",
+          "summary-en": "Use the list that needs to be updated to render it, reducing travel",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "地图支持多层渲染（例如，地表层，植被层，建筑层等） 本类就是层级类",
+    "summary-en": "Maps support multi-layer rendering (e.g. surface, vegetation, construction, etc.) This is a hierarchy.",
+    "letter": "M",
+    "keywords": "tarLayer layerName init getObjectByName getObjectDataByName getLayerProperties getTileData getScreenPositionByTilePos getTileDataByScreenPos getTilePositionByScreenPos getDrawSprite showGridSprite hideGridSprite updateGridPos updateAloneObject render"
+  }
+}

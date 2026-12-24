@@ -1,0 +1,91 @@
+---
+title: "Custom Shader Export"
+description: "Unregistered Shader automatically converts water flow lines: trigger conditions and naming, pre-convert template priority, parsing Unity Shaper source, inspirational HLSL to GLSL translator (inline rules and JSON map double mode), type mapping, conversion summary and capability boundary description."
+slug: "unity-plugin/custom-shader"
+---
+
+- **Entrance**：`CustomShaderExporter.WriteAutoCustomShaderMaterial`
+- **Trigger**: Shacher unregistered + panel switch turned on
+- **Product**：`Shaders/<name>.shader`
+
+:::note[This chapter's thinking]
+[Export to Metal and Shader](/unity-plugin/material-shader/) Process "Export of a registered Shader checker ", this page deals with "Automated conversion of an unregistered Shader ", a conversion stream: 1 trigger condition and name (with pre-conversion template preference) § 2 Parsing the Unity Shader source code, extracting the propity/ rendering status / Variable 3 Converting HLSL to GLSL § 4 Type map (dual mode) § 5 Conversion summary 6 capability boundary.
+:::
+
+:::note[Example of this page]
+`Custom/Shield` (Ellen shield,**Surface Shader** `#pragma surface` From [3D Game Kit Lite](https://assetstore.unity.com/packages/templates/tutorials/3d-game-kit-lite-135162), automatically transfer out `Custom_Shield_D3.shader`. Set out below as an example of the complete process that triggers, naming, parsing, translating, type mapping.
+:::
+
+<span id="-触发条件--命名--模板优先"></span>
+
+## 1 Trigger Condition. Nam. Template Priority
+
+**This section gives priority to the entrance to the flow line - whether or not to move automatically, to the name transferred out, and to the pre-conversion template.** material  shader **No, he's not.** `MetarialPropData.json` Lee,**and**When the Export Panel ticked "Initiating Custom Shader Auto Export", it said:`MetarialUitls.WriteMetarial` It's only handed over. `WriteAutoCustomShaderMaterial`。**No, it's not.**A normal matrinal skipout without a Shader, and a particle retreating from Laya built-in particles Shader (see [Export to Metal and Shader](/unity-plugin/material-shader/)）。
+
+![Enable custom Shader export switch](/zh/3.4/unity-plugin/custom-shader-toggle.png)
+
+**Trigger switch:** Export panel " Custom Shader Settings " → tick " Enables custom Shader auto-exports " . Hints: "The plugin will automatically identify and export unsupported self-defined Shader system and automatically converts Unity Shader compliance to LayaAir protocol format " . No ticking or no registered Shader skips.
+
+The process is in three stages:
+
+- **Generates the Laya shadow name**：`GenerateLayaShaderName`：`/ 空格 -` → `_`, go illegal.`Custom/Shield` → `Custom_Shield`。
+- **B • Press renderer to add a suffix**：MeshRenderer / CPU Particle → `_D3`；ParticleSystem → `_Effect`; 2D without a suffix. Shield is Mesh `Custom_Shield_D3`。
+- **C. Template priority (more reliable)**：`TryLoadPreConvertedTemplate` If `Editor/Mappings/templat_Shaders/` Yes.**Hand-held preset.**, and then click the `Mesh_`/`Particle_` The prefix returns the search) and uses the template directly, skipping automatic translation.**The inspirational conversion below is done without a template.**
+
+<span id="-解析-unity-shader"></span>
+
+## 2 Parsing Unity shadow
+
+**Parsing the source code before conversion, extracting the property/ rendering status/ variable to prepare for rewrite.** Read Shader Source (CGPROGRAM / HLSL Block, extract → `ShaderParseResult`：**Attributes**(texture Map / colour / float),**Rendering State**（`ParseRenderState`：Cull / Blend / ZWrite）、**Variable / varyings / Custom Functions**（`ExtractVariables` / `ParseVaryings` / `ExtractCustomFunctions`), and**Test**Whether to use vertex colours (`DetectVertexColorUsage`）、UV（`DetectUVUsage`"Particle billboard."
+
+<span id="-hlsl--glsl-转译双模式"></span>
+
+## 3 HLSL → GLSL Translator (double mode)
+
+**Core step - GLSL to translate the parsed HLSL into Laya, with built-in rules and/ or map patterns.** There are two sources for rewriting the rules - the default hard-coding rule embedded in the plugin, or the switch to the outside. JSON Map (internal rule round):
+
+| Mode | illustrate |
+| --- | --- |
+| Built-in rules (default) | Replace the rule with all C# hard encoding (`useMappingTableMode = false`) |
+| Map Hybrid (optional) | Load JSON Maps (`ShaderMappingEngine`): by the rules of types / operations / valiables /patters in the table,**The built-in rules.**Put it on. `example_custom_mappings.json` Copy As `ProjectSettings/LayaShaderMappings.json` The map mode will be enabled (no stand-alone switch, file exists is enabled);`Editor/Mappings/` The next example file is just a template, never read. |
+
+Translating content: unit map (`GenerateUniformMapFromProperties`), defines (`GenerateDefinesFromParseResult`), VS / FS (`GenerateConvertedVertexShader` / `Fragment`), Unitity built-in function (`TransformTex` / `tex2D` / sincos/ reflect...).
+
+<span id="-类型映射"></span>
+
+## 4 Type Map
+
+**3 The sublink - typeHLSL is the correspondence type GLSL.** The table below is a fixed contrast, and the type that is not in the table is broken down. `vec4`：
+
+| HLSL | GLSL |
+| --- | --- |
+| `float` / `half` / `fixed` | `float` |
+| `floatN` / `halfN` / `fixedN` | `vecN` |
+| `float4x4` / `3x3` / `2x2` | `mat4` / `mat3` / `mat2` |
+| `sampler2D` / `samplerCUBE` | `sampler2D` / `samplerCube` |
+| `int` / `bool` | `int` / `bool` |
+| **Unknown type** | **Take it easy. `vec4`** |
+
+<span id="-转换摘要"></span>
+
+## 5 Conversion Summary
+
+**The output of the statistical and monitoring summary after translation has been completed.** `GenerateConversionSummary` A summary will be: architecture model, Shader type, statistics (Properties/Defines/Varyings/Total Lines), **Function detection** (multilayers of texture map, dissolved, distorted, marginal light, self-defined lighting, vertex deviation, UV rotation/rolling, lines, polar coordinates, gradient remap...), **Warning** (hard code zero vector, unused `positionOS`, non-varyings, varyings).
+
+:::tip[View conversion results]
+To confirm what a shadow turned into, directly open the `Shaders/<名称>.shader` product file in the export directory to view the generated GLSL.
+:::
+
+<span id="-能力边界"></span>
+
+## 6 Capacity boundaries
+
+**Scope and limitations of automatic conversion.** HLSL-to-GLSL conversion is **heuristic**. Common properties, texture sampling, type mappings, and render states can be converted automatically, but **complex shaders (especially Unity surface shaders using `#pragma surface` and complex hand-written fragment logic) may require manual adjustment in Laya after export**. When exact appearance is essential, use the **pre-converted templates** described in section 1 (place a manually converted template with the same name in `Editor/Mappings/templat_Shaders/`) instead of automatic conversion.
+
+![Ellen_Shield_Effect_Mat Viewer](/zh/3.4/unity-plugin/custom-shader-material.png)
+
+**Example before export:** `Ellen_Shield_Effect_Mat`, Shader = `Custom/Shield` (non-Standard), including Coll / Alberto / Smoke / Metal, red queue 3000 (Transparent). This type of unregistered shadow is automatically converted from this page process.
+
+---
+
+This page is based on plugins 1.1.7 source code and actual measurement.

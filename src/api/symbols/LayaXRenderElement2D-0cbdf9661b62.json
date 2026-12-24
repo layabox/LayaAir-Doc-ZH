@@ -1,0 +1,248 @@
+{
+  "slug": "LayaXRenderElement2D",
+  "name": "Laya.LayaXRenderElement2D",
+  "shortName": "LayaXRenderElement2D",
+  "kind": "类",
+  "signature": "class LayaXRenderElement2D implements IRenderElement2D, IRenderStateListener",
+  "signatures": [
+    "class LayaXRenderElement2D implements IRenderElement2D, IRenderStateListener"
+  ],
+  "summary": "render state 在 TS 侧按 Web `uploadRenderStateBlendDepth` 的 statefirst + fallback\n语义计算出来，分别 register 到 native；由 C++ 根据 renderStateIsBySprite 选 handle\n绑定到 element。value2D sd 对应 sprite 路径，material / primitive sd 对应 material\n路径（primitive 子类在 _pickMaterialSD 里提供兜底）。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IRenderElement2D",
+      "slug": "IRenderElement2D"
+    },
+    {
+      "name": "Laya.IRenderStateListener",
+      "slug": "IRenderStateListener"
+    }
+  ],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-set-type",
+          "name": "set type",
+          "signature": "set type(v: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-type",
+          "name": "get type",
+          "signature": "get type(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-geometry",
+          "name": "set geometry",
+          "signature": "set geometry(d: IRenderGeometryElement);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-geometry",
+          "name": "get geometry",
+          "signature": "get geometry(): IRenderGeometryElement;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-materialShaderData",
+          "name": "set materialShaderData",
+          "signature": "set materialShaderData(d: ShaderData);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-materialShaderData",
+          "name": "get materialShaderData",
+          "signature": "get materialShaderData(): ShaderData;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-value2DShaderData",
+          "name": "set value2DShaderData",
+          "signature": "set value2DShaderData(d: ShaderData);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-value2DShaderData",
+          "name": "get value2DShaderData",
+          "signature": "get value2DShaderData(): ShaderData;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-globalShaderData",
+          "name": "set globalShaderData",
+          "signature": "set globalShaderData(d: ShaderData);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-globalShaderData",
+          "name": "get globalShaderData",
+          "signature": "get globalShaderData(): ShaderData;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-subShader",
+          "name": "get subShader",
+          "signature": "get subShader(): SubShader;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-subShader",
+          "name": "set subShader",
+          "signature": "set subShader(v: SubShader);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-owner",
+          "name": "get owner",
+          "signature": "get owner(): IRenderStruct2D;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-owner",
+          "name": "set owner",
+          "signature": "set owner(v: IRenderStruct2D);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-nodeCommonMap",
+          "name": "get nodeCommonMap",
+          "signature": "get nodeCommonMap(): string[];",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-nodeCommonMap",
+          "name": "set nodeCommonMap",
+          "signature": "set nodeCommonMap(v: string[]);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-renderStateIsBySprite",
+          "name": "get renderStateIsBySprite",
+          "signature": "get renderStateIsBySprite(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-renderStateIsBySprite",
+          "name": "set renderStateIsBySprite",
+          "signature": "set renderStateIsBySprite(v: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-noBatch",
+          "name": "get noBatch",
+          "signature": "get noBatch(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-noBatch",
+          "name": "set noBatch",
+          "signature": "set noBatch(v: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "render state 在 TS 侧按 Web `uploadRenderStateBlendDepth` 的 statefirst + fallback 语义计算出来，分别 register 到 native；由 C++ 根据 renderStateIsBySprite 选 handle 绑定到 element。v",
+    "letter": "L",
+    "keywords": "constructor type geometry materialShaderData value2DShaderData globalShaderData subShader owner nodeCommonMap renderStateIsBySprite noBatch destroy"
+  }
+}

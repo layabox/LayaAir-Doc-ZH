@@ -1,0 +1,513 @@
+{
+  "slug": "BaseOptimizeRender",
+  "name": "Laya.BaseOptimizeRender",
+  "shortName": "BaseOptimizeRender",
+  "kind": "类",
+  "signature": "abstract class BaseOptimizeRender implements ISpineRender",
+  "signatures": [
+    "abstract class BaseOptimizeRender implements ISpineRender"
+  ],
+  "summary": "Spine优化渲染基类,支持2D和3D渲染。",
+  "summary-en": "Base class for Spine optimize render, supporting both 2D and 3D rendering.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.ISpineRender",
+      "slug": "ISpineRender"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-spineColor",
+          "name": "spineColor",
+          "signature": "spineColor: Color;",
+          "summary": "Spine 对象的颜色。",
+          "summary-en": "Color of the Spine object.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-renderProxy",
+          "name": "renderProxy",
+          "signature": "renderProxy: IRender;",
+          "summary": "当前渲染代理。",
+          "summary-en": "Current render proxy.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-renderProxyMap",
+          "name": "renderProxyMap",
+          "signature": "renderProxyMap: Map<ERenderProxyType, IRender>;",
+          "summary": "ERenderProxyType 到 IRender 对象的映射。",
+          "summary-en": "Map of ERenderProxyType to IRender objects.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-bakeData",
+          "name": "bakeData",
+          "signature": "bakeData: TSpineBakeData | null;",
+          "summary": "Spine 动画的烘焙数据。",
+          "summary-en": "Bake data for the Spine animation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-mode",
+          "name": "get mode",
+          "signature": "get mode(): ESpineRenderMode;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-mode",
+          "name": "set mode",
+          "signature": "set mode(value: ESpineRenderMode);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-state",
+          "name": "state",
+          "signature": "state: ESpineRenderState;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-currentTime",
+          "name": "currentTime",
+          "signature": "currentTime: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-trackEntry",
+          "name": "trackEntry",
+          "signature": "trackEntry: spine.TrackEntry;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-premultipliedAlpha",
+          "name": "get premultipliedAlpha",
+          "signature": "get premultipliedAlpha(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-premultipliedAlpha",
+          "name": "set premultipliedAlpha",
+          "signature": "set premultipliedAlpha(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-init",
+          "name": "init",
+          "signature": "init(templet: SpineTemplet): void;",
+          "summary": "初始化渲染器。",
+          "summary-en": "Initialize the renderer.",
+          "meta": [
+            {
+              "label": "templet",
+              "value": "Spine 模板。可选，子类可以从owner获取如果未提供。",
+              "value-en": "The Spine template. Optional, subclasses can get it from owner if not provided."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getSkeleton",
+          "name": "getSkeleton",
+          "signature": "getSkeleton(): spine.Skeleton;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-showSkinByIndex",
+          "name": "showSkinByIndex",
+          "signature": "showSkinByIndex(skinIndex: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setAttachment",
+          "name": "setAttachment",
+          "signature": "setAttachment(slotName: string, attachmentName: string | null): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-update",
+          "name": "update",
+          "signature": "update(delta: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateWorldTransform",
+          "name": "updateWorldTransform",
+          "signature": "updateWorldTransform(physicsUpdate: number): void;",
+          "summary": "更新骨骼的世界变换。",
+          "summary-en": "Update the world transforms of the skeleton bones.",
+          "meta": [
+            {
+              "label": "physicsUpdate",
+              "value": "Spine 物理更新模式。",
+              "value-en": "The Spine physics update mode."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-render",
+          "name": "render",
+          "signature": "render(time: number, physicsUpdate: number): void;",
+          "summary": "在特定时间渲染当前动画。",
+          "summary-en": "Render the current animation at a specific time.",
+          "meta": [
+            {
+              "label": "time",
+              "value": "要渲染动画的时间。",
+              "value-en": "The time to render the animation at."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getSpineColor",
+          "name": "getSpineColor",
+          "signature": "getSpineColor(): Color;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "销毁 BaseOptimizeRender 实例。",
+          "summary-en": "Destroy the BaseOptimizeRender instance.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-initBake",
+          "name": "initBake",
+          "signature": "initBake(obj: TSpineBakeData | null): void;",
+          "summary": "初始化 Spine 动画的烘焙数据。",
+          "summary-en": "Initialize bake data for the Spine animation.",
+          "meta": [
+            {
+              "label": "obj",
+              "value": "烘焙数据对象。",
+              "value-en": "Bake data object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-changeSkeleton",
+          "name": "changeSkeleton",
+          "signature": "changeSkeleton(skeleton: spine.Skeleton): void;",
+          "summary": "更改当前骨骼。",
+          "summary-en": "Change the current skeleton.",
+          "meta": [
+            {
+              "label": "skeleton",
+              "value": "要使用的新 spine 骨骼。",
+              "value-en": "The new spine skeleton to use."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setSkinIndex",
+          "name": "setSkinIndex",
+          "signature": "setSkinIndex(index: number): void;",
+          "summary": "设置用于渲染的皮肤索引。",
+          "summary-en": "Set the skin index for rendering.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "要设置的皮肤索引。",
+              "value-en": "The index of the skin to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getDynamicMesh",
+          "name": "getDynamicMesh",
+          "signature": "getDynamicMesh(vertexDeclaration: VertexDeclaration, create?: boolean, index?: number): Mesh2D;",
+          "summary": "获取对应类型的 Dynamic mesh",
+          "meta": [
+            {
+              "label": "index",
+              "value": "[index=0]"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-reset",
+          "name": "reset",
+          "signature": "reset(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-play",
+          "name": "play",
+          "signature": "play(animationName: string, loop?: boolean, trackIndex?: number, start?: number, end?: number): void;",
+          "summary": "播放特定的动画。",
+          "summary-en": "Play a specific animation.",
+          "meta": [
+            {
+              "label": "animationName",
+              "value": "要播放的动画名称。",
+              "value-en": "The name of the animation to play."
+            },
+            {
+              "label": "loop",
+              "value": "Whether to loop"
+            },
+            {
+              "label": "trackIndex",
+              "value": "Track index"
+            },
+            {
+              "label": "start",
+              "value": "Start time (seconds)"
+            },
+            {
+              "label": "end",
+              "value": "End time (seconds), 0 means to end"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addAnimation",
+          "name": "addAnimation",
+          "signature": "addAnimation(animationName: string, loop?: boolean, delay?: number, trackIndex?: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setMix",
+          "name": "setMix",
+          "signature": "setMix(fromAnimation: string, toAnimation: string, duration: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-findBone",
+          "name": "findBone",
+          "signature": "findBone(boneName: string): IBoneInfo | null;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-findSlot",
+          "name": "findSlot",
+          "signature": "findSlot(slotName: string): ISlotInfo | null;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setSkeletonPosition",
+          "name": "setSkeletonPosition",
+          "signature": "setSkeletonPosition(x: number, y: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-physicsTranslate",
+          "name": "physicsTranslate",
+          "signature": "physicsTranslate(x: number, y: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getBones",
+          "name": "getBones",
+          "signature": "getBones(): IBoneInfo[];",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getSkeletonTransform",
+          "name": "getSkeletonTransform",
+          "signature": "getSkeletonTransform(): Vector2;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-resetExternalSkin",
+          "name": "resetExternalSkin",
+          "signature": "resetExternalSkin(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setEventListener",
+          "name": "setEventListener",
+          "signature": "setEventListener(listeners: {\n    start?: (entry: any) => void;\n    interrupt?: (entry: any) => void;\n    end?: (entry: any) => void;\n    dispose?: (entry: any) => void;\n    complete?: (entry: any) => void;\n    event?: (entry: any, event: any) => void;\n}): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-dispatchEvent",
+          "name": "dispatchEvent",
+          "signature": "dispatchEvent(entry: spine.TrackEntry, type: string, event: any): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-complete",
+          "name": "complete",
+          "signature": "complete(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-enableCache",
+          "name": "enableCache",
+          "signature": "enableCache(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-disableCache",
+          "name": "disableCache",
+          "signature": "disableCache(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearCacheMaterials",
+          "name": "clearCacheMaterials",
+          "signature": "clearCacheMaterials(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setSlotTexture",
+          "name": "setSlotTexture",
+          "signature": "setSlotTexture(slotName: string, texture: Texture, createAttachment: boolean, updateAttachmentSize?: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-restoreSlotTexture",
+          "name": "restoreSlotTexture",
+          "signature": "restoreSlotTexture(slotName: string): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setTempletAttachment",
+          "name": "setTempletAttachment",
+          "signature": "setTempletAttachment(templet: SpineTemplet, targetSlotName: string, skinName: string, attachmentName: string): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Spine优化渲染基类,支持2D和3D渲染。",
+    "summary-en": "Base class for Spine optimize render, supporting both 2D and 3D rendering.",
+    "letter": "B",
+    "keywords": "spineColor renderProxy renderProxyMap bakeData mode state currentTime trackEntry premultipliedAlpha init getSkeleton showSkinByIndex setAttachment update updateWorldTransform render getSpineColor destroy initBake changeSkeleton setSkinIndex getDynamicMesh reset play addAnimation setMix findBone findSlot setSkeletonPosition physicsTranslate getBones getSkeletonTransform resetExternalSkin setEventListener dispatchEvent complete enableCache disableCache clearCacheMaterials setSlotTexture restoreSlotTexture setTempletAttachment"
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "slug": "UniformBufferCluster",
+  "name": "Laya.UniformBufferCluster",
+  "shortName": "UniformBufferCluster",
+  "kind": "类",
+  "signature": "class UniformBufferCluster",
+  "signatures": [
+    "class UniformBufferCluster"
+  ],
+  "summary": "Uniform内存块（大内存块）",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-buffer",
+          "name": "buffer",
+          "signature": "buffer: any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-data",
+          "name": "data",
+          "signature": "data: ArrayBuffer;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-manager",
+          "name": "manager",
+          "signature": "manager: UniformBufferManager;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-usedNum",
+          "name": "get usedNum",
+          "signature": "get usedNum(): number;",
+          "summary": "小内存块使用量(活块数,不含空洞)。\n_blocks.length 含空洞(freeBlock 非末尾块置 null 但不缩短),故须减去 _holeNum,\n否则\"满长度但有空洞\"的 Cluster 会被误判为满 → 空洞成死容量、无谓新建 Cluster;\n且空 Cluster(经空洞清空、length≠0)的 usedNum===0 回收判定也会失效。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(blockSize: number, blockNum: number, manager: UniformBufferManager);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getBlock",
+          "name": "getBlock",
+          "signature": "getBlock(size: number, descriptor: IUniformLayout, owner: ShaderData): UniformBufferBlock;",
+          "summary": "获取小内存块",
+          "meta": [
+            {
+              "label": "size",
+              "value": "需求尺寸"
+            },
+            {
+              "label": "user",
+              "value": "使用者"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-freeBlock",
+          "name": "freeBlock",
+          "signature": "freeBlock(bb: UniformBufferBlock): boolean;",
+          "summary": "释放小内存块",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-upload",
+          "name": "upload",
+          "signature": "upload(): void;",
+          "summary": "将数据上传到GPU内存，合并相邻块，尽可能减少上传次数",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clear",
+          "name": "clear",
+          "signature": "clear(blockNum?: number): void;",
+          "summary": "清理，释放所有小内存块，回到内存未占用状态",
+          "meta": [
+            {
+              "label": "blockNum",
+              "value": "保留多少小块"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): boolean;",
+          "summary": "销毁",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Uniform内存块（大内存块）",
+    "letter": "U",
+    "keywords": "buffer data manager constructor usedNum getBlock freeBlock upload clear destroy"
+  }
+}

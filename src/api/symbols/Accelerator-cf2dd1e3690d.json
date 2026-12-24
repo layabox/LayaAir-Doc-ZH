@@ -1,0 +1,88 @@
+{
+  "slug": "Accelerator",
+  "name": "Laya.Accelerator",
+  "shortName": "Accelerator",
+  "kind": "类",
+  "signature": "class Accelerator extends EventDispatcher",
+  "signatures": [
+    "class Accelerator extends EventDispatcher"
+  ],
+  "summary": "通过 Accelerator.instance 获取唯一的 Accelerator 引用，不要直接调用构造函数。\nlisten() 的回调处理器接受四个参数：\n- acceleration: 设备的加速度（不包含重力）。\n- accelerationIncludingGravity: 总加速度（包含重力）。\n- rotationRate: 自转速率。\n- interval: 获取加速度数据的时间间隔（毫秒）。\n注意：\n例如，rotationRate 中的 alpha 在 Apple 和 Mozilla 文档中都是 z 轴旋转角度，但实测是 x 轴旋转角度。为了使各属性表示的值与文档所述相同，实际值与其他属性进行了对调。\n具体对应如下：\n- alpha 使用 gamma 值。\n- beta 使用 alpha 值。\n- gamma 使用 beta 值。\n目前孰是孰非尚未可知，以此为注。",
+  "summary-en": "Use Accelerator.instance to get the unique Accelerator reference. Do not call the constructor directly.\nThe callback handler of listen() accepts four parameters:\n- acceleration: The acceleration given to the device without gravity.\n- accelerationIncludingGravity: The total acceleration (including gravity).\n- rotationRate: The rate of rotation.\n- interval: The time interval for the acceleration data获取 (in milliseconds).\nNOTE\nFor example, while the alpha in the rotationRate is documented as the z-axis rotation angle in both Apple and Mozilla documentation, actual testing shows it to be the x-axis rotation angle. To make the values represented by each property consistent with the documentation, the actual values have been swapped with other properties.\nThe mappings are as follows:\n- alpha uses the gamma value.\n- beta uses the alpha value.\n- gamma uses the beta value.\nIt is currently unclear which is correct, and this serves as a note.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.EventDispatcher",
+      "slug": "EventDispatcher"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-instance",
+          "name": "get instance",
+          "signature": "static get instance(): Accelerator;",
+          "summary": "Accelerator 的单例实例。",
+          "summary-en": "The singleton instance of Accelerator.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getTransformedAcceleration",
+          "name": "getTransformedAcceleration",
+          "signature": "static getTransformedAcceleration(acceleration: AccelerationInfo): AccelerationInfo;",
+          "summary": "将加速度值转换为视觉上正确的加速度值。此方法依赖于 `Browser.window.orientation`，在部分低端机可能无效。",
+          "summary-en": "Converts the acceleration values to visually correct acceleration values. This method depends on `Browser.window.orientation` and may not work on some low-end devices.",
+          "meta": [
+            {
+              "label": "acceleration",
+              "value": "原始的加速度信息。",
+              "value-en": "The original acceleration information."
+            },
+            {
+              "label": "返回值",
+              "value": "转换后的加速度信息。",
+              "value-en": "The transformed acceleration information."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "通过 Accelerator.instance 获取唯一的 Accelerator 引用，不要直接调用构造函数。 listen() 的回调处理器接受四个参数： - acceleration: 设备的加速度（不包含重力）。 - accelerationIncludingGravity: 总加速度（包含重力）。 - rot",
+    "summary-en": "Use Accelerator.instance to get the unique Accelerator reference. Do not call the constructor directly. The callback handler of listen() accepts four parameters",
+    "letter": "A",
+    "keywords": "instance constructor getTransformedAcceleration"
+  }
+}

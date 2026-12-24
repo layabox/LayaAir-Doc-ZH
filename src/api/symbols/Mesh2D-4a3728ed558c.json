@@ -1,0 +1,256 @@
+{
+  "slug": "Mesh2D",
+  "name": "Laya.Mesh2D",
+  "shortName": "Mesh2D",
+  "kind": "类",
+  "signature": "class Mesh2D extends Resource",
+  "signatures": [
+    "class Mesh2D extends Resource"
+  ],
+  "summary": "`Mesh2D` 类表示引擎中的2D网格。",
+  "summary-en": "The `Mesh2D` class represents a 2D mesh in the engine.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Resource",
+      "slug": "Resource"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-createMesh2DByPrimitive",
+          "name": "createMesh2DByPrimitive",
+          "signature": "static createMesh2DByPrimitive(vbs: Float32Array[], vbDeclaration: VertexDeclaration[], ib: Uint16Array | Uint32Array, ibFormat: IndexFormat, submeshInfo: {\n    start: number;\n    length: number;\n}[], canRead?: boolean): Mesh2D;",
+          "summary": "创建一个Mesh2D",
+          "summary-en": "create a Mesh2D by data",
+          "meta": [
+            {
+              "label": "vbs",
+              "value": "顶点数组数据",
+              "value-en": "vertexBuffers Array"
+            },
+            {
+              "label": "vbDeclaration",
+              "value": "顶点描述数组",
+              "value-en": "vertex declaration info array"
+            },
+            {
+              "label": "ib",
+              "value": "索引数据",
+              "value-en": "index Buffer"
+            },
+            {
+              "label": "ibFormat",
+              "value": "索引数据格式",
+              "value-en": "index Buffer format"
+            },
+            {
+              "label": "submeshInfo",
+              "value": "子Mesh渲染信息，start标识从索引数据哪里开始，length指draw多少索引值的三角形，一个Mesh2D可以分成多端来渲染，方便赋入不同的材质",
+              "value-en": "subMesh render info，start for index offset，length for draw range。one mesh2D can Multisegmental rendering。"
+            },
+            {
+              "label": "canRead",
+              "value": "vb 和 ib 数据是否可读",
+              "value-en": "vb & ib data is readable or not"
+            },
+            {
+              "label": "返回值",
+              "value": "返回一个mesh2D实例。可用于mesh2DRender组件渲染",
+              "value-en": "return a mesh2D，can use to Mesh2DRender"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getSubMesh",
+          "name": "getSubMesh",
+          "signature": "getSubMesh(index: number): IRenderGeometryElement;",
+          "summary": "根据索引获取子网格。",
+          "summary-en": "Retrieves a SubMesh based on its index.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "子网格的索引。",
+              "value-en": "The index of the SubMesh."
+            },
+            {
+              "label": "返回值",
+              "value": "索引指定的子网格。",
+              "value-en": "The SubMesh at the specified index."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setVertices",
+          "name": "setVertices",
+          "signature": "setVertices(vertices: ArrayBuffer[]): void;",
+          "summary": "设置网格的顶点数据。",
+          "summary-en": "Sets the vertex data for the mesh.",
+          "meta": [
+            {
+              "label": "vertices",
+              "value": "顶点数据数组。",
+              "value-en": "An array of ArrayBuffer objects containing vertex data."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getVertices",
+          "name": "getVertices",
+          "signature": "getVertices(): ArrayBuffer[];",
+          "summary": "之前设置的vertexbuffer数据",
+          "summary-en": "VertexBuffer data that was set earlier",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setVertexByIndex",
+          "name": "setVertexByIndex",
+          "signature": "setVertexByIndex(data: ArrayBuffer, index: number, bufferOffset?: number): void;",
+          "summary": "设置某个顶点Buffer数据",
+          "summary-en": "Set a vertex buffer data",
+          "meta": [
+            {
+              "label": "data",
+              "value": "设置数据",
+              "value-en": "buffer data"
+            },
+            {
+              "label": "index",
+              "value": "设置的顶点Buffer队列索引",
+              "value-en": "vertex array index"
+            },
+            {
+              "label": "bufferOffset",
+              "value": "设置Buffer数据的偏移",
+              "value-en": "buffer data set offset"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setIndices",
+          "name": "setIndices",
+          "signature": "setIndices(indices: Uint8Array | Uint16Array | Uint32Array): void;",
+          "summary": "设置索引buffer数据。",
+          "summary-en": "set index buffer data",
+          "meta": [
+            {
+              "label": "indices",
+              "value": "网格索引。",
+              "value-en": "index buffer data"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getIndices",
+          "name": "getIndices",
+          "signature": "getIndices(): Uint16Array | Uint8Array | Uint32Array;",
+          "summary": "之前设置的索引buffer数据",
+          "summary-en": "The indexbuffer data that was set earlier",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-vertexBuffers",
+          "name": "get vertexBuffers",
+          "signature": "get vertexBuffers(): IVertexBuffer[];",
+          "summary": "获取网格的顶点缓冲。",
+          "summary-en": "Get the vertex buffer of the mesh.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-indexBuffer",
+          "name": "get indexBuffer",
+          "signature": "get indexBuffer(): IIndexBuffer;",
+          "summary": "获取网格的索引缓冲。",
+          "summary-en": "Get the index buffer of the mesh.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-vertexCount",
+          "name": "get vertexCount",
+          "signature": "get vertexCount(): number;",
+          "summary": "获取网格中的顶点数。",
+          "summary-en": "Get the number of vertices in the mesh.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-indexCount",
+          "name": "get indexCount",
+          "signature": "get indexCount(): number;",
+          "summary": "获取网格的索引数。",
+          "summary-en": "Get the index number of the mesh.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-subMeshCount",
+          "name": "get subMeshCount",
+          "signature": "get subMeshCount(): number;",
+          "summary": "获取网格中子网格的个数。",
+          "summary-en": "Get the number of SubMeshes in the mesh.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-indexFormat",
+          "name": "get indexFormat",
+          "signature": "get indexFormat(): IndexFormat;",
+          "summary": "网格使用的索引格式。",
+          "summary-en": "The index format used by the mesh.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-canRead",
+          "name": "canRead",
+          "signature": "canRead: boolean;",
+          "summary": "是否保留数据",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "`Mesh2D` 类表示引擎中的2D网格。",
+    "summary-en": "The `Mesh2D` class represents a 2D mesh in the engine.",
+    "letter": "M",
+    "keywords": "createMesh2DByPrimitive vertexBuffers indexBuffer vertexCount indexCount subMeshCount indexFormat canRead getSubMesh setVertices getVertices setVertexByIndex setIndices getIndices"
+  }
+}

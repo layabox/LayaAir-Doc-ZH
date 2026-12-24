@@ -1,0 +1,216 @@
+{
+  "slug": "ColorPicker",
+  "name": "Laya.ColorPicker",
+  "shortName": "ColorPicker",
+  "kind": "类",
+  "signature": "class ColorPicker extends UIComponent",
+  "signatures": [
+    "class ColorPicker extends UIComponent"
+  ],
+  "summary": "ColorPicker 组件将显示包含多个颜色样本的列表，用户可以从中选择颜色。",
+  "meta": [
+    {
+      "label": "事件 laya.events.Event",
+      "value": "选择项改变后调度。"
+    },
+    {
+      "label": "示例",
+      "value": "import ColorPicker = laya.ui.ColorPicker;\nimport Handler = laya.utils.Handler;\nclass ColorPicker_Example {\n    constructor() {\n        Laya.init(640, 800);//设置游戏画布宽高。\n        Laya.stage.bgColor = \"#efefef\";//设置画布的背景颜色。\n        Laya.loader.load(\"resource/ui/color.png\", Handler.create(this, this.onLoadComplete));//加载资源。\n    }\n    private onLoadComplete(): void {\n        console.log(\"资源加载完成！\");\n        var colorPicket: ColorPicker = new ColorPicker();//创建一个 ColorPicker 类的实例对象 colorPicket 。\n        colorPicket.skin = \"resource/ui/color.png\";//设置 colorPicket 的皮肤。\n        colorPicket.x = 100;//设置 colorPicket 对象的属性 x 的值，用于控制 colorPicket 对象的显示位置。\n        colorPicket.y = 100;//设置 colorPicket 对象的属性 y 的值，用于控制 colorPicket 对象的显示位置。\n        colorPicket.changeHandler = new Handler(this, this.onChangeColor, [colorPicket]);//设置 colorPicket 的颜色改变回调函数。\n        Laya.stage.addChild(colorPicket);//将此 colorPicket 对象添加到显示列表。\n    }\n    private onChangeColor(colorPicket: ColorPicker): void {\n        console.log(\"当前选择的颜色： \" + colorPicket.selectedColor);\n    }\n}"
+    }
+  ],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.UIComponent",
+      "slug": "UIComponent"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-changeHandler",
+          "name": "changeHandler",
+          "signature": "changeHandler: Handler;",
+          "summary": "当颜色发生改变时执行的函数处理器。\n默认返回参数color：颜色值字符串。",
+          "summary-en": "The function handler executed when the color changes.\nThe default return parameter is `color`: the color value string.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-selectedColor",
+          "name": "get selectedColor",
+          "signature": "get selectedColor(): string;",
+          "summary": "表示选择的颜色值。",
+          "summary-en": "The selected color value.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-selectedColor",
+          "name": "set selectedColor",
+          "signature": "set selectedColor(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-skin",
+          "name": "get skin",
+          "signature": "get skin(): string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-skin",
+          "name": "set skin",
+          "signature": "set skin(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-bgColor",
+          "name": "get bgColor",
+          "signature": "get bgColor(): string;",
+          "summary": "表示颜色样本列表面板的背景颜色值。",
+          "summary-en": "The background color value of the color palette panel.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-bgColor",
+          "name": "set bgColor",
+          "signature": "set bgColor(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-borderColor",
+          "name": "get borderColor",
+          "signature": "get borderColor(): string;",
+          "summary": "表示颜色样本列表面板的边框颜色值。",
+          "summary-en": "The border color value of the color palette panel.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-borderColor",
+          "name": "set borderColor",
+          "signature": "set borderColor(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-inputColor",
+          "name": "get inputColor",
+          "signature": "get inputColor(): string;",
+          "summary": "表示颜色样本列表面板选择或输入的颜色值。",
+          "summary-en": "The color value selected or entered in the color palette panel.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-inputColor",
+          "name": "set inputColor",
+          "signature": "set inputColor(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-inputBgColor",
+          "name": "get inputBgColor",
+          "signature": "get inputBgColor(): string;",
+          "summary": "表示颜色输入框的背景颜色值。",
+          "summary-en": "The background color value of the color input box.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-inputBgColor",
+          "name": "set inputBgColor",
+          "signature": "set inputBgColor(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(createChildren?: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(destroyChild?: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-open",
+          "name": "open",
+          "signature": "open(): void;",
+          "summary": "打开颜色样本列表面板。",
+          "summary-en": "Opens the color palette panel.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-close",
+          "name": "close",
+          "signature": "close(): void;",
+          "summary": "关闭颜色样本列表面板。",
+          "summary-en": "Closes the color palette panel.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "ColorPicker 组件将显示包含多个颜色样本的列表，用户可以从中选择颜色。",
+    "letter": "C",
+    "keywords": "changeHandler constructor destroy open close selectedColor skin bgColor borderColor inputColor inputBgColor"
+  }
+}

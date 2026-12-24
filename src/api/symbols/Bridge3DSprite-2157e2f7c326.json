@@ -1,0 +1,182 @@
+{
+  "slug": "Bridge3DSprite",
+  "name": "Laya.Bridge3DSprite",
+  "shortName": "Bridge3DSprite",
+  "kind": "类",
+  "signature": "class Bridge3DSprite extends Sprite",
+  "signatures": [
+    "class Bridge3DSprite extends Sprite"
+  ],
+  "summary": "Bridge3DSprite是2D/3D桥接容器,允许在2D场景中嵌入和管理3D节点树",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Sprite",
+      "slug": "Sprite"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-defaultPixelsPerUnit",
+          "name": "defaultPixelsPerUnit",
+          "signature": "static readonly defaultPixelsPerUnit = 10;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-containerSprite3D",
+          "name": "get containerSprite3D",
+          "signature": "get containerSprite3D(): Sprite3D;",
+          "summary": "Get internal container Sprite3D",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-transform3D",
+          "name": "get transform3D",
+          "signature": "get transform3D(): Transform3D;",
+          "summary": "获取内部Transform3D实例",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "请使用addChild/removeChild/getChildAt等API管理子节点"
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "请使用addChild/removeChild/getChildAt等API管理子节点"
+        },
+        {
+          "id": "m-get-pixelsPerUnit",
+          "name": "get pixelsPerUnit",
+          "signature": "get pixelsPerUnit(): number;",
+          "summary": "Get the scale factor from 3D units to pixels",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-pixelsPerUnit",
+          "name": "set pixelsPerUnit",
+          "signature": "set pixelsPerUnit(value: number);",
+          "summary": "Set the scale factor from 3D units to pixels",
+          "meta": [
+            {
+              "label": "value",
+              "value": "- Scale factor (must be > 0)"
+            },
+            {
+              "label": "示例",
+              "value": "```typescript\nconst bridge = new Bridge3DSprite();\nbridge.scale3DToPixel = 100; // 1 meter = 100 pixels\n\n// Add a 1-unit cube (1 meter in 3D space)\nconst cube = new MeshSprite3D(PrimitiveMesh.createBox(1, 1, 1));\nbridge.addChild(cube);\n// The cube will appear as 100x100 pixels on screen\n```"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-bridge3DRenderElement",
+          "name": "get bridge3DRenderElement",
+          "signature": "get bridge3DRenderElement(): IBridgeRenderElement;",
+          "summary": "获取Bridge3D渲染元素",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-createBridge3DRenderElement",
+          "name": "createBridge3DRenderElement",
+          "signature": "static createBridge3DRenderElement(): IBridgeRenderElement;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addChild",
+          "name": "addChild",
+          "signature": "addChild<T extends Node>(node: T): T;",
+          "summary": "添加3D子节点",
+          "meta": [
+            {
+              "label": "node",
+              "value": "- 要添加的Sprite3D节点"
+            },
+            {
+              "label": "返回值",
+              "value": "返回添加的子节点"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get3DBounds",
+          "name": "get3DBounds",
+          "signature": "get3DBounds(): Bounds;",
+          "summary": "获取3D世界空间包围盒",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "合并所有子渲染对象的世界空间包围盒"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getGraphicBounds",
+          "name": "getGraphicBounds",
+          "signature": "getGraphicBounds(realSize?: boolean, out?: Rectangle): Rectangle;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onDestroy",
+          "name": "onDestroy",
+          "signature": "onDestroy(): void;",
+          "summary": "Called when node is destroyed",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "创建一个Bridge3DSprite实例",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Bridge3DSprite是2D/3D桥接容器,允许在2D场景中嵌入和管理3D节点树",
+    "letter": "B",
+    "keywords": "defaultPixelsPerUnit createBridge3DRenderElement constructor containerSprite3D transform3D pixelsPerUnit addChild get3DBounds getGraphicBounds onDestroy bridge3DRenderElement"
+  }
+}

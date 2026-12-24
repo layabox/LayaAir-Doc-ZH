@@ -1,0 +1,654 @@
+{
+  "slug": "GWidget",
+  "name": "Laya.GWidget",
+  "shortName": "GWidget",
+  "kind": "类",
+  "signature": "class GWidget extends Sprite",
+  "signatures": [
+    "class GWidget extends Sprite"
+  ],
+  "summary": "GWidget 是新 UI 系统中所有 UI 小部件的基类。",
+  "summary-en": "GWidget is the base class for all UI widgets in the New UI system.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Sprite",
+      "slug": "Sprite"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-data",
+          "name": "data",
+          "signature": "data: any;",
+          "summary": "与此小部件关联的数据，可用于存储自定义信息。",
+          "summary-en": "The data associated with this widget, which can be used to store custom information.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-treeNode",
+          "name": "treeNode",
+          "signature": "readonly treeNode: GTreeNode;",
+          "summary": "与此小部件关联的树节点。",
+          "summary-en": "The tree node associated with this widget.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-left",
+          "name": "get left",
+          "signature": "get left(): number;",
+          "summary": "小部件最左侧的 x 坐标，根据锚点计算。",
+          "summary-en": "The leftmost x-coordinate of the widget, calculated based on the anchor point.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-left",
+          "name": "set left",
+          "signature": "set left(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-top",
+          "name": "get top",
+          "signature": "get top(): number;",
+          "summary": "小部件最上方的 y 坐标，根据锚点",
+          "summary-en": "The topmost y-coordinate of the widget, calculated based on the anchor point.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-top",
+          "name": "set top",
+          "signature": "set top(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-grayed",
+          "name": "get grayed",
+          "signature": "get grayed(): boolean;",
+          "summary": "指示小部件是否被灰显。",
+          "summary-en": "Indicates whether the widget is grayed out.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-grayed",
+          "name": "set grayed",
+          "signature": "set grayed(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-enabled",
+          "name": "get enabled",
+          "signature": "get enabled(): boolean;",
+          "summary": "指示小部件是否启用。",
+          "summary-en": "Indicates whether the widget is enabled.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-enabled",
+          "name": "set enabled",
+          "signature": "set enabled(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-tooltips",
+          "name": "get tooltips",
+          "signature": "get tooltips(): string;",
+          "summary": "鼠标悬停在小部件上时显示的工具提示文本。",
+          "summary-en": "The tooltips text displayed when the mouse hovers over the widget.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-tooltips",
+          "name": "set tooltips",
+          "signature": "set tooltips(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-text",
+          "name": "get text",
+          "signature": "get text(): string;",
+          "summary": "小部件的文本内容。",
+          "summary-en": "The text content of the widget.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-text",
+          "name": "set text",
+          "signature": "set text(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-icon",
+          "name": "get icon",
+          "signature": "get icon(): string;",
+          "summary": "小部件的图标。",
+          "summary-en": "The icon of the widget.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-icon",
+          "name": "set icon",
+          "signature": "set icon(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-background",
+          "name": "get background",
+          "signature": "get background(): IGraphicsCmd;",
+          "summary": "小部件的背景图形命令。",
+          "summary-en": "The background graphics command of the widget.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-background",
+          "name": "set background",
+          "signature": "set background(value: IGraphicsCmd);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-draggable",
+          "name": "get draggable",
+          "signature": "get draggable(): boolean;",
+          "summary": "指示小部件是否可以被拖动。",
+          "summary-en": "Indicates whether the widget can be dragged.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-draggable",
+          "name": "set draggable",
+          "signature": "set draggable(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-relations",
+          "name": "get relations",
+          "signature": "get relations(): Array<Relation>;",
+          "summary": "小部件的关系，定义它与其他小部件或场景的关系。",
+          "summary-en": "The relations of the widget, which define how it relates to other widgets or scenes.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-controllers",
+          "name": "get controllers",
+          "signature": "get controllers(): Readonly<Record<string, Controller>>;",
+          "summary": "小部件的控制器。",
+          "summary-en": "The controllers of the widget.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-controllerCount",
+          "name": "get controllerCount",
+          "signature": "get controllerCount(): number;",
+          "summary": "与小部件关联的控制器数量。",
+          "summary-en": "The number of controllers associated with the widget.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-gears",
+          "name": "get gears",
+          "signature": "get gears(): Array<Gear>;",
+          "summary": "The gears of the widget.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-setLeftTop",
+          "name": "setLeftTop",
+          "signature": "setLeftTop(xv: number, yv: number): void;",
+          "summary": "根据锚点设置小部件的位置。",
+          "summary-en": "Sets the position of the widget based on its anchor point.",
+          "meta": [
+            {
+              "label": "xv",
+              "value": "要设置的 x 坐标.",
+              "value-en": "The x-coordinate to set."
+            },
+            {
+              "label": "yv",
+              "value": "要设置的 y 坐标.",
+              "value-en": "The y-coordinate to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-center",
+          "name": "center",
+          "signature": "center(target?: GWidget): this;",
+          "summary": "在指定的目标或其父级中居中小部件。\n如果未指定目标，则默认在父级或舞台中居中。",
+          "summary-en": "Centers the widget within the specified target or its parent.\nIf no target is specified, it will center within the parent or stage.",
+          "meta": [
+            {
+              "label": "target",
+              "value": "要在其中居中的目标小部件或场景。如果未提供，则默认为父级或舞台。",
+              "value-en": "The target widget or scene to center within. If not provided, it defaults to the parent or stage."
+            },
+            {
+              "label": "返回值",
+              "value": "返回当前的 GWidget 实例，以便进行方法链调用。",
+              "value-en": "Returns the current GWidget instance for method chaining."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-makeFullSize",
+          "name": "makeFullSize",
+          "signature": "makeFullSize(target?: GWidget, constraints?: boolean): this;",
+          "summary": "使小部件填充指定目标或其父级的整个大小。\n如果未指定目标，则默认填充父级或舞台。",
+          "summary-en": "Makes the widget fill the entire size of the specified target or its parent.\nIf no target is specified, it will fill the parent or stage.",
+          "meta": [
+            {
+              "label": "target",
+              "value": "要填充的目标小部件。如果未提供，则使用父级节点，如果父级节点不存在，则使用默认根节点（GRoot)。",
+              "value-en": "The target widget to fill. If not provided, it defaults to the parent node, or the default root node (GRoot) if the scene node also does not exist."
+            },
+            {
+              "label": "constraints",
+              "value": "是否添加Size关联。默认为false。",
+              "value-en": "Whether to add Size constraints. Default is false."
+            },
+            {
+              "label": "返回值",
+              "value": "返回当前的 GWidget 实例，以便进行方法链调用。",
+              "value-en": "Returns the current GWidget instance for method chaining."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addRelation",
+          "name": "addRelation",
+          "signature": "addRelation(target: GWidget | Scene, type: RelationType, percent?: boolean): this;",
+          "summary": "向小部件添加关联。",
+          "summary-en": "Adds a relation to the widget.",
+          "meta": [
+            {
+              "label": "target",
+              "value": "要关联的目标小部件或场景。",
+              "value-en": "The target widget or scene to relate to."
+            },
+            {
+              "label": "type",
+              "value": "要添加的关系类型，例如大小、位置等。",
+              "value-en": "The type of relation to add, such as size, position, etc."
+            },
+            {
+              "label": "percent",
+              "value": "可选。如果为 true，则将关系视为目标大小的百分比。",
+              "value-en": "Optional. If true, the relation is treated as a percentage of the target's size."
+            },
+            {
+              "label": "返回值",
+              "value": "返回当前的 GWidget 实例，以便进行方法链调用。",
+              "value-en": "Returns the current GWidget instance for method chaining."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeRelation",
+          "name": "removeRelation",
+          "signature": "removeRelation(target: GWidget | Scene, type: RelationType): this;",
+          "summary": "从小部件中移除关联。",
+          "summary-en": "Removes a relation from the widget.",
+          "meta": [
+            {
+              "label": "target",
+              "value": "要从中移除关联的目标小部件或场景。",
+              "value-en": "The target widget or scene to remove the relation from."
+            },
+            {
+              "label": "type",
+              "value": "要移除的关系类型，例如大小、位置等。",
+              "value-en": "The type of relation to remove, such as size, position, etc."
+            },
+            {
+              "label": "返回值",
+              "value": "返回当前的 GWidget 实例，以便进行方法链调用。",
+              "value-en": "Returns the current GWidget instance for method chaining."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearRelations",
+          "name": "clearRelations",
+          "signature": "clearRelations(): this;",
+          "summary": "清除小部件的所有关联。",
+          "summary-en": "Clears all relations of the widget.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "返回当前的 GWidget 实例，以便进行方法链调用。",
+              "value-en": "Returns the current GWidget instance for method chaining."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addController",
+          "name": "addController",
+          "signature": "addController(name: string, pageCount?: number): Controller;",
+          "summary": "向小部件添加一个新的控制器。",
+          "summary-en": "Adds a new controller to the widget.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "要添加的控制器的名称。",
+              "value-en": "The name of the controller to add."
+            },
+            {
+              "label": "pageCount",
+              "value": "可选。控制器中的页面数量。如果未提供，则默认为为 0。",
+              "value-en": "Optional. The number of pages in the controller. If not provided, it defaults to 0."
+            },
+            {
+              "label": "返回值",
+              "value": "返回新创建的 Controller 实例。",
+              "value-en": "Returns the newly created Controller instance."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getController",
+          "name": "getController",
+          "signature": "getController(name: string): Controller | null;",
+          "summary": "根据名称获取控制器。",
+          "summary-en": "Gets a controller by its name.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "要检索的控制器的名称。",
+              "value-en": "The name of the controller to retrieve."
+            },
+            {
+              "label": "返回值",
+              "value": "与指定名称关联的 Controller 实例，如果未找到则返回 null。",
+              "value-en": "The Controller instance associated with the specified name, or null if not found."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setPage",
+          "name": "setPage",
+          "signature": "setPage(controllerName: string, pageName: string): void;",
+          "summary": "根据名称设置控制器的当前页面。",
+          "summary-en": "Sets the current page of a controller by its name.",
+          "meta": [
+            {
+              "label": "controllerName",
+              "value": "要设置页面的控制器名称。",
+              "value-en": "The name of the controller whose page is to be set."
+            },
+            {
+              "label": "pageName",
+              "value": "要设置为当前页面的页面名称。",
+              "value-en": "The name of the page to set as the current page."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setPage-2",
+          "name": "setPage",
+          "signature": "setPage(controllerName: string, pageIndex: number): void;",
+          "summary": "根据索引设置控制器的当前页面。",
+          "summary-en": "Sets the current page of a controller by its index.",
+          "meta": [
+            {
+              "label": "controllerName",
+              "value": "要设置页面的控制器名称。",
+              "value-en": "The name of the controller whose page is to be set."
+            },
+            {
+              "label": "pageIndex",
+              "value": "要设置为当前页面的页面索引。",
+              "value-en": "The index of the page to set as the current page."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addGear",
+          "name": "addGear",
+          "signature": "addGear(value: Gear): void;",
+          "summary": "向小部件添加一个新的齿轮。",
+          "summary-en": "Adds a new gear to the widget.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "要添加到小部件的齿轮。",
+              "value-en": "The gear to add to the widget."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeGear",
+          "name": "removeGear",
+          "signature": "removeGear(value: Gear): void;",
+          "summary": "从小部件中移除一个齿轮。",
+          "summary-en": "Removes a gear from the widget.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "要从小部件中移除的齿轮。",
+              "value-en": "The gear to remove from the widget."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onClick",
+          "name": "onClick",
+          "signature": "onClick(listener: Function): void;",
+          "summary": "为小部件注册一个点击事件监听器。它是 `on(Event.CLICK, thisObj, listener, args)` 的简写。",
+          "summary-en": "Registers a click event listener for the widget. It is a shorthand for `on(Event.CLICK, thisObj, listener, args)`.",
+          "meta": [
+            {
+              "label": "listener",
+              "value": "当点击事件发生时要调用的函数。",
+              "value-en": "The function to be called when the click event occurs."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onClick-2",
+          "name": "onClick",
+          "signature": "onClick(caller: any, listener: Function, args?: any[]): void;",
+          "summary": "为小部件注册一个点击事件监听器。它是 `on(Event.CLICK, thisObj, listener, args)` 的简写。",
+          "summary-en": "Registers a click event listener for the widget. It is a shorthand for `on(Event.CLICK, thisObj, listener, args)`.",
+          "meta": [
+            {
+              "label": "caller",
+              "value": "监听器函数将被调用的上下文。",
+              "value-en": "The context in which the listener function will be called."
+            },
+            {
+              "label": "listener",
+              "value": "当点击事件发生时要调用的函数。",
+              "value-en": "The function to be called when the click event occurs."
+            },
+            {
+              "label": "args",
+              "value": "可选。一个数组，包含在事件触发时要传递给监听器函数的参数。",
+              "value-en": "Optional. An array of arguments to be passed to the listener function when the event is triggered."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-offClick",
+          "name": "offClick",
+          "signature": "offClick(listener: Function): void;",
+          "summary": "为小部件取消注册一个点击事件监听器。它是 `off(Event.CLICK, caller, listener)` 的简写。",
+          "summary-en": "Unregisters a click event listener for the widget. It is a shorthand for `off(Event.CLICK, caller, listener)`.",
+          "meta": [
+            {
+              "label": "listener",
+              "value": "处理点击事件的函数。",
+              "value-en": "The function that was registered to handle the click event."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-offClick-2",
+          "name": "offClick",
+          "signature": "offClick(caller: any, listener: Function): void;",
+          "summary": "为小部件取消注册一个点击事件监听器。它是 `off(Event.CLICK, caller, listener)` 的简写。",
+          "summary-en": "Unregisters a click event listener for the widget. It is a shorthand for `off(Event.CLICK, caller, listener)`.",
+          "meta": [
+            {
+              "label": "caller",
+              "value": "监听器函数被调用的上下文。",
+              "value-en": "The context in which the listener function was called."
+            },
+            {
+              "label": "listener",
+              "value": "处理点击事件的函数。",
+              "value-en": "The function that was registered to handle the click event."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setLayoutChangedFlag",
+          "name": "setLayoutChangedFlag",
+          "signature": "setLayoutChangedFlag(reason?: LayoutChangedReason): void;",
+          "summary": "设置小部件的布局更改标志。",
+          "summary-en": "Sets the layout changed flag for the widget.",
+          "meta": [
+            {
+              "label": "reason",
+              "value": "可选。布局更改的原因，例如大小、位置等。",
+              "value-en": "Optional. The reason for the layout change, such as size, position, etc."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onConstruct",
+          "name": "onConstruct",
+          "signature": "onConstruct(): void;",
+          "summary": "当小部件被构造时调用。\n此方法在小部件创建并初始化其属性后调用。",
+          "summary-en": "Called when the widget is constructed.\nThis method is invoked after the widget is created and its properties are initialized.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "GWidget 是新 UI 系统中所有 UI 小部件的基类。",
+    "summary-en": "GWidget is the base class for all UI widgets in the New UI system.",
+    "letter": "G",
+    "keywords": "data treeNode constructor left top setLeftTop center makeFullSize grayed enabled tooltips text icon background draggable relations addRelation removeRelation clearRelations controllers controllerCount addController getController setPage gears addGear removeGear onClick offClick setLayoutChangedFlag onConstruct"
+  }
+}

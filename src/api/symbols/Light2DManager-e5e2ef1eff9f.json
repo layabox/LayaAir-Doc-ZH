@@ -1,0 +1,493 @@
+{
+  "slug": "Light2DManager",
+  "name": "Laya.Light2DManager",
+  "shortName": "Light2DManager",
+  "kind": "类",
+  "signature": "class Light2DManager implements IElementComponentManager, ILight2DManager",
+  "signatures": [
+    "class Light2DManager implements IElementComponentManager, ILight2DManager"
+  ],
+  "summary": "生成2D光影图的渲染流程",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IElementComponentManager",
+      "slug": "IElementComponentManager"
+    },
+    {
+      "name": "Laya.ILight2DManager",
+      "slug": "ILight2DManager"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-MAX_LAYER",
+          "name": "MAX_LAYER",
+          "signature": "static MAX_LAYER: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SCREEN_SCHMITT_SIZE",
+          "name": "SCREEN_SCHMITT_SIZE",
+          "signature": "static SCREEN_SCHMITT_SIZE: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-DIRECTION_LIGHT_SIZE",
+          "name": "DIRECTION_LIGHT_SIZE",
+          "signature": "static DIRECTION_LIGHT_SIZE: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-REUSE_CMD",
+          "name": "REUSE_CMD",
+          "signature": "static REUSE_CMD: boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-REUSE_MESH",
+          "name": "REUSE_MESH",
+          "signature": "static REUSE_MESH: boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-DEBUG",
+          "name": "DEBUG",
+          "signature": "static DEBUG: boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SUPPORT_LIGHT_BLEND_MODE",
+          "name": "SUPPORT_LIGHT_BLEND_MODE",
+          "signature": "static SUPPORT_LIGHT_BLEND_MODE: boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SUPPORT_LIGHT_SCENE_MODE",
+          "name": "SUPPORT_LIGHT_SCENE_MODE",
+          "signature": "static SUPPORT_LIGHT_SCENE_MODE: boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-lsTarget",
+          "name": "lsTarget",
+          "signature": "lsTarget: RenderTexture[];",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-lsTargetAdd",
+          "name": "lsTargetAdd",
+          "signature": "lsTargetAdd: RenderTexture[];",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-lsTargetSub",
+          "name": "lsTargetSub",
+          "signature": "lsTargetSub: RenderTexture[];",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-occluderAgent",
+          "name": "occluderAgent",
+          "signature": "occluderAgent: Occluder2DAgent;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-config",
+          "name": "get config",
+          "signature": "get config(): Light2DConfig;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-config",
+          "name": "set config",
+          "signature": "set config(value: Light2DConfig);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-name",
+          "name": "name",
+          "signature": "name: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(scene: Scene);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addRender",
+          "name": "addRender",
+          "signature": "addRender(node: BaseRenderNode2D): void;",
+          "summary": "添加渲染精灵",
+          "summary-en": "Add render sprite",
+          "meta": [
+            {
+              "label": "node",
+              "value": "渲染节点",
+              "value-en": "Render node"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeRender",
+          "name": "removeRender",
+          "signature": "removeRender(node: BaseRenderNode2D): void;",
+          "summary": "删除渲染精灵",
+          "summary-en": "Remove render sprite",
+          "meta": [
+            {
+              "label": "node",
+              "value": "渲染节点",
+              "value-en": "Render node"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-Init",
+          "name": "Init",
+          "signature": "Init(data: any): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-update",
+          "name": "update",
+          "signature": "update(dt: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-needCheckLightRange",
+          "name": "needCheckLightRange",
+          "signature": "needCheckLightRange(light: BaseLight2D): void;",
+          "summary": "需要检查灯光范围",
+          "summary-en": "Need check the light range",
+          "meta": [
+            {
+              "label": "light",
+              "value": "灯光对象",
+              "value-en": "light object"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-needCollectLightInLayer",
+          "name": "needCollectLightInLayer",
+          "signature": "needCollectLightInLayer(layerMask: number): void;",
+          "summary": "是否需要收集各层中的灯光",
+          "summary-en": "Need collect light in layers",
+          "meta": [
+            {
+              "label": "layerMask",
+              "value": "遮罩层",
+              "value-en": "mask layer"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-needCollectOccluderInLight",
+          "name": "needCollectOccluderInLight",
+          "signature": "needCollectOccluderInLight(layerMask: number): void;",
+          "summary": "是否需要收集各层中影响各灯光的遮光器",
+          "summary-en": "Need collect occluder in layers who effect lights",
+          "meta": [
+            {
+              "label": "layerMask",
+              "value": "遮罩层",
+              "value-en": "mask layer"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-lightLayerMaskChange",
+          "name": "lightLayerMaskChange",
+          "signature": "lightLayerMaskChange(light: BaseLight2D, oldLayerMask: number, newLayerMask: number): void;",
+          "summary": "灯光的影响层发生变化",
+          "summary-en": "light layer mask change",
+          "meta": [
+            {
+              "label": "light",
+              "value": "灯光对象",
+              "value-en": "Light object"
+            },
+            {
+              "label": "oldLayerMask",
+              "value": "新遮罩层",
+              "value-en": "old mask layer"
+            },
+            {
+              "label": "newLayerMask",
+              "value": "旧遮罩层",
+              "value-en": "new mask layer"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-lightShadowLayerMaskChange",
+          "name": "lightShadowLayerMaskChange",
+          "signature": "lightShadowLayerMaskChange(light: BaseLight2D, oldLayerMask: number, newLayerMask: number): void;",
+          "summary": "灯光的阴影遮罩层发生变化",
+          "summary-en": "light shadow layer mark change",
+          "meta": [
+            {
+              "label": "light",
+              "value": "灯光对象",
+              "value-en": "Light object"
+            },
+            {
+              "label": "oldLayerMask",
+              "value": "旧阴影遮罩层",
+              "value-en": "old shadow mask layer"
+            },
+            {
+              "label": "newLayerMask",
+              "value": "新阴影遮罩层",
+              "value-en": "new shadow mask layer"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-lightShadowPCFChange",
+          "name": "lightShadowPCFChange",
+          "signature": "lightShadowPCFChange(light: BaseLight2D): void;",
+          "summary": "灯光的阴影PCF参数发生变化",
+          "summary-en": "light shadow pcf change",
+          "meta": [
+            {
+              "label": "light",
+              "value": "灯光对象",
+              "value-en": "Light object"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-lightShadowEnableChange",
+          "name": "lightShadowEnableChange",
+          "signature": "lightShadowEnableChange(light: BaseLight2D): void;",
+          "summary": "灯光的阴影使能变化",
+          "summary-en": "light shadow enable change",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-lightRenderOrderChange",
+          "name": "lightRenderOrderChange",
+          "signature": "lightRenderOrderChange(light: BaseLight2D): void;",
+          "summary": "灯光的渲染顺序变化",
+          "summary-en": "light render order change",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearLight",
+          "name": "clearLight",
+          "signature": "clearLight(): void;",
+          "summary": "清除所有灯光",
+          "summary-en": "Clear all lights",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addLight",
+          "name": "addLight",
+          "signature": "addLight(light: BaseLight2D): void;",
+          "summary": "添加灯光",
+          "summary-en": "Add light",
+          "meta": [
+            {
+              "label": "light",
+              "value": "灯光对象",
+              "value-en": "Light object"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeLight",
+          "name": "removeLight",
+          "signature": "removeLight(light: BaseLight2D): void;",
+          "summary": "移除灯光",
+          "summary-en": "Remove light",
+          "meta": [
+            {
+              "label": "light",
+              "value": "灯光对象",
+              "value-en": "Light object"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearOccluder",
+          "name": "clearOccluder",
+          "signature": "clearOccluder(): void;",
+          "summary": "清除所有遮光器",
+          "summary-en": "Clear all occluders",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addOccluder",
+          "name": "addOccluder",
+          "signature": "addOccluder(occluder: LightOccluder2DCore): void;",
+          "summary": "添加遮光器",
+          "summary-en": "Add occluder",
+          "meta": [
+            {
+              "label": "occluder",
+              "value": "遮光器对象",
+              "value-en": "Occluder object"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeOccluder",
+          "name": "removeOccluder",
+          "signature": "removeOccluder(occluder: LightOccluder2DCore): void;",
+          "summary": "移除遮光器",
+          "summary-en": "Remove occluder",
+          "meta": [
+            {
+              "label": "occluder",
+              "value": "遮光器对象",
+              "value-en": "Occluder object"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-occluderLayerMaskChange",
+          "name": "occluderLayerMaskChange",
+          "signature": "occluderLayerMaskChange(occluder: LightOccluder2DCore, oldLayerMask: number, newLayerMask: number): void;",
+          "summary": "遮光器的影响层发生变化",
+          "summary-en": "Occluder layer change",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-preRenderUpdate",
+          "name": "preRenderUpdate",
+          "signature": "preRenderUpdate(): void;",
+          "summary": "渲染光影图",
+          "summary-en": "Render light and shader texture",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "生成2D光影图的渲染流程",
+    "letter": "L",
+    "keywords": "MAX_LAYER SCREEN_SCHMITT_SIZE DIRECTION_LIGHT_SIZE REUSE_CMD REUSE_MESH DEBUG SUPPORT_LIGHT_BLEND_MODE SUPPORT_LIGHT_SCENE_MODE lsTarget lsTargetAdd lsTargetSub occluderAgent config constructor destroy addRender removeRender name Init update needCheckLightRange needCollectLightInLayer needCollectOccluderInLight lightLayerMaskChange lightShadowLayerMaskChange lightShadowPCFChange lightShadowEnableChange lightRenderOrderChange clearLight addLight removeLight clearOccluder addOccluder removeOccluder occluderLayerMaskChange preRenderUpdate"
+  }
+}

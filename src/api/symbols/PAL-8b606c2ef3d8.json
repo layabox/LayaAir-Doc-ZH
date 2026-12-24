@@ -1,0 +1,201 @@
+{
+  "slug": "PAL",
+  "name": "Laya.PAL",
+  "shortName": "PAL",
+  "kind": "类",
+  "signature": "class PAL",
+  "signatures": [
+    "class PAL"
+  ],
+  "summary": "平台适配器库。",
+  "summary-en": "Platform Adapter Libraries.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-browser",
+          "name": "browser",
+          "signature": "static readonly browser: BrowserAdapter;",
+          "summary": "浏览器适配器。",
+          "summary-en": "The Browser Adapter.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-textInput",
+          "name": "textInput",
+          "signature": "static readonly textInput: TextInputAdapter;",
+          "summary": "文本输入适配器。",
+          "summary-en": "The TextInput Adapter.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-media",
+          "name": "media",
+          "signature": "static readonly media: MediaAdapter;",
+          "summary": "媒体适配器。",
+          "summary-en": "The Media Adapter.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-storage",
+          "name": "storage",
+          "signature": "static readonly storage: StorageAdapter;",
+          "summary": "本地存储适配器。",
+          "summary-en": "The LocalStorage Adapter.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-device",
+          "name": "device",
+          "signature": "static readonly device: WebDeviceAdapter;",
+          "summary": "设备适配器。",
+          "summary-en": "The Device Adapter.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-font",
+          "name": "font",
+          "signature": "static readonly font: FontAdapter;",
+          "summary": "字体适配器。",
+          "summary-en": "The Font Adapter.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-fs",
+          "name": "fs",
+          "signature": "static readonly fs: FileSystemAdapter;",
+          "summary": "文件系统适配器。",
+          "summary-en": "The FileSystem Adapter.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-g",
+          "name": "g",
+          "signature": "static g: IPlatformGlobalType;",
+          "summary": "平台内置的全局对象。例如微信中的wx。",
+          "summary-en": "The global object built into the platform. For example, wx in WeChat.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-register",
+          "name": "register",
+          "signature": "static register(name: typeof PlatformAdapterNames[number], cls: any): void;",
+          "summary": "注册一个平台适配器。",
+          "summary-en": "Register a platform adapter.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "适配器的名称。",
+              "value-en": "The name of the adapter."
+            },
+            {
+              "label": "cls",
+              "value": "适配器的类。",
+              "value-en": "The class of the adapter."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-warnIncompatibility",
+          "name": "warnIncompatibility",
+          "signature": "static warnIncompatibility(name: string): void;",
+          "summary": "打印一条警告消息，说明当前平台不支持指定的功能。",
+          "summary-en": "Print a warning message if the specified feature is not supported on the current platform.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "功能的名称。",
+              "value-en": "The name of the feature."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-hasAPI",
+          "name": "hasAPI",
+          "signature": "static hasAPI(name: string): boolean;",
+          "summary": "检查指定的API是否在全局对象中可用。",
+          "summary-en": "Check if the specified API is available in the global object.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "要检查的API名称。",
+              "value-en": "The name of the API to check."
+            },
+            {
+              "label": "返回值",
+              "value": "如果API可用则返回`true`，否则返回`false`",
+              "value-en": "`true` if the API is available, otherwise `false`."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-hasAPI-2",
+          "name": "hasAPI",
+          "signature": "static hasAPI(obj: any, name: string): boolean;",
+          "summary": "检查指定的API是否在全局对象中可用。",
+          "summary-en": "Check if the specified API is available in the global object.",
+          "meta": [
+            {
+              "label": "obj",
+              "value": "要检查的对象，默认为全局对象。",
+              "value-en": "The object to check against, defaults to the global object."
+            },
+            {
+              "label": "name",
+              "value": "要检查的API名称。",
+              "value-en": "The name of the API to check."
+            },
+            {
+              "label": "返回值",
+              "value": "如果API可用则返回`true`，否则返回`false`",
+              "value-en": "`true` if the API is available, otherwise `false`."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "平台适配器库。",
+    "summary-en": "Platform Adapter Libraries.",
+    "letter": "P",
+    "keywords": "browser textInput media storage device font fs g register warnIncompatibility hasAPI"
+  }
+}

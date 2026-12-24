@@ -1,0 +1,124 @@
+---
+title: "Overview of Design Pattern Interface"
+description: "LayaAir 2.x tutorial on Overview of Design Pattern Interface."
+slug: "layaair-ts/ide/design-mode/gui-layout"
+---
+
+LayaAirIDE is composed of design mode, coding mode and other modules. In this chapter, we will introduce the common layout and functional areas of design patterns, and quickly browse the names and functions of each panel.
+
+![blob.png](/zh/2.x/layaair-ts/ide-design-mode-gui-layout-1-56cb41d6.png)<br/>
+(Fig. 1)
+
+
+
+### 1. Mode Navigation Bar:
+
+The mode conversion button function can be easily switched between the interface mode and the code editing mode.
+
+
+
+	 ![blob.png](/zh/2.x/layaair-ts/ide-code-mode-gui-layout-6-d0075edc.png)<br/>
+(Figure 2)
+
+
+
+### 2. Menu bar:
+
+The menu bar includes program operation set, interface operation, control operation command and tool set. For more information, please read the introduction section of the menu bar.
+
+![blob.png](/zh/2.x/layaair-ts/ide-design-mode-gui-layout-3-6e8267b6.png)<br/>
+
+(Figure 3)
+
+
+
+ 
+
+
+
+### 3. Toolbar:
+
+The toolbar includes file manipulation, control manipulation and scene manipulation buttons. For more information, please read the toolbar introduction section.
+![blob.png](/zh/2.x/layaair-ts/ide-design-mode-gui-layout-4-0a005cd4.png)<br/>
+(Figure 4)
+
+
+
+### Project Manager:
+
+The project manager displays all the established pages (Pages) in the project, which are displayed in a tree structure. You can double-click in the project manager to open the page you want to edit. For more information, please read the Project Manager section.
+
+![blob.png](/zh/2.x/layaair-ts/ide-design-mode-gui-layout-5-00b46429.png)<br/>
+(Figure 5)
+
+
+
+ 
+
+
+
+### Resource Manager:
+
+All resources in the project resources folder (assets) are displayed in the resource manager. The resource content in the folder is displayed in a tree structure. You can use the right-click to open the folder where you are located to add resources. Read the Resources Manager section for details.
+
+![blob.png](/zh/2.x/layaair-ts/ide-design-mode-gui-layout-6-38fe56b9.png)<br/>
+(Fig. 6)
+
+
+
+ 
+
+
+
+### Vi. scene editor:
+
+Scene Editor is a working area for displaying and editing visual content in UI or animated scenes. Scenario construction depends on the display of scene editor. Read the Scene Editor section for details.
+
+![blob.png](/zh/2.x/layaair-ts/ide-design-mode-gui-layout-7-cf188ead.png)<br/>
+(Figure 7)
+
+
+
+ 
+
+
+
+### 7. Attribute Setter:
+
+The property setter is the area where we view and edit the properties of the currently selected node and component. This panel will display and edit the property data of the selected control in the most appropriate form. Read the Property Setters section for details.
+
+![blob.png](/zh/2.x/layaair-ts/ide-design-mode-gui-layout-8-c240f751.png)<br/>
+(Figure 8)
+
+
+
+  
+
+
+
+### 8. Hierarchical Manager:
+
+Hierarchical Manager displays all nodes and their hierarchical relationships in the scene in the form of a tree list. All the content seen in the scene editor can find the corresponding node entries in the hierarchical manager. When editing the scene, the contents of the two panels will be displayed synchronously. Generally, we also use the two panels to build the scene at the same time. Read the Hierarchy Manager section for details.
+
+![blob.png](/zh/2.x/layaair-ts/ide-design-mode-gui-layout-9-ebc9159a.png)<br/>
+(Figure 9)
+
+
+
+### 9. Time-axis Animation Editor:
+
+The timeline animation editor is used to create timeline animation in the page. The frame attribute panel is used to display the frame details on the set timeline. Read the Timeline Animation Editor section for more details.
+
+
+
+![blob.png](/zh/2.x/layaair-ts/ide-design-mode-gui-layout-10-383030f9.png)<br/>
+(Fig. 10)
+
+
+
+### X. Particle Editor:
+
+The particle editor is used to create particle animation on the page. The particle properties panel is used to display the details of setting the properties of the particle. Read the Particle Editor section for more details.
+
+![blob.png](/zh/2.x/layaair-ts/ide-design-mode-gui-layout-11-1f2e2a13.gif)<br/>
+(Fig. 11)

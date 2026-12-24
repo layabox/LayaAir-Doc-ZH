@@ -1,0 +1,25 @@
+---
+title: "1 7 13"
+description: "LayaAir 1.x documentation for 1 7 13."
+slug: "log/layaairide/1-7-13"
+draft: true
+---
+
+- **Major fixed issues**
+
+  Solve the export language package, the JSON editor's bug will be opened
+
+  Solve the problem of setting the absolute path language package file that can not be loaded
+
+
+  - **Unity Plugin1.7.0**
+
+New LayaPBR support ( standart material only)
+
+Additional support for multiple Collider Collider
+
+Optimize material file, remove the unused property
+
+Optimize the particle nodes in the LH file or the LS file, and remove the inactive property
+
+Solve LayaBlinnPhong material light bug

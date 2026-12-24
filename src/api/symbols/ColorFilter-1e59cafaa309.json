@@ -1,0 +1,258 @@
+{
+  "slug": "ColorFilter",
+  "name": "Laya.ColorFilter",
+  "shortName": "ColorFilter",
+  "kind": "类",
+  "signature": "class ColorFilter extends Filter implements IFilter",
+  "signatures": [
+    "class ColorFilter extends Filter implements IFilter"
+  ],
+  "summary": "ColorFilter 是颜色滤镜。使用 ColorFilter 类可以将 4 x 5 矩阵转换应用于输入图像上的每个像素的 RGBA 颜色和 Alpha 值，以生成具有一组新的 RGBA 颜色和 Alpha 值的结果。该类允许饱和度更改、色相旋转、亮度转 Alpha 以及各种其他效果。您可以将滤镜应用于任何显示对象（即，从 Sprite 类继承的对象）。\n\n\n注意：对于 RGBA 值，最高有效字节代表红色通道值，其后的有效字节分别代表绿色、蓝色和 Alpha 通道值。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Filter",
+      "slug": "Filter"
+    }
+  ],
+  "implements": [
+    {
+      "name": "Laya.IFilter",
+      "slug": "IFilter"
+    }
+  ],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(mat?: any[]);",
+          "summary": "创建一个 ColorFilter 实例。",
+          "meta": [
+            {
+              "label": "mat",
+              "value": "（可选）由 20 个项目（排列成 4 x 5 矩阵）组成的数组，用于颜色转换。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-gray",
+          "name": "gray",
+          "signature": "gray(): ColorFilter;",
+          "summary": "设置为灰色滤镜",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-color",
+          "name": "color",
+          "signature": "color(red?: number, green?: number, blue?: number, alpha?: number): ColorFilter;",
+          "summary": "设置为变色滤镜",
+          "meta": [
+            {
+              "label": "red",
+              "value": "红色系数,范围:0~1",
+              "value-en": "The red coefficient, range: 0 to 1."
+            },
+            {
+              "label": "green",
+              "value": "绿色系数,范围:0~1",
+              "value-en": "The green coefficient, range: 0 to 1."
+            },
+            {
+              "label": "blue",
+              "value": "蓝色系数,范围:0~1",
+              "value-en": "The blue coefficient, range: 0 to 1."
+            },
+            {
+              "label": "alpha",
+              "value": "alpha系数,范围:0~1",
+              "value-en": "The alpha coefficient, range: 0 to 1."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setColor",
+          "name": "setColor",
+          "signature": "setColor(color: string): ColorFilter;",
+          "summary": "设置滤镜色",
+          "meta": [
+            {
+              "label": "color",
+              "value": "颜色值",
+              "value-en": "The color value in string format."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setByMatrix",
+          "name": "setByMatrix",
+          "signature": "setByMatrix(matrix: any[]): ColorFilter;",
+          "summary": "设置矩阵数据",
+          "summary-en": "Sets the matrix data.",
+          "meta": [
+            {
+              "label": "matrix",
+              "value": "由 20 个项目（排列成 4 x 5 矩阵）组成的数组",
+              "value-en": "An array with 20 elements arranged in a 4x5 matrix."
+            },
+            {
+              "label": "返回值",
+              "value": "this"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-adjustColor",
+          "name": "adjustColor",
+          "signature": "adjustColor(brightness: number, contrast: number, saturation: number, hue: number): ColorFilter;",
+          "summary": "调整颜色，包括亮度，对比度，饱和度和色调",
+          "meta": [
+            {
+              "label": "brightness",
+              "value": "亮度,范围:-100~100",
+              "value-en": "Brightness value, range: -100 to 100."
+            },
+            {
+              "label": "contrast",
+              "value": "对比度,范围:-100~100",
+              "value-en": "Contrast value, range: -100 to 100."
+            },
+            {
+              "label": "saturation",
+              "value": "饱和度,范围:-100~100",
+              "value-en": "Saturation value, range: -100 to 100."
+            },
+            {
+              "label": "hue",
+              "value": "色调,范围:-180~180",
+              "value-en": "Hue value, range: -180 to 180."
+            },
+            {
+              "label": "返回值",
+              "value": "this"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-adjustBrightness",
+          "name": "adjustBrightness",
+          "signature": "adjustBrightness(brightness: number): ColorFilter;",
+          "summary": "调整亮度",
+          "meta": [
+            {
+              "label": "brightness",
+              "value": "亮度,范围:-100~100",
+              "value-en": "Brightness value, range: -100 to 100."
+            },
+            {
+              "label": "返回值",
+              "value": "this"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-adjustContrast",
+          "name": "adjustContrast",
+          "signature": "adjustContrast(contrast: number): ColorFilter;",
+          "summary": "调整对比度",
+          "meta": [
+            {
+              "label": "contrast",
+              "value": "对比度,范围:-100~100"
+            },
+            {
+              "label": "返回值",
+              "value": "this"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-adjustSaturation",
+          "name": "adjustSaturation",
+          "signature": "adjustSaturation(saturation: number): ColorFilter;",
+          "summary": "调整饱和度",
+          "meta": [
+            {
+              "label": "saturation",
+              "value": "饱和度,范围:-100~100"
+            },
+            {
+              "label": "返回值",
+              "value": "this"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-adjustHue",
+          "name": "adjustHue",
+          "signature": "adjustHue(hue: number): ColorFilter;",
+          "summary": "调整色调",
+          "meta": [
+            {
+              "label": "hue",
+              "value": "色调,范围:-180~180"
+            },
+            {
+              "label": "返回值",
+              "value": "this"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-reset",
+          "name": "reset",
+          "signature": "reset(): ColorFilter;",
+          "summary": "重置成单位矩阵，去除滤镜效果",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onAfterDeserialize",
+          "name": "onAfterDeserialize",
+          "signature": "onAfterDeserialize(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "ColorFilter 是颜色滤镜。使用 ColorFilter 类可以将 4 x 5 矩阵转换应用于输入图像上的每个像素的 RGBA 颜色和 Alpha 值，以生成具有一组新的 RGBA 颜色和 Alpha 值的结果。该类允许饱和度更改、色相旋转、亮度转 Alpha 以及各种其他效果。您可以将滤镜应用于任何显示对象（",
+    "letter": "C",
+    "keywords": "constructor gray color setColor setByMatrix adjustColor adjustBrightness adjustContrast adjustSaturation adjustHue reset onAfterDeserialize"
+  }
+}

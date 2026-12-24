@@ -1,0 +1,11 @@
+---
+title: "灯光的简介"
+description: "LayaAir 2.x 开发教程，介绍灯光的简介。"
+slug: "layaair-ts/3d/light/introduction-of-light"
+---
+
+##### **version :2.7.0beta   Update:2020-6-11**
+
+光源是每一个场景的重要组成部分。网格和纹理决定了一个物体的形状和外观，但是光源决定了你的环境的颜色和氛围。灯光的种类有多种，不同的光源呈现的效果不同，可以设置不同的参数。
+
+目前的种类有：**PointLight（点光），DirectionLight（平行光），SpotLight（聚光）**3种，本篇会一一讲解着三种光源。

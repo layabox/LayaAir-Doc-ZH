@@ -1,0 +1,94 @@
+{
+  "slug": "ChangeDrawOrder",
+  "name": "Laya.ChangeDrawOrder",
+  "shortName": "ChangeDrawOrder",
+  "kind": "类",
+  "signature": "class ChangeDrawOrder implements IChange",
+  "signatures": [
+    "class ChangeDrawOrder implements IChange"
+  ],
+  "summary": "表示骨骼动画中绘制顺序的变化。",
+  "summary-en": "Represents a change in draw order for spine animation.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IChange",
+      "slug": "IChange"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-order",
+          "name": "order",
+          "signature": "order: number[];",
+          "summary": "插槽的绘制顺序。",
+          "summary-en": "The new draw order for slots.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-changeOrder",
+          "name": "changeOrder",
+          "signature": "changeOrder(attachMap: AttachmentParse[]): number[] | null;",
+          "summary": "更改附件的绘制顺序。",
+          "summary-en": "Changes the draw order of attachments.",
+          "meta": [
+            {
+              "label": "attachMap",
+              "value": "AttachmentParse对象的数组。",
+              "value-en": "An array of AttachmentParse objects."
+            },
+            {
+              "label": "返回值",
+              "value": "新的绘制顺序（数字数组），如果不需要更改则返回null。",
+              "value-en": "The new draw order as an array of numbers, or null if no change is needed."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-change",
+          "name": "change",
+          "signature": "change(vb: VBCreator, slotAttachMap: Map<number, Map<string, AttachmentParse>>): boolean;",
+          "summary": "将绘制顺序变化应用到顶点缓冲区。",
+          "summary-en": "Applies the draw order change to the vertex buffer.",
+          "meta": [
+            {
+              "label": "vb",
+              "value": "要更新的VBCreator。",
+              "value-en": "The VBCreator to update."
+            },
+            {
+              "label": "slotAttachMap",
+              "value": "插槽ID到其附件映射的Map。",
+              "value-en": "A map of slot IDs to their attachment maps."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "表示骨骼动画中绘制顺序的变化。",
+    "summary-en": "Represents a change in draw order for spine animation.",
+    "letter": "C",
+    "keywords": "order changeOrder change"
+  }
+}

@@ -1,0 +1,14 @@
+---
+title: "LayaNative 2.0.3 release notes"
+description: "LayaNative 2.0.3 release notes"
+slug: "log/layanative/2-0-3"
+draft: true
+---
+
+1. Modified the problem that the WSS of websocket can not be connected.
+2. The background music has been silenced and will continue to play again after recovery.
+3. Supporting JPG gray-scale image format, modifying some bugs that can not be displayed on the head image of Wechat.
+4. Supported video playback.
+5. Modified the ES6 schema of js, and some classes can not be exported.
+6. Modified the problem of sometimes opening WebView crash under android.
+7. Synchronization support physical module bullet function.

@@ -1,0 +1,80 @@
+{
+  "slug": "WebGPUTimingHelper",
+  "name": "Laya.WebGPUTimingHelper",
+  "shortName": "WebGPUTimingHelper",
+  "kind": "类",
+  "signature": "class WebGPUTimingHelper",
+  "signatures": [
+    "class WebGPUTimingHelper"
+  ],
+  "summary": "GPU时间戳类\n每个CommandEncoder分配一个本类，GPU在执行renderPass时会写入两个纳秒级时间戳\n分别代表renderPass开始时刻和结束时刻，这两个时刻的差值就是renderPass的执行时间\n要统计GPU每帧消耗的时间，只要把同一帧内所有的renderPass执行时间累加即可",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(device: GPUDevice);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-beginRenderPass",
+          "name": "beginRenderPass",
+          "signature": "beginRenderPass(encoder: GPUCommandEncoder, descriptor: GPURenderPassDescriptor): GPURenderPassEncoder;",
+          "summary": "开始带时间戳的渲染流程",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-beginComputePass",
+          "name": "beginComputePass",
+          "signature": "beginComputePass(encoder: GPUCommandEncoder, descriptor: GPUComputePassDescriptor): GPUComputePassEncoder;",
+          "summary": "开始带时间戳的计算流程",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getResult",
+          "name": "getResult",
+          "signature": "getResult(): Promise<number>;",
+          "summary": "异步获取结果",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isFree",
+          "name": "isFree",
+          "signature": "isFree(): boolean;",
+          "summary": "当前是否空闲",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "GPU时间戳类 每个CommandEncoder分配一个本类，GPU在执行renderPass时会写入两个纳秒级时间戳 分别代表renderPass开始时刻和结束时刻，这两个时刻的差值就是renderPass的执行时间 要统计GPU每帧消耗的时间，只要把同一帧内所有的renderPass执行时间累加即可",
+    "letter": "W",
+    "keywords": "constructor beginRenderPass beginComputePass getResult isFree"
+  }
+}

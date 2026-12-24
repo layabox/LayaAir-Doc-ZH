@@ -1,0 +1,897 @@
+{
+  "slug": "VFXParticleSystem",
+  "name": "Laya.VFXParticleSystem",
+  "shortName": "VFXParticleSystem",
+  "kind": "类",
+  "signature": "class VFXParticleSystem extends VFXSystem",
+  "signatures": [
+    "class VFXParticleSystem extends VFXSystem"
+  ],
+  "summary": "",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.VFXSystem",
+      "slug": "VFXSystem"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-spawnerSystems",
+          "name": "spawnerSystems",
+          "signature": "spawnerSystems: number[];",
+          "summary": "关联的SpawnerSystem索引列表",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-boundsMode",
+          "name": "boundsMode",
+          "signature": "boundsMode: VFXBoundsMode;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-boundsCenter",
+          "name": "boundsCenter",
+          "signature": "boundsCenter: Vector3;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-boundsExtents",
+          "name": "boundsExtents",
+          "signature": "boundsExtents: Vector3;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-simulateSpace",
+          "name": "simulateSpace",
+          "signature": "simulateSpace: VFXSimulateSpace;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-receiveGPUEvent",
+          "name": "receiveGPUEvent",
+          "signature": "receiveGPUEvent: boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-gpuEventInput",
+          "name": "gpuEventInput",
+          "signature": "gpuEventInput: VFXGPUEventInput | null;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-gpuEventSourceSystem",
+          "name": "gpuEventSourceSystem",
+          "signature": "gpuEventSourceSystem: VFXParticleSystem | null;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-gpuEventType",
+          "name": "gpuEventType",
+          "signature": "gpuEventType: VFXGPUEventType | null;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-gpuEventReceiverCount",
+          "name": "gpuEventReceiverCount",
+          "signature": "gpuEventReceiverCount: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-eventIndexBuffers",
+          "name": "eventIndexBuffers",
+          "signature": "eventIndexBuffers: DeviceBuffer[];",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-gpuEventBufferIndex",
+          "name": "gpuEventBufferIndex",
+          "signature": "gpuEventBufferIndex: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-gpuEventAccumulatorBuffer",
+          "name": "gpuEventAccumulatorBuffer",
+          "signature": "gpuEventAccumulatorBuffer: DeviceBuffer | null;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-initializeShader",
+          "name": "initializeShader",
+          "signature": "initializeShader: ComputeShader;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateShader",
+          "name": "updateShader",
+          "signature": "updateShader: ComputeShader;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-outputShader",
+          "name": "outputShader",
+          "signature": "outputShader: ComputeShader;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-prepareDispatchShader",
+          "name": "prepareDispatchShader",
+          "signature": "prepareDispatchShader: ComputeShader;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-prepareDispatchDatas",
+          "name": "prepareDispatchDatas",
+          "signature": "prepareDispatchDatas: ShaderData[];",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-gpuEventDispatchBuffer",
+          "name": "gpuEventDispatchBuffer",
+          "signature": "gpuEventDispatchBuffer: DeviceBuffer | null;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-capacity",
+          "name": "capacity",
+          "signature": "capacity: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-attributeBytesPerParticle",
+          "name": "attributeBytesPerParticle",
+          "signature": "attributeBytesPerParticle: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-mesh",
+          "name": "mesh",
+          "signature": "mesh: Mesh;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-outputType",
+          "name": "outputType",
+          "signature": "outputType: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-isStripOutput",
+          "name": "get isStripOutput",
+          "signature": "get isStripOutput(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-particlePerStripCount",
+          "name": "particlePerStripCount",
+          "signature": "particlePerStripCount: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-stripCapacity",
+          "name": "stripCapacity",
+          "signature": "stripCapacity: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-blendMode",
+          "name": "blendMode",
+          "signature": "blendMode: import(\"../VFXAsset\").VFXBlendMode;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-matInstanceKey",
+          "name": "matInstanceKey",
+          "signature": "readonly matInstanceKey: string;",
+          "summary": "per-system 材质实例 key:custom shader 材质若按 shaderName+blendMode 全局共享,\n各 system 的 per-system uniform(_MaskTexture/alpha 年龄曲线/Disappear 曲线/颜色渐变)会互相覆盖。\n对齐 Unity 每 output 独立 material 实例。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-softParticleFade",
+          "name": "softParticleFade",
+          "signature": "softParticleFade: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-uvMode",
+          "name": "uvMode",
+          "signature": "uvMode: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-flipbookSize",
+          "name": "flipbookSize",
+          "signature": "flipbookSize: Vector2;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-mainTexture",
+          "name": "mainTexture",
+          "signature": "mainTexture: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cullMode",
+          "name": "cullMode",
+          "signature": "cullMode: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-subpixelAA",
+          "name": "subpixelAA",
+          "signature": "subpixelAA: boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-stripColorMapping",
+          "name": "stripColorMapping",
+          "signature": "stripColorMapping: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-stripUvScale",
+          "name": "stripUvScale",
+          "signature": "stripUvScale: {\n    x: number;\n    y: number;\n};",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-stripUvBias",
+          "name": "stripUvBias",
+          "signature": "stripUvBias: {\n    x: number;\n    y: number;\n};",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-stripGradientStops",
+          "name": "stripGradientStops",
+          "signature": "stripGradientStops: {\n    t: number;\n    color: [\n        number,\n        number,\n        number,\n        number\n    ];\n}[];",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-stripTilingMode",
+          "name": "stripTilingMode",
+          "signature": "stripTilingMode: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-customShaderName",
+          "name": "customShaderName",
+          "signature": "customShaderName: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-billboardPrimitive",
+          "name": "billboardPrimitive",
+          "signature": "billboardPrimitive: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-billboardVertexCount",
+          "name": "billboardVertexCount",
+          "signature": "billboardVertexCount: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-billboardCropFactor",
+          "name": "billboardCropFactor",
+          "signature": "billboardCropFactor: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-useAlphaClipping",
+          "name": "useAlphaClipping",
+          "signature": "useAlphaClipping: boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-alphaThreshold",
+          "name": "alphaThreshold",
+          "signature": "alphaThreshold: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-isBillboardProcedural",
+          "name": "get isBillboardProcedural",
+          "signature": "get isBillboardProcedural(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-isProceduralGeometry",
+          "name": "get isProceduralGeometry",
+          "signature": "get isProceduralGeometry(): boolean;",
+          "summary": "Billboard / Cube / Distortion procedural：都走 VFXBillboardGeometry + gl_VertexID",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-distortionMode",
+          "name": "distortionMode",
+          "signature": "distortionMode: string;",
+          "summary": "Distortion mode: \"Procedural\" (默认径向) / \"NormalMap\"",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-stripVertexBuffer",
+          "name": "stripVertexBuffer",
+          "signature": "stripVertexBuffer: DeviceBuffer | null;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-stripDataBuffer",
+          "name": "stripDataBuffer",
+          "signature": "stripDataBuffer: DeviceBuffer | null;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateStripsShader",
+          "name": "updateStripsShader",
+          "signature": "updateStripsShader: ComputeShader | null;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateStripsDatas",
+          "name": "updateStripsDatas",
+          "signature": "updateStripsDatas: ShaderData[] | null;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-useStripRingBuffer",
+          "name": "useStripRingBuffer",
+          "signature": "useStripRingBuffer: boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-spawnedCount",
+          "name": "spawnedCount",
+          "signature": "spawnedCount: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-eventCount",
+          "name": "eventCount",
+          "signature": "eventCount: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-maxEventsPerFrame",
+          "name": "maxEventsPerFrame",
+          "signature": "maxEventsPerFrame: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-dispatch",
+          "name": "dispatch",
+          "signature": "dispatch: Vector3;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-initializeDatas",
+          "name": "initializeDatas",
+          "signature": "initializeDatas: ShaderData[];",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateDatas",
+          "name": "updateDatas",
+          "signature": "updateDatas: ShaderData[];",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-outputDatas",
+          "name": "outputDatas",
+          "signature": "outputDatas: ShaderData[];",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-extraOutputs",
+          "name": "extraOutputs",
+          "signature": "extraOutputs: Array<{\n    outputShader: ComputeShader;\n    outputDatas: ShaderData[];\n    renderBuffer: DeviceBuffer;\n    indirectBuffer: DeviceBuffer;\n    geometry: GeometryElement;\n    outputType: string;\n    blendMode: string;\n    softParticleFade: number;\n    uvMode: string;\n    flipbookSize: Vector2;\n    subpixelAA: boolean;\n    customShaderName: string;\n    mesh: Mesh;\n    billboardPrimitive?: string;\n    billboardVertexCount?: number;\n    billboardCropFactor?: number;\n    useAlphaClipping?: boolean;\n    alphaThreshold?: number;\n    tilingMode?: string;\n    colorMapping?: string;\n    uvScale?: {\n        x: number;\n        y: number;\n    };\n    uvBias?: {\n        x: number;\n        y: number;\n    };\n    mainTexture?: string;\n    cullMode?: string;\n}>;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-deadListBuffer",
+          "name": "deadListBuffer",
+          "signature": "deadListBuffer: DeviceBuffer;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-aliveListBufferRead",
+          "name": "aliveListBufferRead",
+          "signature": "aliveListBufferRead: DeviceBuffer;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-aliveListBufferWrite",
+          "name": "aliveListBufferWrite",
+          "signature": "aliveListBufferWrite: DeviceBuffer;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-attributeBuffer",
+          "name": "attributeBuffer",
+          "signature": "attributeBuffer: DeviceBuffer;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-renderBuffer",
+          "name": "renderBuffer",
+          "signature": "renderBuffer: DeviceBuffer;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-indirectBuffer",
+          "name": "indirectBuffer",
+          "signature": "indirectBuffer: DeviceBuffer;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sourceAttributeBuffer",
+          "name": "sourceAttributeBuffer",
+          "signature": "sourceAttributeBuffer: DeviceBuffer;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-prefixSumBuffer",
+          "name": "prefixSumBuffer",
+          "signature": "prefixSumBuffer: DeviceBuffer;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-geometry",
+          "name": "geometry",
+          "signature": "geometry: VFXGeometry | VFXStripGeometry | VFXPointGeometry | VFXLineGeometry | VFXLineStripGeometry | VFXBillboardGeometry;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-boundsBuffer",
+          "name": "boundsBuffer",
+          "signature": "boundsBuffer: DeviceBuffer;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-boundsStagingBuffer",
+          "name": "boundsStagingBuffer",
+          "signature": "boundsStagingBuffer: DeviceBuffer;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-outputEventDescs",
+          "name": "outputEventDescs",
+          "signature": "outputEventDescs: VFXOutputEventDesc[];",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-outputEventBuffers",
+          "name": "outputEventBuffers",
+          "signature": "outputEventBuffers: DeviceBuffer[];",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-copyOutputEventsToStaging",
+          "name": "copyOutputEventsToStaging",
+          "signature": "copyOutputEventsToStaging(cmd: ComputeCommandBuffer): void;",
+          "summary": "Update 阶段后，将 OutputEventBuffer 拷贝到 staging（与 bounds 同批次提交）",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-requestOutputEventReadback",
+          "name": "requestOutputEventReadback",
+          "signature": "requestOutputEventReadback(dispatch: (eventName: string, entries: Array<any>) => void): void;",
+          "summary": "异步回读 OutputEventBuffer，解析后调用 callback 派发事件",
+          "meta": [
+            {
+              "label": "dispatch",
+              "value": "(eventName, entries[]) => void  其中 entries 是已解析为对象数组"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addEventIndexBuffer",
+          "name": "addEventIndexBuffer",
+          "signature": "addEventIndexBuffer(maxEntries: number): number;",
+          "summary": "创建一个新的 EventIndexBuffer，返回其在数组中的索引\n每个接收系统调用一次，获得独立的事件缓冲",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ensureAccumulatorBuffer",
+          "name": "ensureAccumulatorBuffer",
+          "signature": "ensureAccumulatorBuffer(): void;",
+          "summary": "创建 GPU 事件累加器缓冲（所有事件类型通用，每个接收系统注册时调用）\n每粒子每事件 1 个 float，shader 中通过 acc += triggerValue 累加到 >= 1.0 时触发",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getAllShaderDatas",
+          "name": "getAllShaderDatas",
+          "signature": "getAllShaderDatas(): ShaderData[];",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setCommonUniforms",
+          "name": "setCommonUniforms",
+          "signature": "setCommonUniforms(state: VFXState, camera: Camera): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setOrientCamera",
+          "name": "setOrientCamera",
+          "signature": "setOrientCamera(cmd: ComputeCommandBuffer, cameraWorldPos: Vector3, cameraForward: Vector3, cameraUp: Vector3): void;",
+          "summary": "通过 cmd 设置当前渲染相机的位置和朝向到 output shader",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-init",
+          "name": "init",
+          "signature": "init(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setMesh",
+          "name": "setMesh",
+          "signature": "setMesh(mesh: Mesh): void;",
+          "summary": "运行时更换 mesh 输出的 mesh（VFX 组件级 Mesh 属性 override）。\n仅对 mesh 输出（geometry 为 VFXGeometry）生效；strip/point/line/billboard 无 setMesh 自动跳过。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-receiveInitializeEvent",
+          "name": "receiveInitializeEvent",
+          "signature": "receiveInitializeEvent(attr: VFXEventAttribute): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updatePhase",
+          "name": "updatePhase",
+          "signature": "updatePhase(state: VFXState, cmd: ComputeCommandBuffer): void;",
+          "summary": "阶段1: Update — 更新现有粒子（物理、生命、死亡回收）\n源系统的 Update shader 同时写入 EventIndexBuffer",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-initializePhase",
+          "name": "initializePhase",
+          "signature": "initializePhase(state: VFXState, cmd: ComputeCommandBuffer): void;",
+          "summary": "阶段2: Initialize — CPU 或 GPU 事件驱动的粒子生成",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-outputPhase",
+          "name": "outputPhase",
+          "signature": "outputPhase(state: VFXState, cmd: ComputeCommandBuffer): void;",
+          "summary": "阶段3: Output — 压缩输出到 RenderBuffer",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateStripsPhase",
+          "name": "updateStripsPhase",
+          "signature": "updateStripsPhase(cmd: ComputeCommandBuffer): void;",
+          "summary": "UpdateStrips phase: advance ring buffer pointers after Update",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-update",
+          "name": "update",
+          "signature": "update(state: VFXState, cmd: ComputeCommandBuffer): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-resetBoundsBuffer",
+          "name": "resetBoundsBuffer",
+          "signature": "resetBoundsBuffer(): void;",
+          "summary": "重置 BoundsBuffer 为 INT_MAX/INT_MIN（在 Output dispatch 之前调用）",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-copyBoundsToStaging",
+          "name": "copyBoundsToStaging",
+          "signature": "copyBoundsToStaging(cmd: ComputeCommandBuffer): void;",
+          "summary": "将 BoundsBuffer 拷贝到 StagingBuffer（在 Output dispatch 之后、同批次提交）\n当 staging buffer 正在被映射读取时跳过",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-requestBoundsReadback",
+          "name": "requestBoundsReadback",
+          "signature": "requestBoundsReadback(): void;",
+          "summary": "发起异步回读（在 executeCMDs 之后调用）",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-release",
+          "name": "release",
+          "signature": "release(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "",
+    "letter": "V",
+    "keywords": "spawnerSystems boundsMode boundsCenter boundsExtents simulateSpace receiveGPUEvent gpuEventInput gpuEventSourceSystem gpuEventType gpuEventReceiverCount eventIndexBuffers gpuEventBufferIndex gpuEventAccumulatorBuffer initializeShader updateShader outputShader prepareDispatchShader prepareDispatchDatas gpuEventDispatchBuffer capacity attributeBytesPerParticle mesh outputType isStripOutput particlePerStripCount stripCapacity blendMode matInstanceKey softParticleFade uvMode flipbookSize mainTexture cullMode subpixelAA stripColorMapping stripUvScale stripUvBias stripGradientStops stripTilingMode customShaderName billboardPrimitive billboardVertexCount billboardCropFactor useAlphaClipping alphaThreshold isBillboardProcedural isProceduralGeometry distortionMode stripVertexBuffer stripDataBuffer updateStripsShader updateStripsDatas useStripRingBuffer spawnedCount eventCount maxEventsPerFrame dispatch initializeDatas updateDatas outputDatas extraOutputs deadListBuffer aliveListBufferRead aliveListBufferWrite attributeBuffer renderBuffer indirectBuffer sourceAttributeBuffer prefixSumBuffer geometry boundsBuffer boundsStagingBuffer outputEventDescs outputEventBuffers constructor copyOutputEventsToStaging requestOutputEventReadback addEventIndexBuffer ensureAccumulatorBuffer getAllShaderDatas setCommonUniforms setOrientCamera init setMesh receiveInitializeEvent updatePhase initializePhase outputPhase updateStripsPhase update resetBoundsBuffer copyBoundsToStaging requestBoundsReadback release"
+  }
+}

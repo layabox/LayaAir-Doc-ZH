@@ -1,0 +1,236 @@
+{
+  "slug": "AnimatorState2D",
+  "name": "Laya.AnimatorState2D",
+  "shortName": "AnimatorState2D",
+  "kind": "类",
+  "signature": "class AnimatorState2D extends EventDispatcher implements IClone",
+  "signatures": [
+    "class AnimatorState2D extends EventDispatcher implements IClone"
+  ],
+  "summary": "Animator 类用于创建动画组件。",
+  "summary-en": "The Animator class is used to create animation components.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.EventDispatcher",
+      "slug": "EventDispatcher"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-cycleOffset",
+          "name": "cycleOffset",
+          "signature": "cycleOffset: number;",
+          "summary": "启动时播放偏移",
+          "summary-en": "Play on awake start offset",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-name",
+          "name": "name",
+          "signature": "name: string;",
+          "summary": "名称",
+          "summary-en": "name",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-speed",
+          "name": "speed",
+          "signature": "speed: number;",
+          "summary": "动画播放速度",
+          "summary-en": "Animation playback speed",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clipStart",
+          "name": "clipStart",
+          "signature": "clipStart: number;",
+          "summary": "动作播放起始时间",
+          "summary-en": "Action playback start time.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clipEnd",
+          "name": "clipEnd",
+          "signature": "clipEnd: number;",
+          "summary": "动作播放结束时间。",
+          "summary-en": "The end time of the action playback.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-loop",
+          "name": "loop",
+          "signature": "loop: number;",
+          "summary": "动画循环次数，-1或小于-1使用clip的循环状态，1表示播放一次，2表示播放两次，0表示无限循环。",
+          "summary-en": "The number of animation loops. -1 or less than -1 to use the loop state of the clip, 1 for playing once, 2 for playing twice, 0 for infinite looping.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-yoyo",
+          "name": "yoyo",
+          "signature": "yoyo: boolean;",
+          "summary": "是否为一次正播放，一次倒播放模式",
+          "summary-en": "Is it a one-time forward playback and one-time reverse playback mode",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-clip",
+          "name": "get clip",
+          "signature": "get clip(): AnimationClip2D | null;",
+          "summary": "动画剪辑",
+          "summary-en": "Animation Clip",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-clip",
+          "name": "set clip",
+          "signature": "set clip(value: AnimationClip2D | null);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-addScript",
+          "name": "addScript",
+          "signature": "addScript(type: typeof AnimatorState2DScript): AnimatorState2DScript;",
+          "summary": "向动画状态添加指定类型的脚本。",
+          "summary-en": "Adds a script of the specified type to the animator state.",
+          "meta": [
+            {
+              "label": "type",
+              "value": "要添加的脚本类型。",
+              "value-en": "The type of the script to be added."
+            },
+            {
+              "label": "返回值",
+              "value": "添加的脚本实例。",
+              "value-en": "The added script instance."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getScript",
+          "name": "getScript",
+          "signature": "getScript(type: typeof AnimatorState2DScript): AnimatorState2DScript | null;",
+          "summary": "获取指定类型的脚本。",
+          "summary-en": "Get the script of the specified type.",
+          "meta": [
+            {
+              "label": "type",
+              "value": "要检索的脚本类型。",
+              "value-en": "The type of the script to retrieve."
+            },
+            {
+              "label": "返回值",
+              "value": "如果找到则返回脚本实例，如果没有找到则返回 null。",
+              "value-en": "The script instance if found, or null if not found."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getScripts",
+          "name": "getScripts",
+          "signature": "getScripts(type: typeof AnimatorState2DScript): AnimatorState2DScript[] | null;",
+          "summary": "获取指定类型的脚本集合。",
+          "summary-en": "Get the collection of scripts of the specified type.",
+          "meta": [
+            {
+              "label": "type",
+              "value": "要检索的脚本类型。",
+              "value-en": "The type of scripts to retrieve."
+            },
+            {
+              "label": "返回值",
+              "value": "如果找到则返回脚本数组，如果没有找到匹配类型的脚本则返回 null。",
+              "value-en": "An array of scripts if found, or null if no scripts match the type."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clone",
+          "name": "clone",
+          "signature": "clone(): AnimatorState2D;",
+          "summary": "当前实例的克隆",
+          "summary-en": "Clone of the current instance.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "一个新的 AnimatorState2D 实例，是当前实例的克隆。",
+              "value-en": "A new instance of AnimatorState2D that is a clone of the current instance."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cloneTo",
+          "name": "cloneTo",
+          "signature": "cloneTo(destObject: AnimatorState2D): void;",
+          "summary": "将当前动画状态的属性拷贝到目标对象。",
+          "summary-en": "Copies the properties of the current animator state to a target object.",
+          "meta": [
+            {
+              "label": "destObject",
+              "value": "要拷贝属性的目标对象。",
+              "value-en": "The target object to which the properties are copied."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "销毁。",
+          "summary-en": "Destroys .",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Animator 类用于创建动画组件。",
+    "summary-en": "The Animator class is used to create animation components.",
+    "letter": "A",
+    "keywords": "cycleOffset name speed clipStart clipEnd loop yoyo clip addScript getScript getScripts clone cloneTo destroy"
+  }
+}

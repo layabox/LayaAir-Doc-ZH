@@ -1,0 +1,389 @@
+{
+  "slug": "btHingeJoint",
+  "name": "Laya.btHingeJoint",
+  "shortName": "btHingeJoint",
+  "kind": "类",
+  "signature": "class btHingeJoint extends btJoint implements IHingeJoint",
+  "signatures": [
+    "class btHingeJoint extends btJoint implements IHingeJoint"
+  ],
+  "summary": "类 `btHingeJoint` 表示两个刚体之间的摆动关节。",
+  "summary-en": "The class `btHingeJoint` represents a hinge joint between two rigid bodies.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.btJoint",
+      "slug": "btJoint"
+    }
+  ],
+  "implements": [
+    {
+      "name": "Laya.IHingeJoint",
+      "slug": "IHingeJoint"
+    }
+  ],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-setLocalPos",
+          "name": "setLocalPos",
+          "signature": "setLocalPos(pos: Vector3): void;",
+          "summary": "设置关节的局部位置。",
+          "summary-en": "Sets the local position of the joint.",
+          "meta": [
+            {
+              "label": "pos",
+              "value": "新的局部位置。",
+              "value-en": "The new local position vector."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setConnectLocalPos",
+          "name": "setConnectLocalPos",
+          "signature": "setConnectLocalPos(pos: Vector3): void;",
+          "summary": "设置关节的连接局部位置。",
+          "summary-en": "Sets the connected local position of the joint.",
+          "meta": [
+            {
+              "label": "pos",
+              "value": "新的连接局部位置。",
+              "value-en": "The new connected local position vector."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setLowerLimit",
+          "name": "setLowerLimit",
+          "signature": "setLowerLimit(lowerLimit: number): void;",
+          "summary": "设置关节旋转的下限。",
+          "summary-en": "Sets the lower limit of the joint's rotation.",
+          "meta": [
+            {
+              "label": "lowerLimit",
+              "value": "新的下限值，单位为弧度。",
+              "value-en": "The new lower limit in radians."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setUpLimit",
+          "name": "setUpLimit",
+          "signature": "setUpLimit(value: number): void;",
+          "summary": "设置关节旋转的上限。",
+          "summary-en": "Sets the upper limit of the joint's rotation.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "新的上限值，单位为弧度。",
+              "value-en": "The new upper limit in radians."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setBounceness",
+          "name": "setBounceness",
+          "signature": "setBounceness(value: number): void;",
+          "summary": "设置关节的弹性。",
+          "summary-en": "Sets the bounciness of the joint.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "弹跳因子。如果小于或等于0，将被设置为0。",
+              "value-en": "The bounce factor. If less than or equal to 0, it will be set to 0."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setBouncenMinVelocity",
+          "name": "setBouncenMinVelocity",
+          "signature": "setBouncenMinVelocity(value: number): void;",
+          "summary": "设置弹跳的最小速度。",
+          "summary-en": "Sets the minimum velocity for bounce.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "最小速度值。",
+              "value-en": "The minimum velocity value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setContactDistance",
+          "name": "setContactDistance",
+          "signature": "setContactDistance(value: number): void;",
+          "summary": "设置关节的接触距离。",
+          "summary-en": "Sets the contact distance for the joint.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "接触距离值。",
+              "value-en": "The contact distance value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-enableLimit",
+          "name": "enableLimit",
+          "signature": "enableLimit(value: boolean): void;",
+          "summary": "启用或禁用关节限制。",
+          "summary-en": "Enables or disables the joint limit.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "为true时启用限制，为false时禁用。",
+              "value-en": "True to enable the limit, false to disable."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-enableDrive",
+          "name": "enableDrive",
+          "signature": "enableDrive(value: boolean): void;",
+          "summary": "启用或禁用关节驱动。",
+          "summary-en": "Enables or disables the joint drive.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "为true时启用驱动，为false时禁用。",
+              "value-en": "True to enable the drive, false to disable."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-enableFreeSpin",
+          "name": "enableFreeSpin",
+          "signature": "enableFreeSpin(value: boolean): void;",
+          "summary": "启用或禁用关节的自由旋转。",
+          "summary-en": "Enables or disables free spin for the joint.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "为true时启用自由旋转，为false时禁用。",
+              "value-en": "True to enable free spin, false to disable."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setAxis",
+          "name": "setAxis",
+          "signature": "setAxis(value: Vector3): void;",
+          "summary": "设置铰链关节的旋转轴。",
+          "summary-en": "Sets the axis of rotation for the hinge joint.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "表示旋转轴的向量。",
+              "value-en": "A vector representing the axis of rotation."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setSwingOffset",
+          "name": "setSwingOffset",
+          "signature": "setSwingOffset(value: Vector3): void;",
+          "summary": "设置关节的摆动偏移。",
+          "summary-en": "Sets the swing offset for the joint.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "摆动偏移向量。",
+              "value-en": "The swing offset vector."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getAngle",
+          "name": "getAngle",
+          "signature": "getAngle(): number;",
+          "summary": "获取关节的当前角度。",
+          "summary-en": "Gets the current angle of the joint.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getVelocity",
+          "name": "getVelocity",
+          "signature": "getVelocity(): Readonly<Vector3>;",
+          "summary": "获取关节的当前速度。",
+          "summary-en": "Gets the current velocity of the joint.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setHardLimit",
+          "name": "setHardLimit",
+          "signature": "setHardLimit(lowerLimit: number, upperLimit: number, contactDist: number): void;",
+          "summary": "设置关节的硬限制。",
+          "summary-en": "Sets the hard limit for the joint.",
+          "meta": [
+            {
+              "label": "lowerLimit",
+              "value": "关节运动的下限。",
+              "value-en": "The lower limit of the joint's movement."
+            },
+            {
+              "label": "upperLimit",
+              "value": "关节运动的上限。",
+              "value-en": "The upper limit of the joint's movement."
+            },
+            {
+              "label": "contactDist",
+              "value": "接触距离。",
+              "value-en": "The contact distance."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setSoftLimit",
+          "name": "setSoftLimit",
+          "signature": "setSoftLimit(lowerLimit: number, upperLimit: number, stiffness: number, damping: number): void;",
+          "summary": "设置关节的软限制。",
+          "summary-en": "Sets the soft limit for the joint.",
+          "meta": [
+            {
+              "label": "lowerLimit",
+              "value": "关节运动的下限。",
+              "value-en": "The lower limit of the joint's movement."
+            },
+            {
+              "label": "upperLimit",
+              "value": "关节运动的上限。",
+              "value-en": "The upper limit of the joint's movement."
+            },
+            {
+              "label": "stiffness",
+              "value": "软限制的刚度。",
+              "value-en": "The stiffness of the soft limit."
+            },
+            {
+              "label": "damping",
+              "value": "软限制的阻尼。",
+              "value-en": "The damping of the soft limit."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setDriveVelocity",
+          "name": "setDriveVelocity",
+          "signature": "setDriveVelocity(velocity: number): void;",
+          "summary": "设置关节的驱动速度。",
+          "summary-en": "Sets the drive velocity for the joint.",
+          "meta": [
+            {
+              "label": "velocity",
+              "value": "关节电机的目标速度。",
+              "value-en": "The target velocity for the joint's motor."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setDriveForceLimit",
+          "name": "setDriveForceLimit",
+          "signature": "setDriveForceLimit(limit: number): void;",
+          "summary": "设置关节的驱动力限制。",
+          "summary-en": "Sets the drive force limit for the joint.",
+          "meta": [
+            {
+              "label": "limit",
+              "value": "关节电机可以施加的最大力。",
+              "value-en": "The maximum force that can be applied by the joint's motor."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setDriveGearRatio",
+          "name": "setDriveGearRatio",
+          "signature": "setDriveGearRatio(ratio: number): void;",
+          "summary": "设置关节的驱动齿轮比。",
+          "summary-en": "Sets the drive gear ratio for the joint.",
+          "meta": [
+            {
+              "label": "ratio",
+              "value": "关节电机的齿轮比。",
+              "value-en": "The gear ratio for the joint's motor."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setHingeJointFlag",
+          "name": "setHingeJointFlag",
+          "signature": "setHingeJointFlag(flag: number, value: boolean): void;",
+          "summary": "为铰链关节设置特定标志。",
+          "summary-en": "Sets a specific flag for the hinge joint.",
+          "meta": [
+            {
+              "label": "flag",
+              "value": "要设置的标志。",
+              "value-en": "The flag to be set."
+            },
+            {
+              "label": "value",
+              "value": "设置标志的布尔值。",
+              "value-en": "The boolean value to set the flag to."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "销毁关节",
+          "summary-en": "Destroy joint",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "类 `btHingeJoint` 表示两个刚体之间的摆动关节。",
+    "summary-en": "The class `btHingeJoint` represents a hinge joint between two rigid bodies.",
+    "letter": "B",
+    "keywords": "setLocalPos setConnectLocalPos setLowerLimit setUpLimit setBounceness setBouncenMinVelocity setContactDistance enableLimit enableDrive enableFreeSpin setAxis setSwingOffset getAngle getVelocity setHardLimit setSoftLimit setDriveVelocity setDriveForceLimit setDriveGearRatio setHingeJointFlag destroy"
+  }
+}

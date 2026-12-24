@@ -1,0 +1,751 @@
+{
+  "slug": "Scene3D",
+  "name": "Laya.Scene3D",
+  "shortName": "Scene3D",
+  "kind": "类",
+  "signature": "class Scene3D extends Sprite implements ISubmit",
+  "signatures": [
+    "class Scene3D extends Sprite implements ISubmit"
+  ],
+  "summary": "用于实现3D场景。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Sprite",
+      "slug": "Sprite"
+    }
+  ],
+  "implements": [
+    {
+      "name": "Laya.ISubmit",
+      "slug": "ISubmit"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-REFLECTIONMODE_SKYBOX",
+          "name": "REFLECTIONMODE_SKYBOX",
+          "signature": "static REFLECTIONMODE_SKYBOX: number;",
+          "summary": "reflection mode",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-REFLECTIONMODE_CUSTOM",
+          "name": "REFLECTIONMODE_CUSTOM",
+          "signature": "static REFLECTIONMODE_CUSTOM: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SCENERENDERFLAG_RENDERQPAQUE",
+          "name": "SCENERENDERFLAG_RENDERQPAQUE",
+          "signature": "static SCENERENDERFLAG_RENDERQPAQUE: number;",
+          "summary": "RenderQueue mode",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SCENERENDERFLAG_SKYBOX",
+          "name": "SCENERENDERFLAG_SKYBOX",
+          "signature": "static SCENERENDERFLAG_SKYBOX: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SCENERENDERFLAG_RENDERTRANSPARENT",
+          "name": "SCENERENDERFLAG_RENDERTRANSPARENT",
+          "signature": "static SCENERENDERFLAG_RENDERTRANSPARENT: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sceneUniformMap",
+          "name": "sceneUniformMap",
+          "signature": "static sceneUniformMap: CommandUniformMap;",
+          "summary": "Scene3D UniformMap",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SceneUBOData",
+          "name": "SceneUBOData",
+          "signature": "static SceneUBOData: UnifromBufferData;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-componentManagerMap",
+          "name": "componentManagerMap",
+          "signature": "static componentManagerMap: Map<string, any>;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-currentCreationLayer",
+          "name": "currentCreationLayer",
+          "signature": "currentCreationLayer: number;",
+          "summary": "当前创建精灵所属遮罩层。",
+          "summary-en": "The mask layer to which the sprite belongs is currently being created.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-enableLight",
+          "name": "enableLight",
+          "signature": "enableLight: boolean;",
+          "summary": "是否启用灯光。",
+          "summary-en": "Whether to enable lighting.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-componentElementMap",
+          "name": "componentElementMap",
+          "signature": "componentElementMap: Map<string, IElementComponentManager>;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-scene2D",
+          "name": "get scene2D",
+          "signature": "get scene2D(): Scene;",
+          "summary": "Scene3D所属的2D场景，使用IDE编辑的场景载入后具有此属性。",
+          "summary-en": "The 2D scene to which the Scene3D belongs, used when the scene is loaded by the IDE editor.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-sceneRenderableManager",
+          "name": "set sceneRenderableManager",
+          "signature": "set sceneRenderableManager(manager: SceneRenderManager);",
+          "summary": "set SceneRenderableManager",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sceneRenderableManager",
+          "name": "get sceneRenderableManager",
+          "signature": "get sceneRenderableManager(): SceneRenderManager;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-cullPass",
+          "name": "set cullPass",
+          "signature": "set cullPass(cullPass: ICullPass);",
+          "summary": "set ICullPass",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-enableFog",
+          "name": "get enableFog",
+          "signature": "get enableFog(): boolean;",
+          "summary": "是否允许雾化。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-enableFog",
+          "name": "set enableFog",
+          "signature": "set enableFog(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-fogMode",
+          "name": "get fogMode",
+          "signature": "get fogMode(): FogMode;",
+          "summary": "场景雾模式",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-fogMode",
+          "name": "set fogMode",
+          "signature": "set fogMode(value: FogMode);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-fogColor",
+          "name": "get fogColor",
+          "signature": "get fogColor(): Color;",
+          "summary": "雾化颜色。",
+          "summary-en": "The fog color.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-fogColor",
+          "name": "set fogColor",
+          "signature": "set fogColor(value: Color);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-fogStart",
+          "name": "get fogStart",
+          "signature": "get fogStart(): number;",
+          "summary": "雾化起始位置。",
+          "summary-en": "The fog start position.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-fogStart",
+          "name": "set fogStart",
+          "signature": "set fogStart(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-fogEnd",
+          "name": "get fogEnd",
+          "signature": "get fogEnd(): number;",
+          "summary": "雾化end范围。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-fogEnd",
+          "name": "set fogEnd",
+          "signature": "set fogEnd(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-fogDensity",
+          "name": "get fogDensity",
+          "signature": "get fogDensity(): number;",
+          "summary": "雾化密度",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-fogDensity",
+          "name": "set fogDensity",
+          "signature": "set fogDensity(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-fogParams",
+          "name": "set fogParams",
+          "signature": "set fogParams(value: Vector4);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-GIRotate",
+          "name": "set GIRotate",
+          "signature": "set GIRotate(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-GIRotate",
+          "name": "get GIRotate",
+          "signature": "get GIRotate(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-ambientMode",
+          "name": "get ambientMode",
+          "signature": "get ambientMode(): AmbientMode;",
+          "summary": "环境光模式。\n如果值为AmbientMode.SolidColor一般使用ambientColor作为环境光源，如果值为如果值为AmbientMode.SphericalHarmonics一般使用ambientSphericalHarmonics作为环境光源。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-ambientMode",
+          "name": "set ambientMode",
+          "signature": "set ambientMode(value: AmbientMode);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sceneReflectionProb",
+          "name": "get sceneReflectionProb",
+          "signature": "get sceneReflectionProb(): ReflectionProbe;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-ambientColor",
+          "name": "get ambientColor",
+          "signature": "get ambientColor(): Color;",
+          "summary": "固定颜色环境光。",
+          "summary-en": "The fixed color ambient light.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-ambientColor",
+          "name": "set ambientColor",
+          "signature": "set ambientColor(value: Color);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-ambientIntensity",
+          "name": "get ambientIntensity",
+          "signature": "get ambientIntensity(): number;",
+          "summary": "设置环境漫反射的强度",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-ambientIntensity",
+          "name": "set ambientIntensity",
+          "signature": "set ambientIntensity(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-reflectionIntensity",
+          "name": "get reflectionIntensity",
+          "signature": "get reflectionIntensity(): number;",
+          "summary": "设置反射探针强度",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-reflectionIntensity",
+          "name": "set reflectionIntensity",
+          "signature": "set reflectionIntensity(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-ambientSH",
+          "name": "get ambientSH",
+          "signature": "get ambientSH(): Float32Array;",
+          "summary": "ambient sh",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-ambientSH",
+          "name": "set ambientSH",
+          "signature": "set ambientSH(value: Float32Array);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-iblTex",
+          "name": "get iblTex",
+          "signature": "get iblTex(): TextureCube;",
+          "summary": "ambient iblTexture",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-iblTex",
+          "name": "set iblTex",
+          "signature": "set iblTex(value: TextureCube);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-iblTexRGBD",
+          "name": "get iblTexRGBD",
+          "signature": "get iblTexRGBD(): boolean;",
+          "summary": "ambient rgbd compress",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-iblTexRGBD",
+          "name": "set iblTexRGBD",
+          "signature": "set iblTexRGBD(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-skyRenderer",
+          "name": "get skyRenderer",
+          "signature": "get skyRenderer(): SkyRenderer;",
+          "summary": "天空渲染器。",
+          "summary-en": "The sky renderer.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-physicsSimulation",
+          "name": "get physicsSimulation",
+          "signature": "get physicsSimulation(): IPhysicsManager;",
+          "summary": "物理模拟器。",
+          "summary-en": "The physics simulation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-timer",
+          "name": "get timer",
+          "signature": "get timer(): Timer;",
+          "summary": "场景时钟。",
+          "summary-en": "The scene timer.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-timer",
+          "name": "set timer",
+          "signature": "set timer(value: Timer);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-lightmaps",
+          "name": "get lightmaps",
+          "signature": "get lightmaps(): Lightmap[];",
+          "summary": "光照贴图数组,返回值为浅拷贝数组。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-lightmaps",
+          "name": "set lightmaps",
+          "signature": "set lightmaps(value: Lightmap[]);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-shadowMapFrequency",
+          "name": "get shadowMapFrequency",
+          "signature": "get shadowMapFrequency(): number;",
+          "summary": "阴影图更新频率（如果无自阴影，可以加大频率优化性能）",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-shadowMapFrequency",
+          "name": "set shadowMapFrequency",
+          "signature": "set shadowMapFrequency(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-componentElementDatasMap",
+          "name": "get componentElementDatasMap",
+          "signature": "get componentElementDatasMap(): any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-cullInfoCamera",
+          "name": "get cullInfoCamera",
+          "signature": "get cullInfoCamera(): Camera;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-fogRange",
+          "name": "get fogRange",
+          "signature": "get fogRange(): number;",
+          "summary": "",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "此接口已标记为弃用。",
+              "value-en": "This API is deprecated."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "此接口已标记为弃用。",
+          "deprecatedReason-en": "This API is deprecated."
+        },
+        {
+          "id": "m-set-fogRange",
+          "name": "set fogRange",
+          "signature": "set fogRange(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-regManager",
+          "name": "regManager",
+          "signature": "static regManager(type: string, cla: any): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-shaderValueInit",
+          "name": "shaderValueInit",
+          "signature": "static shaderValueInit(): void;",
+          "summary": "init shaderData",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-legacyLightingValueInit",
+          "name": "legacyLightingValueInit",
+          "signature": "static legacyLightingValueInit(): void;",
+          "summary": "legency ShaderData",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-load",
+          "name": "load",
+          "signature": "static load(url: string, complete: Handler): void;",
+          "summary": "加载场景,注意:不缓存。",
+          "summary-en": "Loads the scene, note: not cached.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "模板地址。",
+              "value-en": "The template address."
+            },
+            {
+              "label": "complete",
+              "value": "完成回调。",
+              "value-en": "The completion callback."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-recaculateCullCamera",
+          "name": "recaculateCullCamera",
+          "signature": "recaculateCullCamera(): void;",
+          "summary": "重新计算CullCamera",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(destroyChild?: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getComponentElementManager",
+          "name": "getComponentElementManager",
+          "signature": "getComponentElementManager(type: string): IElementComponentManager;",
+          "summary": "获得某个组件的管理器",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-renderSubmit",
+          "name": "renderSubmit",
+          "signature": "renderSubmit(): number;",
+          "summary": "渲染入口",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getRenderType",
+          "name": "getRenderType",
+          "signature": "getRenderType(): number;",
+          "summary": "获得渲染类型",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-releaseRender",
+          "name": "releaseRender",
+          "signature": "releaseRender(): void;",
+          "summary": "删除渲染",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setGlobalShaderValue",
+          "name": "setGlobalShaderValue",
+          "signature": "setGlobalShaderValue(name: string, type: ShaderDataType, value: ShaderDataItem): void;",
+          "summary": "设置全局渲染数据",
+          "meta": [
+            {
+              "label": "name",
+              "value": "数据对应着色器名字",
+              "value-en": "The name corresponding to the shader."
+            },
+            {
+              "label": "shaderDataType",
+              "value": "渲染数据类型"
+            },
+            {
+              "label": "value",
+              "value": "渲染数据值",
+              "value-en": "The value of the rendering data."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setlightmaps",
+          "name": "setlightmaps",
+          "signature": "setlightmaps(value: Texture2D[]): void;",
+          "summary": "",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "设置光照贴图。"
+            },
+            {
+              "label": "value",
+              "value": "光照贴图。"
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "设置光照贴图。"
+        },
+        {
+          "id": "m-getlightmaps",
+          "name": "getlightmaps",
+          "signature": "getlightmaps(): Texture2D[];",
+          "summary": "",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "获取光照贴图浅拷贝列表。"
+            },
+            {
+              "label": "返回值",
+              "value": "获取光照贴图浅拷贝列表。"
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "获取光照贴图浅拷贝列表。"
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "创建一个 Scene3D 实例。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "用于实现3D场景。",
+    "letter": "S",
+    "keywords": "REFLECTIONMODE_SKYBOX REFLECTIONMODE_CUSTOM SCENERENDERFLAG_RENDERQPAQUE SCENERENDERFLAG_SKYBOX SCENERENDERFLAG_RENDERTRANSPARENT sceneUniformMap SceneUBOData componentManagerMap regManager shaderValueInit legacyLightingValueInit load currentCreationLayer enableLight componentElementMap scene2D sceneRenderableManager cullPass enableFog fogMode fogColor fogStart fogEnd fogDensity fogParams GIRotate ambientMode sceneReflectionProb ambientColor ambientIntensity reflectionIntensity ambientSH iblTex iblTexRGBD skyRenderer physicsSimulation timer lightmaps shadowMapFrequency constructor componentElementDatasMap cullInfoCamera recaculateCullCamera destroy getComponentElementManager renderSubmit getRenderType releaseRender setGlobalShaderValue fogRange setlightmaps getlightmaps"
+  }
+}

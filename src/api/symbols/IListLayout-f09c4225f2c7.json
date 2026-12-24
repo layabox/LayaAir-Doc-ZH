@@ -1,0 +1,118 @@
+{
+  "slug": "IListLayout",
+  "name": "Laya.IListLayout",
+  "shortName": "IListLayout",
+  "kind": "接口",
+  "signature": "interface IListLayout extends ILayout",
+  "signatures": [
+    "interface IListLayout extends ILayout"
+  ],
+  "summary": "",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.ILayout",
+      "slug": "ILayout"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-numItems",
+          "name": "get numItems",
+          "signature": "get numItems(): number;",
+          "summary": "设置列表项数量。\n如果列表不是虚拟的，将创建指定数量的项。\n如果列表是虚拟的，则只会创建视图中的项。",
+          "summary-en": "Set the list item count.\nIf the list is not virtual, specified number of items will be created.\nIf the list is virtual, only items in view will be created.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-numItems",
+          "name": "set numItems",
+          "signature": "set numItems(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-itemSize",
+          "name": "get itemSize",
+          "signature": "get itemSize(): Point;",
+          "summary": "虚拟列表会自动测量子项的大小用于排版。但也可以手动设置子项的大小。",
+          "summary-en": "The virtual list automatically measures the size of child items for layout, but you can also manually set the size of child items.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-itemSize",
+          "name": "set itemSize",
+          "signature": "set itemSize(value: Point);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-childIndexToItemIndex",
+          "name": "childIndexToItemIndex",
+          "signature": "childIndexToItemIndex(index: number): number;",
+          "summary": "虚拟列表中将显示对象的索引映射到数据项的索引。",
+          "summary-en": "Maps the index of the display object in the virtual list to the index of the data item.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-itemIndexToChildIndex",
+          "name": "itemIndexToChildIndex",
+          "signature": "itemIndexToChildIndex(index: number): number;",
+          "summary": "数据项的索引映射到显示对象的索引。",
+          "summary-en": "Maps the index of the data item to the index of the display object.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getRectByItemIndex",
+          "name": "getRectByItemIndex",
+          "signature": "getRectByItemIndex(index: number): Rectangle;",
+          "summary": "获取指定索引的数据项的矩形区域。",
+          "summary-en": "Gets the rectangle area of the data item at the specified index.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-refreshVirtualList",
+          "name": "refreshVirtualList",
+          "signature": "refreshVirtualList(): void;",
+          "summary": "刷新虚拟列表。一般不需要手动调用。",
+          "summary-en": "Refresh the virtual list. Generally, there is no need to call this manually.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "",
+    "letter": "I",
+    "keywords": "numItems itemSize childIndexToItemIndex itemIndexToChildIndex getRectByItemIndex refreshVirtualList"
+  }
+}

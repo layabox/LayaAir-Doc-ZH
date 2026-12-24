@@ -1,0 +1,23 @@
+---
+title: "Take over android back button"
+slug: "released/native/android-backpress"
+---
+
+In LayaNative, the treatment of Android 's Backslide 'can be taken over by listening to `Laya.Event.KEY_DOWN` events. When the user presses the backslide key, the value `keyCode` is 4 `KEYCODE_BACK`, and the develpper can achieve a custom logic in the echo.
+
+If you need to exit the application, you can call the `conch.exit()` function to do it.
+
+**Tips**
+*1,conch.exit() can only be called in a LayaNative environment, and there is no conch definition in the web version, so there is a need to determine whether it is in a LayaNative environment.*
+
+
+Examples of TS listening are as follows:
+```typescript
+Laya.stage.on(Laya.Event.KEY_DOWN, this, (e: Laya.Event) => {
+    if (e.keyCode === 4) { // Android KEYCODE_BACK
+        if (Laya.Browser.onLayaRuntime) {
+            (window as any).conch.exit();
+        }
+    }
+});
+```

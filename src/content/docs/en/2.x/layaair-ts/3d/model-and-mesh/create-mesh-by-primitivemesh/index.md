@@ -1,0 +1,47 @@
+---
+title: "Create a simple Mesh through Primitive Mesh"
+description: "LayaAir 2.x tutorial on Create a simple Mesh through Primitive Mesh."
+slug: "layaair-ts/3d/model-and-mesh/create-mesh-by-primitivemesh"
+---
+
+##### *version :2.0.2beta   Update:2019-4-26*
+
+We've used it in the course of Quick Open 3D Travel.**Primitive Mesh**Of**CreateBox**Method Create a box model, which is introduced in this lesson to create other basic models, and use transform to adjust the position. More detailed usage can be[View API](/docs/en/2.x/api/PrimitiveMesh.html)。
+
+It should be noted that the engine loaded into the scene has its own model, and the pivot point is in the center of the model, so we move, rotate and zoom with the reference of the center point of the model. When loaded into a scene, the model is placed at the origin of the world coordinate of the scene by default.
+
+
+```typescript
+
+//Create an empty node to prevent models
+sprite3D = scene.addChild(new Laya.Sprite3D());
+
+//Square
+var box = sprite3D.addChild(new Laya.MeshSprite3D(Laya.PrimitiveMesh.createBox(0.5, 0.5, 0.5)));
+box.transform.position = new Laya.Vector3(2.0, 0.25, 0.6);
+box.transform.rotate(new Laya.Vector3(0, 45, 0), false, false);
+
+//Sphere
+var sphere = sprite3D.addChild(new Laya.MeshSprite3D(Laya.PrimitiveMesh.createSphere(0.25, 20, 20)));
+sphere.transform.position = new Laya.Vector3(1.0, 0.25, 0.6);
+
+//Cylinder
+var cylinder = sprite3D.addChild(new Laya.MeshSprite3D(Laya.PrimitiveMesh.createCylinder(0.25, 1, 20)));
+cylinder.transform.position = new Laya.Vector3(0, 0.5, 0.6);
+
+//Capsules
+var capsule = sprite3D.addChild(new Laya.MeshSprite3D(Laya.PrimitiveMesh.createCapsule(0.25, 1, 10, 20)));
+capsule.transform.position = new Laya.Vector3(-1.0, 0.5, 0.6);
+
+//Cone
+var cone = sprite3D.addChild(new Laya.MeshSprite3D(Laya.PrimitiveMesh.createCone(0.25, 0.75)));
+cone.transform.position = new Laya.Vector3(-2.0, 0.375, 0.6);
+
+//Plane
+var plane = sprite3D.addChild(new Laya.MeshSprite3D(Laya.PrimitiveMesh.createPlane(6, 6, 10, 10)));
+```
+
+
+The effect is shown in Figure 1:
+
+![](/zh/3.0/ide/component-mesh-2.png)<br> (Figure 1)

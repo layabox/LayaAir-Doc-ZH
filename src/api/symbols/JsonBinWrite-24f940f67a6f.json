@@ -1,0 +1,185 @@
+{
+  "slug": "JsonBinWrite",
+  "name": "Laya.JsonBinWrite",
+  "shortName": "JsonBinWrite",
+  "kind": "类",
+  "signature": "class JsonBinWrite",
+  "signatures": [
+    "class JsonBinWrite"
+  ],
+  "summary": "JsonBinWrite类负责将各种数据类型序列化为可保存或传输的二进制格式。",
+  "summary-en": "The JsonBinWrite class is responsible for serializing various data types into a binary format that can be saved or transmitted.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-COMPRESS",
+          "name": "COMPRESS",
+          "signature": "static COMPRESS: string;",
+          "summary": "用于在序列化数据中标识压缩的特殊字符串。",
+          "summary-en": "A special string used for compression identification within the serialized data.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-NOSAVEKEY",
+          "name": "NOSAVEKEY",
+          "signature": "static NOSAVEKEY: string;",
+          "summary": "用于标记不应保存的键的特殊字符串。",
+          "summary-en": "A special string used to mark keys that should not be saved.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-NOSAVETHISOBJ",
+          "name": "NOSAVETHISOBJ",
+          "signature": "static NOSAVETHISOBJ: string;",
+          "summary": "用于以特定方式标记不应保存的对象的特殊字符串。",
+          "summary-en": "A special string used to mark an object that should not be saved in a specific way.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-NOSAVE_KEY_LEN",
+          "name": "NOSAVE_KEY_LEN",
+          "signature": "static NOSAVE_KEY_LEN: number;",
+          "summary": "特殊的NOSAVEKEY字符串的长度。",
+          "summary-en": "The length of the special NOSAVEKEY string.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-NOSAVETHISOBJ_DELETE",
+          "name": "NOSAVETHISOBJ_DELETE",
+          "signature": "static NOSAVETHISOBJ_DELETE: number;",
+          "summary": "用于指示与不保存对象相关的特定操作（删除）的常量值。",
+          "summary-en": "A constant value used to indicate a specific action related to not saving an object (delete).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-NOSAVETHISOBJ_TRUE",
+          "name": "NOSAVETHISOBJ_TRUE",
+          "signature": "static NOSAVETHISOBJ_TRUE: number;",
+          "summary": "用于指示与不保存对象相关的特定操作（真）的常量值。",
+          "summary-en": "A constant value used to indicate a specific action related to not saving an object (true).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-instance",
+          "name": "get instance",
+          "signature": "static get instance(): JsonBinWrite;",
+          "summary": "获取JsonBinWrite类的单例实例。如果不存在，则创建一个新的实例。",
+          "summary-en": "Gets the singleton instance of the JsonBinWrite class. If it doesn't exist, creates a new one.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "JsonBinWrite类的单例实例。",
+              "value-en": "The singleton instance of the JsonBinWrite class."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-objectRef",
+          "name": "objectRef",
+          "signature": "objectRef: any;",
+          "summary": "在序列化过程中用于存储对其他对象引用的对象。",
+          "summary-en": "An object used to store references to other objects during the serialization process.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-isWordText",
+          "name": "isWordText",
+          "signature": "static isWordText(o: any): boolean;",
+          "summary": "检查给定对象是否为单词文本。",
+          "summary-en": "Checks if the given object is a word text.",
+          "meta": [
+            {
+              "label": "o",
+              "value": "要检查的对象。",
+              "value-en": "The object to be checked."
+            },
+            {
+              "label": "返回值",
+              "value": "如果对象是单词文本则返回true，否则返回false。",
+              "value-en": "True if the object is a word text, false otherwise."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-write",
+          "name": "write",
+          "signature": "write(o: any, __CLASS__?: boolean): ArrayBuffer;",
+          "summary": "将给定对象序列化为二进制格式并返回生成的缓冲区。",
+          "summary-en": "Serializes the given object into a binary format and returns the resulting buffer.",
+          "meta": [
+            {
+              "label": "o",
+              "value": "要序列化的对象。",
+              "value-en": "The object to be serialized."
+            },
+            {
+              "label": "__CLASS__",
+              "value": "一个标志，指示是否包含类信息（默认值为false）。",
+              "value-en": "A flag indicating whether to include class information (default is false)."
+            },
+            {
+              "label": "返回值",
+              "value": "作为ArrayBuffer的序列化对象。",
+              "value-en": "The serialized object as an ArrayBuffer."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "JsonBinWrite类负责将各种数据类型序列化为可保存或传输的二进制格式。",
+    "summary-en": "The JsonBinWrite class is responsible for serializing various data types into a binary format that can be saved or transmitted.",
+    "letter": "J",
+    "keywords": "COMPRESS NOSAVEKEY NOSAVETHISOBJ NOSAVE_KEY_LEN NOSAVETHISOBJ_DELETE NOSAVETHISOBJ_TRUE instance objectRef constructor isWordText write"
+  }
+}

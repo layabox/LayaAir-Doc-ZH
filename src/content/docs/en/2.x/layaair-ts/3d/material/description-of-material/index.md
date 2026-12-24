@@ -1,0 +1,13 @@
+---
+title: "Material overview"
+description: "LayaAir 2.x tutorial on Material overview."
+slug: "layaair-ts/3d/material/description-of-material"
+---
+
+##### *version :2.1.0beta   Update:2019-5-14*
+
+Material quality is the material texture of objects, such as wood, metal, glass, hair, water and so on. Their roughness, glossiness, reflection, transparency, color, texture and other material properties are different.
+
+Most 3D engines have independent material classes for program code control. Material processing is also one of the most important parts of 3D production software. Game art developers often have a sentence that in the production of 3D game scenes, three-point view model, seven-point depend on material.
+
+There are many kinds of materials, including standard materials, multi-dimensional materials, synthetic materials, double-sided materials, ray tracing materials and so on. The main support in LayaAir 3D engine is standard material.**Blinn Phong Material**,**UnlitMaterail**,**PBRStandard Material**And so on.

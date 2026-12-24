@@ -1,0 +1,535 @@
+{
+  "slug": "pxDynamicCollider",
+  "name": "Laya.pxDynamicCollider",
+  "shortName": "pxDynamicCollider",
+  "kind": "类",
+  "signature": "class pxDynamicCollider extends pxCollider implements IDynamicCollider",
+  "signatures": [
+    "class pxDynamicCollider extends pxCollider implements IDynamicCollider"
+  ],
+  "summary": "`pxDynamicCollider` 类用于在物理引擎中管理动态碰撞体。",
+  "summary-en": "The `pxDynamicCollider` class is used to manage dynamic colliders in the physics engine.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.pxCollider",
+      "slug": "pxCollider"
+    }
+  ],
+  "implements": [
+    {
+      "name": "Laya.IDynamicCollider",
+      "slug": "IDynamicCollider"
+    }
+  ],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getStaticColliderCapable",
+          "name": "getStaticColliderCapable",
+          "signature": "static getStaticColliderCapable(value: EColliderCapable): boolean;",
+          "summary": "获取指定值的静态碰撞体能力。",
+          "summary-en": "Get the static collider capability for a given value.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "要检查的碰撞体能力。",
+              "value-en": "The collider capability to check."
+            },
+            {
+              "label": "返回值",
+              "value": "静态碰撞体是否具有指定的能力。",
+              "value-en": "Whether the static collider has the specified capability."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-initCapable",
+          "name": "initCapable",
+          "signature": "static initCapable(): void;",
+          "summary": "初始化动态碰撞体的能力映射。",
+          "summary-en": "Initialize the capabilities map for dynamic colliders.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getCapable",
+          "name": "getCapable",
+          "signature": "getCapable(value: number): boolean;",
+          "summary": "获取碰撞体对于给定值的能力。",
+          "summary-en": "Get the capability of the collider for a given value.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "要检查的能力值。",
+              "value-en": "The capability value to check."
+            },
+            {
+              "label": "返回值",
+              "value": "碰撞体是否具有指定的能力。",
+              "value-en": "Whether the collider has the specified capability."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setWorldPosition",
+          "name": "setWorldPosition",
+          "signature": "setWorldPosition(value: Vector3): void;",
+          "summary": "设置动态碰撞体的世界位置。",
+          "summary-en": "Set the world position of the dynamic collider.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "新的世界位置。",
+              "value-en": "The new world position."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setWorldRotation",
+          "name": "setWorldRotation",
+          "signature": "setWorldRotation(value: Quaternion): void;",
+          "summary": "设置动态碰撞体的世界旋转。",
+          "summary-en": "Set the world rotation of the dynamic collider.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "新的世界旋转。",
+              "value-en": "The new world rotation."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getWorldTransform",
+          "name": "getWorldTransform",
+          "signature": "getWorldTransform(): void;",
+          "summary": "获取动态碰撞体的世界变换。",
+          "summary-en": "Get the world transform of the dynamic collider.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setTrigger",
+          "name": "setTrigger",
+          "signature": "setTrigger(value: boolean): void;",
+          "summary": "设置碰撞体的触发器状态。",
+          "summary-en": "Set the trigger state of the collider.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "为 true 时设置为触发器，否则为 false。",
+              "value-en": "True to set as trigger, false otherwise."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setLinearDamping",
+          "name": "setLinearDamping",
+          "signature": "setLinearDamping(value: number): void;",
+          "summary": "设置动态碰撞体的线性阻尼。",
+          "summary-en": "Set the linear damping of the dynamic collider.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "线性阻尼值。",
+              "value-en": "The linear damping value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setAngularDamping",
+          "name": "setAngularDamping",
+          "signature": "setAngularDamping(value: number): void;",
+          "summary": "设置动态碰撞体的角度阻尼。",
+          "summary-en": "Set the angular damping of the dynamic collider.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "角度阻尼值。",
+              "value-en": "The angular damping value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setLinearVelocity",
+          "name": "setLinearVelocity",
+          "signature": "setLinearVelocity(value: Vector3): void;",
+          "summary": "设置动态碰撞体的线性速度。",
+          "summary-en": "Set the linear velocity of the dynamic collider.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "线性速度向量。",
+              "value-en": "The linear velocity vector."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getLinearVelocity",
+          "name": "getLinearVelocity",
+          "signature": "getLinearVelocity(): Vector3;",
+          "summary": "获取动态碰撞体的线性速度。",
+          "summary-en": "Get the linear velocity of the dynamic collider.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "当前的线性速度。",
+              "value-en": "The current linear velocity."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setAngularVelocity",
+          "name": "setAngularVelocity",
+          "signature": "setAngularVelocity(value: Vector3): void;",
+          "summary": "设置动态碰撞体的角速度。",
+          "summary-en": "Set the angular velocity of the dynamic collider.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "角速度向量。",
+              "value-en": "The angular velocity vector."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getAngularVelocity",
+          "name": "getAngularVelocity",
+          "signature": "getAngularVelocity(): Vector3;",
+          "summary": "获取动态碰撞体的角速度。",
+          "summary-en": "Get the angular velocity of the dynamic collider.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "当前的角速度。",
+              "value-en": "The current angular velocity."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setMass",
+          "name": "setMass",
+          "signature": "setMass(value: number): void;",
+          "summary": "设置动态碰撞体的质量。",
+          "summary-en": "Set the mass of the dynamic collider.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "质量值。",
+              "value-en": "The mass value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setCenterOfMass",
+          "name": "setCenterOfMass",
+          "signature": "setCenterOfMass(value: Vector3): void;",
+          "summary": "设置动态碰撞体的质心。",
+          "summary-en": "Set the center of mass of the dynamic collider.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "质心向量。",
+              "value-en": "The center of mass vector."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setInertiaTensor",
+          "name": "setInertiaTensor",
+          "signature": "setInertiaTensor(value: Vector3): void;",
+          "summary": "设置动态碰撞体的惯性张量。",
+          "summary-en": "Set the inertia tensor of the dynamic collider.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "惯性张量向量。",
+              "value-en": "The inertia tensor vector."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isSleeping",
+          "name": "isSleeping",
+          "signature": "isSleeping(): boolean;",
+          "summary": "是否处于睡眠状态。",
+          "summary-en": "Whether it is sleeping.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setSleepThreshold",
+          "name": "setSleepThreshold",
+          "signature": "setSleepThreshold(value: number): void;",
+          "summary": "设置动态碰撞体的睡眠阈值。",
+          "summary-en": "Set the sleep threshold of the dynamic collider.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "睡眠阈值。",
+              "value-en": "The sleep threshold value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setCollisionDetectionMode",
+          "name": "setCollisionDetectionMode",
+          "signature": "setCollisionDetectionMode(value: number): void;",
+          "summary": "设置动态碰撞体的碰撞检测模式。",
+          "summary-en": "Set the collision detection mode of the dynamic collider.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "碰撞检测模式。",
+              "value-en": "The collision detection mode."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setSolverIterations",
+          "name": "setSolverIterations",
+          "signature": "setSolverIterations(value: number): void;",
+          "summary": "设置动态碰撞体的求解器迭代次数。",
+          "summary-en": "Set the solver iterations of the dynamic collider.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "求解器迭代次数。",
+              "value-en": "The number of solver iterations."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setIsKinematic",
+          "name": "setIsKinematic",
+          "signature": "setIsKinematic(value: boolean): void;",
+          "summary": "设置动态碰撞体是否为运动学的。",
+          "summary-en": "Set whether the dynamic collider is kinematic.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "为 true 时设置为运动学，否则为 false。",
+              "value-en": "True if kinematic, false otherwise."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-allowSleep",
+          "name": "allowSleep",
+          "signature": "allowSleep(value: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setConstraints",
+          "name": "setConstraints",
+          "signature": "setConstraints(linearFactor: Vector3, angularFactor: Vector3): void;",
+          "summary": "设置动态碰撞体的约束。",
+          "summary-en": "Set the constraints of the dynamic collider.",
+          "meta": [
+            {
+              "label": "linearFactor",
+              "value": "线性因子向量。",
+              "value-en": "The linear factor vector."
+            },
+            {
+              "label": "angularFactor",
+              "value": "角度因子向量。",
+              "value-en": "The angular factor vector."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addForce",
+          "name": "addForce",
+          "signature": "addForce(force: Vector3, mode: PhysicsForceMode, localOffset: Vector3): void;",
+          "summary": "为动态碰撞体添加力。",
+          "summary-en": "Add force to the dynamic collider.",
+          "meta": [
+            {
+              "label": "force",
+              "value": "要添加的力向量。",
+              "value-en": "The force vector to add."
+            },
+            {
+              "label": "mode",
+              "value": "物理力模式。",
+              "value-en": "The physics force mode."
+            },
+            {
+              "label": "localOffset",
+              "value": "局部偏移向量。",
+              "value-en": "The local offset vector."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addTorque",
+          "name": "addTorque",
+          "signature": "addTorque(torque: Vector3, mode: PhysicsForceMode): void;",
+          "summary": "为动态碰撞体添加扭矩。",
+          "summary-en": "Add torque to the dynamic collider.",
+          "meta": [
+            {
+              "label": "torque",
+              "value": "要添加的扭矩向量。",
+              "value-en": "The torque vector to add."
+            },
+            {
+              "label": "mode",
+              "value": "物理力模式。",
+              "value-en": "The physics force mode."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sleep",
+          "name": "sleep",
+          "signature": "sleep(): void;",
+          "summary": "使动态碰撞体进入睡眠状态。",
+          "summary-en": "Put the dynamic collider to sleep.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-wakeUp",
+          "name": "wakeUp",
+          "signature": "wakeUp(): void;",
+          "summary": "唤醒动态碰撞体。",
+          "summary-en": "Wake up the dynamic collider.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-move",
+          "name": "move",
+          "signature": "move(positionOrRotation: Vector3 | Quaternion, rotation?: Quaternion): void;",
+          "summary": "将运动学角色移动到新的姿态。",
+          "summary-en": "Move the kinematic actor to a new pose.",
+          "meta": [
+            {
+              "label": "positionOrRotation",
+              "value": "新的位置或旋转。",
+              "value-en": "The new position or rotation."
+            },
+            {
+              "label": "rotation",
+              "value": "新的旋转（可选）。",
+              "value-en": "The new rotation (optional)."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "销毁刚体",
+          "summary-en": "Destroy Rigidbody",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-IsKinematic",
+          "name": "IsKinematic",
+          "signature": "IsKinematic: boolean;",
+          "summary": "表示碰撞体是否是运动学的。",
+          "summary-en": "Indicates whether the collider is kinematic.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(manager: pxPhysicsManager);",
+          "summary": "创建 pxDynamicCollider 类的实例。",
+          "summary-en": "Create a pxDynamicCollider instance.",
+          "meta": [
+            {
+              "label": "manager",
+              "value": "物理管理器实例。",
+              "value-en": "The physics manager instance."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "`pxDynamicCollider` 类用于在物理引擎中管理动态碰撞体。",
+    "summary-en": "The `pxDynamicCollider` class is used to manage dynamic colliders in the physics engine.",
+    "letter": "P",
+    "keywords": "getStaticColliderCapable initCapable IsKinematic constructor getCapable setWorldPosition setWorldRotation getWorldTransform setTrigger setLinearDamping setAngularDamping setLinearVelocity getLinearVelocity setAngularVelocity getAngularVelocity setMass setCenterOfMass setInertiaTensor isSleeping setSleepThreshold setCollisionDetectionMode setSolverIterations setIsKinematic allowSleep setConstraints addForce addTorque sleep wakeUp move destroy"
+  }
+}

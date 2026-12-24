@@ -1,0 +1,99 @@
+{
+  "slug": "IGraphicsCmd",
+  "name": "Laya.IGraphicsCmd",
+  "shortName": "IGraphicsCmd",
+  "kind": "接口",
+  "signature": "interface IGraphicsCmd",
+  "signatures": [
+    "interface IGraphicsCmd"
+  ],
+  "summary": "图形命令接口",
+  "summary-en": "Graphics command interface",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-lock",
+          "name": "lock",
+          "signature": "lock?: boolean;",
+          "summary": "如果为true，则不自动回收",
+          "summary-en": "If true, do not automatically recycle.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-cmdID",
+          "name": "get cmdID",
+          "signature": "get cmdID(): string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-run",
+          "name": "run",
+          "signature": "run(runner: IGraphicsCommandExecutor, gx: number, gy: number): void;",
+          "summary": "按命令顺序记录绘制操作。在 Graphics 编译或重建时调用，命令数据变化后需调用 Graphics.repaint()。\n不要保存 runner。",
+          "summary-en": "Record drawing operations in command order. Called when compiling or rebuilding graphics;\ncall Graphics.repaint() when command data changes. Do not retain runner.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-recover",
+          "name": "recover",
+          "signature": "recover(): void;",
+          "summary": "如有回收，实现这个函数",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getBounds",
+          "name": "getBounds",
+          "signature": "getBounds?(assembler: IGraphicsBoundsAssembler): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-needsLayoutRepaint",
+          "name": "needsLayoutRepaint",
+          "signature": "needsLayoutRepaint?(): number;",
+          "summary": "如果此命令需要响应布局变化（例如百分比显示或画弧线），返回1，否则返回0。",
+          "summary-en": "Returns 1 if this command needs to respond to layout changes (e.g., percentage-based or arc drawing), otherwise returns 0.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "0 or 1"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "图形命令接口",
+    "summary-en": "Graphics command interface",
+    "letter": "I",
+    "keywords": "lock run recover getBounds cmdID needsLayoutRepaint"
+  }
+}

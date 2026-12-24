@@ -1,0 +1,475 @@
+{
+  "slug": "Texture",
+  "name": "Laya.Texture",
+  "shortName": "Texture",
+  "kind": "类",
+  "signature": "class Texture extends EventDispatcher",
+  "signatures": [
+    "class Texture extends EventDispatcher"
+  ],
+  "summary": "Texture 是一个纹理处理类。",
+  "summary-en": "The Texture is a texture processing class.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.EventDispatcher",
+      "slug": "EventDispatcher"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-DEF_UV",
+          "name": "DEF_UV",
+          "signature": "static DEF_UV: Array<any>;",
+          "summary": "默认 UV 信息。",
+          "summary-en": "Default UV information.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-INV_UV",
+          "name": "INV_UV",
+          "signature": "static INV_UV: Array<any>;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-bitmap",
+          "name": "bitmap",
+          "signature": "bitmap: any;",
+          "summary": "图片或者canvas 。",
+          "summary-en": "Picture or canvas.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-uv",
+          "name": "uv",
+          "signature": "uv: Array<any>;",
+          "summary": "UV信息。",
+          "summary-en": "UV information.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-offsetX",
+          "name": "offsetX",
+          "signature": "offsetX: number;",
+          "summary": "沿 X 轴偏移量。",
+          "summary-en": "Offsets along the X axis.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-offsetY",
+          "name": "offsetY",
+          "signature": "offsetY: number;",
+          "summary": "沿 Y 轴偏移量。",
+          "summary-en": "Offsets along the Y axis.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sourceWidth",
+          "name": "sourceWidth",
+          "signature": "sourceWidth: number;",
+          "summary": "原始宽度（包括被裁剪的透明区域）。",
+          "summary-en": "Original width (including the area of transparency that has been cut).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sourceHeight",
+          "name": "sourceHeight",
+          "signature": "sourceHeight: number;",
+          "summary": "原始高度（包括被裁剪的透明区域）。",
+          "summary-en": "Original height (including areas of transparency that have been cut).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-$_GID",
+          "name": "$_GID",
+          "signature": "$_GID: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-url",
+          "name": "url",
+          "signature": "url: string;",
+          "summary": "图片地址",
+          "summary-en": "The URL of the image",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-scaleRate",
+          "name": "scaleRate",
+          "signature": "scaleRate: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-loaded",
+          "name": "loaded",
+          "signature": "readonly loaded: boolean;",
+          "summary": "表示是否加载成功，只能表示初次载入成功（通常包含下载和载入）,并不能完全表示资源是否可立即使用（资源管理机制释放影响等）。",
+          "summary-en": "The indication of success in loading can only be an indication of success in the initial loading (usually including downloads and loadings) and not a full indication of the immediate availability of resources (resource management mechanisms, etc.).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-released",
+          "name": "released",
+          "signature": "readonly released: boolean;",
+          "summary": "表示资源是否已释放。",
+          "summary-en": "Indicate whether resources have been released.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-source",
+          "name": "source",
+          "signature": "readonly source: any;",
+          "summary": "激活并获取资源。",
+          "summary-en": "Activate and access resources.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-width",
+          "name": "width",
+          "signature": "width: number;",
+          "summary": "实际宽度。",
+          "summary-en": "The actual width.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-height",
+          "name": "height",
+          "signature": "height: number;",
+          "summary": "实际高度。",
+          "summary-en": "Actual height.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isLinearSampling",
+          "name": "isLinearSampling",
+          "signature": "isLinearSampling: boolean;",
+          "summary": "设置线性采样的状态（目前只能第一次绘制前设置false生效,来关闭线性采样）。",
+          "summary-en": "Sets the state of linear sampling (currently only the false is in effect before the first drawing to close the linear sampling).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-repeat",
+          "name": "repeat",
+          "signature": "repeat: boolean;",
+          "summary": "通过外部设置是否启用纹理平铺(后面要改成在着色器里计算)",
+          "summary-en": "Whether to use the texture flattened by external settings (to be converted to calculator)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(bitmap?: Bitmap, uv?: Array<any>);",
+          "summary": "创建一个 Texture 实例。",
+          "summary-en": "Creates a Texture instance.",
+          "meta": [
+            {
+              "label": "bitmap",
+              "value": "位图资源。",
+              "value-en": "Bitmap resources."
+            },
+            {
+              "label": "uv",
+              "value": "UV 数据信息。",
+              "value-en": "UV data information."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-setTo",
+          "name": "setTo",
+          "signature": "setTo(bitmap?: Bitmap, uv?: Array<any>): void;",
+          "summary": "设置此对象的位图资源、UV数据信息。",
+          "summary-en": "Sets the bitmap resource, UV data information for this object.",
+          "meta": [
+            {
+              "label": "bitmap",
+              "value": "位图资源",
+              "value-en": "Bitmap Resources"
+            },
+            {
+              "label": "uv",
+              "value": "UV数据信息",
+              "value-en": "UV Data Info"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-moveUV",
+          "name": "moveUV",
+          "signature": "static moveUV(offsetX: number, offsetY: number, uv: Array<any>): Array<any>;",
+          "summary": "平移 UV。",
+          "summary-en": "Move UV.",
+          "meta": [
+            {
+              "label": "offsetX",
+              "value": "沿 X 轴偏移量。",
+              "value-en": "Offsets along the X axis."
+            },
+            {
+              "label": "offsetY",
+              "value": "沿 Y 轴偏移量。",
+              "value-en": "Offsets along the Y axis."
+            },
+            {
+              "label": "uv",
+              "value": "需要平移操作的的 UV。",
+              "value-en": "The UV that needs to be levelled."
+            },
+            {
+              "label": "返回值",
+              "value": "平移后的UV。",
+              "value-en": "Move it after the UV."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-create",
+          "name": "create",
+          "signature": "static create(source: any, x: number, y: number, width: number, height: number, offsetX?: number, offsetY?: number, sourceWidth?: number, sourceHeight?: number): Texture;",
+          "summary": "根据指定资源和坐标、宽高、偏移量等创建 Texture 对象。",
+          "summary-en": "Created according to specified resources and coordinates, width, deviation, etc. Texture object.",
+          "meta": [
+            {
+              "label": "source",
+              "value": "绘图资源 img 或者 Texture 对象。",
+              "value-en": "Drawing resource img or Textture object."
+            },
+            {
+              "label": "x",
+              "value": "起始绝对坐标 x 。",
+              "value-en": "Starting absolute coordinates x."
+            },
+            {
+              "label": "y",
+              "value": "起始绝对坐标 y 。",
+              "value-en": "Starting absolute coordinates y."
+            },
+            {
+              "label": "width",
+              "value": "宽绝对值。",
+              "value-en": "Wide absolute value."
+            },
+            {
+              "label": "height",
+              "value": "高绝对值。",
+              "value-en": "High absolute value."
+            },
+            {
+              "label": "offsetX",
+              "value": "X 轴偏移量（可选）。",
+              "value-en": "X Axis offset (optional)."
+            },
+            {
+              "label": "offsetY",
+              "value": "Y 轴偏移量（可选）。",
+              "value-en": "The offset on the Y-axis (optional)."
+            },
+            {
+              "label": "sourceWidth",
+              "value": "原始宽度，包括被裁剪的透明区域（可选）。",
+              "value-en": "The original width, including any cropped transparent areas (optional)."
+            },
+            {
+              "label": "sourceHeight",
+              "value": "原始高度，包括被裁剪的透明区域（可选）。",
+              "value-en": "The original height, including any cropped transparent areas (optional)."
+            },
+            {
+              "label": "返回值",
+              "value": "Texture 对象。",
+              "value-en": "Texture object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createFromTexture",
+          "name": "createFromTexture",
+          "signature": "static createFromTexture(texture: Texture, x: number, y: number, width: number, height: number): Texture;",
+          "summary": "截取Texture的一部分区域，生成新的Texture，如果两个区域没有相交，则返回null。",
+          "summary-en": "The interception of part of Texture creates a new Texture and returns null if the two areas do not intersect.",
+          "meta": [
+            {
+              "label": "texture",
+              "value": "目标Texture。",
+              "value-en": "Target Textture."
+            },
+            {
+              "label": "x",
+              "value": "相对于目标Texture的x位置。",
+              "value-en": "The x position relative to the target Textture."
+            },
+            {
+              "label": "y",
+              "value": "相对于目标Texture的y位置。",
+              "value-en": "The location of the target Texturey."
+            },
+            {
+              "label": "width",
+              "value": "截取的宽度。",
+              "value-en": "The width to crop."
+            },
+            {
+              "label": "height",
+              "value": "截取的高度。",
+              "value-en": "The height to crop."
+            },
+            {
+              "label": "返回值",
+              "value": "返回一个新的Texture。",
+              "value-en": "returns a new Textture."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-active",
+          "name": "active",
+          "signature": "active(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(forceDispose?: boolean): void;",
+          "summary": "销毁纹理（分直接销毁，跟计数销毁两种）。",
+          "summary-en": "Destruction texture (direct destruction, counting destruction).",
+          "meta": [
+            {
+              "label": "forceDispose",
+              "value": "(default = false)true为强制销毁主纹理，false是通过计数销毁纹理。",
+              "value-en": "(default = false) True is the main texture for mandatory destruction, and false is the texture for destruction by counting."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-load",
+          "name": "load",
+          "signature": "load(url: string): void;",
+          "summary": "加载指定地址的图片。",
+          "summary-en": "Loads pictures of the specified address.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "图片地址。",
+              "value-en": "Picture address."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addTextureToAtlas",
+          "name": "addTextureToAtlas",
+          "signature": "addTextureToAtlas(e?: any): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getPixels",
+          "name": "getPixels",
+          "signature": "getPixels(x: number, y: number, width: number, height: number): Array<any>;",
+          "summary": "获取Texture上的某个区域的像素点",
+          "summary-en": "Get a pixel point from a region on Texture",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "返回像素点集合",
+              "value-en": "Return to pixel point collection"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onAsynLoaded",
+          "name": "onAsynLoaded",
+          "signature": "onAsynLoaded(url: string, bitmap: Bitmap): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Texture 是一个纹理处理类。",
+    "summary-en": "The Texture is a texture processing class.",
+    "letter": "T",
+    "keywords": "DEF_UV INV_UV bitmap uv offsetX offsetY sourceWidth sourceHeight $_GID url scaleRate constructor setTo moveUV create createFromTexture loaded released active source destroy width height isLinearSampling repeat load addTextureToAtlas getPixels onAsynLoaded"
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "slug": "Component",
+  "name": "Laya.Component",
+  "shortName": "Component",
+  "kind": "类",
+  "signature": "class Component implements ISingletonElement,IDestroy",
+  "signatures": [
+    "class Component implements ISingletonElement,IDestroy"
+  ],
+  "summary": "Component 类用于创建组件的基类。",
+  "summary-en": "Component is the base class for components.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.ISingletonElement",
+      "slug": "ISingletonElement"
+    },
+    {
+      "name": "Laya.IDestroy",
+      "slug": "IDestroy"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-owner",
+          "name": "owner",
+          "signature": "owner: Node;",
+          "summary": "[只读]获取所属Node节点。",
+          "summary-en": "[read only] get the Node node to which it belongs.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-id",
+          "name": "get id",
+          "signature": "get id(): number;",
+          "summary": "唯一标识ID。",
+          "summary-en": "Unique identifier ID.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-enabled",
+          "name": "get enabled",
+          "signature": "get enabled(): boolean;",
+          "summary": "是否启用组件。",
+          "summary-en": "whether the component is enabled.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-enabled",
+          "name": "set enabled",
+          "signature": "set enabled(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-isSingleton",
+          "name": "get isSingleton",
+          "signature": "get isSingleton(): boolean;",
+          "summary": "是否为单实例组件。",
+          "summary-en": "is a single example component.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-destroyed",
+          "name": "get destroyed",
+          "signature": "get destroyed(): boolean;",
+          "summary": "是否已经销毁 。",
+          "summary-en": "Whether destroyed.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "创建一个新的 Component 实例。",
+          "summary-en": "Creates a Component instance.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-onReset",
+          "name": "onReset",
+          "signature": "onReset(): void;",
+          "summary": "重置组件参数到默认值，如果实现了这个函数，则组件会被重置并且自动回收到对象池，方便下次复用\r\n如果没有重置，则不进行回收复用\r\n此方法为虚方法，使用时重写覆盖即可",
+          "summary-en": "Reset component parameters to default values, and if this function is achieved, the component will be reset and automatically recovered to the object pool to facilitate the next recovery\nIf no replacement is done, no recovery will take place\nThis is a false method, and rewrite overlays when used.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "销毁组件",
+          "summary-en": "Destroy components",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Component 类用于创建组件的基类。",
+    "summary-en": "Component is the base class for components.",
+    "letter": "C",
+    "keywords": "owner constructor id enabled isSingleton destroyed onReset destroy"
+  }
+}

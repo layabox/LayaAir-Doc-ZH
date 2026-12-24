@@ -1,0 +1,413 @@
+{
+  "slug": "Transform3D",
+  "name": "Laya.Transform3D",
+  "shortName": "Transform3D",
+  "kind": "类",
+  "signature": "class Transform3D extends EventDispatcher",
+  "signatures": [
+    "class Transform3D extends EventDispatcher"
+  ],
+  "summary": "Transform3D 类用于实现3D变换。",
+  "summary-en": "The Transform3D class represents a 3D transformation.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.EventDispatcher",
+      "slug": "EventDispatcher"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-pivot",
+          "name": "pivot",
+          "signature": "pivot: Vector3;",
+          "summary": "变换中心点,注意:该中心点不受变换的影响。",
+          "summary-en": "Change of centre point, note: the centre site is not affected by change.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-owner",
+          "name": "owner",
+          "signature": "readonly owner: Sprite3D;",
+          "summary": "获取所属精灵。",
+          "summary-en": "Get the elves.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-worldNeedUpdate",
+          "name": "worldNeedUpdate",
+          "signature": "readonly worldNeedUpdate: boolean;",
+          "summary": "获取世界矩阵是否需要更新。",
+          "summary-en": "Whether access to the world matrix needs updating.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "世界矩阵是否需要更新。",
+              "value-en": "Whether the world matrix needs to be updated."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-localMatrix",
+          "name": "localMatrix",
+          "signature": "localMatrix: Matrix4x4;",
+          "summary": "设置局部矩阵。",
+          "summary-en": "Sets the local matrix.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "局部矩阵。",
+              "value-en": "The local matrix."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-worldMatrix",
+          "name": "worldMatrix",
+          "signature": "worldMatrix: Matrix4x4;",
+          "summary": "设置世界矩阵。",
+          "summary-en": "Sets the world matrix.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "世界矩阵。",
+              "value-en": "World matrix."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-localPosition",
+          "name": "localPosition",
+          "signature": "localPosition: Vector3;",
+          "summary": "设置局部位置。",
+          "summary-en": "Sets the local location.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "局部位置。",
+              "value-en": "The local position."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-localRotation",
+          "name": "localRotation",
+          "signature": "localRotation: Quaternion;",
+          "summary": "设置局部旋转。",
+          "summary-en": "Sets local rotations.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "局部旋转。",
+              "value-en": "The local rotation."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-localScale",
+          "name": "localScale",
+          "signature": "localScale: Vector3;",
+          "summary": "设置局部缩放。",
+          "summary-en": "Sets the local scale.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "局部缩放。",
+              "value-en": "The local scale of the transform."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-localRotationEuler",
+          "name": "localRotationEuler",
+          "signature": "localRotationEuler: Vector3;",
+          "summary": "设置局部空间的旋转角度。",
+          "summary-en": "Sets the rotation angle of the local space.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "欧拉角的旋转值，顺序为x、y、z。",
+              "value-en": "The rotation value of Eura Point is in the order of x, y, z."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-position",
+          "name": "position",
+          "signature": "position: Vector3;",
+          "summary": "设置世界位置。",
+          "summary-en": "Set the world position.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "世界位置。",
+              "value-en": "Place of the world."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-rotation",
+          "name": "rotation",
+          "signature": "rotation: Quaternion;",
+          "summary": "设置世界旋转。",
+          "summary-en": "Set the world to rotate.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "世界旋转。",
+              "value-en": "World rotation."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-scale",
+          "name": "scale",
+          "signature": "scale: Vector3;",
+          "summary": "设置世界缩放。",
+          "summary-en": "Set world scale.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "世界缩放。",
+              "value-en": "The world scale."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-rotationEuler",
+          "name": "rotationEuler",
+          "signature": "rotationEuler: Vector3;",
+          "summary": "设置局部空间的旋转角度。",
+          "summary-en": "Sets the rotation angle of the local space.",
+          "meta": [
+            {
+              "label": "欧拉角的旋转值",
+              "value": "，顺序为x、y、z。",
+              "value-en": ", in order of x, y, z."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-forward",
+          "name": "forward",
+          "signature": "readonly forward: Vector3;",
+          "summary": "获取向前方向。",
+          "summary-en": "Get the forward direction.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "向前方向。",
+              "value-en": "Go forward."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-up",
+          "name": "up",
+          "signature": "readonly up: Vector3;",
+          "summary": "获取向上方向。",
+          "summary-en": "Get the up direction.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "向上方向。",
+              "value-en": "Straight up."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-right",
+          "name": "right",
+          "signature": "readonly right: Vector3;",
+          "summary": "获取向右方向。",
+          "summary-en": "Get the right direction.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "向右方向。",
+              "value-en": "Right."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-parent",
+          "name": "parent",
+          "signature": "parent: Transform3D;",
+          "summary": "设置父3D变换。",
+          "summary-en": "Sets the parent 3D change.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "父3D变换。",
+              "value-en": "The father's 3D change."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-dummy",
+          "name": "dummy",
+          "signature": "dummy: AnimationTransform3D;",
+          "summary": "设置关联虚拟变换。",
+          "summary-en": "Sets the connection virtual changes.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "虚拟变换。",
+              "value-en": "Virtual transition."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(owner: Sprite3D);",
+          "summary": "创建一个 Transform3D 实例。",
+          "summary-en": "Creates a Transform3D instance.",
+          "meta": [
+            {
+              "label": "owner",
+              "value": "所属精灵。",
+              "value-en": "The sprite to which this transform belongs."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-translate",
+          "name": "translate",
+          "signature": "translate(translation: Vector3, isLocal?: boolean): void;",
+          "summary": "平移变换。",
+          "summary-en": "Perform translation transformation.",
+          "meta": [
+            {
+              "label": "translation",
+              "value": "移动距离。",
+              "value-en": "The distance to move."
+            },
+            {
+              "label": "isLocal",
+              "value": "是否局部空间。",
+              "value-en": "Whether there is local space."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-rotate",
+          "name": "rotate",
+          "signature": "rotate(rotation: Vector3, isLocal?: boolean, isRadian?: boolean): void;",
+          "summary": "旋转变换。",
+          "summary-en": "Perform rotation transformation.",
+          "meta": [
+            {
+              "label": "rotations",
+              "value": "旋转幅度。",
+              "value-en": "The rotation amount."
+            },
+            {
+              "label": "isLocal",
+              "value": "是否局部空间。",
+              "value-en": "Whether there is local space."
+            },
+            {
+              "label": "isRadian",
+              "value": "是否弧度制。",
+              "value-en": "Whether to radians."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-lookAt",
+          "name": "lookAt",
+          "signature": "lookAt(target: Vector3, up: Vector3, isLocal?: boolean): void;",
+          "summary": "观察目标位置。",
+          "summary-en": "Look at a target position.",
+          "meta": [
+            {
+              "label": "target",
+              "value": "观察目标。",
+              "value-en": "The target to look at."
+            },
+            {
+              "label": "up",
+              "value": "向上向量。",
+              "value-en": "The up vector."
+            },
+            {
+              "label": "isLocal",
+              "value": "是否局部空间。",
+              "value-en": "Whether there is local space."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Transform3D 类用于实现3D变换。",
+    "summary-en": "The Transform3D class represents a 3D transformation.",
+    "letter": "T",
+    "keywords": "pivot owner worldNeedUpdate localMatrix worldMatrix localPosition localRotation localScale localRotationEuler position rotation scale rotationEuler forward up right parent dummy constructor translate rotate lookAt"
+  }
+}

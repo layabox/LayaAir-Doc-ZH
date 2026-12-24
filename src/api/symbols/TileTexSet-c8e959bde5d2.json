@@ -1,0 +1,187 @@
+{
+  "slug": "TileTexSet",
+  "name": "Laya.TileTexSet",
+  "shortName": "TileTexSet",
+  "kind": "类",
+  "signature": "class TileTexSet",
+  "signatures": [
+    "class TileTexSet"
+  ],
+  "summary": "`TileTexSet` 类是一个子纹理类，同时管理同类型动画。\nTiledMap 将纹理分割成许多子纹理，并且可以将其中的某个子纹理替换为动画序列。\n如果发现子纹理被替换为动画序列，本类的实现会将 `animationKey` 设置为 true。\n即如果 `animationKey` 为 true，则使用 `TileAniSprite` 来显示，并将动画序列根据时间绘制到 `TileAniSprite` 上。",
+  "summary-en": "The `TileTexSet` class is a sub-texture class that also manages animations of the same type.\nTiledMap divides textures into numerous sub-textures and can replace a specific sub-texture with an animation sequence.\nThe implementation of this class sets the `animationKey` to true if a sub-texture is replaced with an animation sequence.\nThat is, if `animationKey` is true, use `TileAniSprite` for display, and draw the animation sequence onto `TileAniSprite` according to time.",
+  "meta": [
+    {
+      "label": "已弃用",
+      "value": "此接口已标记为弃用。",
+      "value-en": "This API is deprecated."
+    }
+  ],
+  "deprecated": true,
+  "deprecatedReason": "此接口已标记为弃用。",
+  "deprecatedReason-en": "This API is deprecated.",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-gid",
+          "name": "gid",
+          "signature": "gid: number;",
+          "summary": "子纹理集的唯一标识。",
+          "summary-en": "The unique identifier for the tile texture set.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-texture",
+          "name": "texture",
+          "signature": "texture: Texture;",
+          "summary": "子纹理的引用。",
+          "summary-en": "The reference to the sub-texture.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-offX",
+          "name": "offX",
+          "signature": "offX: number;",
+          "summary": "纹理显示时的X坐标偏移。",
+          "summary-en": "The X coordinate offset when displaying the texture.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-offY",
+          "name": "offY",
+          "signature": "offY: number;",
+          "summary": "纹理显示时的Y坐标偏移。",
+          "summary-en": "The Y coordinate offset when displaying the texture.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-textureArray",
+          "name": "textureArray",
+          "signature": "textureArray: any[];",
+          "summary": "当前要播放的动画纹理序列。",
+          "summary-en": "The array of textures to be displayed for the current animation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-durationTimeArray",
+          "name": "durationTimeArray",
+          "signature": "durationTimeArray: any[];",
+          "summary": "当前动画每帧的时间间隔。",
+          "summary-en": "The duration of each frame in the current animation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-animationTotalTime",
+          "name": "animationTotalTime",
+          "signature": "animationTotalTime: number;",
+          "summary": "动画播放的总时间。",
+          "summary-en": "The total duration of the animation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isAnimation",
+          "name": "isAnimation",
+          "signature": "isAnimation: boolean;",
+          "summary": "表示当前纹理是一组动画(true)还是单个纹理(false)。",
+          "summary-en": "Indicates whether the current texture is an animation sequence (true) or a single texture (false).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-addAniSprite",
+          "name": "addAniSprite",
+          "signature": "addAniSprite(aniName: string, sprite: TileAniSprite): void;",
+          "summary": "将一个动画显示对象加入到此动画中。",
+          "summary-en": "Adds an animation display object to this animation.",
+          "meta": [
+            {
+              "label": "aniName",
+              "value": "显示对象的名字。",
+              "value-en": "The name of the display object."
+            },
+            {
+              "label": "sprite",
+              "value": "显示对象。",
+              "value-en": "The display object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeAniSprite",
+          "name": "removeAniSprite",
+          "signature": "removeAniSprite(_name: string): void;",
+          "summary": "移除不再需要更新的显示对象。",
+          "summary-en": "Removes the sprite that no longer needs to be updated.",
+          "meta": [
+            {
+              "label": "_name",
+              "value": "要移除的显示对象的名字。",
+              "value-en": "The name of the sprite to remove."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-showDebugInfo",
+          "name": "showDebugInfo",
+          "signature": "showDebugInfo(): string;",
+          "summary": "显示当前动画的使用情况。",
+          "summary-en": "Displays the current usage of the animation.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "包含调试信息的字符串。",
+              "value-en": "A string containing the debug information."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearAll",
+          "name": "clearAll",
+          "signature": "clearAll(): void;",
+          "summary": "清理子纹理集的所有属性。",
+          "summary-en": "Clears all properties of the tile texture set.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "`TileTexSet` 类是一个子纹理类，同时管理同类型动画。 TiledMap 将纹理分割成许多子纹理，并且可以将其中的某个子纹理替换为动画序列。 如果发现子纹理被替换为动画序列，本类的实现会将 `animationKey` 设置为 true。 即如果 `animationKey` 为 true，则使用 `Tile",
+    "summary-en": "The `TileTexSet` class is a sub-texture class that also manages animations of the same type. TiledMap divides textures into numerous sub-textures and can replac",
+    "letter": "T",
+    "keywords": "gid texture offX offY textureArray durationTimeArray animationTotalTime isAnimation addAniSprite removeAniSprite showDebugInfo clearAll"
+  }
+}

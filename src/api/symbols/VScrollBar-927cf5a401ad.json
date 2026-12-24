@@ -1,0 +1,32 @@
+{
+  "slug": "VScrollBar",
+  "name": "Laya.VScrollBar",
+  "shortName": "VScrollBar",
+  "kind": "类",
+  "signature": "class VScrollBar extends ScrollBar",
+  "signatures": [
+    "class VScrollBar extends ScrollBar"
+  ],
+  "summary": "使用 VScrollBar （垂直 ScrollBar ）控件，可以在因数据太多而不能在显示区域完全显示时控制显示的数据部分。",
+  "meta": [
+    {
+      "label": "示例",
+      "value": "import VScrollBar = laya.ui.VScrollBar;\nimport Handler = laya.utils.Handler;\nclass VScrollBar_Example {\n    private vScrollBar: VScrollBar;\n    constructor() {\n        Laya.init(640, 800);//设置游戏画布宽高、渲染模式。\n        Laya.stage.bgColor = \"#efefef\";//设置画布的背景颜色。\n        Laya.loader.load([\"resource/ui/vscroll.png\", \"resource/ui/vscroll$bar.png\", \"resource/ui/vscroll$down.png\", \"resource/ui/vscroll$up.png\"], Handler.create(this, this.onLoadComplete));\n    }\n    private onLoadComplete(): void {\n        this.vScrollBar = new VScrollBar();//创建一个 vScrollBar 类的实例对象 hScrollBar 。\n        this.vScrollBar.skin = \"resource/ui/vscroll.png\";//设置 vScrollBar 的皮肤。\n        this.vScrollBar.x = 100;//设置 vScrollBar 对象的属性 x 的值，用于控制 vScrollBar 对象的显示位置。\n        this.vScrollBar.y = 100;//设置 vScrollBar 对象的属性 y 的值，用于控制 vScrollBar 对象的显示位置。\n        this.vScrollBar.changeHandler = new Handler(this, this.onChange);//设置 vScrollBar 的滚动变化处理器。\n        Laya.stage.addChild(this.vScrollBar);//将此 vScrollBar 对象添加到显示列表。\n    }\n    private onChange(value: number): void {\n        console.log(\"滚动条的位置： value=\" + value);\n    }\n}"
+    }
+  ],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.ScrollBar",
+      "slug": "ScrollBar"
+    }
+  ],
+  "implements": [],
+  "sections": [],
+  "search": {
+    "summary": "使用 VScrollBar （垂直 ScrollBar ）控件，可以在因数据太多而不能在显示区域完全显示时控制显示的数据部分。",
+    "letter": "V",
+    "keywords": ""
+  }
+}

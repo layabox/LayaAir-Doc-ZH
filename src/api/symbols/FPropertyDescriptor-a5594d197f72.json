@@ -1,0 +1,527 @@
+{
+  "slug": "FPropertyDescriptor",
+  "name": "Laya.FPropertyDescriptor",
+  "shortName": "FPropertyDescriptor",
+  "kind": "接口",
+  "signature": "interface FPropertyDescriptor",
+  "signatures": [
+    "interface FPropertyDescriptor"
+  ],
+  "summary": "",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-name",
+          "name": "name",
+          "signature": "name: string;",
+          "summary": "属性名称。一般不需要设定。",
+          "summary-en": "Property name. Generally does not need to be set.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-type",
+          "name": "type",
+          "signature": "type: FPropertyType;",
+          "summary": "属性类型。\n基础类型有：number,string,boolean,any，注意是使用字符串，不是类型。\n复合类型有：数组，使用类似[\"number\"]这样的方式表达；字典，使用类似[\"Record\", \"number\"]这样的方式表达，第一个元素固定为Record，第二个元素为实际类型。\n其他对象类型可以直接使用类名，但要注意该类必须有使用regClass装饰器。也支持枚举类型。枚举类型不需要regClass。\n如果不提供type，表示只用于ui样式，没有实际对应数据，和不会序列化",
+          "summary-en": "Property type.\nBasic types are: \"number\", \"string\", \"boolean\", \"any\", note that these are used as strings, not types.\nComposite types are: arrays, expressed as [\"number\"]; dictionaries, expressed as [\"Record\", \"number\"], where the first element is fixed as \"Record\" and the second element is the actual type.\nOther object types can directly use the class name, but note that the class must use the regClass decorator. Enum types are also supported. Enum types do not need regClass.\nIf type is not provided, it indicates that it is only used for UI style, has no actual corresponding data, and will not be serialized.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-default",
+          "name": "default",
+          "signature": "default?: any;",
+          "summary": "该属性在原型中的初始值。这个值也用于序列化时比较，如果相同则不序列化这个属性，所以必须保证这里设置的值就是类中变量的初始值。",
+          "summary-en": "The initial value of the property in the prototype. This value is also used for comparison during serialization, so if they are the same, this property will not be serialized. It must be ensured that the value set here is the initial value of the variable in the class.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-caption",
+          "name": "caption",
+          "signature": "caption: string;",
+          "summary": "标题。如果不提供，则使用name。",
+          "summary-en": "Title. If not provided, the name will be used.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-tips",
+          "name": "tips",
+          "signature": "tips: string;",
+          "summary": "提示文字",
+          "summary-en": "Tooltip text",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-catalog",
+          "name": "catalog",
+          "signature": "catalog: string;",
+          "summary": "属性栏目。为多个属性设置相同的值，可以将它们显示在同一个Inspector栏目内。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-catalogCaption",
+          "name": "catalogCaption",
+          "signature": "catalogCaption: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-catalogOrder",
+          "name": "catalogOrder",
+          "signature": "catalogOrder: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-inspector",
+          "name": "inspector",
+          "signature": "inspector: string;",
+          "summary": "编辑这个属性的控件。内置有：number,string,boolean,color,vec2,vec3,vec4,asset\n\n     number : 数字输入。\n     string : 字符串输入。默认为单行输入，如果是多行，需要激活multiline选项。\n     boolean : 布尔值输入，用于单选框或多选框。\n     color : 一个颜色框+调色盘+拾色器\n     vec2 : XY输入的组合\n     vec3 : XYZ输入的组合\n     vec4 : XYZW输入的组合\n     asset : 选择资源\n\n一般来说，不需要设置这个选项，编辑器会自动根据属性类型选择适合的控件，但在某些情况下可以需要强制指定。\n例如，如果数据类型是Vector4，但其实它表达的是颜色，用默认编辑Vector4的控件不适合，需要在这里设置为“color”。\n\n显式设置inspector为null，则不会为属性构造inspector。这与hidden设置为true不同。hidden为true是创建但不可见，\ninspector为null的话则是完全不创建。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-hidden",
+          "name": "hidden",
+          "signature": "hidden: boolean | string;",
+          "summary": "隐藏控制:true隐藏，false显示。常用于关联属性的情况。\n1. 可以用表达式，通过将条件表达式放到字符串里，获得布尔类型的运算结果，例如\"!data.a && !data.b\"，表示属性a和属性b均为空时，条件成立（true），隐藏这个属性。\n2. 这里的data为当前组件的对象数据，data.a与data.b属性字段的a与b就是指当前组件中的a与b属性值，通过这种方法取到组件对象数据中的属性值，用于条件判断，作用于当前属性是否隐藏。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-readonly",
+          "name": "readonly",
+          "signature": "readonly: boolean | string;",
+          "summary": "只读控制。\n1. 可以用表达式，通过将条件表达式放到字符串里，获得布尔类型的运算结果，例如\"!data.a && !data.b\"，表示属性a和属性b均为空时，条件成立（true），该属性只读。\n2. 这里的data为当前组件的对象数据，data.a与data.b属性字段的a与b就是指当前组件中的a与b属性值，通过这种方法取到组件对象数据中的属性值，用于条件判断，作用于当前属性是否隐藏。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-validator",
+          "name": "validator",
+          "signature": "validator: string;",
+          "summary": "数据检查机制。\n1. 将包括表达式的字符串传入，用于判断检查是否符合表达式的条件。符合条件，需要返回报错信息。\n2. 使用示例为：\"if(value == data.a) return '不能与a的值相同'\"\n其中的value为当前用户在该属性输入的值，data为当前组件的对象数据，data.a是当前组件中的a属性值",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-required",
+          "name": "required",
+          "signature": "required: boolean | string;",
+          "summary": "是否允许数据为空值。\n可以用表达式，返回true或者false的结果。",
+          "summary-en": "Whether to allow the data to be empty.\nCan use expressions to return true or false results.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-serializable",
+          "name": "serializable",
+          "signature": "serializable: boolean;",
+          "summary": "是否序列化",
+          "summary-en": "Whether to serialize",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-affectBy",
+          "name": "affectBy",
+          "signature": "affectBy: string;",
+          "summary": "属性在不参与序列化时，如果它的数据可能受其他可序列化的属性影响，在这里填写其他属性名称。这通常用于判断预制体属性是否覆盖。",
+          "summary-en": "When the property does not participate in serialization, if its data may be affected by other serializable properties, fill in the names of other properties here. This is usually used to determine whether prefab properties are overridden.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-multiline",
+          "name": "multiline",
+          "signature": "multiline: boolean;",
+          "summary": "是否多行文本输入",
+          "summary-en": "Whether it's multi-line text input",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-password",
+          "name": "password",
+          "signature": "password: boolean;",
+          "summary": "是否密码输入",
+          "summary-en": "Whether it's password input",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-submitOnTyping",
+          "name": "submitOnTyping",
+          "signature": "submitOnTyping: boolean;",
+          "summary": "如果true或者缺省，文本输入每次输入都提交；否则只有在失焦时才提交",
+          "summary-en": "If true or default, text input is submitted every time; otherwise, it's only submitted when losing focus",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-prompt",
+          "name": "prompt",
+          "signature": "prompt: string;",
+          "summary": "如果是文本类型，是输入文本的提示信息；如果是布尔类型，是多选框的标题。",
+          "summary-en": "If it's a text type, it's the prompt information for input text; if it's a boolean type, it's the title of the checkbox.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-enumSource",
+          "name": "enumSource",
+          "signature": "enumSource: FEnumDescriptor;",
+          "summary": "定义枚举",
+          "summary-en": "Define enumeration",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-hideIfEnumSourceEmpty",
+          "name": "hideIfEnumSourceEmpty",
+          "signature": "hideIfEnumSourceEmpty: boolean;",
+          "summary": "当数据源为空时，隐藏这个属性",
+          "summary-en": "Hide this property when the data source is empty",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-reverseBool",
+          "name": "reverseBool",
+          "signature": "reverseBool: boolean;",
+          "summary": "是否反转布尔值。例如当属性值为true时，多选框显示为不勾选。",
+          "summary-en": "Whether to invert the boolean value. For example, when the property value is true, the checkbox is displayed as unchecked.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-nullable",
+          "name": "nullable",
+          "signature": "nullable: boolean;",
+          "summary": "是否允许null值。默认为true。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-min",
+          "name": "min",
+          "signature": "min: number;",
+          "summary": "数字的最小值",
+          "summary-en": "Minimum value for numbers",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-max",
+          "name": "max",
+          "signature": "max: number;",
+          "summary": "数字的最大值",
+          "summary-en": "Maximum value for numbers",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-range",
+          "name": "range",
+          "signature": "range: [\n    number,\n    number\n];",
+          "summary": "数值范围，等同于一次性设置min和max。",
+          "summary-en": "Value range, equivalent to setting min and max at once.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-step",
+          "name": "step",
+          "signature": "step: number;",
+          "summary": "拖动方式改变数值时，每次数值改变的幅度。",
+          "summary-en": "The magnitude of value change each time when changing the value by dragging.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-fractionDigits",
+          "name": "fractionDigits",
+          "signature": "fractionDigits: number;",
+          "summary": "小数点后的位数",
+          "summary-en": "Number of decimal places",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-percentage",
+          "name": "percentage",
+          "signature": "percentage: boolean;",
+          "summary": "显示为百分比",
+          "summary-en": "Display as percentage",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-fixedLength",
+          "name": "fixedLength",
+          "signature": "fixedLength: boolean;",
+          "summary": "对数组类型属性适用。表示数组是固定长度，不允许修改。",
+          "summary-en": "Applicable to array type properties. Indicates that the array is of fixed length and not allowed to be modified.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-arrayActions",
+          "name": "arrayActions",
+          "signature": "arrayActions: Array<\"append\" | \"insert\" | \"delete\" | \"move\">;",
+          "summary": "对数组类型属性适用。如果不提供，则表示数组允许所有操作，如果提供，则只允许列出的操作。",
+          "summary-en": "Applicable to array type properties. If not provided, it means the array allows all operations, if provided, only the listed operations are allowed.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-elementProps",
+          "name": "elementProps",
+          "signature": "elementProps: Partial<FPropertyDescriptor>;",
+          "summary": "对数组类型属性适用。这里可以定义数组元素的属性",
+          "summary-en": "Applicable to array type properties. Here you can define the properties of array elements",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-showAlpha",
+          "name": "showAlpha",
+          "signature": "showAlpha: boolean;",
+          "summary": "对颜色类型属性适用。表示是否提供透明度a值的修改。",
+          "summary-en": "Applicable to color type properties. Indicates whether to provide modification of the transparency a value.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-defaultColor",
+          "name": "defaultColor",
+          "signature": "defaultColor: any;",
+          "summary": "对颜色类型属性适用。它与default值不同的是，当default是null时，可以用defaultColor定义一个非null时的默认值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-colorNullable",
+          "name": "colorNullable",
+          "signature": "colorNullable: boolean;",
+          "summary": "对颜色类型属性适用。允许显示一个checkbox决定颜色是否为null。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-hideHeader",
+          "name": "hideHeader",
+          "signature": "hideHeader: boolean;",
+          "summary": "对对象类型属性适用。如果为true，隐藏对象的标题，同时对象下的属性的显示缩进会减少一级。",
+          "summary-en": "Applicable to object type properties. If true, hide the object's title, and the display indentation of the properties under the object will be reduced by one level.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createObjectMenu",
+          "name": "createObjectMenu",
+          "signature": "createObjectMenu: Array<string>;",
+          "summary": "对对象类型属性适用。对象创建时可以下拉选择一个类型。如果显示设置为null，则禁止菜单。默认是显示一个创建基类的菜单。",
+          "summary-en": "Applicable to object type properties. When creating an object, you can select a type from a dropdown menu. If explicitly set to null, the menu is disabled. By default, a menu for creating the base class is displayed.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-structLike",
+          "name": "structLike",
+          "signature": "structLike: boolean;",
+          "summary": "对对象类型属性适用。表示这个属性类型有类似结构体的行为特性，即总是作为一个整体使用。\n例如，obj对象的某个属性b的值是a1，a1是T类型的实例，且T类型的structLike为true，那么当a1的属性改变时，编辑器将同时调用obj.b = a1。\n默认为false。",
+          "summary-en": "Applicable to object type properties. Indicates that this property type has struct-like behavior characteristics, that is, it is always used as a whole.\nFor example, if the value of property b of object obj is a1, a1 is an instance of type T, and the structLike of type T is true, then when the properties of a1 change, the editor will simultaneously call obj.b = a1.\nDefault is false.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isAsset",
+          "name": "isAsset",
+          "signature": "isAsset: boolean;",
+          "summary": "说明此属性是引用一个资源",
+          "summary-en": "Indicates that this property is a reference to a resource",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-assetTypeFilter",
+          "name": "assetTypeFilter",
+          "signature": "assetTypeFilter: string;",
+          "summary": "对资源类型的属性适用。多个资源类型用逗号分隔，例如“Image,Audio\"。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-useAssetPath",
+          "name": "useAssetPath",
+          "signature": "useAssetPath: boolean;",
+          "summary": "如果属性类型是string，并且进行资源选择时，这个选项决定属性值是资源原始路径还是res://uuid这样的格式。如果是true，则是资源原始路径。默认false。",
+          "summary-en": "If the property type is string, and when selecting a resource, this option determines whether the property value is the original path of the resource or in the format of res://uuid. If true, it's the original path of the resource. Default is false.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-allowInternalAssets",
+          "name": "allowInternalAssets",
+          "signature": "allowInternalAssets: boolean;",
+          "summary": "对资源类型的属性适用。选择资源时是否允许选择内部资源",
+          "summary-en": "Applicable to resource type properties. Whether to allow selection of internal resources when choosing a resource",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-customAssetFilter",
+          "name": "customAssetFilter",
+          "signature": "customAssetFilter: string;",
+          "summary": "对资源类型的属性适用。可以设置一个自定义的过滤器。过滤器需要先通过EditorEnv.assetMgr.customAssetFilters注册。",
+          "summary-en": "Applicable to resource type properties. You can set a custom filter. The filter needs to be registered first through EditorEnv.assetMgr.customAssetFilters.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-toTemplate",
+          "name": "toTemplate",
+          "signature": "toTemplate: string;",
+          "summary": "对类型是Node或者Component的属性适用。如果不为null，当在实际运行环境里执行反序列化时，引用对象不再实例化，而是将它的序列化数据原样保存到指定的属性中。",
+          "summary-en": "Applicable to properties of type Node or Component. If not null, when deserialization is performed in the actual runtime environment, the referenced object is no longer instantiated, but its serialized data is saved as-is to the specified property.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-position",
+          "name": "position",
+          "signature": "position: string;",
+          "summary": "显示位置。语法：before xxx/after xxx/first/last。",
+          "summary-en": "Display position. Syntax: before xxx/after xxx/first/last.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-private",
+          "name": "\"private\"",
+          "signature": "\"private\": boolean;",
+          "summary": "表示属性是私有属性。私有属性不会显示在Inspector里，但会序列化保存。",
+          "summary-en": "Indicates that the property is a private property. Private properties will not be displayed in the Inspector, but will be serialized and saved.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addIndent",
+          "name": "addIndent",
+          "signature": "addIndent: number;",
+          "summary": "增加缩进，单位是层级，不是像素。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-allowMultipleObjects",
+          "name": "allowMultipleObjects",
+          "signature": "allowMultipleObjects: boolean;",
+          "summary": "表示属性是否允许多选情况下编辑。默认true。",
+          "summary-en": "Indicates whether the property is allowed to be edited in multiple selection situations. Default is true.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-hideInDeriveType",
+          "name": "hideInDeriveType",
+          "signature": "hideInDeriveType: boolean;",
+          "summary": "表示属性不显示在派生类的属性表中",
+          "summary-en": "Indicates that the property is not displayed in the property table of derived classes",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onChange",
+          "name": "onChange",
+          "signature": "onChange: string;",
+          "summary": "属性改变时额外调用对象的一个函数，这里是函数名称。\n函数原型是func(key?:string)。其中key在改变成员内部属性时会传递。\n例如改变数据某个元素的内部属性，则key是这个元素的索引。",
+          "summary-en": "When the property changes, additionally call a function of the object, this is the function name.\nThe function prototype is func(key?:string). Where key is passed when changing internal properties of members.\nFor example, when changing the internal properties of an element of the data, key is the index of this element.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-options",
+          "name": "options",
+          "signature": "options: Record<string, any>;",
+          "summary": "额外的选项",
+          "summary-en": "Additional options",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "",
+    "letter": "F",
+    "keywords": "name type default caption tips catalog catalogCaption catalogOrder inspector hidden readonly validator required serializable affectBy multiline password submitOnTyping prompt enumSource hideIfEnumSourceEmpty reverseBool nullable min max range step fractionDigits percentage fixedLength arrayActions elementProps showAlpha defaultColor colorNullable hideHeader createObjectMenu structLike isAsset assetTypeFilter useAssetPath allowInternalAssets customAssetFilter toTemplate position \"private\" addIndent allowMultipleObjects hideInDeriveType onChange options"
+  }
+}

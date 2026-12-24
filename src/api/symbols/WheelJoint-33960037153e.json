@@ -1,0 +1,261 @@
+{
+  "slug": "WheelJoint",
+  "name": "Laya.WheelJoint",
+  "shortName": "WheelJoint",
+  "kind": "类",
+  "signature": "class WheelJoint extends JointBase",
+  "signatures": [
+    "class WheelJoint extends JointBase"
+  ],
+  "summary": "轮子关节：允许一个物体在另一个物体上以固定的轴向转动，同时还能沿着轴向弹簧回弹。",
+  "summary-en": "WheelJoint: Allows an object to rotate around a fixed axis relative to another object, while also providing spring-like resistance along the axis for bouncing back.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.JointBase",
+      "slug": "JointBase"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-selfBody",
+          "name": "selfBody",
+          "signature": "selfBody: ColliderBase;",
+          "summary": "[首次设置有效]与关节直接相连的自身刚体。",
+          "summary-en": "The rigid body that is locally attached to the joint. This setting is effective only on the first assignment.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-otherBody",
+          "name": "otherBody",
+          "signature": "otherBody: ColliderBase;",
+          "summary": "[首次设置有效]与关节连接的另一个刚体。",
+          "summary-en": "The connected rigid body. This setting is effective only on the first assignment.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-anchor",
+          "name": "anchor",
+          "signature": "anchor: any[];",
+          "summary": "[首次设置有效]关节的链接点，是相对于自身刚体的左上角位置偏移。。",
+          "summary-en": "Link points of joints, it is offset from the position of the upper left corner of its own rigid body. This setting is effective only on the first assignment.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-collideConnected",
+          "name": "collideConnected",
+          "signature": "collideConnected: boolean;",
+          "summary": "[首次设置有效]两个连接的刚体是否可以相互碰撞，默认为 false。",
+          "summary-en": "Specifies whether the two connected rigid bodies can collide with each other. Default is false. This setting is effective only on the first assignment.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-angle",
+          "name": "angle",
+          "signature": "angle: number;",
+          "summary": "[首次设置有效]一个角度值，用于定义弹性运动方向，即轮子在哪个方向可以如弹簧一样压缩和伸展，例如 0 度表示沿 X 轴正方向，90 度表示沿 Y 轴负方向。",
+          "summary-en": "An angle value that defines the direction of elastic motion, i.e., the direction in which the wheel can compress and extend like a spring. For example, 0 degrees is along the X-axis to the right, and 90 degrees is along the Y-axis downward. This setting is effective only on the first assignment.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-frequency",
+          "name": "get frequency",
+          "signature": "get frequency(): number;",
+          "summary": "弹簧系统的振动频率，可以视为弹簧的弹性系数。通常频率应小于时间步长频率的一半。",
+          "summary-en": "The vibration frequency of the spring system, which can be considered as the spring's elasticity coefficient.The frequency should typically be less than half the time step frequency.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-frequency",
+          "name": "set frequency",
+          "signature": "set frequency(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-damping",
+          "name": "get damping",
+          "signature": "get damping(): number;",
+          "summary": "刚体在回归到锚点过程中受到的阻尼比，建议取值范围为 0 到 1。",
+          "summary-en": "The damping ratio that the body experiences when returning to the anchor point, with a recommended value range of 0 to 1.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-damping",
+          "name": "set damping",
+          "signature": "set damping(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-enableMotor",
+          "name": "get enableMotor",
+          "signature": "get enableMotor(): boolean;",
+          "summary": "是否启用马达以驱动连接刚体的旋转。",
+          "summary-en": "Whether the motor is enabled to drive the rotation of the connected body.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-enableMotor",
+          "name": "set enableMotor",
+          "signature": "set enableMotor(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-motorSpeed",
+          "name": "get motorSpeed",
+          "signature": "get motorSpeed(): number;",
+          "summary": "启用马达后可以达到的最大旋转速度。",
+          "summary-en": "The maximum rotational speed that can be achieved when the motor is enabled.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-motorSpeed",
+          "name": "set motorSpeed",
+          "signature": "set motorSpeed(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-maxMotorTorque",
+          "name": "get maxMotorTorque",
+          "signature": "get maxMotorTorque(): number;",
+          "summary": "启用马达后可以施加的最大扭距。如果最大扭矩太小，可能导致不旋转。",
+          "summary-en": "The maximum torque that can be applied when the motor is enabled. Insufficient torque may result in no rotation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-maxMotorTorque",
+          "name": "set maxMotorTorque",
+          "signature": "set maxMotorTorque(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-enableLimit",
+          "name": "get enableLimit",
+          "signature": "get enableLimit(): boolean;",
+          "summary": "是否对连接刚体的移动范围加以约束。",
+          "summary-en": "Whether the movement range of the connected body is limited.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-enableLimit",
+          "name": "set enableLimit",
+          "signature": "set enableLimit(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-lowerTranslation",
+          "name": "get lowerTranslation",
+          "signature": "get lowerTranslation(): number;",
+          "summary": "启用约束后，刚体移动范围的下限，是距离锚点的偏移量。",
+          "summary-en": "The lower limit of the movement range when the limit is enabled, as an offset from the anchor.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-lowerTranslation",
+          "name": "set lowerTranslation",
+          "signature": "set lowerTranslation(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-upperTranslation",
+          "name": "get upperTranslation",
+          "signature": "get upperTranslation(): number;",
+          "summary": "启用约束后，刚体移动范围的上限，是距离锚点的偏移量。",
+          "summary-en": "The upper limit of the movement range when the limit is enabled, as an offset from the anchor.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-upperTranslation",
+          "name": "set upperTranslation",
+          "signature": "set upperTranslation(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-axis",
+          "name": "get axis",
+          "signature": "get axis(): any;",
+          "summary": "",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "启用约束后，刚体移动范围的上限，是距离anchor的偏移量"
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "启用约束后，刚体移动范围的上限，是距离anchor的偏移量"
+        },
+        {
+          "id": "m-set-axis",
+          "name": "set axis",
+          "signature": "set axis(value: any);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "轮子关节：允许一个物体在另一个物体上以固定的轴向转动，同时还能沿着轴向弹簧回弹。",
+    "summary-en": "WheelJoint: Allows an object to rotate around a fixed axis relative to another object, while also providing spring-like resistance along the axis for bouncing b",
+    "letter": "W",
+    "keywords": "selfBody otherBody anchor collideConnected angle frequency damping enableMotor motorSpeed maxMotorTorque enableLimit lowerTranslation upperTranslation axis"
+  }
+}

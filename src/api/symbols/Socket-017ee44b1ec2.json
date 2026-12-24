@@ -1,0 +1,310 @@
+{
+  "slug": "Socket",
+  "name": "Laya.Socket",
+  "shortName": "Socket",
+  "kind": "类",
+  "signature": "class Socket extends EventDispatcher",
+  "signatures": [
+    "class Socket extends EventDispatcher"
+  ],
+  "summary": "Socket 封装了 HTML5 WebSocket，允许服务器端与客户端进行全双工（full-duplex）的实时通信，并且允许跨域通信。在建立连接后，服务器和 Browser/Client Agent 都能主动的向对方发送或接收文本和二进制数据。\n- 要使用Socket 类的方法，请先使用构造函数 new Socket 创建一个 Socket 对象。 Socket 以异步方式传输和接收数据。\n- Event.OPEN 事件：连接建立成功后调度。\n- Event.MESSAGE 事件：接收到数据后调度。\n- Event.CLOSE 事件：连接被关闭后调度，回调参数为关闭的 code 和 reason。\n- Event.ERROR 事件：出现异常后调度。",
+  "summary-en": "Socket encapsulates HTML5 WebSocket, allowing full-duplex real-time communication between server and client, and cross-domain communication. After establishing a connection, both server and Browser/Client Agent can actively send or receive text and binary data to each other.\n-  To use Socket class methods, first create a Socket object using the constructor new Socket. Socket transmits and receives data asynchronously.\n- Event.OPEN event: dispatched after successful connection establishment.\n- Event.MESSAGE event: dispatched after receiving data.\n- Event.CLOSE event: dispatched after connection closed. The callback receives the close code and reason as parameters.\n- Event.ERROR event: dispatched after an error occurred.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.EventDispatcher",
+      "slug": "EventDispatcher"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-input",
+          "name": "input",
+          "signature": "readonly input: Byte;",
+          "summary": "服务端发来的缓存数据。",
+          "summary-en": "The data received from the server.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-output",
+          "name": "output",
+          "signature": "readonly output: Byte;",
+          "summary": "需要发送至服务端的缓冲区中的数据。",
+          "summary-en": "The data in the buffer that needs to be sent to the server.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-disableInput",
+          "name": "disableInput",
+          "signature": "disableInput: boolean;",
+          "summary": "是否禁用服务端发来的数据缓存。如果传输的数据为字符串格式，建议设置为true，减少二进制转换消耗。",
+          "summary-en": "Whether to disable caching of data received from the server. If the transmitted data is in string format, it is recommended to set this to true to reduce binary conversion overhead.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-connected",
+          "name": "get connected",
+          "signature": "get connected(): boolean;",
+          "summary": "表示此 Socket 对象目前是否已连接。",
+          "summary-en": "Indicates whether this Socket object is currently connected.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-endian",
+          "name": "get endian",
+          "signature": "get endian(): string;",
+          "summary": "此 Socket 对象使用的字节序。",
+          "summary-en": "The byte order used by this Socket object.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-endian",
+          "name": "set endian",
+          "signature": "set endian(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(host?: string, port?: number, protocols?: string[], isSecure?: boolean);",
+          "summary": "创建新的 Socket 对象。默认字节序为 Socket.BIG_ENDIAN 。若未指定参数，将创建一个最初处于断开状态的套接字。若指定了有效参数，则尝试连接到指定的主机和端口。",
+          "summary-en": "Create a new Socket object. The default byte order is Socket.BIG_ENDIAN. If no parameters are specified, a socket initially in a disconnected state will be created. If valid parameters are specified, it attempts to connect to the specified host and port.",
+          "meta": [
+            {
+              "label": "host",
+              "value": "服务器地址。",
+              "value-en": "The server address."
+            },
+            {
+              "label": "port",
+              "value": "服务器端口。",
+              "value-en": "The server port."
+            },
+            {
+              "label": "protocols",
+              "value": "子协议名称。子协议名称字符串，或由多个子协议名称字符串构成的数组。",
+              "value-en": "Subprotocol names. A string or an array of strings of subprotocol names."
+            },
+            {
+              "label": "isSecure",
+              "value": "是否使用WebSocket安全协议wss，默认（false）使用普通协议ws。",
+              "value-en": "Whether to use the WebSocket secure protocol wss, default (false) uses the ordinary protocol ws."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-connect",
+          "name": "connect",
+          "signature": "connect(host: string, port: number, isSecure?: boolean, protocols?: string[]): void;",
+          "summary": "连接到指定的主机和端口。\n- 连接成功派发 Event.OPEN 事件；连接失败派发 Event.ERROR 事件；连接被关闭派发 Event.CLOSE 事件（回调参数为关闭的 code 和 reason）；接收到数据派发 Event.MESSAGE 事件； 除了 Event.MESSAGE 事件参数为数据内容，其他事件参数都是原生的 HTML DOM Event 对象。",
+          "summary-en": "Connect to the specified host and port.\n- Dispatches Event.OPEN on successful connection; Event.ERROR on connection failure; Event.CLOSE when the connection is closed (the callback receives the close code and reason); Event.MESSAGE when data is received. Except for Event.MESSAGE where the event parameter is the data content, other event parameters are native HTML DOM Event objects.",
+          "meta": [
+            {
+              "label": "host",
+              "value": "服务器地址。",
+              "value-en": "The server address."
+            },
+            {
+              "label": "port",
+              "value": "服务器端口。",
+              "value-en": "The server port."
+            },
+            {
+              "label": "isSecure",
+              "value": "是否使用WebSocket安全协议wss，默认（false）使用普通协议ws。",
+              "value-en": "Whether to use the WebSocket secure protocol wss, default (false) uses the ordinary protocol ws."
+            },
+            {
+              "label": "protocols",
+              "value": "子协议名称。子协议名称字符串，或由多个子协议名称字符串构成的数组。",
+              "value-en": "Subprotocol names. A string or an array of strings of subprotocol names."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-connect-2",
+          "name": "connect",
+          "signature": "connect(host: string, port: number, isSecure?: boolean, options?: IWebSocketConnectOptions): void;",
+          "summary": "连接到指定的主机和端口。\n- 连接成功派发 Event.OPEN 事件；连接失败派发 Event.ERROR 事件；连接被关闭派发 Event.CLOSE 事件（回调参数为关闭的 code 和 reason）；接收到数据派发 Event.MESSAGE 事件； 除了 Event.MESSAGE 事件参数为数据内容，其他事件参数都是原生的 HTML DOM Event 对象。",
+          "summary-en": "Connect to the specified host and port.\n- Dispatches Event.OPEN on successful connection; Event.ERROR on connection failure; Event.CLOSE when the connection is closed (the callback receives the close code and reason); Event.MESSAGE when data is received. Except for Event.MESSAGE where the event parameter is the data content, other event parameters are native HTML DOM Event objects.",
+          "meta": [
+            {
+              "label": "host",
+              "value": "服务器地址。",
+              "value-en": "The server address."
+            },
+            {
+              "label": "port",
+              "value": "服务器端口。",
+              "value-en": "The server port."
+            },
+            {
+              "label": "isSecure",
+              "value": "是否使用WebSocket安全协议wss，默认（false）使用普通协议ws。",
+              "value-en": "Whether to use the WebSocket secure protocol wss, default (false) uses the ordinary protocol ws."
+            },
+            {
+              "label": "options",
+              "value": "WebSocket 连接的选项。",
+              "value-en": "Options for the WebSocket connection."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-connectByUrl",
+          "name": "connectByUrl",
+          "signature": "connectByUrl(url: string, protocols?: string[]): void;",
+          "summary": "连接到指定的服务端 WebSocket URL。 URL 类似 ws://yourdomain:port。\n- 连接成功派发 Event.OPEN 事件；连接失败派发 Event.ERROR 事件；连接被关闭派发 Event.CLOSE 事件（回调参数为关闭的 code 和 reason）；接收到数据派发 Event.MESSAGE 事件； 除了 Event.MESSAGE 事件参数为数据内容，其他事件参数都是原生的 HTML DOM Event 对象。",
+          "summary-en": "Connect to the specified server WebSocket URL. The URL is similar to ws://yourdomain:port.\n- Dispatches Event.OPEN on successful connection; Event.ERROR on connection failure; Event.CLOSE when the connection is closed (the callback receives the close code and reason); Event.MESSAGE when data is received. Except for Event.MESSAGE where the event parameter is the data content, other event parameters are native HTML DOM Event objects.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "要连接的服务端 WebSocket URL。 URL 类似 ws://yourdomain:port。",
+              "value-en": "The server WebSocket URL to connect to. The URL is similar to ws://yourdomain:port."
+            },
+            {
+              "label": "protocols",
+              "value": "子协议名称。子协议名称字符串，或由多个子协议名称字符串构成的数组。",
+              "value-en": "Subprotocol names. A string or an array of strings of subprotocol names."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-connectByUrl-2",
+          "name": "connectByUrl",
+          "signature": "connectByUrl(url: string, options?: IWebSocketConnectOptions): void;",
+          "summary": "连接到指定的服务端 WebSocket URL。 URL 类似 ws://yourdomain:port。\n- 连接成功派发 Event.OPEN 事件；连接失败派发 Event.ERROR 事件；连接被关闭派发 Event.CLOSE 事件（回调参数为关闭的 code 和 reason）；接收到数据派发 Event.MESSAGE 事件； 除了 Event.MESSAGE 事件参数为数据内容，其他事件参数都是原生的 HTML DOM Event 对象。",
+          "summary-en": "Connect to the specified server WebSocket URL. The URL is similar to ws://yourdomain:port.\n- Dispatches Event.OPEN on successful connection; Event.ERROR on connection failure; Event.CLOSE when the connection is closed (the callback receives the close code and reason); Event.MESSAGE when data is received. Except for Event.MESSAGE where the event parameter is the data content, other event parameters are native HTML DOM Event objects.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "要连接的服务端 WebSocket URL。 URL 类似 ws://yourdomain:port。",
+              "value-en": "The server WebSocket URL to connect to. The URL is similar to ws://yourdomain:port."
+            },
+            {
+              "label": "options",
+              "value": "WebSocket 连接的选项。",
+              "value-en": "Options for the WebSocket connection."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-close",
+          "name": "close",
+          "signature": "close(): void;",
+          "summary": "关闭连接。",
+          "summary-en": "Close the connection.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cleanSocket",
+          "name": "cleanSocket",
+          "signature": "cleanSocket(): void;",
+          "summary": "",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "此接口已标记为弃用。",
+              "value-en": "This API is deprecated."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "此接口已标记为弃用。",
+          "deprecatedReason-en": "This API is deprecated."
+        },
+        {
+          "id": "m-send",
+          "name": "send",
+          "signature": "send(data: string): Promise<void>;",
+          "summary": "发送数据到服务器。",
+          "summary-en": "Send data to the server.",
+          "meta": [
+            {
+              "label": "data",
+              "value": "需要发送的数据。",
+              "value-en": "The data to be sent."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-send-2",
+          "name": "send",
+          "signature": "send(buffer: ArrayBuffer): Promise<void>;",
+          "summary": "发送数据到服务器。",
+          "summary-en": "Send data to the server.",
+          "meta": [
+            {
+              "label": "buffer",
+              "value": "需要发送的数据。",
+              "value-en": "The data to be sent."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-flush",
+          "name": "flush",
+          "signature": "flush(): void;",
+          "summary": "发送缓冲区中的数据到服务器。",
+          "summary-en": "Send the data in the buffer to the server.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Socket 封装了 HTML5 WebSocket，允许服务器端与客户端进行全双工（full-duplex）的实时通信，并且允许跨域通信。在建立连接后，服务器和 Browser/Client Agent 都能主动的向对方发送或接收文本和二进制数据。 - 要使用Socket 类的方法，请先使用构造函数 new Sock",
+    "summary-en": "Socket encapsulates HTML5 WebSocket, allowing full-duplex real-time communication between server and client, and cross-domain communication. After establishing ",
+    "letter": "S",
+    "keywords": "input output disableInput constructor connected endian connect connectByUrl close cleanSocket send flush"
+  }
+}

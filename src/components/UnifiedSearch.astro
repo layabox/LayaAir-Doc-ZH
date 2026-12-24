@@ -1,0 +1,18 @@
+---
+import { language, siteRoot } from '../../tools/target.mjs';
+const english = language === 'en';
+const label = (zh: string, en: string) => english ? en : zh;
+---
+<laya-doc-search data-root={siteRoot + '/'} data-lang={language}>
+  <button type="button" class="guide-search-trigger"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>{label('搜索教程','Search tutorials')}</span><kbd>/</kbd></button>
+  <dialog aria-label={label('搜索教程与 API','Search tutorials and API')} class="guide-search-dialog">
+    <div class="guide-search-controls">
+      <input autofocus type="search" placeholder={label('搜索教程、类名或成员名','Search tutorials, classes, or members')} aria-label={label('搜索教程','Search tutorials')}/>
+      <button data-close type="button">{label('关闭','Close')}</button>
+    </div>
+    <div class="guide-search-results" hidden><p aria-live="polite"></p><div class="guide-result-list"></div><button data-more type="button" hidden>{label('更多结果','More results')}</button></div>
+  </dialog>
+</laya-doc-search>
+<script>
+  import '../utils/guide-search';
+</script>

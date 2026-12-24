@@ -1,0 +1,196 @@
+{
+  "slug": "GTree",
+  "name": "Laya.GTree",
+  "shortName": "GTree",
+  "kind": "类",
+  "signature": "class GTree extends GPanel",
+  "signatures": [
+    "class GTree extends GPanel"
+  ],
+  "summary": "GTree 是一个显示分层树结构的小部件，允许进行项目渲染和选择。",
+  "summary-en": "GTree is a widget that displays a hierarchical tree structure, allowing for item rendering and selection.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.GPanel",
+      "slug": "GPanel"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-treeNodeRender",
+          "name": "treeNodeRender",
+          "signature": "treeNodeRender: (node: GTreeNode, obj: any) => void;",
+          "summary": "用于渲染每个树节点的函数。",
+          "summary-en": "The function used to render each tree node.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-treeNodeWillExpand",
+          "name": "treeNodeWillExpand",
+          "signature": "treeNodeWillExpand: (node: GTreeNode, expanded: boolean) => void;",
+          "summary": "当树节点即将展开或折叠时调用的函数。",
+          "summary-en": "The function called when a tree node is about to expand or collapse.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-rootNode",
+          "name": "rootNode",
+          "signature": "readonly rootNode: GTreeNode;",
+          "summary": "树的根节点。",
+          "summary-en": "The root node of the tree.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-indent",
+          "name": "indent",
+          "signature": "indent: number;",
+          "summary": "每级缩进。树节点的深度每增加一级，向右缩进的像素距离。例如，如果每级缩进是15像素，树节点的层级是3级，那么树节点的缩进是15*3=45像素。",
+          "summary-en": "The indent for each level. As the depth of the tree node increases, it indents to the right by the specified pixel distance. For example, if the indent is 15 pixels and the tree node is at level 3, the total indent will be 15 * 3 = 45 pixels.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-scrollToViewOnExpand",
+          "name": "scrollToViewOnExpand",
+          "signature": "scrollToViewOnExpand: boolean;",
+          "summary": "是否在展开节点时滚动到该节点。",
+          "summary-en": "Whether to scroll to the expanded node when it is expanded.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-selection",
+          "name": "get selection",
+          "signature": "get selection(): ITreeSelection;",
+          "summary": "用于管理树中项目选择状态的选择组件。",
+          "summary-en": "The selection component used for managing the selection state of items in the tree.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-clickToExpand",
+          "name": "get clickToExpand",
+          "signature": "get clickToExpand(): TreeClickToExpandType;",
+          "summary": "点击文件夹节点时是否自动展开或者折叠这个这个节点。",
+          "summary-en": "Whether to automatically expand or collapse the folder node when clicking on it.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-clickToExpand",
+          "name": "set clickToExpand",
+          "signature": "set clickToExpand(value: TreeClickToExpandType);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-itemTemplate",
+          "name": "get itemTemplate",
+          "signature": "get itemTemplate(): Prefab;",
+          "summary": "树中项目使用的模板资源。",
+          "summary-en": "The template resource used for items in the tree.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-itemTemplate",
+          "name": "set itemTemplate",
+          "signature": "set itemTemplate(value: Prefab);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-itemPool",
+          "name": "get itemPool",
+          "signature": "get itemPool(): WidgetPool;",
+          "summary": "GTree内建对象池功能。",
+          "summary-en": "Built-in object pool functionality for GTree.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-expandAll",
+          "name": "expandAll",
+          "signature": "expandAll(folderNode?: GTreeNode): void;",
+          "summary": "展开指定文件夹节点的所有子文件夹节点，如果未指定，则使用根节点。",
+          "summary-en": "Expands all child folder nodes of the specified folder node or the root node if none is specified.",
+          "meta": [
+            {
+              "label": "folderNode",
+              "value": "The folder node to expand. If not specified, the root node will be used."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-collapseAll",
+          "name": "collapseAll",
+          "signature": "collapseAll(folderNode?: GTreeNode): void;",
+          "summary": "折叠指定文件夹节点的所有子文件夹节点，如果未指定，则使用根节点。",
+          "summary-en": "Collapses all child folder nodes of the specified folder node or the root node if none is specified.",
+          "meta": [
+            {
+              "label": "folderNode",
+              "value": "要折叠的文件夹节点。如果未指定，则使用根节点。",
+              "value-en": "The folder node to collapse. If not specified, the root node will be used."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "GTree 是一个显示分层树结构的小部件，允许进行项目渲染和选择。",
+    "summary-en": "GTree is a widget that displays a hierarchical tree structure, allowing for item rendering and selection.",
+    "letter": "G",
+    "keywords": "treeNodeRender treeNodeWillExpand rootNode indent scrollToViewOnExpand constructor selection clickToExpand itemTemplate itemPool expandAll collapseAll"
+  }
+}

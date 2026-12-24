@@ -1,0 +1,17 @@
+---
+import { language, version, base } from '../../tools/target.mjs';
+import { editionRoot } from '../../tools/lib/published-routes.mjs';
+import { publishedRoutes } from '../utils/edition-routes';
+import { renderDocumentToolbar } from '../utils/document-toolbar.mjs';
+import { getGithubSourceUrl } from '../utils/github-source-url';
+const current = Astro.url.pathname.slice(base.length).replace(/^\/+|\/+$/g, '');
+const counterpart = language === 'en' ? 'zh' : 'en';
+const mode = current === 'videos' ? 'videos' : 'guide';
+const alternate = mode !== 'guide' || (current && publishedRoutes(counterpart,version).has(current))
+  ? editionRoot(counterpart,version) + '/' + current + '/' : editionRoot(counterpart,version) + '/';
+const githubHref=getGithubSourceUrl(mode === 'guide' ? Astro.locals.starlightRoute?.entry?.filePath : undefined);
+---
+<div class="document-header" set:html={renderDocumentToolbar({language,version,mode,alternate,githubHref})}/>
+<script>
+  import '../utils/document-tools';
+</script>

@@ -1,0 +1,83 @@
+{
+  "slug": "Pass2DCacheInfo",
+  "name": "Laya.Pass2DCacheInfo",
+  "shortName": "Pass2DCacheInfo",
+  "kind": "类",
+  "signature": "class Pass2DCacheInfo",
+  "signatures": [
+    "class Pass2DCacheInfo"
+  ],
+  "summary": "每个 pass key 对应的编译缓存条目\nelement 在不同 (passData, invertY, gamma) 组合下各自缓存一份编译结果",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-shaderInss",
+          "name": "shaderInss",
+          "signature": "shaderInss: WebGLShaderInstance[];",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cacheFlagX",
+          "name": "cacheFlagX",
+          "signature": "cacheFlagX: number;",
+          "summary": "本条目上次编译时的时间戳 x（loopCount），用于与各 changeFlag 比较",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cacheFlagY",
+          "name": "cacheFlagY",
+          "signature": "cacheFlagY: number;",
+          "summary": "本条目上次编译时的时间戳 y（framePassCount），用于与各 changeFlag 比较",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cachedDirtyVersion",
+          "name": "cachedDirtyVersion",
+          "signature": "cachedDirtyVersion: number;",
+          "summary": "本条目上次编译时的 dirtyVersion",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-passDefineFlag",
+          "name": "passDefineFlag",
+          "signature": "passDefineFlag: Vector2;",
+          "summary": "本条目对应的 passData define 变化标记（稳定注册在 passData._defineDatas 上）",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-trackedPassData",
+          "name": "trackedPassData",
+          "signature": "trackedPassData: WebGLShaderData;",
+          "summary": "注册 passDefineFlag 的 passData 引用，用于 destroy 时注销",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "每个 pass key 对应的编译缓存条目 element 在不同 (passData, invertY, gamma) 组合下各自缓存一份编译结果",
+    "letter": "P",
+    "keywords": "shaderInss cacheFlagX cacheFlagY cachedDirtyVersion passDefineFlag trackedPassData"
+  }
+}

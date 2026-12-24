@@ -1,0 +1,267 @@
+{
+  "slug": "ITweener",
+  "name": "Laya.ITweener",
+  "shortName": "ITweener",
+  "kind": "接口",
+  "signature": "interface ITweener",
+  "signatures": [
+    "interface ITweener"
+  ],
+  "summary": "",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-startValue",
+          "name": "startValue",
+          "signature": "readonly startValue: ITweenValue;",
+          "summary": "缓动的初始值。即使tweener在运行过程中，也可以修改它。",
+          "summary-en": "The starting value of the tweener. Even if the tweener is running, you can still modify it.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-endValue",
+          "name": "endValue",
+          "signature": "readonly endValue: ITweenValue;",
+          "summary": "缓动的结束值。即使tweener在运行过程中，也可以修改它。",
+          "summary-en": "The end value of the tweener. Even if the tweener is running, you can still modify it.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-value",
+          "name": "value",
+          "signature": "readonly value: Readonly<ITweenValue>;",
+          "summary": "缓动的当前值。可以在缓动进行中的任意时刻获取tweener的值。",
+          "summary-en": "The current value of the tweener. You can get the tweener value at any time during the tweener.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-deltaValue",
+          "name": "deltaValue",
+          "signature": "readonly deltaValue: Readonly<ITweenValue>;",
+          "summary": "上一次update回调与本次update回调的value值的差值。",
+          "summary-en": "The difference between the value of the last update callback and the value of the current update callback.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-name",
+          "name": "name",
+          "signature": "readonly name: string;",
+          "summary": "Tweener的名称。",
+          "summary-en": "The name of the Tweener.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-owner",
+          "name": "owner",
+          "signature": "readonly owner: Tween;",
+          "summary": "获取Tweener的拥有者。",
+          "summary-en": "The owner of the Tweener.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-target",
+          "name": "target",
+          "signature": "readonly target: any;",
+          "summary": "获得缓动的目标对象。",
+          "summary-en": "Get the target of the tweener.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-duration",
+          "name": "duration",
+          "signature": "duration: number;",
+          "summary": "获取缓动的持续时间，以毫秒为单位。",
+          "summary-en": "Get the duration of the tweener.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-delay",
+          "name": "delay",
+          "signature": "delay: number;",
+          "summary": "获取延迟时间，以毫秒为单位。",
+          "summary-en": "Get the delay time in milliseconds.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-breakpoint",
+          "name": "breakpoint",
+          "signature": "breakpoint: number;",
+          "summary": "缓动的断点时间。如果时间达到断点时间，缓动将会结束。",
+          "summary-en": "The breakpoint of the tweener. If the time reaches the breakpoint, the tweener will end.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-repeat",
+          "name": "repeat",
+          "signature": "repeat: number;",
+          "summary": "获取缓动的重复次数。\n如果 repeat 为 0，则缓动将播放一次。如果 repeat 为 -1，则缓动将无限循环。\n如果 repeat 为 1，则缓动将播放两次，依此类推。",
+          "summary-en": "Get the number of repetitions of the tweener.\nIf the repeat is 0, then the tweener will play once. If the repeat is -1, then the tweener will loop indefinitely.\nIf the repeat is 1, then the tweener will play twice, and so on.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-yoyo",
+          "name": "yoyo",
+          "signature": "yoyo: boolean;",
+          "summary": "如果 yoyo 为 true，缓动将在第一次播放后来回交替播放。",
+          "summary-en": "If yoyo is true, after the first play, the tweener will alternate back and forth.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-timeScale",
+          "name": "timeScale",
+          "signature": "timeScale: number;",
+          "summary": "设置缓动的时间缩放。",
+          "summary-en": "The time scale of the tweener.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ignoreEngineTimeScale",
+          "name": "ignoreEngineTimeScale",
+          "signature": "ignoreEngineTimeScale: boolean;",
+          "summary": "缓动是否忽略Laya.timer的时间缩放。",
+          "summary-en": "Whether the tweener ignores the time scale from Laya.timer.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-userData",
+          "name": "userData",
+          "signature": "userData: any;",
+          "summary": "缓动的用户数据。",
+          "summary-en": "The user data of the tweener.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-paused",
+          "name": "paused",
+          "signature": "paused: boolean;",
+          "summary": "获取或者设置tweener的暂停状态.",
+          "summary-en": "Get or set the pause state of the tweener.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-normalizedTime",
+          "name": "normalizedTime",
+          "signature": "readonly normalizedTime: number;",
+          "summary": "缓动的归一化时间。取值在 0 和 1 之间。",
+          "summary-en": "The normalized time of the tweener. The value is between 0 and 1.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-breaking",
+          "name": "breaking",
+          "signature": "readonly breaking: boolean;",
+          "summary": "当缓动到达breakpoint后结束，此值为true。",
+          "summary-en": "When the tweener reaches the breakpoint and ends, it is true.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-remainTime",
+          "name": "remainTime",
+          "signature": "readonly remainTime: number;",
+          "summary": "缓动剩余的时间。",
+          "summary-en": "The time remaining for the tweener.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-seek",
+          "name": "seek",
+          "signature": "seek(time: number): void;",
+          "summary": "将缓动播放头跳转到指定的时间。",
+          "summary-en": "Seek the tweener to a specified time.",
+          "meta": [
+            {
+              "label": "time",
+              "value": "要跳转到的时间，以毫秒为单位。",
+              "value-en": "The time to seek to, in milliseconds."
+            },
+            {
+              "label": "返回值",
+              "value": "tweener对象。",
+              "value-en": "The tweener object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-kill",
+          "name": "kill",
+          "signature": "kill(complete?: boolean): void;",
+          "summary": "结束缓动。缓动将会停止，并从缓动系统中移除。",
+          "summary-en": "Kill the tweener. The tweener will be stopped and will be removed from the Tween system.",
+          "meta": [
+            {
+              "label": "complete",
+              "value": "如果为 true，缓动将设置到结束状态, complete 回调将会被执行。\n如果为 false，complete 回调将不会被执行。",
+              "value-en": "If true, the tweener will be set to the end state, and the complete callback will be called.\nIf false, the complete callback will not be called."
+            },
+            {
+              "label": "返回值",
+              "value": "tweener对象。",
+              "value-en": "The tweener object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "",
+    "letter": "I",
+    "keywords": "startValue endValue value deltaValue name owner target duration delay breakpoint repeat yoyo timeScale ignoreEngineTimeScale userData paused normalizedTime breaking remainTime seek kill"
+  }
+}

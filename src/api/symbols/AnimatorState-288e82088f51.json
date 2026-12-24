@@ -1,0 +1,290 @@
+{
+  "slug": "AnimatorState",
+  "name": "Laya.AnimatorState",
+  "shortName": "AnimatorState",
+  "kind": "类",
+  "signature": "class AnimatorState extends EventDispatcher implements IClone",
+  "signatures": [
+    "class AnimatorState extends EventDispatcher implements IClone"
+  ],
+  "summary": "AnimatorState 类用于创建动作状态。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.EventDispatcher",
+      "slug": "EventDispatcher"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-EVENT_OnStateEnter",
+          "name": "EVENT_OnStateEnter",
+          "signature": "static EVENT_OnStateEnter: string;",
+          "summary": "动画事件 开始时调用",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-EVENT_OnStateUpdate",
+          "name": "EVENT_OnStateUpdate",
+          "signature": "static EVENT_OnStateUpdate: string;",
+          "summary": "动画事件 更新时调用",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-EVENT_OnStateLoop",
+          "name": "EVENT_OnStateLoop",
+          "signature": "static EVENT_OnStateLoop: string;",
+          "summary": "动画事件 循环完成时调用",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-EVENT_OnStateExit",
+          "name": "EVENT_OnStateExit",
+          "signature": "static EVENT_OnStateExit: string;",
+          "summary": "动画事件 离开时调用",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-curTransition",
+          "name": "curTransition",
+          "signature": "curTransition: AnimatorTransition;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-name",
+          "name": "name",
+          "signature": "name: string;",
+          "summary": "名称。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-speed",
+          "name": "speed",
+          "signature": "speed: number;",
+          "summary": "动画播放速度,1.0为正常播放速度。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clipStart",
+          "name": "clipStart",
+          "signature": "clipStart: number;",
+          "summary": "动作播放起始时间。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clipEnd",
+          "name": "clipEnd",
+          "signature": "clipEnd: number;",
+          "summary": "动作播放结束时间。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cycleOffset",
+          "name": "cycleOffset",
+          "signature": "cycleOffset: number;",
+          "summary": "play on awake start offset",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-clip",
+          "name": "get clip",
+          "signature": "get clip(): AnimationClip | null;",
+          "summary": "动作。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-clip",
+          "name": "set clip",
+          "signature": "set clip(value: AnimationClip | null);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-islooping",
+          "name": "get islooping",
+          "signature": "get islooping(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-transitions",
+          "name": "get transitions",
+          "signature": "get transitions(): AnimatorTransition[];",
+          "summary": "IDE",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-transitions",
+          "name": "set transitions",
+          "signature": "set transitions(value: AnimatorTransition[]);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-soloTransitions",
+          "name": "get soloTransitions",
+          "signature": "get soloTransitions(): AnimatorTransition[];",
+          "summary": "IDE",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-soloTransitions",
+          "name": "set soloTransitions",
+          "signature": "set soloTransitions(value: AnimatorTransition[]);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "创建一个 AnimatorState 实例。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-addScript",
+          "name": "addScript",
+          "signature": "addScript(type: typeof AnimatorStateScript): AnimatorStateScript;",
+          "summary": "添加脚本。",
+          "meta": [
+            {
+              "label": "type",
+              "value": "组件类型。"
+            },
+            {
+              "label": "返回值",
+              "value": "脚本。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getScript",
+          "name": "getScript",
+          "signature": "getScript(type: typeof AnimatorStateScript): AnimatorStateScript | null;",
+          "summary": "获取脚本。",
+          "meta": [
+            {
+              "label": "type",
+              "value": "组件类型。"
+            },
+            {
+              "label": "返回值",
+              "value": "脚本。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getScripts",
+          "name": "getScripts",
+          "signature": "getScripts(type: typeof AnimatorStateScript): AnimatorStateScript[] | null;",
+          "summary": "获取脚本集合。",
+          "meta": [
+            {
+              "label": "type",
+              "value": "组件类型。"
+            },
+            {
+              "label": "返回值",
+              "value": "脚本集合。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cloneTo",
+          "name": "cloneTo",
+          "signature": "cloneTo(destObject: any): void;",
+          "summary": "克隆。",
+          "meta": [
+            {
+              "label": "destObject",
+              "value": "克隆源。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clone",
+          "name": "clone",
+          "signature": "clone(): any;",
+          "summary": "克隆。",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "克隆副本。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "AnimatorState 类用于创建动作状态。",
+    "letter": "A",
+    "keywords": "EVENT_OnStateEnter EVENT_OnStateUpdate EVENT_OnStateLoop EVENT_OnStateExit curTransition name speed clipStart clipEnd cycleOffset clip islooping transitions soloTransitions constructor addScript getScript getScripts cloneTo clone"
+  }
+}

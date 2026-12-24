@@ -1,0 +1,220 @@
+{
+  "slug": "CurvePath",
+  "name": "Laya.CurvePath",
+  "shortName": "CurvePath",
+  "kind": "类",
+  "signature": "class CurvePath",
+  "signatures": [
+    "class CurvePath"
+  ],
+  "summary": "",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-length",
+          "name": "get length",
+          "signature": "get length(): number;",
+          "summary": "曲线的总长度。",
+          "summary-en": "The total length of the curve.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-segmentCount",
+          "name": "get segmentCount",
+          "signature": "get segmentCount(): number;",
+          "summary": "获得曲线上的分段数。",
+          "summary-en": "Get the segment count of the curve.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-create",
+          "name": "create",
+          "signature": "create(...points: ReadonlyArray<PathPoint>): void;",
+          "summary": "创建一条曲线。",
+          "summary-en": "Create a curve.",
+          "meta": [
+            {
+              "label": "points",
+              "value": "点列表。",
+              "value-en": "Point list."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clear",
+          "name": "clear",
+          "signature": "clear(): void;",
+          "summary": "清空曲线。",
+          "summary-en": "Clear the curve.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getPointAt",
+          "name": "getPointAt",
+          "signature": "getPointAt(t: number): Readonly<Vector3>;",
+          "summary": "获取曲线上的指定距离的点。",
+          "summary-en": "Get the point on the curve at the specified distance.",
+          "meta": [
+            {
+              "label": "t",
+              "value": "距离值，它应该是0到1之间的值。",
+              "value-en": "Distance value. It should be a value between 0 and 1."
+            },
+            {
+              "label": "返回值",
+              "value": "曲线上的指定距离的点。",
+              "value-en": "The point on the curve at the specified distance."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getAnchorsInSegment",
+          "name": "getAnchorsInSegment",
+          "signature": "getAnchorsInSegment(segmentIndex: number, out?: Array<Vector3>): Array<Readonly<Vector3>>;",
+          "summary": "获取指定分段的锚点。",
+          "summary-en": "Get the anchor points of the specified segment.",
+          "meta": [
+            {
+              "label": "segmentIndex",
+              "value": "分段的索引。",
+              "value-en": "The index of the segment."
+            },
+            {
+              "label": "out",
+              "value": "用于存储结果的数组。",
+              "value-en": "The array to store the result."
+            },
+            {
+              "label": "返回值",
+              "value": "指定分段的锚点。",
+              "value-en": "The anchor points of the specified segment."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getPointsInSegment",
+          "name": "getPointsInSegment",
+          "signature": "getPointsInSegment(segmentIndex: number, t0: number, t1: number, outPoints?: Array<Vector3>, outTs?: Array<number>, pointDensity?: number): Array<Vector3>;",
+          "summary": "获取指定分段中的点。",
+          "summary-en": "Get the points in the specified segment.",
+          "meta": [
+            {
+              "label": "segmentIndex",
+              "value": "分段的索引。",
+              "value-en": "The index of the segment."
+            },
+            {
+              "label": "t0",
+              "value": "分段的起始距离值，应该是0到1之间的值。",
+              "value-en": "The start distance of the segment. It should be a value between 0 and 1."
+            },
+            {
+              "label": "t1",
+              "value": "分段的结束距离值，应该是0到1之间的值。",
+              "value-en": "The end distance of the segment. It should be a value between 0 and 1."
+            },
+            {
+              "label": "outPoints",
+              "value": "用于存储结果的数组。",
+              "value-en": "The array to store the result."
+            },
+            {
+              "label": "outTs",
+              "value": "用于存储每个点的距离值的数组。",
+              "value-en": "The array to store the distance value of each point."
+            },
+            {
+              "label": "pointDensity",
+              "value": "点的密度，表示两个点之间的距离值的步长。默认是0.1。",
+              "value-en": "The density of the points. It means the step of distance value between two points. Default is 0.1."
+            },
+            {
+              "label": "返回值",
+              "value": "指定分段中的点。",
+              "value-en": "The points in the specified segment."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getAllPoints",
+          "name": "getAllPoints",
+          "signature": "getAllPoints(out?: Array<Vector3>, outTs?: Array<number>, pointDensity?: number): Array<Vector3>;",
+          "summary": "获取曲线上的所有点。",
+          "summary-en": "Get all the points on the curve.",
+          "meta": [
+            {
+              "label": "out",
+              "value": "用于存储结果的数组。",
+              "value-en": "The array to store the result."
+            },
+            {
+              "label": "outTs",
+              "value": "用于存储每个点的距离值的数组。",
+              "value-en": "The array to store the distance value of each point."
+            },
+            {
+              "label": "pointDensity",
+              "value": "点的密度，表示两个点之间的距离值的步长。默认是0.1。",
+              "value-en": "The density of the points. It means the step of distance value between two points. Default is 0.1."
+            },
+            {
+              "label": "返回值",
+              "value": "曲线上的所有点。",
+              "value-en": "All the points on the curve."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "",
+    "letter": "C",
+    "keywords": "constructor length create clear getPointAt segmentCount getAnchorsInSegment getPointsInSegment getAllPoints"
+  }
+}

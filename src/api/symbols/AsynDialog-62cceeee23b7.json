@@ -1,0 +1,120 @@
+{
+  "slug": "AsynDialog",
+  "name": "Laya.AsynDialog",
+  "shortName": "AsynDialog",
+  "kind": "类",
+  "signature": "class AsynDialog extends Dialog",
+  "signatures": [
+    "class AsynDialog extends Dialog"
+  ],
+  "summary": "异步Dialog的生命周期:show或者popup > onCreate(如果没有创建过) > onOpen > onClose > onDestroy(如果销毁)\nonCreate在页面未创建时执行一次，再次打开页面不会再执行，适合写一些只执行一次的逻辑，比如资源加载，节点事件监听\nonOpen在页面每次打开都会执行，适合做一些每次都需要处理的事情，比如消息请求，根据数据初始化页面\nonClose在每次关闭的时候调用，适合关闭时停止动画，网络消息监听等逻辑\nonDestroy在页面被销毁的时候调用，适合置空引用对象",
+  "summary-en": "Assembled Dialog Life Cycle: Show or popup > onCreate (if not created) > onOpen > onClose > onDestroy (if destroyed)\nOnCreate does it once when the page is not created, and again open pages will not be executed, and it is appropriate to write logics that are implemented only once, such as resource loading, node event listening\nOnOpen does it every time the page is open, and it's suitable to do something that needs to be handled every time, like request for information, initializing the page based on data.\nOnClosecall at each time it closes. Stop animating when it closes.\nOnDestroy calls when the page is destroyed and is suitable for emptying the reference object",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Dialog",
+      "slug": "Dialog"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-isCloseOther",
+          "name": "isCloseOther",
+          "signature": "isCloseOther: boolean;",
+          "summary": "打开时是否关闭其他页面",
+          "summary-en": "Whether to close other pages when open",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-onCreated",
+          "name": "onCreated",
+          "signature": "onCreated(): void;",
+          "summary": "在页面未创建时执行一次，再次打开页面不会再执行，适合写一些只执行一次的逻辑，比如资源加载，节点事件监听",
+          "summary-en": "Execute once when the page is not created and open again will not be executed and will be appropriate for writing logics that are only implemented once, such as resource loading, node event listening",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createUI",
+          "name": "createUI",
+          "signature": "createUI(): void;",
+          "summary": "根据节点数据创建UI",
+          "summary-en": "Create UI from node data",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onOpen",
+          "name": "onOpen",
+          "signature": "onOpen(): void;",
+          "summary": "在页面每次打开都会执行，适合做一些每次都需要处理的事情，比如消息请求，根据数据初始化页面",
+          "summary-en": "Every page is open and suitable for doing things that need to be handled every time, such as requests for information, initializing pages based on data",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-close",
+          "name": "close",
+          "signature": "close(type?: string, showEffect?: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onClose",
+          "name": "onClose",
+          "signature": "onClose(): void;",
+          "summary": "在每次关闭的时候调用，适合关闭时停止动画，网络消息监听等逻辑",
+          "summary-en": "Call each time off, stop animation when it's fit to close, and listen to web messages like logic",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(destroyChild?: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onDestroy",
+          "name": "onDestroy",
+          "signature": "onDestroy(): void;",
+          "summary": "在页面被销毁的时候调用，适合置空引用对象",
+          "summary-en": "Call when page is destroyed and suitable for empty reference objects",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "异步Dialog的生命周期:show或者popup > onCreate(如果没有创建过) > onOpen > onClose > onDestroy(如果销毁) onCreate在页面未创建时执行一次，再次打开页面不会再执行，适合写一些只执行一次的逻辑，比如资源加载，节点事件监听 onOpen在页面每次打开都会执行",
+    "summary-en": "Assembled Dialog Life Cycle: Show or popup > onCreate (if not created) > onOpen > onClose > onDestroy (if destroyed) OnCreate does it once when the page is not ",
+    "letter": "A",
+    "keywords": "isCloseOther onCreated createUI onOpen close onClose destroy onDestroy"
+  }
+}

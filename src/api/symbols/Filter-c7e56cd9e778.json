@@ -1,0 +1,87 @@
+{
+  "slug": "Filter",
+  "name": "Laya.Filter",
+  "shortName": "Filter",
+  "kind": "类",
+  "signature": "abstract class Filter extends EventDispatcher implements IFilter",
+  "signatures": [
+    "abstract class Filter extends EventDispatcher implements IFilter"
+  ],
+  "summary": "Filter 是滤镜基类。滤镜是针对节点的后处理过程，所以必然操作一个rendertexture",
+  "summary-en": "The `Filter` class is the base class for filters. Filters are post-processing operations on nodes, so they inevitably operate on a renderTexture.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.EventDispatcher",
+      "slug": "EventDispatcher"
+    }
+  ],
+  "implements": [
+    {
+      "name": "Laya.IFilter",
+      "slug": "IFilter"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-EVENT_CHANGE",
+          "name": "EVENT_CHANGE",
+          "signature": "static EVENT_CHANGE: string;",
+          "summary": "参数改变事件",
+          "summary-en": "event：some parameter changed",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-render2D",
+          "name": "set render2D",
+          "signature": "set render2D(r: Render2D);",
+          "summary": "用于设置渲染用的 Render2D 对象。",
+          "summary-en": "The setter for the Render2D object used for rendering.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-useFlipY",
+          "name": "useFlipY",
+          "signature": "useFlipY(b: boolean): void;",
+          "summary": "根据是否需要翻转 Y 坐标来设置使用的网格和顶点缓冲区。",
+          "summary-en": "Sets the mesh and vertex buffer to use based on whether Y-flip is needed.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-render",
+          "name": "render",
+          "signature": "abstract render(texture: RenderTexture2D, width: number, height: number): void;",
+          "summary": "不需要位置",
+          "summary-en": "No location required",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Filter 是滤镜基类。滤镜是针对节点的后处理过程，所以必然操作一个rendertexture",
+    "summary-en": "The `Filter` class is the base class for filters. Filters are post-processing operations on nodes, so they inevitably operate on a renderTexture.",
+    "letter": "F",
+    "keywords": "EVENT_CHANGE useFlipY render2D render"
+  }
+}

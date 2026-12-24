@@ -1,0 +1,552 @@
+{
+  "slug": "Utils",
+  "name": "Laya.Utils",
+  "shortName": "Utils",
+  "kind": "类",
+  "signature": "class Utils",
+  "signatures": [
+    "class Utils"
+  ],
+  "summary": "Utils 是工具类。",
+  "summary-en": "Utils is a utility class.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-toRadian",
+          "name": "toRadian",
+          "signature": "static toRadian(angle: number): number;",
+          "summary": "将角度转换为弧度。",
+          "summary-en": "Converts an angle to radians.",
+          "meta": [
+            {
+              "label": "angle",
+              "value": "角度值。",
+              "value-en": "The angle value."
+            },
+            {
+              "label": "返回值",
+              "value": "返回弧度值。",
+              "value-en": "The radian value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-toAngle",
+          "name": "toAngle",
+          "signature": "static toAngle(radian: number): number;",
+          "summary": "将弧度转换为角度。",
+          "summary-en": "Converts radians to an angle.",
+          "meta": [
+            {
+              "label": "radian",
+              "value": "弧度值。",
+              "value-en": "The radian value."
+            },
+            {
+              "label": "返回值",
+              "value": "返回角度值。",
+              "value-en": "The angle value in degrees."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-toHexColor",
+          "name": "toHexColor",
+          "signature": "static toHexColor(color: number): string;",
+          "summary": "",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "Please use Color.hexToString instead."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "Please use Color.hexToString instead."
+        },
+        {
+          "id": "m-fromStringColor",
+          "name": "fromStringColor",
+          "signature": "static fromStringColor(value: string): number;",
+          "summary": "",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "Please use Color.stringToHex instead."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "Please use Color.stringToHex instead."
+        },
+        {
+          "id": "m-getGID",
+          "name": "getGID",
+          "signature": "static getGID(target: Object | null, method?: Function | string): string;",
+          "summary": "为一个target-method对分配一个全局唯一ID。",
+          "summary-en": "Assigns a global unique ID for the given target-method pair.",
+          "meta": [
+            {
+              "label": "method",
+              "value": "方法，可以是一个函数或者函数名。",
+              "value-en": "The method, it can be a function or a function name."
+            },
+            {
+              "label": "target",
+              "value": "目标对象，可选。",
+              "value-en": "The target. It's optional."
+            },
+            {
+              "label": "返回值",
+              "value": "分配到的唯一ID。",
+              "value-en": "A unique ID for the given target-method pair."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-parseInt",
+          "name": "parseInt",
+          "signature": "static parseInt(str: string, radix?: number): number;",
+          "summary": "解析字符串并返回一个整数。与 JavaScript 原生的 parseInt 不同，如果字符串为空或非数字，这里返回 0 而不是 NaN。",
+          "summary-en": "Parses a string and returns an integer. Unlike the native JavaScript parseInt, if the string is empty or not a number, this method returns 0 instead of NaN.",
+          "meta": [
+            {
+              "label": "str",
+              "value": "要被解析的字符串。",
+              "value-en": "The string to be parsed."
+            },
+            {
+              "label": "radix",
+              "value": "表示要解析的数字的基数。默认值为0，表示10进制，其他值介于 2 ~ 36 之间。如果它以 “0x” 或 “0X” 开头，将以 16 为基数。如果该参数不在上述范围内，则此方法返回 0。",
+              "value-en": "The radix for parsing the number (between 2 and 36). Defaults to 0, which means decimal. The other values range from 2 to 36. If it starts with \"0xX\" or \"0X\", it will be based on 16. If the parameter is not within the above range, this method returns 0."
+            },
+            {
+              "label": "返回值",
+              "value": "返回解析后的数字。",
+              "value-en": "The parsed number."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getBaseName",
+          "name": "getBaseName",
+          "signature": "static getBaseName(path: string): string;",
+          "summary": "从指定路径中获取文件名（包含扩展名）。",
+          "summary-en": "Gets the base name of the file from the specified path, including the extension.",
+          "meta": [
+            {
+              "label": "path",
+              "value": "文件路径。",
+              "value-en": "The file path."
+            },
+            {
+              "label": "返回值",
+              "value": "返回文件名（包含扩展名）。",
+              "value-en": "The base name of the file, including the extension."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getBaseName-2",
+          "name": "getBaseName",
+          "signature": "static getBaseName(path: string, withoutExtension: boolean): string;",
+          "summary": "从指定路径中获取文件名（可选地不包含扩展名）。",
+          "summary-en": "Gets the base name of the file from the specified path, optionally excluding the extension.",
+          "meta": [
+            {
+              "label": "path",
+              "value": "文件路径。",
+              "value-en": "The file path."
+            },
+            {
+              "label": "withoutExtension",
+              "value": "是否排除文件扩展名。默认值为 false。",
+              "value-en": "Whether to exclude the file extension. Default is false."
+            },
+            {
+              "label": "返回值",
+              "value": "返回文件名（可选地不包含扩展名）。",
+              "value-en": "The base name of the file, optionally excluding the extension."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getFileExtension",
+          "name": "getFileExtension",
+          "signature": "static getFileExtension(path: string): string;",
+          "summary": "从指定路径获取文件扩展名，并转换为小写字母。例如\"1.abc\"将返回abc。",
+          "summary-en": "Gets the file extension from the specified path and converts it to lowercase. For example, \"1. abc\" will return abc.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-replaceFileExtension",
+          "name": "replaceFileExtension",
+          "signature": "static replaceFileExtension(path: string, newExt: string, excludeDot?: boolean): string;",
+          "summary": "更改指定路径的文件扩展名。",
+          "summary-en": "Changes the file extension of the specified path.",
+          "meta": [
+            {
+              "label": "path",
+              "value": "文件路径。",
+              "value-en": "The file path."
+            },
+            {
+              "label": "newExt",
+              "value": "新的文件扩展名。",
+              "value-en": "The new file extension."
+            },
+            {
+              "label": "excludeDot",
+              "value": "是否在新扩展中排除点前缀。默认值为false。",
+              "value-en": "Whether to exclude the dot prefix in the new extension. Default is false."
+            },
+            {
+              "label": "返回值",
+              "value": "具有新文件扩展名的路径。",
+              "value-en": "The path with the new file extension."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isUUID",
+          "name": "isUUID",
+          "signature": "static isUUID(str: string): boolean;",
+          "summary": "判断一个字符串是否是有效的UUID格式。",
+          "summary-en": "Checks if the given string is a valid UUID format.",
+          "meta": [
+            {
+              "label": "str",
+              "value": "判断一个字符串是否UUID格式",
+              "value-en": "The string to check."
+            },
+            {
+              "label": "返回值",
+              "value": "true表示是UUID格式，false表示不是UUID格式",
+              "value-en": "True if the string is in UUID format, false otherwise."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-uint8ArrayToArrayBuffer",
+          "name": "uint8ArrayToArrayBuffer",
+          "signature": "static uint8ArrayToArrayBuffer(rendertexture: RenderTexture | RenderTexture2D): string;",
+          "summary": "将RenderTexture转换为Base64",
+          "summary-en": "Converts a RenderTexture to a Base64 encoded string.",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "请使用uint8ArrayToArrayBufferAsync函数代替"
+            },
+            {
+              "label": "rendertexture",
+              "value": "要转换的RenderTexture",
+              "value-en": "The RenderTexture to convert."
+            },
+            {
+              "label": "返回值",
+              "value": "转换后的Base64字符串",
+              "value-en": "The converted Base64 string"
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "请使用uint8ArrayToArrayBufferAsync函数代替"
+        },
+        {
+          "id": "m-uint8ArrayToArrayBufferAsync",
+          "name": "uint8ArrayToArrayBufferAsync",
+          "signature": "static uint8ArrayToArrayBufferAsync(rendertexture: RenderTexture | RenderTexture2D): Promise<string>;",
+          "summary": "将 RenderTexture 转换为 Base64 编码的字符串。",
+          "summary-en": "Converts a RenderTexture to a Base64 encoded string.",
+          "meta": [
+            {
+              "label": "rendertexture",
+              "value": "要转换的 RenderTexture。",
+              "value-en": "The RenderTexture to convert."
+            },
+            {
+              "label": "返回值",
+              "value": "一个 Promise，该 Promise 将解析为表示 RenderTexture 的 Base64 字符串。",
+              "value-en": "A promise that resolves to a Base64 string representing the RenderTexture."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-parseTemplate",
+          "name": "parseTemplate",
+          "signature": "static parseTemplate(template: string, vars: Record<string, any>): string;",
+          "summary": "解析模板字符串，并返回一个新字符串，替换占位符为指定值。",
+          "summary-en": "Parses a template string and returns a new string by replacing the placeholders with the specified values.",
+          "meta": [
+            {
+              "label": "template",
+              "value": "模板字符串。",
+              "value-en": "The template string."
+            },
+            {
+              "label": "vars",
+              "value": "指定值。",
+              "value-en": "The specified values."
+            },
+            {
+              "label": "返回值",
+              "value": "新字符串。",
+              "value-en": "The new string."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sleep",
+          "name": "sleep",
+          "signature": "static sleep(timeout: number): Promise<void>;",
+          "summary": "睡眠指定的毫秒数。",
+          "summary-en": "Sleeps for the specified number of milliseconds.",
+          "meta": [
+            {
+              "label": "timeout",
+              "value": "睡眠的毫秒数。",
+              "value-en": "The number of milliseconds to sleep."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-until",
+          "name": "until",
+          "signature": "static until(predicate: () => boolean, timeout?: number): Promise<void>;",
+          "summary": "等待直到指定的谓词函数返回 true 或超时。",
+          "summary-en": "Waits until the specified predicate function returns true or the timeout is reached.",
+          "meta": [
+            {
+              "label": "predicate",
+              "value": "检查条件的函数。",
+              "value-en": "The function to check the condition."
+            },
+            {
+              "label": "timeout",
+              "value": "最大等待时间（毫秒）。如果未指定，则不设置超时。",
+              "value-en": "The maximum time to wait in milliseconds. If not specified,"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-runTasks",
+          "name": "runTasks",
+          "signature": "static runTasks<T, T2>(datas: Array<T2>, numParallelTasks: number, taskFunc: (data: T2, index: number) => T | Promise<T>, abortToken?: IAbortToken): Promise<T[]>;",
+          "summary": "运行任务函数处理 datas 数组中的每个项目，允许指定数量的并行任务。",
+          "summary-en": "Runs a task function for each item in the datas array, allowing a specified number of parallel tasks.",
+          "meta": [
+            {
+              "label": "datas",
+              "value": "要处理的数据数组。",
+              "value-en": "The array of data to process."
+            },
+            {
+              "label": "numParallelTasks",
+              "value": "允许运行的最大并行任务数。",
+              "value-en": "The maximum number of parallel tasks to run."
+            },
+            {
+              "label": "taskFunc",
+              "value": "要运行的函数，处理 datas 数组中的每个项目。它应该返回一个值或一个 Promise。",
+              "value-en": "The function to run for each item in the datas array. It should return a value or a Promise."
+            },
+            {
+              "label": "abortToken",
+              "value": "可选的令牌，用于发出任务中止信号。如果令牌的 `aborted` 属性为 true，则任务将被中止。",
+              "value-en": "An optional token to signal task abortion. If the token's `aborted` property is true, the task will be aborted."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-runTasks-2",
+          "name": "runTasks",
+          "signature": "static runTasks<T, T2>(datas: Array<T2>, checkConcurrency: (numTasks: number) => boolean, taskFunc: (data: T2, index: number) => T | Promise<T>, abortToken?: IAbortToken): Promise<T[]>;",
+          "summary": "运行任务函数处理 datas 数组中的每个项目，允许指定数量的并行任务。",
+          "summary-en": "Runs a task function for each item in the datas array, allowing a specified number of parallel tasks.",
+          "meta": [
+            {
+              "label": "datas",
+              "value": "要处理的数据数组。",
+              "value-en": "The array of data to process."
+            },
+            {
+              "label": "checkConcurrency",
+              "value": "它将被调用以确定是否可以运行更多任务。",
+              "value-en": "It will be called with the number of tasks to determine if more tasks can be run."
+            },
+            {
+              "label": "taskFunc",
+              "value": "要运行的函数，处理 datas 数组中的每个项目。它应该返回一个值或一个 Promise。",
+              "value-en": "The function to run for each item in the datas array. It should return a value or a Promise."
+            },
+            {
+              "label": "abortToken",
+              "value": "可选的令牌，用于发出任务中止信号。如果令牌的 `aborted` 属性为 true，则任务将被中止。",
+              "value-en": "An optional token to signal task abortion. If the token's `aborted` property is true, the task will be aborted."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-runAllTasks",
+          "name": "runAllTasks",
+          "signature": "static runAllTasks<T, T2>(datas: Array<T2>, numParallelTasks: number, taskFunc: (data: T2, index: number) => T | Promise<T>, abortToken?: IAbortToken): Promise<PromiseSettledResult<T>[]>;",
+          "summary": "运行任务函数处理 datas 数组中的每个项目，允许指定数量的并行任务。",
+          "summary-en": "Runs a task function for each item in the datas array, allowing a specified number of parallel tasks.",
+          "meta": [
+            {
+              "label": "datas",
+              "value": "要处理的数据数组。",
+              "value-en": "The array of data to process."
+            },
+            {
+              "label": "numParallelTasks",
+              "value": "允许运行的最大并行任务数。",
+              "value-en": "The maximum number of parallel tasks to run."
+            },
+            {
+              "label": "taskFunc",
+              "value": "要运行的函数，处理 datas 数组中的每个项目。它应该返回一个值或一个 Promise。",
+              "value-en": "The function to run for each item in the datas array. It should return a value or a Promise."
+            },
+            {
+              "label": "abortToken",
+              "value": "可选的令牌，用于发出任务中止信号。如果令牌的 `aborted` 属性为 true，则任务将被中止。",
+              "value-en": "An optional token to signal task"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-runAllTasks-2",
+          "name": "runAllTasks",
+          "signature": "static runAllTasks<T, T2>(datas: Array<T2>, checkConcurrency: (numTasks: number) => boolean, taskFunc: (data: T2, index: number) => T | Promise<T>, abortToken?: IAbortToken): Promise<PromiseSettledResult<T>[]>;",
+          "summary": "运行任务函数处理 datas 数组中的每个项目，允许指定数量的并行任务。",
+          "summary-en": "Runs a task function for each item in the datas array, allowing a specified number of parallel tasks.",
+          "meta": [
+            {
+              "label": "datas",
+              "value": "要处理的数据数组。",
+              "value-en": "The array of data to process."
+            },
+            {
+              "label": "checkConcurrency",
+              "value": "它将被调用以确定是否可以运行更多任务。",
+              "value-en": "it will be called with the number of tasks to determine if more tasks can be run."
+            },
+            {
+              "label": "taskFunc",
+              "value": "要运行的函数，处理 datas 数组中的每个项目。它应该返回一个值或一个 Promise。",
+              "value-en": "The function to run for each item in the datas array. It should return a value or a Promise."
+            },
+            {
+              "label": "abortToken",
+              "value": "可选的令牌，用于发出任务中止信号。如果令牌的 `aborted` 属性为 true，则任务将被中止。",
+              "value-en": "An optional token to signal task"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-compareVersion",
+          "name": "compareVersion",
+          "signature": "static compareVersion(ver1: string, ver2: string): 1 | 0 | -1;",
+          "summary": "比较两个版本字符串。",
+          "summary-en": "Compares two version strings.",
+          "meta": [
+            {
+              "label": "ver1",
+              "value": "第一个版本字符串。",
+              "value-en": "The first version string."
+            },
+            {
+              "label": "ver2",
+              "value": "第二个版本字符串。",
+              "value-en": "The second version string."
+            },
+            {
+              "label": "返回值",
+              "value": "如果 ver1 > ver2 返回 1，如果 ver1 < ver2 返回 -1，如果相等返回 0。",
+              "value-en": "1 if ver1 > ver2, -1 if ver1 < ver2, 0 if they are equal."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-testPointInPolygon",
+          "name": "testPointInPolygon",
+          "signature": "static testPointInPolygon(x: number, y: number, areaPoints: number[]): boolean;",
+          "summary": "坐标是否在多边形内",
+          "summary-en": "Determines whether a point is inside a polygon.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "点的 x 坐标。",
+              "value-en": "The x-coordinate of the point."
+            },
+            {
+              "label": "y",
+              "value": "点的 y 坐标。",
+              "value-en": "The y-coordinate of the point."
+            },
+            {
+              "label": "areaPoints",
+              "value": "一个数组，表示多边形的点，每对数字表示一个顶点的 x 和 y 坐标。",
+              "value-en": "An array of points representing the polygon, where each pair of numbers represents the x and y coordinates of a vertex."
+            },
+            {
+              "label": "返回值",
+              "value": "如果点在多边形内返回 true，否则返回 false。",
+              "value-en": "True if the point is inside the polygon, false otherwise."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Utils 是工具类。",
+    "summary-en": "Utils is a utility class.",
+    "letter": "U",
+    "keywords": "toRadian toAngle toHexColor fromStringColor getGID parseInt getBaseName getFileExtension replaceFileExtension isUUID uint8ArrayToArrayBuffer uint8ArrayToArrayBufferAsync parseTemplate sleep until runTasks runAllTasks compareVersion testPointInPolygon"
+  }
+}

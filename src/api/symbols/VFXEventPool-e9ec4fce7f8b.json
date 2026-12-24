@@ -1,0 +1,114 @@
+{
+  "slug": "VFXEventPool",
+  "name": "Laya.VFXEventPool",
+  "shortName": "VFXEventPool",
+  "kind": "类",
+  "signature": "class VFXEventPool",
+  "signatures": [
+    "class VFXEventPool"
+  ],
+  "summary": "VFX 事件对象池\n用于高效地创建和回收事件对象，减少 GC 压力",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(maxPoolSize?: number);",
+          "summary": "",
+          "meta": [
+            {
+              "label": "maxPoolSize",
+              "value": "对象池最大容量，默认 100"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-acquire",
+          "name": "acquire",
+          "signature": "acquire(type: VFXEventType, id: number): VFXEvent;",
+          "summary": "从对象池获取一个事件对象\n如果池中没有可用对象，则创建新对象",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-acquireAttribute",
+          "name": "acquireAttribute",
+          "signature": "acquireAttribute(desc: VFXEventAttributeDesc): VFXEventAttribute;",
+          "summary": "从 attribute 池借用一个 attribute",
+          "meta": [
+            {
+              "label": "desc",
+              "value": "属性布局描述，池为空时用于创建新 attribute"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-recycle",
+          "name": "recycle",
+          "signature": "recycle(evt: VFXEvent): void;",
+          "summary": "回收事件对象到对象池\n如果事件带有 attribute，归还给 attribute 池",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-recycleAll",
+          "name": "recycleAll",
+          "signature": "recycleAll(events: Array<VFXEvent>): void;",
+          "summary": "批量回收事件对象",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clear",
+          "name": "clear",
+          "signature": "clear(): void;",
+          "summary": "清空对象池",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-size",
+          "name": "get size",
+          "signature": "get size(): number;",
+          "summary": "获取对象池当前大小",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "VFX 事件对象池 用于高效地创建和回收事件对象，减少 GC 压力",
+    "letter": "V",
+    "keywords": "constructor acquire acquireAttribute recycle recycleAll clear size"
+  }
+}

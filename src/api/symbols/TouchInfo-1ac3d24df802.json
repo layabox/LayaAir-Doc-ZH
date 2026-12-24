@@ -1,0 +1,215 @@
+{
+  "slug": "TouchInfo",
+  "name": "Laya.TouchInfo",
+  "shortName": "TouchInfo",
+  "kind": "类",
+  "signature": "class TouchInfo implements ITouchInfo",
+  "signatures": [
+    "class TouchInfo implements ITouchInfo"
+  ],
+  "summary": "",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.ITouchInfo",
+      "slug": "ITouchInfo"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-event",
+          "name": "event",
+          "signature": "readonly event: Event;",
+          "summary": "与此触摸关联的事件对象。",
+          "summary-en": "The event object associated with this touch.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-pos",
+          "name": "pos",
+          "signature": "readonly pos: Point;",
+          "summary": "当前触摸的位置。",
+          "summary-en": "The current position of the touch.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-touchId",
+          "name": "touchId",
+          "signature": "touchId: number;",
+          "summary": "触摸的ID。",
+          "summary-en": "The ID of the touch.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clickCount",
+          "name": "clickCount",
+          "signature": "clickCount: number;",
+          "summary": "连续点击的次数。",
+          "summary-en": "The number of consecutive clicks.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-began",
+          "name": "began",
+          "signature": "began: boolean;",
+          "summary": "表示触摸是否已开始。",
+          "summary-en": "Indicates whether the touch has begun.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-target",
+          "name": "target",
+          "signature": "target: Node;",
+          "summary": "触摸的目标节点。",
+          "summary-en": "The target node of the touch.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-lastRollOver",
+          "name": "lastRollOver",
+          "signature": "lastRollOver: Node;",
+          "summary": "最后一次触摸经过的节点。",
+          "summary-en": "The last node the touch rolled over.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clickCancelled",
+          "name": "clickCancelled",
+          "signature": "clickCancelled: boolean;",
+          "summary": "表示点击是否已取消。",
+          "summary-en": "Indicates whether the click was cancelled.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-moved",
+          "name": "moved",
+          "signature": "moved: boolean;",
+          "summary": "表示触摸是否已移动。",
+          "summary-en": "Indicates whether the touch has moved.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-downButton",
+          "name": "downButton",
+          "signature": "downButton: number;",
+          "summary": "触摸期间按下的按钮。",
+          "summary-en": "The button pressed during the touch.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-downTargets",
+          "name": "downTargets",
+          "signature": "readonly downTargets: Node[];",
+          "summary": "触摸开始时位于其下方的节点列表。",
+          "summary-en": "The list of nodes that were under the touch when it began.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-begin",
+          "name": "begin",
+          "signature": "begin(): void;",
+          "summary": "标记触摸的开始。",
+          "summary-en": "Marks the beginning of the touch.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-move",
+          "name": "move",
+          "signature": "move(): void;",
+          "summary": "当触摸移动时更新触摸信息。",
+          "summary-en": "Updates the touch information when the touch moves.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-end",
+          "name": "end",
+          "signature": "end(): void;",
+          "summary": "标记触摸的结束并更新点击次数。",
+          "summary-en": "Marks the end of the touch and updates the click count.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clickTest",
+          "name": "clickTest",
+          "signature": "clickTest(): Node;",
+          "summary": "测试触摸是否应触发点击事件，并在成功时返回目标节点。",
+          "summary-en": "Tests whether the touch should trigger a click event and returns the target node if successful.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "如果点击测试成功，则返回目标节点；否则返回null。",
+              "value-en": "The target node if the click test is successful; otherwise, null."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-reset",
+          "name": "reset",
+          "signature": "reset(): void;",
+          "summary": "将触摸信息重置为初始状态。",
+          "summary-en": "Resets the touch information to its initial state.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-bubble",
+          "name": "bubble",
+          "signature": "bubble(type: string, target?: Node): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "",
+    "letter": "T",
+    "keywords": "event pos touchId clickCount began target lastRollOver clickCancelled moved downButton downTargets begin move end clickTest reset bubble"
+  }
+}

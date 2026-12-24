@@ -1,0 +1,232 @@
+{
+  "slug": "Handler",
+  "name": "Laya.Handler",
+  "shortName": "Handler",
+  "kind": "类",
+  "signature": "class Handler",
+  "signatures": [
+    "class Handler"
+  ],
+  "summary": "Handler 是事件处理器类。\n\n\n推荐使用 Handler.create() 方法从对象池创建，减少对象创建消耗。创建的 Handler 对象不再使用后，可以使用 Handler.recover() 将其回收到对象池，回收后不要再使用此对象，否则会导致不可预料的错误。\n\n\n注意：由于鼠标事件也用本对象池，不正确的回收及调用，可能会影响鼠标事件的执行。",
+  "summary-en": "Handler is the event processor class.\n\n\nIt is recommended that the Handler. record() method be created from the object pool to reduce the object creation consumption. When the created Handler object is no longer in use, it can be recycled to the object pool using Handler.recover() and then no longer use the object, otherwise it leads to unexpected errors.\n\n\nN.B. As mouse events are also used in this object pool, incorrect recovery and call may affect the execution of mouse events.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-caller",
+          "name": "caller",
+          "signature": "caller: any;",
+          "summary": "执行域(this)。",
+          "summary-en": "The scope of the object (this).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-method",
+          "name": "method",
+          "signature": "method: Function;",
+          "summary": "处理方法。",
+          "summary-en": "The handling method.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-args",
+          "name": "args",
+          "signature": "args: Array<any>;",
+          "summary": "参数。",
+          "summary-en": "parameter.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-once",
+          "name": "once",
+          "signature": "once: boolean;",
+          "summary": "表示是否只执行一次。如果为true，回调后执行recover()进行回收，回收后会被再利用，默认为false 。",
+          "summary-en": "Indicates whether to execute only once. If it is true, recover() is recovered and recycled, defaults to false.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(caller?: any, method?: Function, args?: Array<any>, once?: boolean);",
+          "summary": "根据指定的属性值，创建一个 Handler 类的实例。",
+          "summary-en": "Creates an example of the Handler class based on the specified attribute value.",
+          "meta": [
+            {
+              "label": "caller",
+              "value": "执行域。",
+              "value-en": "The execution context."
+            },
+            {
+              "label": "method",
+              "value": "处理函数。",
+              "value-en": "The handling function."
+            },
+            {
+              "label": "args",
+              "value": "函数参数。",
+              "value-en": "Function arguments."
+            },
+            {
+              "label": "once",
+              "value": "是否只执行一次。",
+              "value-en": "Whether it should be executed only once."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-setTo",
+          "name": "setTo",
+          "signature": "setTo(caller: any, method: Function, args: Array<any>, once: boolean): Handler;",
+          "summary": "设置此对象的指定属性值。",
+          "summary-en": "Sets the specified property values for this object.",
+          "meta": [
+            {
+              "label": "caller",
+              "value": "执行域(this)。",
+              "value-en": "The scope of the object (this)."
+            },
+            {
+              "label": "method",
+              "value": "回调方法。",
+              "value-en": "The callback method."
+            },
+            {
+              "label": "args",
+              "value": "携带的参数。",
+              "value-en": "The arguments to be passed to the method."
+            },
+            {
+              "label": "once",
+              "value": "是否只执行一次，如果为true，执行后执行recover()进行回收。",
+              "value-en": "Whether the handler should be executed only once. If true, the handler will be recovered after execution."
+            },
+            {
+              "label": "返回值",
+              "value": "返回 handler 本身。",
+              "value-en": "Returns the handler itself."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-run",
+          "name": "run",
+          "signature": "run(): any;",
+          "summary": "执行处理器。",
+          "summary-en": "Executes the handler.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-runWith",
+          "name": "runWith",
+          "signature": "runWith(data: any): any;",
+          "summary": "执行处理器，携带额外数据。",
+          "summary-en": "Execute processors and carry additional data.",
+          "meta": [
+            {
+              "label": "data",
+              "value": "附加的回调数据，可以是单数据或者Array(作为多参)。",
+              "value-en": "Additional feedback data may be either single data or Array (as multi-species)."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clear",
+          "name": "clear",
+          "signature": "clear(): Handler;",
+          "summary": "清理对象引用。",
+          "summary-en": "Clears the references of the object.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-recover",
+          "name": "recover",
+          "signature": "recover(): void;",
+          "summary": "清理并回收到 Handler 对象池内。",
+          "summary-en": "Clears the handler and recovers it to the Handler object pool.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-create",
+          "name": "create",
+          "signature": "static create(caller: any, method: Function, args?: Array<any>, once?: boolean): Handler;",
+          "summary": "从对象池内创建一个Handler，默认会执行一次并立即回收，如果不需要自动回收，设置once参数为false。",
+          "summary-en": "Creates a Handler from the object pool, which will be performed once and recovered immediately, setting the ncce parameter as false if no automatic recovery is required.",
+          "meta": [
+            {
+              "label": "caller",
+              "value": "执行域(this)。",
+              "value-en": "The scope of the object (this)."
+            },
+            {
+              "label": "method",
+              "value": "回调方法。",
+              "value-en": "The callback method."
+            },
+            {
+              "label": "args",
+              "value": "携带的参数。",
+              "value-en": "The arguments to be passed to the method."
+            },
+            {
+              "label": "once",
+              "value": "是否只执行一次，如果为true，回调后执行recover()进行回收，默认为true。",
+              "value-en": "Whether to execute only once, and if it is true, to return and recover (recover) by default."
+            },
+            {
+              "label": "返回值",
+              "value": "返回创建的handler实例。",
+              "value-en": "Return the created handler instance."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Handler 是事件处理器类。 推荐使用 Handler.create() 方法从对象池创建，减少对象创建消耗。创建的 Handler 对象不再使用后，可以使用 Handler.recover() 将其回收到对象池，回收后不要再使用此对象，否则会导致不可预料的错误。 注意：由于鼠标事件也用本对象池，不正确的回收及调用",
+    "summary-en": "Handler is the event processor class. It is recommended that the Handler. record() method be created from the object pool to reduce the object creation consumpt",
+    "letter": "H",
+    "keywords": "caller method args once constructor setTo run runWith clear recover create"
+  }
+}

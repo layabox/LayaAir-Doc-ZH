@@ -1,0 +1,31 @@
+{
+  "name": "layaair-doc",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:dev-editor": "node --test dev-editor/integration.test.mjs",
+    "dev": "node tools/run-editions.mjs dev",
+    "build": "node tools/run-editions.mjs build",
+    "build:website": "node tools/run-editions.mjs build-website",
+    "audit:build": "node tools/run-editions.mjs audit",
+    "video:update": "node tools/update-video-tutorials.mjs",
+    "api:build": "node tools/build-api.mjs",
+    "api:update": "node tools/api/update-api.mjs",
+    "test:api": "node --test tools/api/store.test.mjs",
+    "test:deploy": "node --test tools/deploy.test.mjs",
+    "deploy": "node tools/deploy.mjs"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.34.0",
+    "astro": "^5.6.1",
+    "rehype-external-links": "^3.0.0"
+  },
+  "devDependencies": {
+    "api-typescript": "npm:typescript@4.9.5",
+    "cos-nodejs-sdk-v5": "3.0.0",
+    "esbuild": "0.27.7",
+    "parse5": "7.3.0",
+    "tencentcloud-sdk-nodejs-cdn": "4.1.307"
+  }
+}

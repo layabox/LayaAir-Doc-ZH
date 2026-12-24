@@ -1,0 +1,716 @@
+{
+  "slug": "Loader",
+  "name": "Laya.Loader",
+  "shortName": "Loader",
+  "kind": "类",
+  "signature": "class Loader extends EventDispatcher",
+  "signatures": [
+    "class Loader extends EventDispatcher"
+  ],
+  "summary": "Loader 类可用来加载文本、JSON、XML、二进制、图像等资源。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.EventDispatcher",
+      "slug": "EventDispatcher"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-TEXT",
+          "name": "TEXT",
+          "signature": "static TEXT: string;",
+          "summary": "文本类型，加载完成后返回包含string的TextResource对象。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-JSON",
+          "name": "JSON",
+          "signature": "static JSON: string;",
+          "summary": "JSON 类型，加载完成后返回包含json数据的TextResource对象。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-XML",
+          "name": "XML",
+          "signature": "static XML: string;",
+          "summary": "XML 类型，加载完成后返回包含domXML的TextResource对象。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BUFFER",
+          "name": "BUFFER",
+          "signature": "static BUFFER: string;",
+          "summary": "二进制类型，加载完成后返回包含arraybuffer的TextResource对象。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-IMAGE",
+          "name": "IMAGE",
+          "signature": "static IMAGE: string;",
+          "summary": "纹理类型，加载完成后返回Texture。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SOUND",
+          "name": "SOUND",
+          "signature": "static SOUND: string;",
+          "summary": "声音类型，加载完成后返回Sound。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-VIDEO",
+          "name": "VIDEO",
+          "signature": "static VIDEO: string;",
+          "summary": "视频类型，加载完成后返回VideoTexture。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ATLAS",
+          "name": "ATLAS",
+          "signature": "static ATLAS: string;",
+          "summary": "图集类型，加载完成后返回图集json信息(并创建图集内小图Texture)。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-FONT",
+          "name": "FONT",
+          "signature": "static FONT: string;",
+          "summary": "位图字体类型，加载完成后返回BitmapFont，加载后，会根据文件名自动注册为位图字体。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TTF",
+          "name": "TTF",
+          "signature": "static TTF: string;",
+          "summary": "TTF字体类型，加载完成后返回一个对象。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-HIERARCHY",
+          "name": "HIERARCHY",
+          "signature": "static HIERARCHY: string;",
+          "summary": "Hierarchy资源。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-MESH",
+          "name": "MESH",
+          "signature": "static MESH: string;",
+          "summary": "Mesh资源。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-MATERIAL",
+          "name": "MATERIAL",
+          "signature": "static MATERIAL: string;",
+          "summary": "Material资源。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TEXTURE2D",
+          "name": "TEXTURE2D",
+          "signature": "static TEXTURE2D: string;",
+          "summary": "Texture2D资源。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TEXTURECUBE",
+          "name": "TEXTURECUBE",
+          "signature": "static TEXTURECUBE: string;",
+          "summary": "TextureCube资源。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ANIMATIONCLIP",
+          "name": "ANIMATIONCLIP",
+          "signature": "static ANIMATIONCLIP: string;",
+          "summary": "AnimationClip资源。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TERRAINHEIGHTDATA",
+          "name": "TERRAINHEIGHTDATA",
+          "signature": "static TERRAINHEIGHTDATA: string;",
+          "summary": "Terrain资源。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TERRAINRES",
+          "name": "TERRAINRES",
+          "signature": "static TERRAINRES: string;",
+          "summary": "Terrain资源。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SPINE",
+          "name": "SPINE",
+          "signature": "static SPINE: string;",
+          "summary": "Spine 资源",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-retryNum",
+          "name": "retryNum",
+          "signature": "retryNum: number;",
+          "summary": "加载出错后的重试次数，默认重试一次",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-retryDelay",
+          "name": "retryDelay",
+          "signature": "retryDelay: number;",
+          "summary": "延迟时间多久再进行错误重试，默认立即重试",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-maxLoader",
+          "name": "maxLoader",
+          "signature": "maxLoader: number;",
+          "summary": "最大下载线程，默认为5个",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-extMap",
+          "name": "extMap",
+          "signature": "static readonly extMap: {\n    [ext: string]: Array<TypeMapEntry>;\n};",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-typeMap",
+          "name": "typeMap",
+          "signature": "static readonly typeMap: {\n    [type: string]: TypeMapEntry;\n};",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-downloader",
+          "name": "downloader",
+          "signature": "static downloader: Downloader;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-groupMap",
+          "name": "groupMap",
+          "signature": "static groupMap: {\n    [name: string]: Set<string>;\n};",
+          "summary": "资源分组对应表。",
+          "summary-en": "Resource group mapping table.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-loadedMap",
+          "name": "loadedMap",
+          "signature": "static loadedMap: {\n    [url: string]: Array<any>;\n};",
+          "summary": "已加载的资源池。",
+          "summary-en": "Pool of loaded resources.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-preLoadedMap",
+          "name": "preLoadedMap",
+          "signature": "static preLoadedMap: {\n    [url: string]: any;\n};",
+          "summary": "预加载的数据文件。如果一个url在这里有记录，则请求时直接使用这里的数据，放弃网络加载。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-loading",
+          "name": "get loading",
+          "signature": "get loading(): boolean;",
+          "summary": "是否有任何的加载任务在进行",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-registerLoader",
+          "name": "registerLoader",
+          "signature": "static registerLoader(exts: string[], cls: new () => IResourceLoader, type?: string): void;",
+          "summary": "注册一种资源装载器。",
+          "meta": [
+            {
+              "label": "exts",
+              "value": "扩展名"
+            },
+            {
+              "label": "type",
+              "value": "类型标识。如果这种资源需要支持识别没有扩展名的情况，或者一个扩展名对应了多种资源类型的情况，那么指定type参数是个最优实践。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-load",
+          "name": "load",
+          "signature": "load(url: string | ILoadURL | (string | Readonly<ILoadURL>)[], type?: string, onProgress?: ProgressCallback): Promise<any>;",
+          "summary": "加载资源。",
+          "summary-en": "Loads resources.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "要加载的资源地址或资源地址数组。",
+              "value-en": "The URL or array of URLs of the resource(s) to load."
+            },
+            {
+              "label": "type",
+              "value": "资源类型。比如：Loader.IMAGE。",
+              "value-en": "The type of resource. For example: Loader.IMAGE."
+            },
+            {
+              "label": "onProgress",
+              "value": "进度回调函数。",
+              "value-en": "The progress callback function."
+            },
+            {
+              "label": "返回值",
+              "value": "根据url类型不同分为2种情况：1. url为String或ILoadURL类型，也就是单个资源地址，如果加载成功，则回调参数值为加载完成的资源，否则为null；2. url为数组类型，则返回一个数组，数组每个元素为加载完成的资源或null。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-load-2",
+          "name": "load",
+          "signature": "load(url: string | ILoadURL | (string | Readonly<ILoadURL>)[], options?: Readonly<ILoadOptions>, onProgress?: ProgressCallback): Promise<any>;",
+          "summary": "加载资源。",
+          "meta": [
+            {
+              "label": "url",
+              "value": "要加载的资源地址或资源地址数组。",
+              "value-en": "The URL or array of URLs of the resource(s) to load."
+            },
+            {
+              "label": "options",
+              "value": "加载选项。",
+              "value-en": "The loading options."
+            },
+            {
+              "label": "onProgress",
+              "value": "进度回调函数。",
+              "value-en": "The progress callback function."
+            },
+            {
+              "label": "返回值",
+              "value": "根据url类型不同分为2种情况：1. url为String或ILoadURL类型，也就是单个资源地址，如果加载成功，则回调参数值为加载完成的资源，否则为null；2. url为数组类型，则返回一个数组，数组每个元素为加载完成的资源或null。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-load-3",
+          "name": "load",
+          "signature": "load(url: string | ILoadURL | (string | Readonly<ILoadURL>)[], complete?: Handler, progress?: Handler, type?: string, priority?: number, cache?: boolean, group?: string, ignoreCache?: boolean, useWorkerLoader?: boolean): Promise<any>;",
+          "summary": "这是兼容2.0引擎的加载接口\n\n\n加载资源。",
+          "meta": [
+            {
+              "label": "url",
+              "value": "要加载的单个资源地址或资源信息数组。比如：简单数组：[\"a.png\",\"b.png\"]；复杂数组[{url:\"a.png\",type:Loader.IMAGE,size:100,priority:1},{url:\"b.json\",type:Loader.JSON,size:50,priority:1}]。"
+            },
+            {
+              "label": "complete",
+              "value": "加载结束回调。根据url类型不同分为2种情况：1. url为String类型，也就是单个资源地址，如果加载成功，则回调参数值为加载完成的资源，否则为null；2. url为数组类型，则返回一个数组，数组每个元素为加载完成的资源或null。"
+            },
+            {
+              "label": "progress",
+              "value": "加载进度回调。回调参数值为当前资源的加载进度信息(0-1)。"
+            },
+            {
+              "label": "type",
+              "value": "资源类型。比如：Loader.IMAGE。",
+              "value-en": "The resource type. For example: Loader.IMAGE."
+            },
+            {
+              "label": "priority",
+              "value": "(default = 0)加载的优先级，数字越大优先级越高，优先级高的优先加载。"
+            },
+            {
+              "label": "cache",
+              "value": "是否缓存。"
+            },
+            {
+              "label": "group",
+              "value": "分组，方便对资源进行管理。"
+            },
+            {
+              "label": "ignoreCache",
+              "value": "参数已废弃。"
+            },
+            {
+              "label": "useWorkerLoader",
+              "value": "(default = false)是否使用worker加载（只针对IMAGE类型和ATLAS类型，并且浏览器支持的情况下生效）"
+            },
+            {
+              "label": "返回值",
+              "value": "Promise对象"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-fetch",
+          "name": "fetch",
+          "signature": "fetch<K extends keyof ContentTypeMap>(url: string, contentType: K, onProgress?: ProgressCallback, options?: Readonly<ILoadOptions>): Promise<ContentTypeMap[K]>;",
+          "summary": "从指定URL下载。这是较为底层的下载资源的方法，它和load方法不同，不对返回的数据进行解析，也不会缓存下载的内容。\n成功则返回下载的数据，失败返回null。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-warn",
+          "name": "warn",
+          "signature": "static warn(msg: string, err?: any): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getRes",
+          "name": "getRes",
+          "signature": "static getRes(url: string, type?: string): any;",
+          "summary": "获取指定资源地址的资源。",
+          "summary-en": "Retrieve resources from the specified resource address.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "资源地址。",
+              "value-en": "The resource address."
+            },
+            {
+              "label": "返回值",
+              "value": "返回资源。",
+              "value-en": "Returns the resource."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getTexture2D",
+          "name": "getTexture2D",
+          "signature": "static getTexture2D(url: string): Texture2D;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getBaseTexture",
+          "name": "getBaseTexture",
+          "signature": "static getBaseTexture<T extends BaseTexture>(url: string): T;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getAtlas",
+          "name": "getAtlas",
+          "signature": "static getAtlas(url: string): AtlasResource;",
+          "summary": "获取指定资源地址的图集地址列表。",
+          "meta": [
+            {
+              "label": "url",
+              "value": "图集地址。",
+              "value-en": "The URL of the atlas."
+            },
+            {
+              "label": "返回值",
+              "value": "返回地址集合。",
+              "value-en": "Return the set of addresses."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getRes-2",
+          "name": "getRes",
+          "signature": "getRes(url: string, type?: string): any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createNodes",
+          "name": "createNodes",
+          "signature": "static createNodes<T extends Node>(url: string): T;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cacheRes",
+          "name": "cacheRes",
+          "signature": "static cacheRes(url: string, data: any, type?: string): void;",
+          "summary": "缓存资源。",
+          "summary-en": "Cache a resource.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "资源地址。",
+              "value-en": "The URL of the resource."
+            },
+            {
+              "label": "data",
+              "value": "要缓存的内容。",
+              "value-en": "The content to be cached."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cacheRes-2",
+          "name": "cacheRes",
+          "signature": "cacheRes(url: string, data: any, type?: string): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearRes",
+          "name": "clearRes",
+          "signature": "static clearRes(url: string, checkObj?: any): void;",
+          "summary": "清理指定资源地址缓存。",
+          "meta": [
+            {
+              "label": "url",
+              "value": "资源地址。",
+              "value-en": "The URL of the resource."
+            },
+            {
+              "label": "checkObj",
+              "value": "如果缓存中的对象是这个，才清除，否则不清除"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearRes-2",
+          "name": "clearRes",
+          "signature": "clearRes(url: string, checkObj?: any): void;",
+          "summary": "清理指定资源地址缓存。",
+          "meta": [
+            {
+              "label": "url",
+              "value": "资源地址。",
+              "value-en": "The URL of the resource."
+            },
+            {
+              "label": "checkObj",
+              "value": "如果缓存中的对象是这个，才清除，否则不清除"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearTextureRes",
+          "name": "clearTextureRes",
+          "signature": "clearTextureRes(url: string): void;",
+          "summary": "销毁Texture使用的图片资源，保留texture壳，如果下次渲染的时候，发现texture使用的图片资源不存在，则会自动恢复\n相比clearRes，clearTextureRes只是清理texture里面使用的图片资源，并不销毁texture，再次使用到的时候会自动恢复图片资源\n而clearRes会彻底销毁texture，导致不能再使用；clearTextureRes能确保立即销毁图片资源，并且不用担心销毁错误",
+          "meta": [
+            {
+              "label": "url",
+              "value": "图集地址或者texture地址，比如 \"res/atlas/comp.atlas\"或\"hall/bg.jpg\""
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setGroup",
+          "name": "setGroup",
+          "signature": "static setGroup(url: string, group: string): void;",
+          "summary": "设置资源分组。",
+          "summary-en": "Set the resource group.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "资源地址。",
+              "value-en": "The URL of the resource."
+            },
+            {
+              "label": "group",
+              "value": "分组名。",
+              "value-en": "The name of the group."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearResByGroup",
+          "name": "clearResByGroup",
+          "signature": "static clearResByGroup(group: string): void;",
+          "summary": "根据分组清理资源。",
+          "summary-en": "Clean up resources based on grouping.",
+          "meta": [
+            {
+              "label": "group",
+              "value": "分组名",
+              "value-en": "The name of the group."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearUnLoaded",
+          "name": "clearUnLoaded",
+          "signature": "clearUnLoaded(): void;",
+          "summary": "清理当前未完成的加载，所有未加载的内容全部停止加载。",
+          "summary-en": "Clears all unfinished loading tasks. All unloaded content will stop loading.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cancelLoadByUrls",
+          "name": "cancelLoadByUrls",
+          "signature": "cancelLoadByUrls(urls: any[]): void;",
+          "summary": "根据地址集合清理掉未加载的内容",
+          "meta": [
+            {
+              "label": "urls",
+              "value": "资源地址集合"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cancelLoadByUrl",
+          "name": "cancelLoadByUrl",
+          "signature": "cancelLoadByUrl(url: string): void;",
+          "summary": "根据地址清理掉未加载的内容",
+          "meta": [
+            {
+              "label": "url",
+              "value": "资源地址"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-loadPackage",
+          "name": "loadPackage",
+          "signature": "loadPackage(path: string, onProgress?: ProgressCallback): Promise<void>;",
+          "summary": "载入一个分包",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-loadPackage-2",
+          "name": "loadPackage",
+          "signature": "loadPackage(path: string, remoteUrl?: string, onProgress?: ProgressCallback): Promise<void>;",
+          "summary": "载入一个分包。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "创建一个新的 Loader 实例。\n\n\n注意：请使用Laya.loader加载资源，这是一个单例，不要手动实例化此类，否则会导致不可预料的问题。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Loader 类可用来加载文本、JSON、XML、二进制、图像等资源。",
+    "letter": "L",
+    "keywords": "TEXT JSON XML BUFFER IMAGE SOUND VIDEO ATLAS FONT TTF HIERARCHY MESH MATERIAL TEXTURE2D TEXTURECUBE ANIMATIONCLIP TERRAINHEIGHTDATA TERRAINRES SPINE retryNum retryDelay maxLoader extMap typeMap downloader registerLoader groupMap loadedMap preLoadedMap constructor loading load fetch warn getRes getTexture2D getBaseTexture getAtlas createNodes cacheRes clearRes clearTextureRes setGroup clearResByGroup clearUnLoaded cancelLoadByUrls cancelLoadByUrl loadPackage"
+  }
+}

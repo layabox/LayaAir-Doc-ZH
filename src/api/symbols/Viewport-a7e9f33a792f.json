@@ -1,0 +1,222 @@
+{
+  "slug": "Viewport",
+  "name": "Laya.Viewport",
+  "shortName": "Viewport",
+  "kind": "类",
+  "signature": "class Viewport",
+  "signatures": [
+    "class Viewport"
+  ],
+  "summary": "Viewport 类用于创建视口。",
+  "summary-en": "The Viewport class is used to create a view portal.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-x",
+          "name": "x",
+          "signature": "x: number;",
+          "summary": "X轴坐标",
+          "summary-en": "X-axis coordinate",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-y",
+          "name": "y",
+          "signature": "y: number;",
+          "summary": "Y轴坐标",
+          "summary-en": "Y-axis coordinate",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-width",
+          "name": "width",
+          "signature": "width: number;",
+          "summary": "宽度",
+          "summary-en": "Width",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-height",
+          "name": "height",
+          "signature": "height: number;",
+          "summary": "高度",
+          "summary-en": "Height",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-minDepth",
+          "name": "minDepth",
+          "signature": "minDepth: number;",
+          "summary": "最小深度",
+          "summary-en": "Minimum depth",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-maxDepth",
+          "name": "maxDepth",
+          "signature": "maxDepth: number;",
+          "summary": "最大深度",
+          "summary-en": "Maximum depth",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(x: number, y: number, width: number, height: number);",
+          "summary": "创建一个 Viewport 实例。",
+          "summary-en": "Creates a Viewport instance.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "x坐标。",
+              "value-en": "x coordinates."
+            },
+            {
+              "label": "y",
+              "value": "y坐标。",
+              "value-en": "y coordinates."
+            },
+            {
+              "label": "width",
+              "value": "宽度。",
+              "value-en": "Width."
+            },
+            {
+              "label": "height",
+              "value": "高度。",
+              "value-en": "Height."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-project",
+          "name": "project",
+          "signature": "project(source: Vector3, matrix: Matrix4x4, out: Vector3): void;",
+          "summary": "变换一个三维向量。",
+          "summary-en": "Convert a three-dimensional vector.",
+          "meta": [
+            {
+              "label": "source",
+              "value": "源三维向量。",
+              "value-en": "Source 3D vector."
+            },
+            {
+              "label": "matrix",
+              "value": "变换矩阵。",
+              "value-en": "Change the matrix."
+            },
+            {
+              "label": "vector",
+              "value": "输出三维向量。",
+              "value-en": "Output of a 3-dimensional vector."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-unprojectFromMat",
+          "name": "unprojectFromMat",
+          "signature": "unprojectFromMat(source: Vector3, matrix: Matrix4x4, out: Vector3): void;",
+          "summary": "反变换一个三维向量。",
+          "summary-en": "Unproject a three-dimensional vector.",
+          "meta": [
+            {
+              "label": "source",
+              "value": "源三维向量。",
+              "value-en": "Source vector3."
+            },
+            {
+              "label": "matrix",
+              "value": "变换矩阵。",
+              "value-en": "Transformation matrix."
+            },
+            {
+              "label": "vector",
+              "value": "输出三维向量。",
+              "value-en": "Output of a 3-dimensional vector."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-unprojectFromWVP",
+          "name": "unprojectFromWVP",
+          "signature": "unprojectFromWVP(source: Vector3, projection: Matrix4x4, view: Matrix4x4, world: Matrix4x4, out: Vector3): void;",
+          "summary": "反变换一个三维向量。",
+          "summary-en": "Unproject a three-dimensional vector.",
+          "meta": [
+            {
+              "label": "source",
+              "value": "源三维向量。",
+              "value-en": "Source vector3."
+            },
+            {
+              "label": "projection",
+              "value": "透视投影矩阵。",
+              "value-en": "Perspective projection matrix."
+            },
+            {
+              "label": "view",
+              "value": "视图矩阵。",
+              "value-en": "View matrix."
+            },
+            {
+              "label": "world",
+              "value": "世界矩阵,可设置为null。",
+              "value-en": "World Matrix, set as null."
+            },
+            {
+              "label": "out",
+              "value": "输出向量。",
+              "value-en": "Output vector."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Viewport 类用于创建视口。",
+    "summary-en": "The Viewport class is used to create a view portal.",
+    "letter": "V",
+    "keywords": "x y width height minDepth maxDepth constructor project unprojectFromMat unprojectFromWVP"
+  }
+}

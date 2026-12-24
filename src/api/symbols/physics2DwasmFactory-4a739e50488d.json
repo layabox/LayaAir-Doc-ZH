@@ -1,0 +1,2032 @@
+{
+  "slug": "physics2DwasmFactory",
+  "name": "Laya.physics2DwasmFactory",
+  "shortName": "physics2DwasmFactory",
+  "kind": "类",
+  "signature": "class physics2DwasmFactory implements IPhysiscs2DFactory",
+  "signatures": [
+    "class physics2DwasmFactory implements IPhysiscs2DFactory"
+  ],
+  "summary": "实现Box2D c++ 2.4.1 版本",
+  "summary-en": "Implements Box2D c++ version 2.4.1",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IPhysiscs2DFactory",
+      "slug": "IPhysiscs2DFactory"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-set-gravity",
+          "name": "set gravity",
+          "signature": "set gravity(value: Vector2);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-allowSleeping",
+          "name": "set allowSleeping",
+          "signature": "set allowSleeping(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-initialize",
+          "name": "initialize",
+          "signature": "initialize(): Promise<void>;",
+          "summary": "初始化Box2D物理引擎。",
+          "summary-en": "Initialize the Box2D physics engine.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "初始化完成时解析的promise。",
+              "value-en": "A promise that resolves when the initialization is complete."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-start",
+          "name": "start",
+          "signature": "start(): void;",
+          "summary": "创建Box2D世界。",
+          "summary-en": "Create the Box2D world.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-update",
+          "name": "update",
+          "signature": "update(delta: number): void;",
+          "summary": "更新物理世界。",
+          "summary-en": "Update the physics world.",
+          "meta": [
+            {
+              "label": "delta",
+              "value": "时间步长。",
+              "value-en": "The time step."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sendEvent",
+          "name": "sendEvent",
+          "signature": "sendEvent(type: string, contact: any): void;",
+          "summary": "发送物理事件。",
+          "summary-en": "Send physics event.",
+          "meta": [
+            {
+              "label": "type",
+              "value": "事件类型。",
+              "value-en": "The event type."
+            },
+            {
+              "label": "contact",
+              "value": "碰撞对象。",
+              "value-en": "The contact object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createBody",
+          "name": "createBody",
+          "signature": "createBody(def: any): any;",
+          "summary": "创建一个Box2D刚体。",
+          "summary-en": "Create a Box2D body.",
+          "meta": [
+            {
+              "label": "def",
+              "value": "刚体定义。",
+              "value-en": "The body definition."
+            },
+            {
+              "label": "返回值",
+              "value": "创建的Box2D刚体。",
+              "value-en": "The created Box2D body."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeBody",
+          "name": "removeBody",
+          "signature": "removeBody(body: any): void;",
+          "summary": "移除一个Box2D刚体。",
+          "summary-en": "Remove a Box2D body.",
+          "meta": [
+            {
+              "label": "body",
+              "value": "要移除的Box2D刚体。",
+              "value-en": "The Box2D body to remove."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createJoint",
+          "name": "createJoint",
+          "signature": "createJoint(def: any, cls?: any): any;",
+          "summary": "创建一个Box2D关节。",
+          "summary-en": "Create a Box2D joint.",
+          "meta": [
+            {
+              "label": "def",
+              "value": "关节定义。",
+              "value-en": "The joint definition."
+            },
+            {
+              "label": "cls",
+              "value": "关节类（可选）。",
+              "value-en": "The joint class (optional)."
+            },
+            {
+              "label": "返回值",
+              "value": "创建的Box2D关节。",
+              "value-en": "The created Box2D joint."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeJoint",
+          "name": "removeJoint",
+          "signature": "removeJoint(joint: any): void;",
+          "summary": "移除一个Box2D关节。",
+          "summary-en": "Remove a Box2D joint.",
+          "meta": [
+            {
+              "label": "joint",
+              "value": "要移除的Box2D关节。",
+              "value-en": "The Box2D joint to remove."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getJoint_userData",
+          "name": "getJoint_userData",
+          "signature": "getJoint_userData(joint: any): any;",
+          "summary": "获取关节的用户数据。",
+          "summary-en": "Get the user data of a joint.",
+          "meta": [
+            {
+              "label": "joint",
+              "value": "关节。",
+              "value-en": "The joint."
+            },
+            {
+              "label": "返回值",
+              "value": "关节的用户数据。",
+              "value-en": "The user data of the joint."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getJoint_userData_destroy",
+          "name": "getJoint_userData_destroy",
+          "signature": "getJoint_userData_destroy(joint: any): boolean;",
+          "summary": "检查关节的用户数据是否被标记为已销毁。",
+          "summary-en": "Check if the user data of a joint is marked as destroyed.",
+          "meta": [
+            {
+              "label": "joint",
+              "value": "关节。",
+              "value-en": "The joint."
+            },
+            {
+              "label": "返回值",
+              "value": "用户数据是否已被标记为已销毁。",
+              "value-en": "True if the user data is marked as destroyed, false otherwise."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_Joint_EnableMotor",
+          "name": "set_Joint_EnableMotor",
+          "signature": "set_Joint_EnableMotor(joint: any, enableMotor: boolean): void;",
+          "summary": "启用或禁用关节的马达。",
+          "summary-en": "Enable or disable the motor of a joint.",
+          "meta": [
+            {
+              "label": "joint",
+              "value": "关节。",
+              "value-en": "The joint."
+            },
+            {
+              "label": "enableMotor",
+              "value": "是否启用马达。",
+              "value-en": "True to enable the motor, false to disable it."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_Joint_SetMotorSpeed",
+          "name": "set_Joint_SetMotorSpeed",
+          "signature": "set_Joint_SetMotorSpeed(joint: any, motorSpeed: number): void;",
+          "summary": "设置关节的马达速度。",
+          "summary-en": "Set the motor speed of a joint.",
+          "meta": [
+            {
+              "label": "joint",
+              "value": "关节。",
+              "value-en": "The joint."
+            },
+            {
+              "label": "motorSpeed",
+              "value": "马达速度。",
+              "value-en": "The motor speed."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_Joint_SetMaxMotorTorque",
+          "name": "set_Joint_SetMaxMotorTorque",
+          "signature": "set_Joint_SetMaxMotorTorque(joint: any, maxTorque: number): void;",
+          "summary": "设置关节的最大马达扭矩。",
+          "summary-en": "Set the maximum motor torque of a joint.",
+          "meta": [
+            {
+              "label": "joint",
+              "value": "关节。",
+              "value-en": "The joint."
+            },
+            {
+              "label": "maxTorque",
+              "value": "最大马达扭矩。",
+              "value-en": "The maximum motor torque."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_Joint_EnableLimit",
+          "name": "set_Joint_EnableLimit",
+          "signature": "set_Joint_EnableLimit(joint: any, enableLimit: boolean): void;",
+          "summary": "启用或禁用关节的限制。",
+          "summary-en": "Enable or disable the limit of a joint.",
+          "meta": [
+            {
+              "label": "joint",
+              "value": "关节。",
+              "value-en": "The joint."
+            },
+            {
+              "label": "enableLimit",
+              "value": "是否启用限制。",
+              "value-en": "True to enable the limit, false to disable it."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_Joint_SetLimits",
+          "name": "set_Joint_SetLimits",
+          "signature": "set_Joint_SetLimits(joint: any, lowerAngle: number, upperAngle: number): void;",
+          "summary": "设置关节的限制。",
+          "summary-en": "Set the limits of a joint.",
+          "meta": [
+            {
+              "label": "joint",
+              "value": "关节。",
+              "value-en": "The joint."
+            },
+            {
+              "label": "lowerAngle",
+              "value": "底角限制。",
+              "value-en": "The lower angle limit."
+            },
+            {
+              "label": "upperAngle",
+              "value": "顶角限制。",
+              "value-en": "The upper angle limit."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_Joint_frequencyAndDampingRatio",
+          "name": "set_Joint_frequencyAndDampingRatio",
+          "signature": "set_Joint_frequencyAndDampingRatio(Joint: any, frequency: number, dampingRatio: number, isdamping: boolean): void;",
+          "summary": "设置关节的频率和阻尼比。",
+          "summary-en": "Set the frequency and damping ratio of a joint.",
+          "meta": [
+            {
+              "label": "Joint",
+              "value": "关节。",
+              "value-en": "The joint."
+            },
+            {
+              "label": "frequency",
+              "value": "频率。",
+              "value-en": "The frequency."
+            },
+            {
+              "label": "dampingRatio",
+              "value": "阻尼比。",
+              "value-en": "The damping ratio."
+            },
+            {
+              "label": "isdamping",
+              "value": "是否应用阻尼。",
+              "value-en": "True to apply damping, false otherwise."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createDistanceJoint",
+          "name": "createDistanceJoint",
+          "signature": "createDistanceJoint(defStruct: physics2D_DistancJointDef): any;",
+          "summary": "创建一个距离关节。",
+          "summary-en": "Create a distance joint.",
+          "meta": [
+            {
+              "label": "defStruct",
+              "value": "距离关节定义。",
+              "value-en": "The distance joint definition."
+            },
+            {
+              "label": "返回值",
+              "value": "创建的距离关节。",
+              "value-en": "The created distance joint."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_DistanceJoint_length",
+          "name": "set_DistanceJoint_length",
+          "signature": "set_DistanceJoint_length(joint: any, length: number): void;",
+          "summary": "设置距离关节的长度。",
+          "summary-en": "Set the length of a distance joint.",
+          "meta": [
+            {
+              "label": "joint",
+              "value": "距离关节。",
+              "value-en": "The distance joint."
+            },
+            {
+              "label": "length",
+              "value": "长度。",
+              "value-en": "The length."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_DistanceJoint_MaxLength",
+          "name": "set_DistanceJoint_MaxLength",
+          "signature": "set_DistanceJoint_MaxLength(joint: any, length: number): void;",
+          "summary": "设置距离关节的最大长度。",
+          "summary-en": "Set the maximum length of a distance joint.",
+          "meta": [
+            {
+              "label": "joint",
+              "value": "距离关节。",
+              "value-en": "The distance joint."
+            },
+            {
+              "label": "length",
+              "value": "最大长度。",
+              "value-en": "The maximum length."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_DistanceJoint_MinLength",
+          "name": "set_DistanceJoint_MinLength",
+          "signature": "set_DistanceJoint_MinLength(joint: any, length: number): void;",
+          "summary": "设置距离关节的最小长度。",
+          "summary-en": "Set the minimum length of a distance joint.",
+          "meta": [
+            {
+              "label": "joint",
+              "value": "距离关节。",
+              "value-en": "The distance joint."
+            },
+            {
+              "label": "length",
+              "value": "最小长度。",
+              "value-en": "The minimum length."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_DistanceJointStiffnessDamping",
+          "name": "set_DistanceJointStiffnessDamping",
+          "signature": "set_DistanceJointStiffnessDamping(joint: any, stiffness: number, damping: number): void;",
+          "summary": "设置距离关节的刚度和阻尼。",
+          "summary-en": "Set the stiffness and damping of a distance joint.",
+          "meta": [
+            {
+              "label": "joint",
+              "value": "距离关节。",
+              "value-en": "The distance joint."
+            },
+            {
+              "label": "stiffness",
+              "value": "刚度。",
+              "value-en": "The stiffness."
+            },
+            {
+              "label": "damping",
+              "value": "阻尼。",
+              "value-en": "The damping."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-create_GearJoint",
+          "name": "create_GearJoint",
+          "signature": "create_GearJoint(defStruct: physics2D_GearJointDef): void;",
+          "summary": "创建齿轮关节。",
+          "summary-en": "Create a gear joint.",
+          "meta": [
+            {
+              "label": "defStruct",
+              "value": "齿轮关节定义。",
+              "value-en": "The definition of the gear joint."
+            },
+            {
+              "label": "返回值",
+              "value": "创建的齿轮关节。",
+              "value-en": "The created gear joint."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_GearJoint_SetRatio",
+          "name": "set_GearJoint_SetRatio",
+          "signature": "set_GearJoint_SetRatio(joint: any, radio: number): void;",
+          "summary": "设置齿轮关节的比率。",
+          "summary-en": "Set the ratio of a gear joint.",
+          "meta": [
+            {
+              "label": "joint",
+              "value": "齿轮关节。",
+              "value-en": "The gear joint."
+            },
+            {
+              "label": "radio",
+              "value": "要设置的比率。",
+              "value-en": "The ratio to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-create_PulleyJoint",
+          "name": "create_PulleyJoint",
+          "signature": "create_PulleyJoint(defStruct: physics2D_PulleyJointDef): void;",
+          "summary": "创建滑轮关节。",
+          "summary-en": "Create a pulley joint.",
+          "meta": [
+            {
+              "label": "defStruct",
+              "value": "滑轮关节定义。",
+              "value-en": "The definition of the pulley joint."
+            },
+            {
+              "label": "返回值",
+              "value": "创建的滑轮关节。",
+              "value-en": "The created pulley joint."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-create_WheelJoint",
+          "name": "create_WheelJoint",
+          "signature": "create_WheelJoint(defStruct: physics2D_WheelJointDef): any;",
+          "summary": "创建轮子关节。",
+          "summary-en": "Create a wheel joint.",
+          "meta": [
+            {
+              "label": "defStruct",
+              "value": "轮子关节定义。",
+              "value-en": "The definition of the wheel joint."
+            },
+            {
+              "label": "返回值",
+              "value": "创建的轮子关节。",
+              "value-en": "The created wheel joint."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-create_WeldJoint",
+          "name": "create_WeldJoint",
+          "signature": "create_WeldJoint(defStruct: physics2D_WeldJointDef): any;",
+          "summary": "创建焊接关节。",
+          "summary-en": "Create a weld joint.",
+          "meta": [
+            {
+              "label": "defStruct",
+              "value": "焊接关节定义。",
+              "value-en": "The definition of the weld joint."
+            },
+            {
+              "label": "返回值",
+              "value": "创建的焊接关节。",
+              "value-en": "The created weld joint."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-create_MouseJoint",
+          "name": "create_MouseJoint",
+          "signature": "create_MouseJoint(defStruct: physics2D_MouseJointJointDef): any;",
+          "summary": "创建鼠标关节。",
+          "summary-en": "Create a mouse joint.",
+          "meta": [
+            {
+              "label": "defStruct",
+              "value": "鼠标关节定义。",
+              "value-en": "The definition of the mouse joint."
+            },
+            {
+              "label": "返回值",
+              "value": "创建的鼠标关节。",
+              "value-en": "The created mouse joint."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_MouseJoint_target",
+          "name": "set_MouseJoint_target",
+          "signature": "set_MouseJoint_target(joint: any, x: number, y: number): void;",
+          "summary": "设置鼠标关节的目标位置。",
+          "summary-en": "Set the target position of a mouse joint.",
+          "meta": [
+            {
+              "label": "joint",
+              "value": "鼠标关节。",
+              "value-en": "The mouse joint."
+            },
+            {
+              "label": "x",
+              "value": "目标位置的x坐标。",
+              "value-en": "The x-coordinate of the target position."
+            },
+            {
+              "label": "y",
+              "value": "目标位置的y坐标。",
+              "value-en": "The y-coordinate of the target position."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_MouseJoint_frequencyAndDampingRatio",
+          "name": "set_MouseJoint_frequencyAndDampingRatio",
+          "signature": "set_MouseJoint_frequencyAndDampingRatio(Joint: any, frequency: number, dampingRatio: number): void;",
+          "summary": "设置鼠标关节的频率和阻尼比。",
+          "summary-en": "Set the frequency and damping ratio of a mouse joint.",
+          "meta": [
+            {
+              "label": "Joint",
+              "value": "鼠标关节。",
+              "value-en": "The mouse joint."
+            },
+            {
+              "label": "frequency",
+              "value": "频率。",
+              "value-en": "The frequency."
+            },
+            {
+              "label": "dampingRatio",
+              "value": "阻尼比。",
+              "value-en": "The damping ratio."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-create_RevoluteJoint",
+          "name": "create_RevoluteJoint",
+          "signature": "create_RevoluteJoint(defStruct: physics2D_RevoluteJointDef): any;",
+          "summary": "创建旋转关节。",
+          "summary-en": "Create a revolute joint.",
+          "meta": [
+            {
+              "label": "defStruct",
+              "value": "旋转关节定义。",
+              "value-en": "The definition of the revolute joint."
+            },
+            {
+              "label": "返回值",
+              "value": "创建的旋转关节。",
+              "value-en": "The created revolute joint."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-create_MotorJoint",
+          "name": "create_MotorJoint",
+          "signature": "create_MotorJoint(defStruct: physics2D_MotorJointDef): any;",
+          "summary": "创建马达关节。",
+          "summary-en": "Create a motor joint.",
+          "meta": [
+            {
+              "label": "defStruct",
+              "value": "马达关节定义。",
+              "value-en": "The definition of the motor joint."
+            },
+            {
+              "label": "返回值",
+              "value": "创建的马达关节。",
+              "value-en": "The created motor joint."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_MotorJoint_linearOffset",
+          "name": "set_MotorJoint_linearOffset",
+          "signature": "set_MotorJoint_linearOffset(joint: any, x: number, y: number): void;",
+          "summary": "设置马达关节的线性偏移量。",
+          "summary-en": "Set the linear offset of a motor joint.",
+          "meta": [
+            {
+              "label": "joint",
+              "value": "马达关节。",
+              "value-en": "The motor joint."
+            },
+            {
+              "label": "x",
+              "value": "线性偏移量的x坐标。",
+              "value-en": "The x-coordinate of the linear offset."
+            },
+            {
+              "label": "y",
+              "value": "线性偏移量的y坐标。",
+              "value-en": "The y-coordinate of the linear offset."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_MotorJoint_SetAngularOffset",
+          "name": "set_MotorJoint_SetAngularOffset",
+          "signature": "set_MotorJoint_SetAngularOffset(joint: any, angular: number): void;",
+          "summary": "设置马达关节的角度偏移量。",
+          "summary-en": "Set the angular offset of a motor joint.",
+          "meta": [
+            {
+              "label": "joint",
+              "value": "马达关节。",
+              "value-en": "The motor joint."
+            },
+            {
+              "label": "angular",
+              "value": "角度偏移量。",
+              "value-en": "The angular offset."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_MotorJoint_SetMaxForce",
+          "name": "set_MotorJoint_SetMaxForce",
+          "signature": "set_MotorJoint_SetMaxForce(joint: any, maxForce: number): void;",
+          "summary": "设置马达关节的最大力。",
+          "summary-en": "Set the maximum force of a motor joint.",
+          "meta": [
+            {
+              "label": "joint",
+              "value": "马达关节。",
+              "value-en": "The motor joint."
+            },
+            {
+              "label": "maxForce",
+              "value": "最大力。",
+              "value-en": "The maximum force."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_MotorJoint_SetMaxTorque",
+          "name": "set_MotorJoint_SetMaxTorque",
+          "signature": "set_MotorJoint_SetMaxTorque(joint: any, maxTorque: number): void;",
+          "summary": "设置马达关节的最大扭矩。",
+          "summary-en": "Set the maximum torque of a motor joint.",
+          "meta": [
+            {
+              "label": "joint",
+              "value": "马达关节。",
+              "value-en": "The motor joint."
+            },
+            {
+              "label": "maxTorque",
+              "value": "最大扭矩。",
+              "value-en": "The maximum torque."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_MotorJoint_SetCorrectionFactor",
+          "name": "set_MotorJoint_SetCorrectionFactor",
+          "signature": "set_MotorJoint_SetCorrectionFactor(joint: any, correctionFactor: number): void;",
+          "summary": "设置马达关节的校正因子。",
+          "summary-en": "Set the correction factor of a motor joint.",
+          "meta": [
+            {
+              "label": "joint",
+              "value": "马达关节。",
+              "value-en": "The motor joint."
+            },
+            {
+              "label": "correctionFactor",
+              "value": "校正因子。",
+              "value-en": "The correction factor."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-create_PrismaticJoint",
+          "name": "create_PrismaticJoint",
+          "signature": "create_PrismaticJoint(def: physics2D_PrismaticJointDef): any;",
+          "summary": "创建平移关节。",
+          "summary-en": "Create a prismatic joint.",
+          "meta": [
+            {
+              "label": "def",
+              "value": "平移关节定义。",
+              "value-en": "The definition of the prismatic joint."
+            },
+            {
+              "label": "返回值",
+              "value": "创建的平移关节。",
+              "value-en": "The created prismatic joint."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-create_boxColliderShape",
+          "name": "create_boxColliderShape",
+          "signature": "create_boxColliderShape(): any;",
+          "summary": "创建盒子碰撞器形状。",
+          "summary-en": "Create a box collider shape.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "创建的盒子碰撞器形状。",
+              "value-en": "The created box collider shape."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_collider_SetAsBox",
+          "name": "set_collider_SetAsBox",
+          "signature": "set_collider_SetAsBox(shape: any, width: number, height: number, pos: IV2, scaleX: number, scaleY: number): void;",
+          "summary": "将盒子碰撞器的形状设置为盒子。",
+          "summary-en": "Set the shape of a box collider as a box.",
+          "meta": [
+            {
+              "label": "shape",
+              "value": "盒子碰撞器形状。",
+              "value-en": "The box collider shape."
+            },
+            {
+              "label": "width",
+              "value": "盒子的宽度。",
+              "value-en": "The width of the box."
+            },
+            {
+              "label": "height",
+              "value": "盒子的高度。",
+              "value-en": "The height of the box."
+            },
+            {
+              "label": "pos",
+              "value": "盒子的位置。",
+              "value-en": "The position of the box."
+            },
+            {
+              "label": "scaleX",
+              "value": "盒子的水平缩放。",
+              "value-en": "The horizontal scale of the box."
+            },
+            {
+              "label": "scaleY",
+              "value": "盒子的垂直缩放。",
+              "value-en": "The vertical scale of the box."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-create_ChainShape",
+          "name": "create_ChainShape",
+          "signature": "create_ChainShape(): any;",
+          "summary": "创建链条形状。",
+          "summary-en": "Create a chain shape.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "创建的链条形状。",
+              "value-en": "The created chain shape."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_ChainShape_data",
+          "name": "set_ChainShape_data",
+          "signature": "set_ChainShape_data(shape: any, x: number, y: number, arr: number[], loop: boolean, scaleX: number, scaleY: number): void;",
+          "summary": "设置链条形状的数据。",
+          "summary-en": "Set the data of a chain shape.",
+          "meta": [
+            {
+              "label": "shape",
+              "value": "链条形状。",
+              "value-en": "The chain shape."
+            },
+            {
+              "label": "x",
+              "value": "链条形状的位置的x坐标。",
+              "value-en": "The x-coordinate of the chain shape's position."
+            },
+            {
+              "label": "y",
+              "value": "链条形状的位置的y坐标。",
+              "value-en": "The y-coordinate of the chain shape's position."
+            },
+            {
+              "label": "arr",
+              "value": "链条形状的顶点数组。",
+              "value-en": "The vertex array of the chain shape."
+            },
+            {
+              "label": "loop",
+              "value": "链条形状是否为循环。",
+              "value-en": "Whether the chain shape is a loop."
+            },
+            {
+              "label": "scaleX",
+              "value": "链条形状的水平缩放。",
+              "value-en": "The horizontal scale of the chain shape."
+            },
+            {
+              "label": "scaleY",
+              "value": "链条形状的垂直缩放。",
+              "value-en": "The vertical scale of the chain shape."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-create_CircleShape",
+          "name": "create_CircleShape",
+          "signature": "create_CircleShape(): any;",
+          "summary": "创建圆形形状。",
+          "summary-en": "Create a circle shape.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "创建的圆形形状。",
+              "value-en": "The created circle shape."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_CircleShape_radius",
+          "name": "set_CircleShape_radius",
+          "signature": "set_CircleShape_radius(shape: any, radius: number, scale: number): void;",
+          "summary": "设置圆形形状的半径。",
+          "summary-en": "Set the radius of a circle shape.",
+          "meta": [
+            {
+              "label": "shape",
+              "value": "圆形形状。",
+              "value-en": "The circle shape."
+            },
+            {
+              "label": "radius",
+              "value": "圆形形状的半径。",
+              "value-en": "The radius of the circle shape."
+            },
+            {
+              "label": "scale",
+              "value": "圆形形状的缩放。",
+              "value-en": "The scale of the circle shape."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_CircleShape_pos",
+          "name": "set_CircleShape_pos",
+          "signature": "set_CircleShape_pos(shape: any, x: number, y: number, scale: number): void;",
+          "summary": "设置圆形形状的位置。",
+          "summary-en": "Set the position of a circle shape.",
+          "meta": [
+            {
+              "label": "shape",
+              "value": "圆形形状。",
+              "value-en": "The circle shape."
+            },
+            {
+              "label": "x",
+              "value": "圆形形状的位置的x坐标。",
+              "value-en": "The x-coordinate of the circle shape's position."
+            },
+            {
+              "label": "y",
+              "value": "圆形形状的位置的y坐标。",
+              "value-en": "The y-coordinate of the circle shape's position."
+            },
+            {
+              "label": "scale",
+              "value": "圆形形状的缩放。",
+              "value-en": "The scale of the circle shape."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-create_EdgeShape",
+          "name": "create_EdgeShape",
+          "signature": "create_EdgeShape(): any;",
+          "summary": "创建边缘形状。",
+          "summary-en": "Create an edge shape.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "创建的边缘形状。",
+              "value-en": "The created edge shape."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_EdgeShape_data",
+          "name": "set_EdgeShape_data",
+          "signature": "set_EdgeShape_data(shape: any, x: number, y: number, arr: number[], scaleX: number, scaleY: number): void;",
+          "summary": "设置边缘形状的数据。",
+          "summary-en": "Set the data of an edge shape.",
+          "meta": [
+            {
+              "label": "shape",
+              "value": "边缘形状。",
+              "value-en": "The edge shape."
+            },
+            {
+              "label": "x",
+              "value": "边缘形状的位置的x坐标。",
+              "value-en": "The x-coordinate of the edge shape's position."
+            },
+            {
+              "label": "y",
+              "value": "边缘形状的位置的y坐标。",
+              "value-en": "The y-coordinate of the edge shape's position."
+            },
+            {
+              "label": "arr",
+              "value": "边缘形状的顶点数组。",
+              "value-en": "The vertex array of the edge shape."
+            },
+            {
+              "label": "scaleX",
+              "value": "边缘形状的水平缩放。",
+              "value-en": "The horizontal scale of the edge shape."
+            },
+            {
+              "label": "scaleY",
+              "value": "边缘形状的垂直缩放。",
+              "value-en": "The vertical scale of the edge shape."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-create_PolygonShape",
+          "name": "create_PolygonShape",
+          "signature": "create_PolygonShape(): any;",
+          "summary": "创建多边形形状。",
+          "summary-en": "Create a polygon shape.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "创建的多边形形状。",
+              "value-en": "The created polygon shape."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_PolygonShape_data",
+          "name": "set_PolygonShape_data",
+          "signature": "set_PolygonShape_data(shape: any, x: number, y: number, arr: number[], scaleX: number, scaleY: number): void;",
+          "summary": "设置多边形形状的数据。",
+          "summary-en": "Set the data of a polygon shape.",
+          "meta": [
+            {
+              "label": "shape",
+              "value": "多边形形状。",
+              "value-en": "The polygon shape."
+            },
+            {
+              "label": "x",
+              "value": "多边形形状的位置的x坐标。",
+              "value-en": "The x-coordinate of the polygon shape's position."
+            },
+            {
+              "label": "y",
+              "value": "多边形形状的位置的y坐标。",
+              "value-en": "The y-coordinate of the polygon shape's position."
+            },
+            {
+              "label": "arr",
+              "value": "多边形形状的顶点数组。",
+              "value-en": "The vertex array of the polygon shape."
+            },
+            {
+              "label": "scaleX",
+              "value": "多边形形状的水平缩放。",
+              "value-en": "The horizontal scale of the polygon shape."
+            },
+            {
+              "label": "scaleY",
+              "value": "多边形形状的垂直缩放。",
+              "value-en": "The vertical scale of the polygon shape."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createFixtureDef",
+          "name": "createFixtureDef",
+          "signature": "createFixtureDef(fixtureDef: FixtureBox2DDef): any;",
+          "summary": "创建夹具定义。",
+          "summary-en": "Create a fixture definition.",
+          "meta": [
+            {
+              "label": "fixtureDef",
+              "value": "夹具定义。",
+              "value-en": "The fixture definition."
+            },
+            {
+              "label": "返回值",
+              "value": "创建的夹具定义。",
+              "value-en": "The created fixture definition."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_fixtureDef_GroupIndex",
+          "name": "set_fixtureDef_GroupIndex",
+          "signature": "set_fixtureDef_GroupIndex(def: any, groupIndex: number): void;",
+          "summary": "设置夹具定义的组索引。",
+          "summary-en": "Set the group index of a fixture definition.",
+          "meta": [
+            {
+              "label": "def",
+              "value": "夹具定义。",
+              "value-en": "The fixture definition."
+            },
+            {
+              "label": "groupIndex",
+              "value": "组索引。",
+              "value-en": "The group index."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_fixtureDef_CategoryBits",
+          "name": "set_fixtureDef_CategoryBits",
+          "signature": "set_fixtureDef_CategoryBits(def: any, categoryBits: number): void;",
+          "summary": "设置夹具定义的类别位。",
+          "summary-en": "Set the category bits of a fixture definition.",
+          "meta": [
+            {
+              "label": "def",
+              "value": "夹具定义。",
+              "value-en": "The fixture definition."
+            },
+            {
+              "label": "categoryBits",
+              "value": "类别位。",
+              "value-en": "The category bits."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_fixtureDef_maskBits",
+          "name": "set_fixtureDef_maskBits",
+          "signature": "set_fixtureDef_maskBits(def: any, maskbits: number): void;",
+          "summary": "设置夹具定义的掩码位。",
+          "summary-en": "Set the mask bits of a fixture definition.",
+          "meta": [
+            {
+              "label": "def",
+              "value": "夹具定义。",
+              "value-en": "The fixture definition."
+            },
+            {
+              "label": "maskbits",
+              "value": "掩码位。",
+              "value-en": "The mask bits."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createfixture",
+          "name": "createfixture",
+          "signature": "createfixture(body: any, fixtureDef: any): any;",
+          "summary": "通过物体和定义创建夹具。",
+          "summary-en": "Create a fixture by body and definition.",
+          "meta": [
+            {
+              "label": "body",
+              "value": "物体。",
+              "value-en": "The body."
+            },
+            {
+              "label": "fixtureDef",
+              "value": "夹具定义。",
+              "value-en": "The fixture definition."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_fixture_collider",
+          "name": "set_fixture_collider",
+          "signature": "set_fixture_collider(fixture: any, instance: ColliderBase): void;",
+          "summary": "设置夹具的碰撞器。",
+          "summary-en": "Set the collider of a fixture.",
+          "meta": [
+            {
+              "label": "fixture",
+              "value": "夹具。",
+              "value-en": "The fixture."
+            },
+            {
+              "label": "instance",
+              "value": "碰撞器实例。",
+              "value-en": "The collider instance."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_fixture_body",
+          "name": "get_fixture_body",
+          "signature": "get_fixture_body(fixture: any): any;",
+          "summary": "获取夹具的物体。",
+          "summary-en": "Get the body of a fixture.",
+          "meta": [
+            {
+              "label": "fixture",
+              "value": "夹具。",
+              "value-en": "The fixture."
+            },
+            {
+              "label": "返回值",
+              "value": "夹具的物体。",
+              "value-en": "The body of the fixture."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-rigidBody_DestroyFixture",
+          "name": "rigidBody_DestroyFixture",
+          "signature": "rigidBody_DestroyFixture(body: any, fixture: any): void;",
+          "summary": "销毁刚体的一个夹具。",
+          "summary-en": "Destroy a fixture of a rigid body.",
+          "meta": [
+            {
+              "label": "body",
+              "value": "刚体。",
+              "value-en": "The rigid body."
+            },
+            {
+              "label": "fixture",
+              "value": "要销毁的夹具。",
+              "value-en": "The fixture to destroy."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-rigidBodyDef_Create",
+          "name": "rigidBodyDef_Create",
+          "signature": "rigidBodyDef_Create(rigidbodyDef: RigidBody2DInfo): any;",
+          "summary": "创建刚体定义。",
+          "summary-en": "Create a rigid body definition.",
+          "meta": [
+            {
+              "label": "rigidbodyDef",
+              "value": "刚体定义。",
+              "value-en": "The rigid body definition."
+            },
+            {
+              "label": "返回值",
+              "value": "创建的刚体。",
+              "value-en": "The created rigid body."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_RigidBody_Position",
+          "name": "get_RigidBody_Position",
+          "signature": "get_RigidBody_Position(body: any, v2: Vector2): void;",
+          "summary": "获取刚体的位置。",
+          "summary-en": "Get the position of a rigid body.",
+          "meta": [
+            {
+              "label": "body",
+              "value": "刚体。",
+              "value-en": "The rigid body."
+            },
+            {
+              "label": "v2",
+              "value": "用于存储位置的向量。",
+              "value-en": "The vector to store the position."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_RigidBody_Angle",
+          "name": "get_RigidBody_Angle",
+          "signature": "get_RigidBody_Angle(body: any): number;",
+          "summary": "获取刚体的角度。",
+          "summary-en": "Get the angle of a rigid body.",
+          "meta": [
+            {
+              "label": "body",
+              "value": "刚体。",
+              "value-en": "The rigid body."
+            },
+            {
+              "label": "返回值",
+              "value": "刚体的角度。",
+              "value-en": "The angle of the rigid body."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_RigibBody_Enable",
+          "name": "set_RigibBody_Enable",
+          "signature": "set_RigibBody_Enable(body: any, enable: boolean): void;",
+          "summary": "设置刚体是否激活。",
+          "summary-en": "Set the enable of a rigid body.",
+          "meta": [
+            {
+              "label": "body",
+              "value": "刚体。",
+              "value-en": "The rigid body."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_RigibBody_Transform",
+          "name": "set_RigibBody_Transform",
+          "signature": "set_RigibBody_Transform(body: any, x: number, y: number, angle: any): void;",
+          "summary": "设置刚体的变换。",
+          "summary-en": "Set the transform of a rigid body.",
+          "meta": [
+            {
+              "label": "body",
+              "value": "刚体。",
+              "value-en": "The rigid body."
+            },
+            {
+              "label": "x",
+              "value": "位置的x坐标。",
+              "value-en": "The x-coordinate of the position."
+            },
+            {
+              "label": "y",
+              "value": "位置的y坐标。",
+              "value-en": "The y-coordinate of the position."
+            },
+            {
+              "label": "angle",
+              "value": "刚体的角度。",
+              "value-en": "The angle of the rigid body."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_rigidBody_WorldPoint",
+          "name": "get_rigidBody_WorldPoint",
+          "signature": "get_rigidBody_WorldPoint(body: any, x: number, y: number): IV2;",
+          "summary": "获取刚体的世界坐标点。",
+          "summary-en": "Get the world point of a rigid body.",
+          "meta": [
+            {
+              "label": "body",
+              "value": "刚体。",
+              "value-en": "The rigid body."
+            },
+            {
+              "label": "x",
+              "value": "局部坐标的x坐标。",
+              "value-en": "The x-coordinate of the local point."
+            },
+            {
+              "label": "y",
+              "value": "局部坐标的y坐标。",
+              "value-en": "The y-coordinate of the local point."
+            },
+            {
+              "label": "返回值",
+              "value": "世界坐标点。",
+              "value-en": "The world point."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_rigidBody_LocalPoint",
+          "name": "get_rigidBody_LocalPoint",
+          "signature": "get_rigidBody_LocalPoint(body: any, x: number, y: number): IV2;",
+          "summary": "获取刚体的本地坐标点。",
+          "summary-en": "Get the local point of a rigid body.",
+          "meta": [
+            {
+              "label": "body",
+              "value": "刚体。",
+              "value-en": "The rigid body."
+            },
+            {
+              "label": "x",
+              "value": "世界坐标的x坐标。",
+              "value-en": "The x-coordinate of the world point."
+            },
+            {
+              "label": "y",
+              "value": "世界坐标的y坐标。",
+              "value-en": "The y-coordinate of the world point."
+            },
+            {
+              "label": "返回值",
+              "value": "本地坐标点。",
+              "value-en": "The local point."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-rigidBody_applyForce",
+          "name": "rigidBody_applyForce",
+          "signature": "rigidBody_applyForce(body: any, force: IV2, position: IV2): void;",
+          "summary": "对刚体施加力。",
+          "summary-en": "Apply a force to a rigid body.",
+          "meta": [
+            {
+              "label": "body",
+              "value": "刚体。",
+              "value-en": "The rigid body."
+            },
+            {
+              "label": "force",
+              "value": "施加的力。",
+              "value-en": "The force to apply."
+            },
+            {
+              "label": "position",
+              "value": "施加力的位置。",
+              "value-en": "The position to apply the force."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-rigidBody_applyForceToCenter",
+          "name": "rigidBody_applyForceToCenter",
+          "signature": "rigidBody_applyForceToCenter(body: any, force: IV2): void;",
+          "summary": "对刚体的中心施加力。",
+          "summary-en": "Apply a force to the center of a rigid body.",
+          "meta": [
+            {
+              "label": "body",
+              "value": "刚体。",
+              "value-en": "The rigid body."
+            },
+            {
+              "label": "force",
+              "value": "施加的力。",
+              "value-en": "The force to apply."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-rigidbody_ApplyLinearImpulse",
+          "name": "rigidbody_ApplyLinearImpulse",
+          "signature": "rigidbody_ApplyLinearImpulse(body: any, impulse: IV2, position: IV2): void;",
+          "summary": "对刚体施加线性冲量。",
+          "summary-en": "Apply a linear impulse to a rigid body.",
+          "meta": [
+            {
+              "label": "body",
+              "value": "刚体。",
+              "value-en": "The rigid body."
+            },
+            {
+              "label": "impulse",
+              "value": "施加的线性冲量。",
+              "value-en": "The linear impulse to apply."
+            },
+            {
+              "label": "position",
+              "value": "施加线性冲量的位置。",
+              "value-en": "The position to apply the impulse."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-rigidbody_ApplyLinearImpulseToCenter",
+          "name": "rigidbody_ApplyLinearImpulseToCenter",
+          "signature": "rigidbody_ApplyLinearImpulseToCenter(body: any, impulse: IV2): void;",
+          "summary": "对刚体的中心施加线性冲量。",
+          "summary-en": "Apply a linear impulse to the center of a rigid body.",
+          "meta": [
+            {
+              "label": "body",
+              "value": "刚体。",
+              "value-en": "The rigid body."
+            },
+            {
+              "label": "impulse",
+              "value": "施加的线性冲量。",
+              "value-en": "The linear impulse to apply."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-rigidbody_applyTorque",
+          "name": "rigidbody_applyTorque",
+          "signature": "rigidbody_applyTorque(body: any, torque: number): void;",
+          "summary": "对刚体施加扭矩，使其旋转。",
+          "summary-en": "Apply torque to a rigid body to make it rotate.",
+          "meta": [
+            {
+              "label": "body",
+              "value": "刚体。",
+              "value-en": "The rigid body."
+            },
+            {
+              "label": "torque",
+              "value": "施加的扭矩。",
+              "value-en": "The torque to apply."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_rigidbody_Velocity",
+          "name": "set_rigidbody_Velocity",
+          "signature": "set_rigidbody_Velocity(body: any, velocity: IV2): void;",
+          "summary": "设置速度，比如{x:10,y:10}",
+          "summary-en": "The velocity to set, e.g., {x: 10, y: 10}.",
+          "meta": [
+            {
+              "label": "body",
+              "value": "刚体。",
+              "value-en": "The rigid body."
+            },
+            {
+              "label": "velocity",
+              "value": "速度。",
+              "value-en": "The velocity to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_rigidbody_Awake",
+          "name": "set_rigidbody_Awake",
+          "signature": "set_rigidbody_Awake(body: any, awake: boolean): void;",
+          "summary": "设置刚体的唤醒状态。",
+          "summary-en": "Set the awake state of a rigid body.",
+          "meta": [
+            {
+              "label": "body",
+              "value": "刚体。",
+              "value-en": "The rigid body."
+            },
+            {
+              "label": "awake",
+              "value": "唤醒状态。",
+              "value-en": "The awake state."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_rigidbody_Mass",
+          "name": "get_rigidbody_Mass",
+          "signature": "get_rigidbody_Mass(body: any): number;",
+          "summary": "获取刚体的质量。",
+          "summary-en": "Get the mass of a rigid body.",
+          "meta": [
+            {
+              "label": "body",
+              "value": "刚体。",
+              "value-en": "The rigid body."
+            },
+            {
+              "label": "返回值",
+              "value": "刚体的质量。",
+              "value-en": "The mass of the rigid body."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_rigidbody_Mass",
+          "name": "set_rigidbody_Mass",
+          "signature": "set_rigidbody_Mass(body: any, massValue: number, centerofMass: IV2, inertiaValue: number): void;",
+          "summary": "设置刚体的质量。",
+          "summary-en": "Set the mass of a rigid body.",
+          "meta": [
+            {
+              "label": "body",
+              "value": "刚体。",
+              "value-en": "The rigid body."
+            },
+            {
+              "label": "mass",
+              "value": "要设置的质量。",
+              "value-en": "The mass to set."
+            },
+            {
+              "label": "centerofMass",
+              "value": "要设置的质心。",
+              "value-en": "The center of mass to set."
+            },
+            {
+              "label": "inertia",
+              "value": "要设置的惯性张量。",
+              "value-en": "The inertia to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_rigidBody_Center",
+          "name": "get_rigidBody_Center",
+          "signature": "get_rigidBody_Center(body: any): IV2;",
+          "summary": "获取质心相对于节点 (0, 0) 点的位置偏移。",
+          "summary-en": "Get the offset of the center of mass relative to the node (0, 0) point.",
+          "meta": [
+            {
+              "label": "body",
+              "value": "刚体。",
+              "value-en": "The rigid body."
+            },
+            {
+              "label": "返回值",
+              "value": "质心相对于节点 (0, 0) 点的位置偏移。",
+              "value-en": "The offset of the center of mass."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_rigidbody_Inertia",
+          "name": "get_rigidbody_Inertia",
+          "signature": "get_rigidbody_Inertia(body: any): number;",
+          "summary": "获取刚体的转动张量",
+          "summary-en": "Get the inertia tensor of the rigid body.",
+          "meta": [
+            {
+              "label": "body",
+              "value": "刚体。",
+              "value-en": "The rigid body."
+            },
+            {
+              "label": "返回值",
+              "value": "刚体的转动张量。",
+              "value-en": "The inertia tensor of the rigid body."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_rigidBody_IsAwake",
+          "name": "get_rigidBody_IsAwake",
+          "signature": "get_rigidBody_IsAwake(body: any): any;",
+          "summary": "检查刚体是否处于唤醒状态。",
+          "summary-en": "Check if a rigid body is awake.",
+          "meta": [
+            {
+              "label": "body",
+              "value": "刚体。",
+              "value-en": "The rigid body."
+            },
+            {
+              "label": "返回值",
+              "value": "若刚体处于唤醒状态，则返回true，否则返回false。",
+              "value-en": "True if the rigid body is awake, false otherwise."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_rigidBody_WorldCenter",
+          "name": "get_rigidBody_WorldCenter",
+          "signature": "get_rigidBody_WorldCenter(body: any): IV2;",
+          "summary": "获取质心相对于 Physics.I.worldRoot 节点的世界坐标。",
+          "summary-en": "Get the world coordinates of the center of mass relative to the Physics.I.worldRoot node.",
+          "meta": [
+            {
+              "label": "body",
+              "value": "刚体。",
+              "value-en": "The rigid body."
+            },
+            {
+              "label": "返回值",
+              "value": "质心相对于 Physics.I.worldRoot 节点的世界坐标。",
+              "value-en": "The world coordinates of the center of mass."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_rigidBody_type",
+          "name": "set_rigidBody_type",
+          "signature": "set_rigidBody_type(body: any, value: string): void;",
+          "summary": "设置刚体的类型。",
+          "summary-en": "Set the type of a rigid body.",
+          "meta": [
+            {
+              "label": "body",
+              "value": "刚体。",
+              "value-en": "The rigid body."
+            },
+            {
+              "label": "value",
+              "value": "刚体的类型。",
+              "value-en": "The type of the rigid body."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_rigidBody_gravityScale",
+          "name": "set_rigidBody_gravityScale",
+          "signature": "set_rigidBody_gravityScale(body: any, value: number): void;",
+          "summary": "设置刚体的重力缩放因子。",
+          "summary-en": "Set the gravity scale of a rigid body.",
+          "meta": [
+            {
+              "label": "body",
+              "value": "刚体。",
+              "value-en": "The rigid body."
+            },
+            {
+              "label": "value",
+              "value": "重力缩放因子。",
+              "value-en": "The gravity scale."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_rigidBody_allowRotation",
+          "name": "set_rigidBody_allowRotation",
+          "signature": "set_rigidBody_allowRotation(body: any, value: boolean): void;",
+          "summary": "设置刚体是否允许旋转。",
+          "summary-en": "Set whether a rigid body allows rotation.",
+          "meta": [
+            {
+              "label": "body",
+              "value": "刚体。",
+              "value-en": "The rigid body."
+            },
+            {
+              "label": "value",
+              "value": "若为true，则刚体允许旋转；若为false，则刚体不允许旋转。",
+              "value-en": "True if the rigid body allows rotation, false otherwise."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_rigidBody_allowSleep",
+          "name": "set_rigidBody_allowSleep",
+          "signature": "set_rigidBody_allowSleep(body: any, value: boolean): void;",
+          "summary": "设置刚体是否允许休眠。",
+          "summary-en": "Set whether a rigid body allows sleeping.",
+          "meta": [
+            {
+              "label": "body",
+              "value": "刚体。",
+              "value-en": "The rigid body."
+            },
+            {
+              "label": "value",
+              "value": "若为true，则刚体允许休眠；若为false，则刚体不允许休眠。",
+              "value-en": "True if the rigid body allows sleeping, false otherwise."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_rigidBody_angularDamping",
+          "name": "set_rigidBody_angularDamping",
+          "signature": "set_rigidBody_angularDamping(body: any, value: number): void;",
+          "summary": "设置刚体的角阻尼。",
+          "summary-en": "Set the angular damping of a rigid body.",
+          "meta": [
+            {
+              "label": "body",
+              "value": "刚体。",
+              "value-en": "The rigid body."
+            },
+            {
+              "label": "value",
+              "value": "角阻尼。",
+              "value-en": "The angular damping."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_rigidBody_angularVelocity",
+          "name": "get_rigidBody_angularVelocity",
+          "signature": "get_rigidBody_angularVelocity(body: any): number;",
+          "summary": "获取刚体的角速度。",
+          "summary-en": "Get the angular velocity of a rigid body.",
+          "meta": [
+            {
+              "label": "body",
+              "value": "刚体。",
+              "value-en": "The rigid body."
+            },
+            {
+              "label": "返回值",
+              "value": "角速度。",
+              "value-en": "The angular velocity."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_rigidBody_angularVelocity",
+          "name": "set_rigidBody_angularVelocity",
+          "signature": "set_rigidBody_angularVelocity(body: any, value: number): void;",
+          "summary": "设置刚体的角速度。",
+          "summary-en": "Set the angular velocity of a rigid body.",
+          "meta": [
+            {
+              "label": "body",
+              "value": "刚体。",
+              "value-en": "The rigid body."
+            },
+            {
+              "label": "value",
+              "value": "角速度。",
+              "value-en": "The angular velocity."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_rigidBody_linearDamping",
+          "name": "set_rigidBody_linearDamping",
+          "signature": "set_rigidBody_linearDamping(body: any, value: number): void;",
+          "summary": "设置刚体的线性阻尼。",
+          "summary-en": "Set the linear damping of a rigid body.",
+          "meta": [
+            {
+              "label": "body",
+              "value": "刚体。",
+              "value-en": "The rigid body."
+            },
+            {
+              "label": "value",
+              "value": "线性阻尼。",
+              "value-en": "The linear damping."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_rigidBody_linearVelocity",
+          "name": "get_rigidBody_linearVelocity",
+          "signature": "get_rigidBody_linearVelocity(body: any): IV2;",
+          "summary": "获取刚体的线性速度。",
+          "summary-en": "Get the linear velocity of a rigid body.",
+          "meta": [
+            {
+              "label": "body",
+              "value": "刚体。",
+              "value-en": "The rigid body."
+            },
+            {
+              "label": "返回值",
+              "value": "线性速度。",
+              "value-en": "The linear velocity."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_rigidBody_linearVelocity",
+          "name": "set_rigidBody_linearVelocity",
+          "signature": "set_rigidBody_linearVelocity(body: any, value: IV2): void;",
+          "summary": "设置刚体的线性速度。",
+          "summary-en": "Set the linear velocity of a rigid body.",
+          "meta": [
+            {
+              "label": "body",
+              "value": "刚体。",
+              "value-en": "The rigid body."
+            },
+            {
+              "label": "value",
+              "value": "线性速度。",
+              "value-en": "The linear velocity."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_rigidBody_bullet",
+          "name": "set_rigidBody_bullet",
+          "signature": "set_rigidBody_bullet(body: any, value: boolean): void;",
+          "summary": "设置刚体是否为子弹。",
+          "summary-en": "Set whether a rigid body is a bullet.",
+          "meta": [
+            {
+              "label": "body",
+              "value": "刚体。",
+              "value-en": "The rigid body."
+            },
+            {
+              "label": "value",
+              "value": "若为true，则刚体为子弹；若为false，则刚体不是子弹。",
+              "value-en": "True if the rigid body is a bullet, false otherwise."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-retSet_rigidBody_MassData",
+          "name": "retSet_rigidBody_MassData",
+          "signature": "retSet_rigidBody_MassData(body: any): void;",
+          "summary": "重置刚体的质量数据。",
+          "summary-en": "Reset the mass data of a rigid body.",
+          "meta": [
+            {
+              "label": "body",
+              "value": "刚体。",
+              "value-en": "The rigid body."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "实现Box2D c++ 2.4.1 版本",
+    "summary-en": "Implements Box2D c++ version 2.4.1",
+    "letter": "P",
+    "keywords": "gravity allowSleeping initialize start update sendEvent createBody removeBody createJoint removeJoint getJoint_userData getJoint_userData_destroy set_Joint_EnableMotor set_Joint_SetMotorSpeed set_Joint_SetMaxMotorTorque set_Joint_EnableLimit set_Joint_SetLimits set_Joint_frequencyAndDampingRatio createDistanceJoint set_DistanceJoint_length set_DistanceJoint_MaxLength set_DistanceJoint_MinLength set_DistanceJointStiffnessDamping create_GearJoint set_GearJoint_SetRatio create_PulleyJoint create_WheelJoint create_WeldJoint create_MouseJoint set_MouseJoint_target set_MouseJoint_frequencyAndDampingRatio create_RevoluteJoint create_MotorJoint set_MotorJoint_linearOffset set_MotorJoint_SetAngularOffset set_MotorJoint_SetMaxForce set_MotorJoint_SetMaxTorque set_MotorJoint_SetCorrectionFactor create_PrismaticJoint create_boxColliderShape set_collider_SetAsBox create_ChainShape set_ChainShape_data create_CircleShape set_CircleShape_radius set_CircleShape_pos create_EdgeShape set_EdgeShape_data create_PolygonShape set_PolygonShape_data createFixtureDef set_fixtureDef_GroupIndex set_fixtureDef_CategoryBits set_fixtureDef_maskBits createfixture set_fixture_collider get_fixture_body rigidBody_DestroyFixture rigidBodyDef_Create get_RigidBody_Position get_RigidBody_Angle set_RigibBody_Enable set_RigibBody_Transform get_rigidBody_WorldPoint get_rigidBody_LocalPoint rigidBody_applyForce rigidBody_applyForceToCenter rigidbody_ApplyLinearImpulse rigidbody_ApplyLinearImpulseToCenter rigidbody_applyTorque set_rigidbody_Velocity set_rigidbody_Awake get_rigidbody_Mass set_rigidbody_Mass get_rigidBody_Center get_rigidbody_Inertia get_rigidBody_IsAwake get_rigidBody_WorldCenter set_rigidBody_type set_rigidBody_gravityScale set_rigidBody_allowRotation set_rigidBody_allowSleep set_rigidBody_angularDamping get_rigidBody_angularVelocity set_rigidBody_angularVelocity set_rigidBody_linearDamping get_rigidBody_linearVelocity set_rigidBody_linearVelocity set_rigidBody_bullet retSet_rigidBody_MassData"
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "slug": "AnimatorTransition2D",
+  "name": "Laya.AnimatorTransition2D",
+  "shortName": "AnimatorTransition2D",
+  "kind": "类",
+  "signature": "class AnimatorTransition2D",
+  "signatures": [
+    "class AnimatorTransition2D"
+  ],
+  "summary": "2D动画过渡",
+  "summary-en": "2D animation transition",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-mute",
+          "name": "mute",
+          "signature": "mute: boolean;",
+          "summary": "状态是否被禁用。",
+          "summary-en": "Whether the state is muted.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-exitTime",
+          "name": "exitTime",
+          "signature": "exitTime: number;",
+          "summary": "状态的退出时间。",
+          "summary-en": "The exit time of the state.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-exitByTime",
+          "name": "exitByTime",
+          "signature": "exitByTime: boolean;",
+          "summary": "是否设置生效时间。",
+          "summary-en": "Is the effective time set.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-transstartoffset",
+          "name": "transstartoffset",
+          "signature": "transstartoffset: number;",
+          "summary": "过渡中下一个状态的归一化播放位置。",
+          "summary-en": "The normalized playback position of the next state in the transition.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-transduration",
+          "name": "transduration",
+          "signature": "transduration: number;",
+          "summary": "归一化的过渡持续时间。",
+          "summary-en": "The normalized transition duration.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-conditions",
+          "name": "conditions",
+          "signature": "conditions: AnimatorStateCondition[];",
+          "summary": "过渡条件。",
+          "summary-en": "Transition conditions",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destState",
+          "name": "destState",
+          "signature": "destState: AnimatorState2D;",
+          "summary": "过渡的目标状态。",
+          "summary-en": "The destination state for the transition.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isAndOperEnabled",
+          "name": "isAndOperEnabled",
+          "signature": "isAndOperEnabled: boolean;",
+          "summary": "当有多个条件的时候是否使用与操作",
+          "summary-en": "Whether to use and operate when there are multiple conditions",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "Animatortransition2D的构造方法",
+          "summary-en": "Constructor method of Animatortransition2D.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-addCondition",
+          "name": "addCondition",
+          "signature": "addCondition(condition: AnimatorStateCondition): void;",
+          "summary": "向条件列表中添加一个状态转换条件。",
+          "summary-en": "Adds a state transition condition to the list of conditions.",
+          "meta": [
+            {
+              "label": "condition",
+              "value": "要添加的状态转换条件。",
+              "value-en": "The AnimatorStateCondition to be added."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeCondition",
+          "name": "removeCondition",
+          "signature": "removeCondition(condition: AnimatorStateCondition): void;",
+          "summary": "从条件列表中删除一个状态转换条件。",
+          "summary-en": "Removes a state transition condition from the list of conditions.",
+          "meta": [
+            {
+              "label": "condition",
+              "value": "要删除的状态转换条件。",
+              "value-en": "The AnimatorStateCondition to be removed."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-check",
+          "name": "check",
+          "signature": "check(normalizeTime: number, paramsMap: Record<string, Animation2DParm>, isReplay: boolean): boolean;",
+          "summary": "根据归一化时间、条件参数和重播状态检查过渡是否启用。",
+          "summary-en": "Checks whether the transition is enabled based on the normalized time, condition parameters, and replay status.",
+          "meta": [
+            {
+              "label": "normalizeTime",
+              "value": "动画中当前的归一化时间（0到1之间）。",
+              "value-en": "The current normalized time (between 0 and 1) in the animation."
+            },
+            {
+              "label": "paramsMap",
+              "value": "条件组",
+              "value-en": "Condition group"
+            },
+            {
+              "label": "isReplay",
+              "value": "是否重复播放",
+              "value-en": "Whether to repeat playback."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "2D动画过渡",
+    "summary-en": "2D animation transition",
+    "letter": "A",
+    "keywords": "mute exitTime exitByTime transstartoffset transduration conditions destState isAndOperEnabled constructor addCondition removeCondition check"
+  }
+}

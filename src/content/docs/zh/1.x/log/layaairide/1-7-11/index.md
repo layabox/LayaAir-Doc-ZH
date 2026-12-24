@@ -1,0 +1,17 @@
+---
+title: "1 7 11"
+description: "LayaAir 1.x 文档，介绍1 7 11。"
+slug: "log/layaairide/1-7-11"
+draft: true
+---
+
+- **编辑相关**
+
+  解决同时有anchor值和left top值拖动不对的问题
+  解决数字型的下拉框可能无法正确显示当前选项的问题
+  增加位图字体文件加载出错的提示
+
+- **IDE工具相关**
+
+  Spine转换工具增加对不带版本号的spine文件的处理
+  增加psd文件直接转换为UI的工具（测试版本）

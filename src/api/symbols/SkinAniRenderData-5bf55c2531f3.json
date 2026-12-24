@@ -1,0 +1,349 @@
+{
+  "slug": "SkinAniRenderData",
+  "name": "Laya.SkinAniRenderData",
+  "shortName": "SkinAniRenderData",
+  "kind": "类",
+  "signature": "class SkinAniRenderData",
+  "signatures": [
+    "class SkinAniRenderData"
+  ],
+  "summary": "表示骨骼动画的皮肤动画渲染数据。",
+  "summary-en": "Represents skin animation render data for spine animations.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-name",
+          "name": "name",
+          "signature": "name: string;",
+          "summary": "皮肤动画的名称。",
+          "summary-en": "Name of the skin animation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-canInstance",
+          "name": "canInstance",
+          "signature": "canInstance: boolean;",
+          "summary": "指示皮肤是否可以实例化。",
+          "summary-en": "Indicates if the skin can be instanced.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ibs",
+          "name": "ibs",
+          "signature": "ibs: IBRenderData[];",
+          "summary": "索引缓冲区渲染数据数组。",
+          "summary-en": "Array of index buffer render data.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-mainibRender",
+          "name": "mainibRender",
+          "signature": "mainibRender: IBRenderData;",
+          "summary": "主索引缓冲区渲染数据。",
+          "summary-en": "Main index buffer render data.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-vb",
+          "name": "vb",
+          "signature": "vb: VBCreator;",
+          "summary": "顶点缓冲区创建器。",
+          "summary-en": "Vertex buffer creator.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-mainIB",
+          "name": "mainIB",
+          "signature": "mainIB: IBCreator;",
+          "summary": "主索引缓冲区创建器。",
+          "summary-en": "Main index buffer creator.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-mutiRenderAble",
+          "name": "mutiRenderAble",
+          "signature": "mutiRenderAble: boolean;",
+          "summary": "指示是否可能进行多次渲染调用。",
+          "summary-en": "Indicates if multiple render calls are possible.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isNormalRender",
+          "name": "isNormalRender",
+          "signature": "isNormalRender: boolean;",
+          "summary": "指示是否需要正常渲染。",
+          "summary-en": "Indicates if normal rendering is required.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-checkVBChange",
+          "name": "checkVBChange",
+          "signature": "checkVBChange: (slots: spine.Slot[]) => boolean;",
+          "summary": "检查顶点缓冲区变化的函数。",
+          "summary-en": "Function to check vertex buffer changes.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateBoneMat",
+          "name": "updateBoneMat",
+          "signature": "updateBoneMat: (delta: number, animation: AnimationRender, bones: spine.Bone[], state: spine.AnimationState, boneMat: Float32Array) => void;",
+          "summary": "更新骨骼矩阵的函数。",
+          "summary-en": "Function to update bone matrices.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-changeVB",
+          "name": "changeVB",
+          "signature": "changeVB: IVBChange[];",
+          "summary": "顶点缓冲区变化数组。",
+          "summary-en": "Array of vertex buffer changes.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-checkVBChangeEmpty",
+          "name": "checkVBChangeEmpty",
+          "signature": "checkVBChangeEmpty(slots: spine.Slot[]): boolean;",
+          "summary": "空的顶点缓冲区变化检查。",
+          "summary-en": "Empty check for vertex buffer changes.",
+          "meta": [
+            {
+              "label": "slots",
+              "value": "骨骼插槽。",
+              "value-en": "Spine slots."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-checkVBChangeS",
+          "name": "checkVBChangeS",
+          "signature": "checkVBChangeS(slots: spine.Slot[]): boolean;",
+          "summary": "检查顶点缓冲区变化。",
+          "summary-en": "Checks for vertex buffer changes.",
+          "meta": [
+            {
+              "label": "slots",
+              "value": "骨骼插槽。",
+              "value-en": "Spine slots."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getIB",
+          "name": "getIB",
+          "signature": "getIB(frameIndex: number): IBRenderData;",
+          "summary": "获取给定帧索引的索引缓冲区。",
+          "summary-en": "Gets the index buffer for a given frame index.",
+          "meta": [
+            {
+              "label": "frameIndex",
+              "value": "帧索引。",
+              "value-en": "The frame index."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateBoneMatCache",
+          "name": "updateBoneMatCache",
+          "signature": "updateBoneMatCache(delta: number, animation: AnimationRender, bones: spine.Bone[], state: spine.AnimationState, boneMat: Float32Array): void;",
+          "summary": "使用缓存数据更新骨骼矩阵。",
+          "summary-en": "Updates bone matrices using cached data.",
+          "meta": [
+            {
+              "label": "delta",
+              "value": "时间增量。",
+              "value-en": "Time delta."
+            },
+            {
+              "label": "animation",
+              "value": "动画渲染数据。",
+              "value-en": "Animation render data."
+            },
+            {
+              "label": "bones",
+              "value": "骨骼数组。",
+              "value-en": "Spine bones."
+            },
+            {
+              "label": "state",
+              "value": "骨骼动画状态。",
+              "value-en": "Spine animation state."
+            },
+            {
+              "label": "boneMat",
+              "value": "骨骼矩阵数组。",
+              "value-en": "Bone matrix array."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateBoneMatCacheEvent",
+          "name": "updateBoneMatCacheEvent",
+          "signature": "updateBoneMatCacheEvent(delta: number, animation: AnimationRender, bones: spine.Bone[], state: spine.AnimationState, boneMat: Float32Array): void;",
+          "summary": "使用缓存数据更新骨骼矩阵并处理事件。",
+          "summary-en": "Updates bone matrices using cached data and handles events.",
+          "meta": [
+            {
+              "label": "delta",
+              "value": "时间增量。",
+              "value-en": "Time delta."
+            },
+            {
+              "label": "animation",
+              "value": "动画渲染数据。",
+              "value-en": "Animation render data."
+            },
+            {
+              "label": "bones",
+              "value": "骨骼数组。",
+              "value-en": "Spine bones."
+            },
+            {
+              "label": "state",
+              "value": "骨骼动画状态。",
+              "value-en": "Spine animation state."
+            },
+            {
+              "label": "boneMat",
+              "value": "骨骼矩阵数组。",
+              "value-en": "Bone matrix array."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateBoneMatByBone",
+          "name": "updateBoneMatByBone",
+          "signature": "updateBoneMatByBone(delta: number, animation: AnimationRender, bones: spine.Bone[], state: spine.AnimationState, boneMat: Float32Array): void;",
+          "summary": "使用单个骨骼数据更新骨骼矩阵。",
+          "summary-en": "Updates bone matrices using individual bone data.",
+          "meta": [
+            {
+              "label": "delta",
+              "value": "时间增量。",
+              "value-en": "Time delta."
+            },
+            {
+              "label": "animation",
+              "value": "动画渲染数据。",
+              "value-en": "Animation render data."
+            },
+            {
+              "label": "bones",
+              "value": "骨骼数组。",
+              "value-en": "Spine bones."
+            },
+            {
+              "label": "state",
+              "value": "骨骼动画状态。",
+              "value-en": "Spine animation state."
+            },
+            {
+              "label": "boneMat",
+              "value": "骨骼矩阵数组。",
+              "value-en": "Bone matrix array."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-init",
+          "name": "init",
+          "signature": "init(tempMap: Map<number, IChange[]>, mainVB: VBCreator, mainIB: IBCreator, tempArray: number[], slotAttachMap: Map<number, Map<string, AttachmentParse>>, attachMap: AttachmentParse[], changeVB: IVBChange[]): void;",
+          "summary": "初始化皮肤动画渲染数据。",
+          "summary-en": "Initializes the skin animation render data.",
+          "meta": [
+            {
+              "label": "tempMap",
+              "value": "帧变化映射。",
+              "value-en": "Map of frame changes."
+            },
+            {
+              "label": "mainVB",
+              "value": "主顶点缓冲区创建器。",
+              "value-en": "Main vertex buffer creator."
+            },
+            {
+              "label": "mainIB",
+              "value": "主索引缓冲区创建器。",
+              "value-en": "Main index buffer creator."
+            },
+            {
+              "label": "tempArray",
+              "value": "帧号数组。",
+              "value-en": "Array of frame numbers."
+            },
+            {
+              "label": "slotAttachMap",
+              "value": "插槽附件映射。",
+              "value-en": "Map of slot attachments."
+            },
+            {
+              "label": "attachMap",
+              "value": "附件解析数组。",
+              "value-en": "Array of attachment parses."
+            },
+            {
+              "label": "changeVB",
+              "value": "顶点缓冲区变化数组。",
+              "value-en": "Array of vertex buffer changes."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "表示骨骼动画的皮肤动画渲染数据。",
+    "summary-en": "Represents skin animation render data for spine animations.",
+    "letter": "S",
+    "keywords": "name canInstance ibs mainibRender vb mainIB mutiRenderAble isNormalRender checkVBChange updateBoneMat changeVB checkVBChangeEmpty checkVBChangeS getIB updateBoneMatCache updateBoneMatCacheEvent updateBoneMatByBone init"
+  }
+}

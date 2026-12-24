@@ -1,0 +1,384 @@
+{
+  "slug": "InputManager",
+  "name": "Laya.InputManager",
+  "shortName": "InputManager",
+  "kind": "类",
+  "signature": "class InputManager",
+  "signatures": [
+    "class InputManager"
+  ],
+  "summary": "`InputManager` 类负责管理输入事件，例如鼠标、触摸和键盘事件。",
+  "summary-en": "The `InputManager` class is responsible for managing input events such as mouse, touch, and keyboard events.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-multiTouchEnabled",
+          "name": "multiTouchEnabled",
+          "signature": "static multiTouchEnabled: boolean;",
+          "summary": "是否开启多点触控支持。",
+          "summary-en": "Whether to enable multi-touch support.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-mouseEventsEnabled",
+          "name": "mouseEventsEnabled",
+          "signature": "static mouseEventsEnabled: boolean;",
+          "summary": "是否开启鼠标/触摸事件。默认为 true。",
+          "summary-en": "Whether to enable mouse/touch events. Default is true.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-keyEventsEnabled",
+          "name": "keyEventsEnabled",
+          "signature": "static keyEventsEnabled: boolean;",
+          "summary": "是否开启键盘事件。默认为 true。",
+          "summary-en": "Whether to enable keyboard events. Default is true.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clickTestThreshold",
+          "name": "clickTestThreshold",
+          "signature": "static clickTestThreshold: number;",
+          "summary": "鼠标按下和弹起位置之间的距离阀值，用以判断是否视为一次点击。如果超过这个距离，则不视为点击。",
+          "summary-en": "The threshold for considering a mouse press and release as a click. If the distance between the press and release positions exceeds this value, it is not considered a click.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-mouseX",
+          "name": "mouseX",
+          "signature": "static mouseX: number;",
+          "summary": "canvas 上鼠标的 X 坐标。",
+          "summary-en": "The X coordinate of the mouse on the canvas.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-mouseY",
+          "name": "mouseY",
+          "signature": "static mouseY: number;",
+          "summary": "canvas 上鼠标的 Y 坐标。",
+          "summary-en": "The Y coordinate of the mouse on the canvas.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-lastMouseTime",
+          "name": "lastMouseTime",
+          "signature": "static lastMouseTime: number;",
+          "summary": "上一次鼠标事件的时间。",
+          "summary-en": "The time of the last mouse event.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-lastTouchId",
+          "name": "lastTouchId",
+          "signature": "static lastTouchId: number;",
+          "summary": "上一次触摸事件的ID。",
+          "summary-en": "The ID of the last touch event.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onMouseDownCapture",
+          "name": "onMouseDownCapture",
+          "signature": "static readonly onMouseDownCapture: Delegate;",
+          "summary": "在处理MOUSE_DOWN事件之前调度，可用于提前处理按下事件。",
+          "summary-en": "Dispatched before the process of a MOUSE_DOWN event, which can be used to preprocess the MOUSE_DOWN event.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-inst",
+          "name": "get inst",
+          "signature": "static get inst(): InputManager;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-touchTarget",
+          "name": "get touchTarget",
+          "signature": "static get touchTarget(): Node;",
+          "summary": "获取当前触摸目标节点。",
+          "summary-en": "Get the current touch target node.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-touches",
+          "name": "get touches",
+          "signature": "static get touches(): ReadonlyArray<Readonly<ITouchInfo>>;",
+          "summary": "获取当前触摸信息的数组。",
+          "summary-en": "Get the array of current touch information.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-touchCount",
+          "name": "get touchCount",
+          "signature": "static get touchCount(): number;",
+          "summary": "获取当前触摸数量。",
+          "summary-en": "Get the number of current touches.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getTouchPos",
+          "name": "getTouchPos",
+          "signature": "static getTouchPos(touchId?: number): Readonly<Point>;",
+          "summary": "获取触摸位置。",
+          "summary-en": "Get the touch position.",
+          "meta": [
+            {
+              "label": "touchId",
+              "value": "触摸点ID。如果不提供，将返回第一个触摸点的位置。",
+              "value-en": "The ID of the touch point. If not provided, the position of the first touch point will be returned."
+            },
+            {
+              "label": "返回值",
+              "value": "触摸点的位置。",
+              "value-en": "The position of the touch point."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cancelClick",
+          "name": "cancelClick",
+          "signature": "static cancelClick(touchId?: number): void;",
+          "summary": "取消指定触摸点的点击事件。",
+          "summary-en": "Cancel the click event for a touch point.",
+          "meta": [
+            {
+              "label": "touchId",
+              "value": "要取消的触摸事件ID。",
+              "value-en": "The ID of the touch event to cancel."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-hasKeyDown",
+          "name": "hasKeyDown",
+          "signature": "static hasKeyDown(key: string | number): boolean;",
+          "summary": "返回指定键是否被按下。",
+          "summary-en": "Check if a specific key is pressed.",
+          "meta": [
+            {
+              "label": "key",
+              "value": "键值。更多信息请参考：https://developer.mozilla.org/en-US/docs/Web/API/UI_Events/Keyboard_event_key_values",
+              "value-en": "The key value. For more information, see: https://developer.mozilla.org/en-US/docs/Web/API/UI_Events/Keyboard_event_key_values"
+            },
+            {
+              "label": "返回值",
+              "value": "是否被按下。",
+              "value-en": "Whether the key is pressed."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-handleMouse",
+          "name": "handleMouse",
+          "signature": "handleMouse(ev: MouseEvent | WheelEvent, type: number): void;",
+          "summary": "处理鼠标事件",
+          "summary-en": "Handling mouse events",
+          "meta": [
+            {
+              "label": "ev",
+              "value": "鼠标事件",
+              "value-en": "Mouse events"
+            },
+            {
+              "label": "type",
+              "value": "事件类型",
+              "value-en": "Event types"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-handleTouch",
+          "name": "handleTouch",
+          "signature": "handleTouch(ev: TouchEvent, type: number): void;",
+          "summary": "处理触屏事件",
+          "summary-en": "Handling touch screen events.",
+          "meta": [
+            {
+              "label": "ev",
+              "value": "触屏事件",
+              "value-en": "Touch screen events."
+            },
+            {
+              "label": "type",
+              "value": "事件类型",
+              "value-en": "Event types."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-handleKeys",
+          "name": "handleKeys",
+          "signature": "handleKeys(ev: KeyboardEvent): void;",
+          "summary": "处理按键事件",
+          "summary-en": "Handle keys events",
+          "meta": [
+            {
+              "label": "ev",
+              "value": "按键事件",
+              "value-en": "Keys events"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getNodeUnderPoint",
+          "name": "getNodeUnderPoint",
+          "signature": "getNodeUnderPoint(x: number, y: number): Node;",
+          "summary": "获取位置点下的节点",
+          "summary-en": "Obtain nodes under location points",
+          "meta": [
+            {
+              "label": "x",
+              "value": "x坐标值。",
+              "value-en": "The x-coordinate value."
+            },
+            {
+              "label": "y",
+              "value": "y坐标值。",
+              "value-en": "The y-coordinate value."
+            },
+            {
+              "label": "返回值",
+              "value": "该点下的对象节点，如果没有找到节点则返回舞台。",
+              "value-en": "The node under the point or the stage if no node is found."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getSpriteUnderPoint",
+          "name": "getSpriteUnderPoint",
+          "signature": "getSpriteUnderPoint(sp: Sprite, x: number, y: number): Sprite;",
+          "summary": "获取在相对Sprite指定坐标下的sprite。x/y值是Sprite的本地坐标。",
+          "summary-en": "Get the sprite under the specified coordinates relative to a Sprite. The x/y values are in the local coordinates of the Sprite.",
+          "meta": [
+            {
+              "label": "sp",
+              "value": "相对哪个Sprite计算坐标。",
+              "value-en": "The Sprite relative to which the coordinates are calculated."
+            },
+            {
+              "label": "x",
+              "value": "相对于Sprite的X坐标。",
+              "value-en": "The x-coordinate relative to the Sprite."
+            },
+            {
+              "label": "y",
+              "value": "相对于Sprite的Y坐标。",
+              "value-en": "The y-coordinate relative to the Sprite."
+            },
+            {
+              "label": "返回值",
+              "value": "该点下的sprite，如果没有找到则返回null。",
+              "value-en": "The sprite under the point or null if not found."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getSprite3DUnderPoint",
+          "name": "getSprite3DUnderPoint",
+          "signature": "getSprite3DUnderPoint(x: number, y: number): Node;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-hitTest",
+          "name": "hitTest",
+          "signature": "hitTest(sp: Sprite, x: number, y: number, editing?: boolean): boolean;",
+          "summary": "点击测试",
+          "summary-en": "Hit test",
+          "meta": [
+            {
+              "label": "sp",
+              "value": "相对Sprite",
+              "value-en": "Relative Sprite."
+            },
+            {
+              "label": "x",
+              "value": "相对于Sprite的X坐标。",
+              "value-en": "The x-coordinate relative to the Sprite."
+            },
+            {
+              "label": "y",
+              "value": "相对于Sprite的Y坐标。",
+              "value-en": "The y-coordinate relative to the Sprite."
+            },
+            {
+              "label": "editing",
+              "value": "是否在编辑模式下进行测试。",
+              "value-en": "Whether the test is performed in editing mode."
+            },
+            {
+              "label": "返回值",
+              "value": "如果点在Sprite的范围内返回true，否则返回false。",
+              "value-en": "True if the point is within the Sprite's bounds, false otherwise."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "`InputManager` 类负责管理输入事件，例如鼠标、触摸和键盘事件。",
+    "summary-en": "The `InputManager` class is responsible for managing input events such as mouse, touch, and keyboard events.",
+    "letter": "I",
+    "keywords": "multiTouchEnabled mouseEventsEnabled keyEventsEnabled clickTestThreshold mouseX mouseY lastMouseTime lastTouchId onMouseDownCapture inst getTouchPos touchTarget touches touchCount cancelClick hasKeyDown handleMouse handleTouch handleKeys getNodeUnderPoint getSpriteUnderPoint getSprite3DUnderPoint hitTest"
+  }
+}

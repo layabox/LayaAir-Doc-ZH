@@ -1,0 +1,565 @@
+{
+  "slug": "Label",
+  "name": "Laya.Label",
+  "shortName": "Label",
+  "kind": "类",
+  "signature": "class Label extends UIComponent",
+  "signatures": [
+    "class Label extends UIComponent"
+  ],
+  "summary": "Label 类用于创建显示对象以显示文本。",
+  "meta": [
+    {
+      "label": "事件 laya.events.Event",
+      "value": "文本内容发生改变后调度。"
+    },
+    {
+      "label": "示例",
+      "value": "import Label = laya.ui.Label;\nclass Label_Example {\n    constructor() {\n        Laya.init(640, 800);//设置游戏画布宽高。\n        Laya.stage.bgColor = \"#efefef\";//设置画布的背景颜色。\n        this.onInit();\n    }\n    private onInit(): void {\n        var label: Label = new Label();//创建一个 Label 类的实例对象 label 。\n        label.font = \"Arial\";//设置 label 的字体。\n        label.bold = true;//设置 label 显示为粗体。\n        label.leading = 4;//设置 label 的行间距。\n        label.wordWrap = true;//设置 label 自动换行。\n        label.padding = \"10,10,10,10\";//设置 label 的边距。\n        label.color = \"#ff00ff\";//设置 label 的颜色。\n        label.text = \"Hello everyone,我是一个可爱的文本！\";//设置 label 的文本内容。\n        label.x = 100;//设置 label 对象的属性 x 的值，用于控制 label 对象的显示位置。\n        label.y = 100;//设置 label 对象的属性 y 的值，用于控制 label 对象的显示位置。\n        label.width = 300;//设置 label 的宽度。\n        label.height = 200;//设置 label 的高度。\n        Laya.stage.addChild(label);//将 label 添加到显示列表。\n        var passwordLabel: Label = new Label(\"请原谅我，我不想被人看到我心里话。\");//创建一个 Label 类的实例对象 passwordLabel 。\n        passwordLabel.asPassword = true;//设置 passwordLabel 的显示反式为密码显示。\n        passwordLabel.x = 100;//设置 passwordLabel 对象的属性 x 的值，用于控制 passwordLabel 对象的显示位置。\n        passwordLabel.y = 350;//设置 passwordLabel 对象的属性 y 的值，用于控制 passwordLabel 对象的显示位置。\n        passwordLabel.width = 300;//设置 passwordLabel 的宽度。\n        passwordLabel.color = \"#000000\";//设置 passwordLabel 的文本颜色。\n        passwordLabel.bgColor = \"#ccffff\";//设置 passwordLabel 的背景颜色。\n        passwordLabel.fontSize = 20;//设置 passwordLabel 的文本字体大小。\n        Laya.stage.addChild(passwordLabel);//将 passwordLabel 添加到显示列表。\n    }\n}"
+    }
+  ],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.UIComponent",
+      "slug": "UIComponent"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(text?: string);",
+          "summary": "创建一个新的 Label 实例。",
+          "meta": [
+            {
+              "label": "text",
+              "value": "文本内容字符串。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-text",
+          "name": "get text",
+          "signature": "get text(): string;",
+          "summary": "当前文本内容字符串。",
+          "summary-en": "Current text content string.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-text",
+          "name": "set text",
+          "signature": "set text(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-wordWrap",
+          "name": "get wordWrap",
+          "signature": "get wordWrap(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-wordWrap",
+          "name": "set wordWrap",
+          "signature": "set wordWrap(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-color",
+          "name": "get color",
+          "signature": "get color(): string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-color",
+          "name": "set color",
+          "signature": "set color(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-font",
+          "name": "get font",
+          "signature": "get font(): string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-font",
+          "name": "set font",
+          "signature": "set font(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-align",
+          "name": "get align",
+          "signature": "get align(): string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-align",
+          "name": "set align",
+          "signature": "set align(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-valign",
+          "name": "get valign",
+          "signature": "get valign(): string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-valign",
+          "name": "set valign",
+          "signature": "set valign(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-bold",
+          "name": "get bold",
+          "signature": "get bold(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-bold",
+          "name": "set bold",
+          "signature": "set bold(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-italic",
+          "name": "get italic",
+          "signature": "get italic(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-italic",
+          "name": "set italic",
+          "signature": "set italic(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-leading",
+          "name": "get leading",
+          "signature": "get leading(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-leading",
+          "name": "set leading",
+          "signature": "set leading(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-fontSize",
+          "name": "get fontSize",
+          "signature": "get fontSize(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-fontSize",
+          "name": "set fontSize",
+          "signature": "set fontSize(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-padding",
+          "name": "get padding",
+          "signature": "get padding(): string;",
+          "summary": "边距信息\n\n\n\"上边距，右边距，下边距 , 左边距（边距以像素为单位）\"",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-padding",
+          "name": "set padding",
+          "signature": "set padding(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-bgColor",
+          "name": "get bgColor",
+          "signature": "get bgColor(): string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-bgColor",
+          "name": "set bgColor",
+          "signature": "set bgColor(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-borderColor",
+          "name": "get borderColor",
+          "signature": "get borderColor(): string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-borderColor",
+          "name": "set borderColor",
+          "signature": "set borderColor(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-stroke",
+          "name": "get stroke",
+          "signature": "get stroke(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-stroke",
+          "name": "set stroke",
+          "signature": "set stroke(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-strokeColor",
+          "name": "get strokeColor",
+          "signature": "get strokeColor(): string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-strokeColor",
+          "name": "set strokeColor",
+          "signature": "set strokeColor(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-html",
+          "name": "get html",
+          "signature": "get html(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-html",
+          "name": "set html",
+          "signature": "set html(value: boolean);",
+          "summary": "设置是否富文本，支持html语法",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-ubb",
+          "name": "get ubb",
+          "signature": "get ubb(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-ubb",
+          "name": "set ubb",
+          "signature": "set ubb(value: boolean);",
+          "summary": "设置是否使用UBB语法解析文本",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-maxWidth",
+          "name": "get maxWidth",
+          "signature": "get maxWidth(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-maxWidth",
+          "name": "set maxWidth",
+          "signature": "set maxWidth(value: number);",
+          "summary": "设置当文本达到最大允许的宽度时，自定换行，设置为0则此限制不生效。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-fitContent",
+          "name": "get fitContent",
+          "signature": "get fitContent(): LabelFitContent;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-fitContent",
+          "name": "set fitContent",
+          "signature": "set fitContent(value: LabelFitContent);",
+          "summary": "设置文本框大小是否自动适应文本内容的大小。可取值为both或者height",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-textField",
+          "name": "get textField",
+          "signature": "get textField(): Text;",
+          "summary": "文本控件实体 Text 实例。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-overflow",
+          "name": "get overflow",
+          "signature": "get overflow(): string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-overflow",
+          "name": "set overflow",
+          "signature": "set overflow(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-underline",
+          "name": "get underline",
+          "signature": "get underline(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-underline",
+          "name": "set underline",
+          "signature": "set underline(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-underlineColor",
+          "name": "get underlineColor",
+          "signature": "get underlineColor(): string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-underlineColor",
+          "name": "set underlineColor",
+          "signature": "set underlineColor(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-ignoreLang",
+          "name": "get ignoreLang",
+          "signature": "get ignoreLang(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-ignoreLang",
+          "name": "set ignoreLang",
+          "signature": "set ignoreLang(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-templateVars",
+          "name": "get templateVars",
+          "signature": "get templateVars(): Record<string, any>;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-templateVars",
+          "name": "set templateVars",
+          "signature": "set templateVars(value: Record<string, any> | boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-get_width",
+          "name": "get_width",
+          "signature": "get_width(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_width",
+          "name": "set_width",
+          "signature": "set_width(value: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_height",
+          "name": "get_height",
+          "signature": "get_height(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_height",
+          "name": "set_height",
+          "signature": "set_height(value: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_dataSource",
+          "name": "set_dataSource",
+          "signature": "set_dataSource(value: any): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setVar",
+          "name": "setVar",
+          "signature": "setVar(name: string, value: any): Label;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Label 类用于创建显示对象以显示文本。",
+    "letter": "L",
+    "keywords": "constructor text wordWrap color font align valign bold italic leading fontSize padding bgColor borderColor stroke strokeColor html ubb maxWidth fitContent textField get_width set_width get_height set_height set_dataSource overflow underline underlineColor ignoreLang templateVars setVar"
+  }
+}

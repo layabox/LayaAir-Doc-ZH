@@ -1,0 +1,498 @@
+{
+  "slug": "Rigidbody3D",
+  "name": "Laya.Rigidbody3D",
+  "shortName": "Rigidbody3D",
+  "kind": "类",
+  "signature": "class Rigidbody3D extends PhysicsColliderComponent",
+  "signatures": [
+    "class Rigidbody3D extends PhysicsColliderComponent"
+  ],
+  "summary": "Rigidbody3D 类用于创建刚体碰撞器。",
+  "summary-en": "Rigidbody3D is a component that creates a rigidbody collider.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.PhysicsColliderComponent",
+      "slug": "PhysicsColliderComponent"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-mass",
+          "name": "get mass",
+          "signature": "get mass(): number;",
+          "summary": "刚体的质量。影响其受力时的加速度大小和在碰撞中的动量传递。",
+          "summary-en": "The mass of the rigidbody. It affects the size of acceleration and momentum transfer during force application in collisions.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-mass",
+          "name": "set mass",
+          "signature": "set mass(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-isKinematic",
+          "name": "get isKinematic",
+          "signature": "get isKinematic(): boolean;",
+          "summary": "设置刚体是否为运动学控制模式。如果为true仅可通过transform属性移动物体,而非其他力相关属性。",
+          "summary-en": "Determines if the rigidbody is kinematic. If true, the rigidbody can only be moved by transform property, not by other force-related properties.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-isKinematic",
+          "name": "set isKinematic",
+          "signature": "set isKinematic(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-linearDamping",
+          "name": "get linearDamping",
+          "signature": "get linearDamping(): number;",
+          "summary": "控制刚体线性运动的阻尼系数，模拟空气阻力等环境因素，使物体逐渐减速。",
+          "summary-en": "The linear damping of the rigidbody. It simulates air resistance and other environmental factors to make the object slow down gradually.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-linearDamping",
+          "name": "set linearDamping",
+          "signature": "set linearDamping(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-angularDamping",
+          "name": "get angularDamping",
+          "signature": "get angularDamping(): number;",
+          "summary": "刚体的角速度阻尼。控制刚体旋转运动的阻尼系数，使旋转逐渐减速，防止永久旋转。",
+          "summary-en": "The angular damping of the rigidbody. It simulates angular resistance and other environmental factors to make the object's rotation slow down gradually.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-angularDamping",
+          "name": "set angularDamping",
+          "signature": "set angularDamping(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-gravity",
+          "name": "get gravity",
+          "signature": "get gravity(): Vector3;",
+          "summary": "设置作用于刚体的重力向量，可自定义方向和大小。",
+          "summary-en": "Sets the gravity vector applied to the rigidbody, allowing customization of direction and magnitude.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-gravity",
+          "name": "set gravity",
+          "signature": "set gravity(value: Vector3);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-linearFactor",
+          "name": "get linearFactor",
+          "signature": "get linearFactor(): Vector3;",
+          "summary": "限制刚体在特定轴向的线性运动, 如果某一轴的值为0表示冻结在该轴的线性运动。为1表示在该轴的线性运动不受限制。",
+          "summary-en": "The linear motion scaling factor for each axis of the rigidbody.\nIf the value of any axis is 0, it means that the linear motion is frozen on that axis.\nIf the value is 1, it means that linear motion on that axis is not restricted.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-linearFactor",
+          "name": "set linearFactor",
+          "signature": "set linearFactor(value: Vector3);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-linearVelocity",
+          "name": "get linearVelocity",
+          "signature": "get linearVelocity(): Vector3;",
+          "summary": "刚体的线速度。由一个三维向量（x, y, z）表示，分别对应刚体在X、Y、Z 轴上的速度分量，该分量值既有大小又有方向。",
+          "summary-en": "The linear velocity of the rigidbody.\nIt is represented by a three-dimensional vector (x, y, z) that corresponds to the linear velocity components of the rigidbody on the X, Y, and Z axes.\nThis value not only represents the magnitude but also includes direction.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-linearVelocity",
+          "name": "set linearVelocity",
+          "signature": "set linearVelocity(value: Vector3);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-angularFactor",
+          "name": "get angularFactor",
+          "signature": "get angularFactor(): Vector3;",
+          "summary": "限制刚体在特定轴向的旋转运动，如果某一轴的值为0表示冻结在该轴的角度运动。",
+          "summary-en": "The angular motion scaling factor for each axis of the rigidbody. If the value of any axis is 0, it means that the angular motion is frozen on that axis.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-angularFactor",
+          "name": "set angularFactor",
+          "signature": "set angularFactor(value: Vector3);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-angularVelocity",
+          "name": "get angularVelocity",
+          "signature": "get angularVelocity(): Vector3;",
+          "summary": "刚体的角速度。由一个三维向量（Vector3）表示，分别对应刚体围绕X、Y、Z 轴的旋转速率分量，该分量值既有大小又有方向。单位是**弧度/秒**。",
+          "summary-en": "The angular velocity of the rigidbody.\nIt is represented by a three-dimensional vector (x, y, z) that corresponds to the angular velocity components of the rigidbody around X, Y, and Z axes.\nThis value not only represents the magnitude but also includes direction. The unit is **radians per second**.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-angularVelocity",
+          "name": "set angularVelocity",
+          "signature": "set angularVelocity(value: Vector3);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-allowSleep",
+          "name": "set allowSleep",
+          "signature": "set allowSleep(value: boolean);",
+          "summary": "设置刚体是否允许睡眠。",
+          "summary-en": "Set whether the rigidbody allows sleep.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-allowSleep",
+          "name": "get allowSleep",
+          "signature": "get allowSleep(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-isSleeping",
+          "name": "get isSleeping",
+          "signature": "get isSleeping(): boolean;",
+          "summary": "是否处于睡眠状态。",
+          "summary-en": "Whether it is sleeping.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sleepThreshold",
+          "name": "get sleepThreshold",
+          "signature": "get sleepThreshold(): number;",
+          "summary": "刚体进入睡眠状态的线速度阈值。",
+          "summary-en": "The linear velocity threshold below which the rigidbody will go to sleep.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-sleepThreshold",
+          "name": "set sleepThreshold",
+          "signature": "set sleepThreshold(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sleepAngularThreshold",
+          "name": "get sleepAngularThreshold",
+          "signature": "get sleepAngularThreshold(): number;",
+          "summary": "刚体进入睡眠状态的角速度阈值。",
+          "summary-en": "The angular velocity threshold below which the rigidbody will go to sleep.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-sleepAngularThreshold",
+          "name": "set sleepAngularThreshold",
+          "signature": "set sleepAngularThreshold(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-position",
+          "name": "set position",
+          "signature": "set position(pos: Vector3);",
+          "summary": "直接设置刚体的物理位置。",
+          "summary-en": "Directly sets the physical position of the rigidbody.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-orientation",
+          "name": "set orientation",
+          "signature": "set orientation(q: Quaternion);",
+          "summary": "直接设置刚体的物理旋转。",
+          "summary-en": "Directly sets the physical rotation of the rigidbody.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-trigger",
+          "name": "get trigger",
+          "signature": "get trigger(): boolean;",
+          "summary": "设置刚体是否作为触发器使用。触发器可以检测碰撞但不产生物理反应。",
+          "summary-en": "Sets whether the rigidbody is a trigger. Triggers can detect collisions but do not produce physical reactions.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-trigger",
+          "name": "set trigger",
+          "signature": "set trigger(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-collisionDetectionMode",
+          "name": "get collisionDetectionMode",
+          "signature": "get collisionDetectionMode(): number;",
+          "summary": "刚体的碰撞检测模式。",
+          "summary-en": "The collision detection mode of the rigidbody.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-collisionDetectionMode",
+          "name": "set collisionDetectionMode",
+          "signature": "set collisionDetectionMode(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sleepLinearVelocity",
+          "name": "get sleepLinearVelocity",
+          "signature": "get sleepLinearVelocity(): number;",
+          "summary": "",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "刚体睡眠的线速度阈值。"
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "刚体睡眠的线速度阈值。"
+        },
+        {
+          "id": "m-set-sleepLinearVelocity",
+          "name": "set sleepLinearVelocity",
+          "signature": "set sleepLinearVelocity(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sleepAngularVelocity",
+          "name": "get sleepAngularVelocity",
+          "signature": "get sleepAngularVelocity(): number;",
+          "summary": "",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "刚体睡眠的角速度阈值。"
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "刚体睡眠的角速度阈值。"
+        },
+        {
+          "id": "m-set-sleepAngularVelocity",
+          "name": "set sleepAngularVelocity",
+          "signature": "set sleepAngularVelocity(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-applyForce",
+          "name": "applyForce",
+          "signature": "applyForce(force: Vector3, localOffset?: Vector3): void;",
+          "summary": "应用作用力。",
+          "summary-en": "Applies a force to the rigidbody.",
+          "meta": [
+            {
+              "label": "force",
+              "value": "作用力。",
+              "value-en": "The force to apply."
+            },
+            {
+              "label": "localOffset",
+              "value": "偏移,如果为null则为中心点",
+              "value-en": "The offset, if it is null, it is the center point."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-applyTorque",
+          "name": "applyTorque",
+          "signature": "applyTorque(torque: Vector3): void;",
+          "summary": "对刚体应用扭转力。",
+          "summary-en": "Applies a torque to the rigidbody.",
+          "meta": [
+            {
+              "label": "torque",
+              "value": "扭转力",
+              "value-en": "The torque vector to apply."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-applyImpulse",
+          "name": "applyImpulse",
+          "signature": "applyImpulse(impulse: Vector3, localOffset?: Vector3): void;",
+          "summary": "对刚体应用冲量。",
+          "summary-en": "Applies an impulse to the rigidbody.",
+          "meta": [
+            {
+              "label": "impulse",
+              "value": "冲量。",
+              "value-en": "The impulse vector to apply."
+            },
+            {
+              "label": "localOffset",
+              "value": "冲量相对于质心的偏移。如果为null，则冲量应用在质心处。",
+              "value-en": "The offset at which the impulse is applied, relative to the rigidbody's center of mass. If null, the impulse is applied at the center."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-applyTorqueImpulse",
+          "name": "applyTorqueImpulse",
+          "signature": "applyTorqueImpulse(torqueImpulse: Vector3): void;",
+          "summary": "对刚体应用扭转冲量（旋转冲量）。",
+          "summary-en": "Applies a torque impulse (rotational impulse) to the rigidbody.",
+          "meta": [
+            {
+              "label": "torqueImpulse",
+              "value": "扭转冲量",
+              "value-en": "The torque impulse vector to apply."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-wakeUp",
+          "name": "wakeUp",
+          "signature": "wakeUp(): void;",
+          "summary": "唤醒刚体。",
+          "summary-en": "Wakes up the rigidbody.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-applyForceXYZ",
+          "name": "applyForceXYZ",
+          "signature": "applyForceXYZ(fx: number, fy: number, fz: number, localOffset?: Vector3): void;",
+          "summary": "",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "应用作用力"
+            },
+            {
+              "label": "fx",
+              "value": "x轴方向的力"
+            },
+            {
+              "label": "fy",
+              "value": "y轴方向的力"
+            },
+            {
+              "label": "fz",
+              "value": "z轴方向的力"
+            },
+            {
+              "label": "localOffset",
+              "value": "受力点距离质点的偏移"
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "应用作用力"
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Rigidbody3D 类用于创建刚体碰撞器。",
+    "summary-en": "Rigidbody3D is a component that creates a rigidbody collider.",
+    "letter": "R",
+    "keywords": "mass isKinematic linearDamping angularDamping gravity linearFactor linearVelocity angularFactor angularVelocity allowSleep isSleeping sleepThreshold sleepAngularThreshold position orientation trigger collisionDetectionMode applyForce applyTorque applyImpulse applyTorqueImpulse wakeUp sleepLinearVelocity sleepAngularVelocity applyForceXYZ"
+  }
+}

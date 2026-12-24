@@ -1,0 +1,24 @@
+---
+title: "2D"
+description: "LayaAir 1.x 文档，介绍2D。"
+slug: "log/layaair/1-5-2"
+draft: true
+---
+
+引擎被切换到后台后，保持低帧率运行
+
+Loader类加载增加分组参数，以便按照分组销毁资源
+
+Loader的clearRes方法增加forceDispose参数，指定是否强制销毁资源
+
+增加localStorage的兼容性
+
+完善输入框获得和失去焦点逻辑
+
+DebugTool增加cache区域显示工具
+
+DebugTool增加资源缓存面板
+
+修改Spine换肤不正常的bug
+
+修改龙骨Mesh显示错乱的bug

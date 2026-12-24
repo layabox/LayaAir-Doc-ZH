@@ -1,0 +1,437 @@
+{
+  "slug": "DynamicAtlasManager",
+  "name": "Laya.DynamicAtlasManager",
+  "shortName": "DynamicAtlasManager",
+  "kind": "类",
+  "signature": "class DynamicAtlasManager",
+  "signatures": [
+    "class DynamicAtlasManager"
+  ],
+  "summary": "动态图集管理器\n提供便捷的图集管理功能，封装LargeTexManager的复杂操作\ntodo:\n1. 用户new texture(texture2d), 此时texture2d 已经被合并到大图集，且已经被自动释放。会导致 texture2d 被重新加载。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(config?: Partial<DynamicAtlasConfig>, autoReplace?: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-addTexture",
+          "name": "addTexture",
+          "signature": "addTexture(texture: Texture, scale?: number, largeTextureIndex?: number): boolean;",
+          "summary": "添加纹理到图集",
+          "summary-en": "Add texture to atlas",
+          "meta": [
+            {
+              "label": "texture",
+              "value": "要添加的纹理",
+              "value-en": "texture to add"
+            },
+            {
+              "label": "scale",
+              "value": "缩放系数，默认1.0",
+              "value-en": "scale to add"
+            },
+            {
+              "label": "largeTextureIndex",
+              "value": "指定大纹理索引，-1表示自动分配",
+              "value-en": "largeTextureIndex to add"
+            },
+            {
+              "label": "返回值",
+              "value": "是否添加成功",
+              "value-en": "boolean whether add texture to atlas successfully"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onUpdate",
+          "name": "onUpdate",
+          "signature": "onUpdate(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addTextureByUrl",
+          "name": "addTextureByUrl",
+          "signature": "addTextureByUrl(url: string, scale?: number, largeTextureIndex?: number): boolean;",
+          "summary": "通过URL添加纹理到图集",
+          "summary-en": "Add texture to atlas by url",
+          "meta": [
+            {
+              "label": "url",
+              "value": "纹理URL",
+              "value-en": "url of texture to add"
+            },
+            {
+              "label": "scale",
+              "value": "缩放系数，默认1.0",
+              "value-en": "scale to add"
+            },
+            {
+              "label": "largeTextureIndex",
+              "value": "指定大纹理索引，-1表示自动分配",
+              "value-en": "largeTextureIndex to add"
+            },
+            {
+              "label": "返回值",
+              "value": "是否添加成功",
+              "value-en": "boolean whether add texture to atlas successfully"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addTextures",
+          "name": "addTextures",
+          "signature": "addTextures(textures: Texture[], scale?: number, largeTextureIndex?: number): number;",
+          "summary": "批量添加纹理到图集",
+          "summary-en": "Add textures to atlas",
+          "meta": [
+            {
+              "label": "textures",
+              "value": "纹理数组",
+              "value-en": "textures to add"
+            },
+            {
+              "label": "scale",
+              "value": "缩放系数，默认1.0",
+              "value-en": "scale to add"
+            },
+            {
+              "label": "largeTextureIndex",
+              "value": "指定大纹理索引，-1表示自动分配",
+              "value-en": "largeTextureIndex to add"
+            },
+            {
+              "label": "返回值",
+              "value": "成功添加的纹理数量",
+              "value-en": "number of textures added successfully"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addTexturesByUrl",
+          "name": "addTexturesByUrl",
+          "signature": "addTexturesByUrl(urls: string[], scale?: number, largeTextureIndex?: number): number;",
+          "summary": "批量通过URL添加纹理到图集",
+          "summary-en": "Add textures to atlas by urls",
+          "meta": [
+            {
+              "label": "urls",
+              "value": "URL数组",
+              "value-en": "urls to add"
+            },
+            {
+              "label": "scale",
+              "value": "缩放系数，默认1.0",
+              "value-en": "scale to add"
+            },
+            {
+              "label": "largeTextureIndex",
+              "value": "指定大纹理索引，-1表示自动分配",
+              "value-en": "largeTextureIndex to add"
+            },
+            {
+              "label": "返回值",
+              "value": "成功添加的纹理数量",
+              "value-en": "number of textures added successfully"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeTexture",
+          "name": "removeTexture",
+          "signature": "removeTexture(texture: Texture | number, largeTextureIndex?: number, event?: boolean): boolean;",
+          "summary": "从图集中移除纹理",
+          "summary-en": "Remove texture from atlas",
+          "meta": [
+            {
+              "label": "texture",
+              "value": "纹理或纹理ID",
+              "value-en": "texture to remove or textureId to remove"
+            },
+            {
+              "label": "largeTextureIndex",
+              "value": "大纹理索引，-1表示从所有大纹理中移除",
+              "value-en": "largeTextureIndex to remove"
+            },
+            {
+              "label": "event",
+              "value": "是否触发事件，默认true",
+              "value-en": "event to remove"
+            },
+            {
+              "label": "返回值",
+              "value": "是否移除成功",
+              "value-en": "boolean whether remove texture from atlas successfully"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeByTexture2DId",
+          "name": "removeByTexture2DId",
+          "signature": "removeByTexture2DId(texture2DId: number, largeTextureIndex?: number, event?: boolean): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeTextureByUrl",
+          "name": "removeTextureByUrl",
+          "signature": "removeTextureByUrl(url: string, largeTextureIndex?: number): boolean;",
+          "summary": "通过URL从图集中移除纹理",
+          "summary-en": "Remove texture from atlas by url",
+          "meta": [
+            {
+              "label": "url",
+              "value": "纹理URL",
+              "value-en": "url of texture to remove"
+            },
+            {
+              "label": "largeTextureIndex",
+              "value": "大纹理索引，-1表示从所有大纹理中移除",
+              "value-en": "largeTextureIndex to remove"
+            },
+            {
+              "label": "返回值",
+              "value": "是否移除成功",
+              "value-en": "boolean whether remove texture from atlas successfully"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-replaceOriginalTexture",
+          "name": "replaceOriginalTexture",
+          "signature": "replaceOriginalTexture(textureId: number): boolean;",
+          "summary": "替换原始纹理对象，使其使用图集中的纹理",
+          "summary-en": "Replace original texture object,使其使用图集中的纹理",
+          "meta": [
+            {
+              "label": "textureId",
+              "value": "纹理ID",
+              "value-en": "textureId to replace"
+            },
+            {
+              "label": "返回值",
+              "value": "是否替换成功",
+              "value-en": "boolean whether replace original texture object successfully"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-replaceOriginalTextures",
+          "name": "replaceOriginalTextures",
+          "signature": "replaceOriginalTextures(textureIds?: number[]): number;",
+          "summary": "批量替换原始纹理对象",
+          "summary-en": "Replace original texture objects",
+          "meta": [
+            {
+              "label": "textureIds",
+              "value": "纹理ID数组，如果为空则替换所有纹理",
+              "value-en": "textureIds to replace"
+            },
+            {
+              "label": "返回值",
+              "value": "成功替换的纹理数量",
+              "value-en": "number of textures replaced successfully"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getTextureInfo",
+          "name": "getTextureInfo",
+          "signature": "getTextureInfo(textureId: number): TextureInfo | null;",
+          "summary": "获取纹理信息",
+          "summary-en": "Get texture info",
+          "meta": [
+            {
+              "label": "textureId",
+              "value": "纹理ID",
+              "value-en": "textureId to get"
+            },
+            {
+              "label": "返回值",
+              "value": "纹理信息，如果不存在返回null",
+              "value-en": "texture info, if not exists return null"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getTextureInfoByUrl",
+          "name": "getTextureInfoByUrl",
+          "signature": "getTextureInfoByUrl(url: string): TextureInfo | null;",
+          "summary": "通过URL获取纹理信息",
+          "summary-en": "Get texture info by url",
+          "meta": [
+            {
+              "label": "url",
+              "value": "纹理URL",
+              "value-en": "url of texture to get"
+            },
+            {
+              "label": "返回值",
+              "value": "纹理信息，如果不存在返回null",
+              "value-en": "texture info, if not exists return null"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getLargeTexture",
+          "name": "getLargeTexture",
+          "signature": "getLargeTexture(largeTextureIndex: number): import(\"./LargeTex\").LargeTex;",
+          "summary": "获取大纹理对象",
+          "summary-en": "Get large texture object",
+          "meta": [
+            {
+              "label": "largeTextureIndex",
+              "value": "大纹理索引",
+              "value-en": "largeTextureIndex to get"
+            },
+            {
+              "label": "返回值",
+              "value": "大纹理对象",
+              "value-en": "large texture object"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getAllLargeTextures",
+          "name": "getAllLargeTextures",
+          "signature": "getAllLargeTextures(): import(\"./LargeTex\").LargeTex[];",
+          "summary": "获取所有大纹理对象",
+          "summary-en": "Get all large texture objects",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "大纹理对象数组",
+              "value-en": "all large texture objects"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getTextureCount",
+          "name": "getTextureCount",
+          "signature": "getTextureCount(): number;",
+          "summary": "获取图集中的纹理数量",
+          "summary-en": "Get texture count in atlas",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "纹理数量",
+              "value-en": "texture count in atlas"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clear",
+          "name": "clear",
+          "signature": "clear(): void;",
+          "summary": "清空图集，会清理rt注意引用关系",
+          "summary-en": "Clear atlas",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "销毁管理器",
+          "summary-en": "Destroy manager",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getStatistics",
+          "name": "getStatistics",
+          "signature": "getStatistics(): {\n    textureCount: number;\n    usageRate: number;\n    gpuMemoryUsage: number;\n    largeTextureCount: number;\n    config: DynamicAtlasConfig;\n};",
+          "summary": "获取统计信息",
+          "summary-en": "Get statistics info",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "统计信息对象",
+              "value-en": "statistics info object"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cleanupUnusedTextures",
+          "name": "cleanupUnusedTextures",
+          "signature": "cleanupUnusedTextures(forceClean?: boolean): number;",
+          "summary": "清理未使用的纹理信息",
+          "summary-en": "Clean up unused texture info",
+          "meta": [
+            {
+              "label": "forceClean",
+              "value": "如果为true，则清理所有纹理，不管引用计数",
+              "value-en": "if true, clean all textures regardless of reference count"
+            },
+            {
+              "label": "返回值",
+              "value": "清理的纹理数量",
+              "value-en": "number of textures cleaned up"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "动态图集管理器 提供便捷的图集管理功能，封装LargeTexManager的复杂操作 todo: 1. 用户new texture(texture2d), 此时texture2d 已经被合并到大图集，且已经被自动释放。会导致 texture2d 被重新加载。",
+    "letter": "D",
+    "keywords": "constructor addTexture onUpdate addTextureByUrl addTextures addTexturesByUrl removeTexture removeByTexture2DId removeTextureByUrl replaceOriginalTexture replaceOriginalTextures getTextureInfo getTextureInfoByUrl getLargeTexture getAllLargeTextures getTextureCount clear destroy getStatistics cleanupUnusedTextures"
+  }
+}

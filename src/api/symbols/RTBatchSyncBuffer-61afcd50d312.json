@@ -1,0 +1,53 @@
+{
+  "slug": "RTBatchSyncBuffer",
+  "name": "Laya.RTBatchSyncBuffer",
+  "shortName": "RTBatchSyncBuffer",
+  "kind": "类",
+  "signature": "class RTBatchSyncBuffer",
+  "signatures": [
+    "class RTBatchSyncBuffer"
+  ],
+  "summary": "状态机字段批量同步缓冲区。\n\n每帧 RT 工厂调 `sync(active, bindingMap)`：所有 active slot × layer 状态写入预分配的\nInt32/Float32 双视图 ArrayBuffer，单次 `nativeEvaluator.syncBatch` 跨界，与场景规模无关。\n\nBuffer layout（与 native AnimatorEvaluator::syncBatch 协议对齐）：\n  Layer record (48 bytes = 12 × 4-byte word，i32/f32 双视图共享同一 ArrayBuffer):\n    [0]slotHandle    [1]layerIdx       [2]type            [3]bindingId\n    [4]destBindingId [5]weight(f32)    [6]crossWeight(f32)[7]time(f32)\n    [8]destTime(f32) [9]additive       [10]frontPlay      [11]destFrontPlay\n  Slot record (8 bytes = 2 × i32):\n    [0]slotHandle    [1]hasNonIdle",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(nativeEvaluator: any);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-sync",
+          "name": "sync",
+          "signature": "sync(active: ActiveSlotList, bindingMap: WeakMap<AnimatorBindContext, Map<AnimatorState, number>>): void;",
+          "summary": "把 active slot × layer 的状态机字段批量推送给 native，单次 syncBatch 跨界。\n步骤：\n  1) active 为空 → syncBatch(0, 0) 让 native 知道本帧无活跃 slot；\n  2) 估算总 layer record 数预扩容 buffer（不够则 ×2，永不缩）；\n  3) 遍历 active slot：跳过未绑定 native 的 slot；逐 layer 算 bindingId、time/frontPlay\n     (src + dst)、additive，按 record layout 写 i32/f32 槽位；\n  4) 写 slot record (slotHandle, hasNonIdle)；\n  5) 调 nativeEvaluator.syncBatch(buf, layerCount, slotBuf, slotCount)。\n\n必须每帧全量同步：playState._elapsedTime 每帧都变但 TaskSlot 把 playState 当引用字段不参\n与脏判定（只有 type/state/weight 等结构性字段才标 dirty）。time 由 JS 推送，只能每帧扫全。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "状态机字段批量同步缓冲区。 每帧 RT 工厂调 `sync(active, bindingMap)`：所有 active slot × layer 状态写入预分配的 Int32/Float32 双视图 ArrayBuffer，单次 `nativeEvaluator.syncBatch` 跨界，与场景规模无关。 Buff",
+    "letter": "R",
+    "keywords": "constructor sync"
+  }
+}

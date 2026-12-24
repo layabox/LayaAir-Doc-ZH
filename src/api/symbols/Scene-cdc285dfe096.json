@@ -1,0 +1,502 @@
+{
+  "slug": "Scene",
+  "name": "Laya.Scene",
+  "shortName": "Scene",
+  "kind": "类",
+  "signature": "class Scene extends Sprite",
+  "signatures": [
+    "class Scene extends Sprite"
+  ],
+  "summary": "场景类，负责场景创建，加载，销毁等功能\n场景被从节点移除后，并不会被自动垃圾机制回收，如果想回收，请调用destroy接口，可以通过unDestroyedScenes属性查看还未被销毁的场景列表",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Sprite",
+      "slug": "Sprite"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-unDestroyedScenes",
+          "name": "unDestroyedScenes",
+          "signature": "static readonly unDestroyedScenes: Set<Scene>;",
+          "summary": "创建后，还未被销毁的场景列表，方便查看还未被销毁的场景列表，方便内存管理，本属性只读，请不要直接修改",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-autoDestroyAtClosed",
+          "name": "autoDestroyAtClosed",
+          "signature": "autoDestroyAtClosed: boolean;",
+          "summary": "场景被关闭后，是否自动销毁（销毁节点和使用到的资源），默认为false",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-timer",
+          "name": "get timer",
+          "signature": "get timer(): Timer;",
+          "summary": "场景时钟",
+          "summary-en": "Scene clock",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-timer",
+          "name": "set timer",
+          "signature": "set timer(value: Timer);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-scene3D",
+          "name": "get scene3D",
+          "signature": "get scene3D(): any;",
+          "summary": "场景包含的3D场景实例",
+          "summary-en": "3D scene instances included in the scene",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-top",
+          "name": "get top",
+          "signature": "get top(): number;",
+          "summary": "从组件顶边到其内容区域顶边之间的垂直距离（以像素为单位）。",
+          "summary-en": "The vertical distance (in pixels) between the top edge of the component and the top edge of its content area.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-top",
+          "name": "set top",
+          "signature": "set top(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-bottom",
+          "name": "get bottom",
+          "signature": "get bottom(): number;",
+          "summary": "从组件底边到其内容区域底边之间的垂直距离（以像素为单位）。",
+          "summary-en": "The vertical distance (in pixels) between the bottom edge of the component and the bottom edge of its content area.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-bottom",
+          "name": "set bottom",
+          "signature": "set bottom(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-left",
+          "name": "get left",
+          "signature": "get left(): number;",
+          "summary": "从组件左边到其内容区域左边之间的水平距离（以像素为单位）。",
+          "summary-en": "The horizontal distance (in pixels) between the left edge of the component and the left edge of its content area.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-left",
+          "name": "set left",
+          "signature": "set left(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-right",
+          "name": "get right",
+          "signature": "get right(): number;",
+          "summary": "从组件右边到其内容区域右边之间的水平距离（以像素为单位）。",
+          "summary-en": "The horizontal distance (in pixels) between the right edge of the component and the right edge of its content area.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-right",
+          "name": "set right",
+          "signature": "set right(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-centerX",
+          "name": "get centerX",
+          "signature": "get centerX(): number;",
+          "summary": "在父容器中，此对象的水平方向中轴线与父容器的水平方向中心线的距离（以像素为单位）。",
+          "summary-en": "The distance (in pixels) between the horizontal axis of this object and the horizontal center line of its parent container.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-centerX",
+          "name": "set centerX",
+          "signature": "set centerX(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-centerY",
+          "name": "get centerY",
+          "signature": "get centerY(): number;",
+          "summary": "在父容器中，此对象的垂直方向中轴线与父容器的垂直方向中心线的距离（以像素为单位）。",
+          "summary-en": "The distance (in pixels) between the vertical axis of this object and the vertical center line of its parent container.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-centerY",
+          "name": "set centerY",
+          "signature": "set centerY(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-root",
+          "name": "get root",
+          "signature": "static get root(): Sprite;",
+          "summary": "获取场景根容器",
+          "summary-en": "Get the root container of the scene.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(createChildren?: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-setUIMap",
+          "name": "setUIMap",
+          "signature": "static setUIMap(url: string): void;",
+          "summary": "兼容加载模式\n加载模式设置uimap",
+          "meta": [
+            {
+              "label": "url",
+              "value": "uimapJosn的url"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getNodeByID",
+          "name": "getNodeByID",
+          "signature": "getNodeByID(id: number): any;",
+          "summary": "根据IDE内的节点id，获得节点实例",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-open",
+          "name": "open",
+          "signature": "open(closeOther?: boolean, param?: any): void;",
+          "summary": "打开场景。【注意】被关闭的场景，如果没有设置autoDestroyAtRemoved=true，则资源可能不能被回收，需要自己手动回收",
+          "meta": [
+            {
+              "label": "closeOther",
+              "value": "是否关闭其他场景，默认为true（可选）"
+            },
+            {
+              "label": "param",
+              "value": "打开页面的参数，会传递给onOpened方法（可选）"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onOpened",
+          "name": "onOpened",
+          "signature": "onOpened(param: any): void;",
+          "summary": "场景打开完成后，调用此方法（如果有弹出动画，则在动画完成后执行）",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-close",
+          "name": "close",
+          "signature": "close(type?: string): void;",
+          "summary": "关闭场景\n【注意】被关闭的场景，如果没有设置autoDestroyAtRemoved=true，则资源可能不能被回收，需要自己手动回收",
+          "meta": [
+            {
+              "label": "type",
+              "value": "关闭的原因，会传递给onClosed函数"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onClosed",
+          "name": "onClosed",
+          "signature": "onClosed(type?: string): void;",
+          "summary": "关闭完成后，调用此方法（如果有关闭动画，则在动画完成后执行）",
+          "meta": [
+            {
+              "label": "type",
+              "value": "如果是点击默认关闭按钮触发，则传入关闭按钮的名字(name)，否则为null。",
+              "value-en": "If triggered by clicking the default close button, pass the name of the close button, otherwise null."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(destroyChild?: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_width",
+          "name": "get_width",
+          "signature": "get_width(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get_height",
+          "name": "get_height",
+          "signature": "get_height(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-freshLayout",
+          "name": "freshLayout",
+          "signature": "freshLayout(): void;",
+          "summary": "重新排版",
+          "summary-en": "Repositioning",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-load",
+          "name": "load",
+          "signature": "static load(url: string, complete?: Handler, progress?: Handler): Promise<Scene>;",
+          "summary": "加载场景及场景使用到的资源",
+          "meta": [
+            {
+              "label": "url",
+              "value": "场景地址"
+            },
+            {
+              "label": "complete",
+              "value": "加载完成回调，返回场景实例（可选）"
+            },
+            {
+              "label": "progress",
+              "value": "加载进度回调（可选）"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-open-2",
+          "name": "open",
+          "signature": "static open(url: string, closeOther?: boolean, param?: any, complete?: Handler, progress?: Handler): Promise<Scene>;",
+          "summary": "加载并打开场景",
+          "meta": [
+            {
+              "label": "url",
+              "value": "场景地址"
+            },
+            {
+              "label": "closeOther",
+              "value": "是否关闭其他场景，默认为true（可选），【注意】被关闭的场景，如果没有设置autoDestroyAtRemoved=true，则资源可能不能被回收，需要自己手动回收"
+            },
+            {
+              "label": "param",
+              "value": "打开页面的参数，会传递给onOpened方法（可选）"
+            },
+            {
+              "label": "complete",
+              "value": "打开完成回调，返回场景实例（可选）"
+            },
+            {
+              "label": "progress",
+              "value": "加载进度回调（可选）"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-close-2",
+          "name": "close",
+          "signature": "static close(url: string, name?: string): boolean;",
+          "summary": "根据地址，关闭场景（包括对话框）",
+          "meta": [
+            {
+              "label": "url",
+              "value": "场景地址"
+            },
+            {
+              "label": "name",
+              "value": "如果name不为空，name必须相同才能关闭"
+            },
+            {
+              "label": "返回值",
+              "value": "返回是否关闭成功，如果url找不到，则不成功"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-closeAll",
+          "name": "closeAll",
+          "signature": "static closeAll(): void;",
+          "summary": "关闭所有场景，不包括对话框，如果关闭对话框，请使用Dialog.closeAll()\n【注意】被关闭的场景，如果没有设置autoDestroyAtRemoved=true，则资源可能不能被回收，需要自己手动回收",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy-2",
+          "name": "destroy",
+          "signature": "static destroy(url: string, name?: string): boolean;",
+          "summary": "根据地址，销毁场景（包括对话框）",
+          "meta": [
+            {
+              "label": "url",
+              "value": "场景地址"
+            },
+            {
+              "label": "name",
+              "value": "如果name不为空，name必须相同才能关闭"
+            },
+            {
+              "label": "返回值",
+              "value": "返回是否销毁成功，如果url找不到，则不成功"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-gc",
+          "name": "gc",
+          "signature": "static gc(): void;",
+          "summary": "销毁当前没有被使用的资源,该函数会忽略lock=true的资源。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setLoadingPage",
+          "name": "setLoadingPage",
+          "signature": "static setLoadingPage(loadPage: Sprite): void;",
+          "summary": "设置loading界面，引擎会在调用open方法后，延迟打开loading界面，在页面添加到舞台之后，关闭loading界面",
+          "meta": [
+            {
+              "label": "loadPage",
+              "value": "load界面实例"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-showLoadingPage",
+          "name": "showLoadingPage",
+          "signature": "static showLoadingPage(param?: any, delay?: number): void;",
+          "summary": "显示loading界面",
+          "meta": [
+            {
+              "label": "param",
+              "value": "打开参数，如果是scene，则会传递给onOpened方法"
+            },
+            {
+              "label": "delay",
+              "value": "延迟打开时间，默认500毫秒"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-hideLoadingPage",
+          "name": "hideLoadingPage",
+          "signature": "static hideLoadingPage(delay?: number): void;",
+          "summary": "隐藏loading界面",
+          "meta": [
+            {
+              "label": "delay",
+              "value": "延迟关闭时间，默认500毫秒"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "场景类，负责场景创建，加载，销毁等功能 场景被从节点移除后，并不会被自动垃圾机制回收，如果想回收，请调用destroy接口，可以通过unDestroyedScenes属性查看还未被销毁的场景列表",
+    "letter": "S",
+    "keywords": "unDestroyedScenes autoDestroyAtClosed constructor setUIMap getNodeByID open onOpened close onClosed destroy get_width get_height timer scene3D top bottom left right centerX centerY freshLayout root load closeAll gc setLoadingPage showLoadingPage hideLoadingPage"
+  }
+}

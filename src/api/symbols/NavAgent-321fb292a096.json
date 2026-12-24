@@ -1,0 +1,361 @@
+{
+  "slug": "NavAgent",
+  "name": "Laya.NavAgent",
+  "shortName": "NavAgent",
+  "kind": "类",
+  "signature": "class NavAgent extends Component",
+  "signatures": [
+    "class NavAgent extends Component"
+  ],
+  "summary": "类用来实例化一个寻路代理",
+  "summary-en": "Class used to instantiate a navigation agent",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Component",
+      "slug": "Component"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-set-radius",
+          "name": "set radius",
+          "signature": "set radius(value: number);",
+          "summary": "代理的半径。",
+          "summary-en": "Radius of the agent.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-radius",
+          "name": "get radius",
+          "signature": "get radius(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-height",
+          "name": "set height",
+          "signature": "set height(value: number);",
+          "summary": "代理的高度。",
+          "summary-en": "Height of the agent.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-height",
+          "name": "get height",
+          "signature": "get height(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-speed",
+          "name": "set speed",
+          "signature": "set speed(value: number);",
+          "summary": "代理的移动速度。",
+          "summary-en": "Movement speed of the agent.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-speed",
+          "name": "get speed",
+          "signature": "get speed(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-maxAcceleration",
+          "name": "set maxAcceleration",
+          "signature": "set maxAcceleration(value: number);",
+          "summary": "代理的最大加速度。",
+          "summary-en": "Maximum acceleration of the agent.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-maxAcceleration",
+          "name": "get maxAcceleration",
+          "signature": "get maxAcceleration(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-angularSpeed",
+          "name": "set angularSpeed",
+          "signature": "set angularSpeed(value: number);",
+          "summary": "代理的转身速度。",
+          "summary-en": "Angular speed of the agent.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-angularSpeed",
+          "name": "get angularSpeed",
+          "signature": "get angularSpeed(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-baseOffset",
+          "name": "set baseOffset",
+          "signature": "set baseOffset(value: number);",
+          "summary": "轴心点的偏移。",
+          "summary-en": "Offset of the pivot point.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-baseOffset",
+          "name": "get baseOffset",
+          "signature": "get baseOffset(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-quality",
+          "name": "set quality",
+          "signature": "set quality(value: ObstacleAvoidanceType);",
+          "summary": "障碍物规避品质级别。",
+          "summary-en": "Obstacle avoidance quality level.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-quality",
+          "name": "get quality",
+          "signature": "get quality(): ObstacleAvoidanceType;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-priority",
+          "name": "set priority",
+          "signature": "set priority(value: number);",
+          "summary": "规避优先级别。",
+          "summary-en": "Avoidance priority level.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-priority",
+          "name": "get priority",
+          "signature": "get priority(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-isOnNavMesh",
+          "name": "get isOnNavMesh",
+          "signature": "get isOnNavMesh(): boolean;",
+          "summary": "代理是否绑定到导航网格。",
+          "summary-en": "Whether the agent is bound to a navigation mesh.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-isOnOffMeshLink",
+          "name": "get isOnOffMeshLink",
+          "signature": "get isOnOffMeshLink(): boolean;",
+          "summary": "代理当前是否位于 OffMeshLink 上。",
+          "summary-en": "Whether the agent is currently on an OffMeshLink.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-destination",
+          "name": "set destination",
+          "signature": "set destination(value: Vector3);",
+          "summary": "设置代理的目的地。",
+          "summary-en": "Set the destination for the agent.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "目的地位置向量。",
+              "value-en": "The destination vector."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-destination",
+          "name": "get destination",
+          "signature": "get destination(): Vector3;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-agentType",
+          "name": "set agentType",
+          "signature": "set agentType(value: string);",
+          "summary": "设置代理类型。",
+          "summary-en": "Set the agent type.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "代理类型。",
+              "value-en": "The agent type."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-agentType",
+          "name": "get agentType",
+          "signature": "get agentType(): string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-areaMask",
+          "name": "set areaMask",
+          "signature": "set areaMask(value: number);",
+          "summary": "设置代理的区域掩码。",
+          "summary-en": "Set the area mask for the agent.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-areaMask",
+          "name": "get areaMask",
+          "signature": "get areaMask(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "创建一个新的 NavAgent 实例。",
+          "summary-en": "Create a new NavAgent instance.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-onUpdate",
+          "name": "onUpdate",
+          "signature": "onUpdate(): void;",
+          "summary": "每帧调用的更新方法。",
+          "summary-en": "Update method called every frame.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isStop",
+          "name": "isStop",
+          "signature": "isStop(): boolean;",
+          "summary": "代理是否已停止移动。",
+          "summary-en": "Whether the agent has stopped moving.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getCurrentPath",
+          "name": "getCurrentPath",
+          "signature": "getCurrentPath(): Array<NavigationPathData>;",
+          "summary": "获取代理的当前路径。",
+          "summary-en": "Get the current path of the agent.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setPosition",
+          "name": "setPosition",
+          "signature": "setPosition(pos: Vector3): void;",
+          "summary": "在世界坐标中设置代理的位置。",
+          "summary-en": "Set the position of the agent in world coordinates.",
+          "meta": [
+            {
+              "label": "pos",
+              "value": "世界坐标系下的新位置。",
+              "value-en": "The new position in world coordinates."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-findDistanceToWall",
+          "name": "findDistanceToWall",
+          "signature": "findDistanceToWall(): {\n    dist: number;\n    pos: Array<number>;\n    normal: Array<number>;\n};",
+          "summary": "查找到最近墙面的距离。",
+          "summary-en": "Find the distance to the nearest wall.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": ":距离， pos:碰撞点， normal:法向量}",
+              "value-en": ":distance， pos:collision point， normal:Normal vector}"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "类用来实例化一个寻路代理",
+    "summary-en": "Class used to instantiate a navigation agent",
+    "letter": "N",
+    "keywords": "radius height speed maxAcceleration angularSpeed baseOffset quality priority isOnNavMesh isOnOffMeshLink destination agentType areaMask constructor onUpdate isStop getCurrentPath setPosition findDistanceToWall"
+  }
+}

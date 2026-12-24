@@ -1,0 +1,321 @@
+{
+  "slug": "Script",
+  "name": "Laya.Script",
+  "shortName": "Script",
+  "kind": "类",
+  "signature": "class Script extends Component",
+  "signatures": [
+    "class Script extends Component"
+  ],
+  "summary": "Script 类用于创建脚本的父类，该类为抽象类，不允许实例。\r\n组件的生命周期",
+  "summary-en": "Script is the abstract base class for scripts and cannot be instantiated directly. It provides component lifecycle callbacks.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Component",
+      "slug": "Component"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-isSingleton",
+          "name": "get isSingleton",
+          "signature": "get isSingleton(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-onAwake",
+          "name": "onAwake",
+          "signature": "onAwake(): void;",
+          "summary": "组件被激活后执行，此时所有节点和组件均已创建完毕，次方法只执行一次\r\n此方法为虚方法，使用时重写覆盖即可",
+          "summary-en": "The components are activated and executed, and all nodes and components are created and the secondary method is implemented only once\nThis is a false method, and rewrite overlays when used.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onEnable",
+          "name": "onEnable",
+          "signature": "onEnable(): void;",
+          "summary": "组件被启用后执行，比如节点被添加到舞台后\r\n此方法为虚方法，使用时重写覆盖即可",
+          "summary-en": "When components are enabled, such as when nodes are added to the stage\nThis is a false method, and rewrite overlays when used.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onStart",
+          "name": "onStart",
+          "signature": "onStart(): void;",
+          "summary": "第一次执行update之前执行，只会执行一次\r\n此方法为虚方法，使用时重写覆盖即可",
+          "summary-en": "Only one execution before the first execution of update\nThis is a false method, and rewrite overlays when used.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onTriggerEnter",
+          "name": "onTriggerEnter",
+          "signature": "onTriggerEnter(other: any, self: any, contact: any): void;",
+          "summary": "开始碰撞时执行\r\n此方法为虚方法，使用时重写覆盖即可",
+          "summary-en": "Execute on start of collision\nThis is a false method, and rewrite overlays when used.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onTriggerStay",
+          "name": "onTriggerStay",
+          "signature": "onTriggerStay(other: any, self: any, contact: any): void;",
+          "summary": "持续碰撞时执行\r\n此方法为虚方法，使用时重写覆盖即可",
+          "summary-en": "Execute on continuous collision\nThis is a false method, and rewrite overlays when used.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onTriggerExit",
+          "name": "onTriggerExit",
+          "signature": "onTriggerExit(other: any, self: any, contact: any): void;",
+          "summary": "结束碰撞时执行\r\n此方法为虚方法，使用时重写覆盖即可",
+          "summary-en": "Execute on Collision\nThis is a false method, and rewrite overlays when used.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onMouseDown",
+          "name": "onMouseDown",
+          "signature": "onMouseDown(e: Event): void;",
+          "summary": "鼠标按下时执行\r\n此方法为虚方法，使用时重写覆盖即可",
+          "summary-en": "Execute when mouse click\nThis is a false method, and rewrite overlays when used.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onMouseUp",
+          "name": "onMouseUp",
+          "signature": "onMouseUp(e: Event): void;",
+          "summary": "鼠标抬起时执行\r\n此方法为虚方法，使用时重写覆盖即可",
+          "summary-en": "Execute when the mouse is lifted\nThis is a false method, and rewrite overlays when used.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onClick",
+          "name": "onClick",
+          "signature": "onClick(e: Event): void;",
+          "summary": "鼠标点击时执行\r\n此方法为虚方法，使用时重写覆盖即可",
+          "summary-en": "Execute on mouse click\nThis is a false method, and rewrite overlays when used.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onStageMouseDown",
+          "name": "onStageMouseDown",
+          "signature": "onStageMouseDown(e: Event): void;",
+          "summary": "鼠标在舞台按下时执行\r\n此方法为虚方法，使用时重写覆盖即可",
+          "summary-en": "Mouse executed on stage\nThis is a false method, and rewrite overlays when used.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onStageMouseUp",
+          "name": "onStageMouseUp",
+          "signature": "onStageMouseUp(e: Event): void;",
+          "summary": "鼠标在舞台抬起时执行\r\n此方法为虚方法，使用时重写覆盖即可",
+          "summary-en": "Execute when the mouse is lifted on stage\nThis is a false method, and rewrite overlays when used.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onStageClick",
+          "name": "onStageClick",
+          "signature": "onStageClick(e: Event): void;",
+          "summary": "鼠标在舞台点击时执行\r\n此方法为虚方法，使用时重写覆盖即可",
+          "summary-en": "Mouse executes on stage click\nThis is a false method, and rewrite overlays when used.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onStageMouseMove",
+          "name": "onStageMouseMove",
+          "signature": "onStageMouseMove(e: Event): void;",
+          "summary": "鼠标在舞台移动时执行\r\n此方法为虚方法，使用时重写覆盖即可",
+          "summary-en": "Execute while the mouse moves on stage\nThis is a false method, and rewrite overlays when used.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onDoubleClick",
+          "name": "onDoubleClick",
+          "signature": "onDoubleClick(e: Event): void;",
+          "summary": "鼠标双击时执行\r\n此方法为虚方法，使用时重写覆盖即可",
+          "summary-en": "Execute on double click\nThis is a false method, and rewrite overlays when used.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onRightClick",
+          "name": "onRightClick",
+          "signature": "onRightClick(e: Event): void;",
+          "summary": "鼠标右键点击时执行\r\n此方法为虚方法，使用时重写覆盖即可",
+          "summary-en": "Execute on right mouse click\nThis is a false method, and rewrite overlays when used.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onMouseMove",
+          "name": "onMouseMove",
+          "signature": "onMouseMove(e: Event): void;",
+          "summary": "鼠标移动时执行\r\n此方法为虚方法，使用时重写覆盖即可",
+          "summary-en": "Execute when the mouse moves\nThis is a false method, and rewrite overlays when used.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onMouseOver",
+          "name": "onMouseOver",
+          "signature": "onMouseOver(e: Event): void;",
+          "summary": "鼠标经过节点时触发\r\n此方法为虚方法，使用时重写覆盖即可",
+          "summary-en": "Trigger when mouse passes node\nThis is a false method, and rewrite overlays when used.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onMouseOut",
+          "name": "onMouseOut",
+          "signature": "onMouseOut(e: Event): void;",
+          "summary": "鼠标离开节点时触发\r\n此方法为虚方法，使用时重写覆盖即可",
+          "summary-en": "Trigger when mouse leaves node\nThis is a false method, and rewrite overlays when used.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onKeyDown",
+          "name": "onKeyDown",
+          "signature": "onKeyDown(e: Event): void;",
+          "summary": "键盘按下时执行\r\n此方法为虚方法，使用时重写覆盖即可",
+          "summary-en": "Execute when keyboard is pressed\nThis is a false method, and rewrite overlays when used.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onKeyPress",
+          "name": "onKeyPress",
+          "signature": "onKeyPress(e: Event): void;",
+          "summary": "键盘产生一个字符时执行\r\n此方法为虚方法，使用时重写覆盖即可",
+          "summary-en": "Execute when the keyboard produces a character\nThis is a false method, and rewrite overlays when used.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onKeyUp",
+          "name": "onKeyUp",
+          "signature": "onKeyUp(e: Event): void;",
+          "summary": "键盘抬起时执行\r\n此方法为虚方法，使用时重写覆盖即可",
+          "summary-en": "Execute when the keyboard is lifted\nThis is a false method, and rewrite overlays when used.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onUpdate",
+          "name": "onUpdate",
+          "signature": "onUpdate(): void;",
+          "summary": "每帧更新时执行，尽量不要在这里写大循环逻辑或者使用getComponent方法\r\n此方法为虚方法，使用时重写覆盖即可",
+          "summary-en": "Do it on every frame update. Try not to write large loop logic here or use the GetComponent method.\nThis is a false method, and rewrite overlays when used.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onLateUpdate",
+          "name": "onLateUpdate",
+          "signature": "onLateUpdate(): void;",
+          "summary": "每帧更新时执行，在update之后执行，尽量不要在这里写大循环逻辑或者使用getComponent方法\r\n此方法为虚方法，使用时重写覆盖即可",
+          "summary-en": "Do it on each frame update, after the update, and try not to write large cycle logic here or use the getComponent method.\nThis is a false method, and rewrite overlays when used.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onPreRender",
+          "name": "onPreRender",
+          "signature": "onPreRender(): void;",
+          "summary": "渲染之前执行\r\n此方法为虚方法，使用时重写覆盖即可",
+          "summary-en": "Execute before rendering\nThis is a false method, and rewrite overlays when used.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onPostRender",
+          "name": "onPostRender",
+          "signature": "onPostRender(): void;",
+          "summary": "渲染之后执行\r\n此方法为虚方法，使用时重写覆盖即可",
+          "summary-en": "Execute after rendering\nThis is a false method, and rewrite overlays when used.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onDisable",
+          "name": "onDisable",
+          "signature": "onDisable(): void;",
+          "summary": "组件被禁用时执行，比如从节点从舞台移除后\r\n此方法为虚方法，使用时重写覆盖即可",
+          "summary-en": "When components are disabled, e.g. after removal from stage from node\nThis is a false method, and rewrite overlays when used.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onDestroy",
+          "name": "onDestroy",
+          "signature": "onDestroy(): void;",
+          "summary": "手动调用节点销毁时执行\r\n此方法为虚方法，使用时重写覆盖即可",
+          "summary-en": "Execute manual call node destruction\nThis is a false method, and rewrite overlays when used.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Script 类用于创建脚本的父类，该类为抽象类，不允许实例。 组件的生命周期",
+    "summary-en": "Script is the abstract base class for scripts and cannot be instantiated directly. It provides component lifecycle callbacks.",
+    "letter": "S",
+    "keywords": "isSingleton onAwake onEnable onStart onTriggerEnter onTriggerStay onTriggerExit onMouseDown onMouseUp onClick onStageMouseDown onStageMouseUp onStageClick onStageMouseMove onDoubleClick onRightClick onMouseMove onMouseOver onMouseOut onKeyDown onKeyPress onKeyUp onUpdate onLateUpdate onPreRender onPostRender onDisable onDestroy"
+  }
+}

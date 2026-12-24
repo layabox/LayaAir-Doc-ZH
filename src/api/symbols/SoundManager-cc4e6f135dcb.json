@@ -1,0 +1,393 @@
+{
+  "slug": "SoundManager",
+  "name": "Laya.SoundManager",
+  "shortName": "SoundManager",
+  "kind": "类",
+  "signature": "class SoundManager",
+  "signatures": [
+    "class SoundManager"
+  ],
+  "summary": "`SoundManager` 是一个声音管理类。提供了对背景音乐、音效的播放控制方法。\n- 引擎默认有两套声音方案：WebAudio和H5Audio。\n- 播放音效时，优先使用WebAudio播放声音，如果WebAudio不可用，则用H5Audio播放。H5Audio在部分机器上有兼容问题（比如不能混音，播放有延迟等）。\n- 播放背景音乐时，则使用H5Audio播放（使用WebAudio会增加特别大的内存，并且要等加载完毕后才能播放，有延迟）。\n- 建议背景音乐用mp3类型，音效用wav或者mp3类型。短音效推荐使用wav以减少解码开销，但打包为app时mp3、ogg格式同样支持。",
+  "summary-en": "The `SoundManager` is a sound management class. It provides control methods for playing background music and sound effects.\n- The engine has two default sound schemes: WebAudio and H5Audio.\n- For playing sound effects, WebAudio is prioritized. If WebAudio is not available, H5Audio is used. H5Audio may have compatibility issues on some devices (such as inability to mix sounds or playback delays).\n- For playing background music, H5Audio is used (using WebAudio would significantly increase memory usage and cause a delay as it needs to wait for the sound to load completely before playing).\n- It is recommended to use mp3 format for background music and wav or mp3 format for sound effects. WAV is preferred for short sound effects to reduce decoding overhead, but mp3/ogg are also supported when packaging as an app.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-playbackRate",
+          "name": "playbackRate",
+          "signature": "static playbackRate: number;",
+          "summary": "新建声道的默认播放速率，默认值为1。修改此值不会影响已有声道。如需更新已有声道，可通过 `getAllChannels()` 获取它们并分别设置 `playbackRate`。",
+          "summary-en": "The default playback rate for newly created sound channels. The default value is 1. Changing this value does not affect existing sound channels. To update existing channels, get them through `getAllChannels()` and set their `playbackRate` individually.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-useAudioMusic",
+          "name": "useAudioMusic",
+          "signature": "static useAudioMusic: boolean;",
+          "summary": "背景音乐是否使用Audio标签播放。",
+          "summary-en": "Determines whether background music is played using the Audio tag.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-autoStopMusic",
+          "name": "autoStopMusic",
+          "signature": "static autoStopMusic: boolean;",
+          "summary": "失去焦点后是否自动停止背景音乐。",
+          "summary-en": "Whether to automatically stop background music when losing focus.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-musicVolume",
+          "name": "get musicVolume",
+          "signature": "static get musicVolume(): number;",
+          "summary": "背景音乐音量。默认值为1。",
+          "summary-en": "Background music volume. default value is 1.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-musicVolume",
+          "name": "set musicVolume",
+          "signature": "static set musicVolume(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-soundVolume",
+          "name": "get soundVolume",
+          "signature": "static get soundVolume(): number;",
+          "summary": "音效音量。默认值为1。",
+          "summary-en": "Sound effect volume. default value is 1.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-soundVolume",
+          "name": "set soundVolume",
+          "signature": "static set soundVolume(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-muted",
+          "name": "get muted",
+          "signature": "static get muted(): boolean;",
+          "summary": "背景音乐和所有音效是否静音。",
+          "summary-en": "Whether background music and all sound effects are muted.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-muted",
+          "name": "set muted",
+          "signature": "static set muted(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-soundMuted",
+          "name": "get soundMuted",
+          "signature": "static get soundMuted(): boolean;",
+          "summary": "所有音效（不包括背景音乐）是否静音。",
+          "summary-en": "Whether all sound effects (excluding background music) are muted.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-soundMuted",
+          "name": "set soundMuted",
+          "signature": "static set soundMuted(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-musicMuted",
+          "name": "get musicMuted",
+          "signature": "static get musicMuted(): boolean;",
+          "summary": "背景音乐（不包括音效）是否静音。",
+          "summary-en": "Whether background music (excluding sound effects) is muted.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-musicMuted",
+          "name": "set musicMuted",
+          "signature": "static set musicMuted(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-playSound",
+          "name": "playSound",
+          "signature": "static playSound(url: string, loops?: number, complete?: () => void, startTime?: number): SoundChannel;",
+          "summary": "播放音效。音效可以同时播放多个。",
+          "summary-en": "Play a sound effect. Multiple sound effects can be played simultaneously.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "声音文件地址。",
+              "value-en": "The URL of the sound file."
+            },
+            {
+              "label": "loops",
+              "value": "循环次数，0表示无限循环。",
+              "value-en": "The number of times to loop the sound. 0 means infinite loop."
+            },
+            {
+              "label": "complete",
+              "value": "声音播放完成回调。",
+              "value-en": "The callback function when the sound playback is complete."
+            },
+            {
+              "label": "startTime",
+              "value": "声音播放起始时间。以秒为单位。",
+              "value-en": "The start time of the sound playback. In seconds."
+            },
+            {
+              "label": "返回值",
+              "value": "SoundChannel对象，通过此对象可以对声音进行控制，以及获取声音信息。",
+              "value-en": "A SoundChannel object, through which you can control the sound and get sound information."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-playSound-2",
+          "name": "playSound",
+          "signature": "static playSound(url: string, loops?: number, complete?: Handler, startTime?: number): SoundChannel;",
+          "summary": "",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "此接口已标记为弃用。",
+              "value-en": "This API is deprecated."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "此接口已标记为弃用。",
+          "deprecatedReason-en": "This API is deprecated."
+        },
+        {
+          "id": "m-playSound-3",
+          "name": "playSound",
+          "signature": "static playSound(url: string, loops?: number, complete?: Handler, soundClass?: new () => any, startTime?: number): SoundChannel;",
+          "summary": "",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "此接口已标记为弃用。",
+              "value-en": "This API is deprecated."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "此接口已标记为弃用。",
+          "deprecatedReason-en": "This API is deprecated."
+        },
+        {
+          "id": "m-playMusic",
+          "name": "playMusic",
+          "signature": "static playMusic(url: string, loops?: number, complete?: (success: boolean) => void, startTime?: number): SoundChannel;",
+          "summary": "播放背景音乐。背景音乐同时只能播放一个，如果在播放背景音乐时再次调用本方法，会先停止之前的背景音乐，再播放当前的背景音乐。",
+          "summary-en": "Play background music. Only one background music can be played at a time. If this method is called while background music is already playing, the previous music will be stopped before playing the current one.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "声音文件地址。",
+              "value-en": "The URL of the sound file."
+            },
+            {
+              "label": "loops",
+              "value": "循环次数，0表示无限循环。默认为1。",
+              "value-en": "The number of times to loop the music. 0 means infinite loop. Default is 1."
+            },
+            {
+              "label": "complete",
+              "value": "声音播放完成回调，complete 结果参数 true: 播放完成, false/undefined：stop触发的complete。",
+              "value-en": "The callback function when the music playback is complete. The result parameter is true if playback is completed, false/undefined if triggered by stop."
+            },
+            {
+              "label": "startTime",
+              "value": "声音播放起始时间。以秒为单位。",
+              "value-en": "The start time of the music playback. In seconds."
+            },
+            {
+              "label": "返回值",
+              "value": "SoundChannel对象，通过此对象可以对声音进行控制，以及获取声音信息。",
+              "value-en": "A SoundChannel object, through which you can control the sound and get sound information."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-playMusic-2",
+          "name": "playMusic",
+          "signature": "static playMusic(url: string, loops?: number, complete?: Handler, startTime?: number): SoundChannel;",
+          "summary": "",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "此接口已标记为弃用。",
+              "value-en": "This API is deprecated."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "此接口已标记为弃用。",
+          "deprecatedReason-en": "This API is deprecated."
+        },
+        {
+          "id": "m-stopSound",
+          "name": "stopSound",
+          "signature": "static stopSound(url: string): void;",
+          "summary": "停止声音播放。此方法能够停止任意声音的播放（包括背景音乐和音效），只需传入对应的声音播放地址。",
+          "summary-en": "Stop playing a specific sound. This method can stop the playback of any sound (including background music and sound effects) by providing the corresponding sound file address.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "声音文件地址。",
+              "value-en": "The URL of the sound file."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-stopAll",
+          "name": "stopAll",
+          "signature": "static stopAll(): void;",
+          "summary": "停止播放所有声音（包括背景音乐和音效）。",
+          "summary-en": "Stop playing all sounds (including background music and sound effects).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-stopAllSound",
+          "name": "stopAllSound",
+          "signature": "static stopAllSound(): void;",
+          "summary": "停止播放所有音效（不包括背景音乐）。",
+          "summary-en": "Stop playing all sound effects (excluding background music).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-stopMusic",
+          "name": "stopMusic",
+          "signature": "static stopMusic(): void;",
+          "summary": "停止播放背景音乐（不包括音效）。",
+          "summary-en": "Stop playing background music (excluding sound effects).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setSoundVolume",
+          "name": "setSoundVolume",
+          "signature": "static setSoundVolume(volume: number, url?: string): void;",
+          "summary": "",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "Use SoundManager.soundVolume instead."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "Use SoundManager.soundVolume instead."
+        },
+        {
+          "id": "m-setMusicVolume",
+          "name": "setMusicVolume",
+          "signature": "static setMusicVolume(volume: number): void;",
+          "summary": "",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "Use SoundManager.musicVolume instead."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "Use SoundManager.musicVolume instead."
+        },
+        {
+          "id": "m-findChannel",
+          "name": "findChannel",
+          "signature": "static findChannel(url: string): SoundChannel | null;",
+          "summary": "通过声音地址查找声音通道。",
+          "summary-en": "Find a sound channel by its URL.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "声音文件地址。",
+              "value-en": "The URL of the sound file."
+            },
+            {
+              "label": "返回值",
+              "value": "对应声音地址的SoundChannel对象，如果没有找到则返回null。",
+              "value-en": "The SoundChannel object corresponding to the URL, or null if not found."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getAllChannels",
+          "name": "getAllChannels",
+          "signature": "static getAllChannels(): SoundChannel[];",
+          "summary": "获取所有活动的声道。返回的数组是当前声道列表的快照，修改数组不会影响 SoundManager 管理的声道。",
+          "summary-en": "Get all active sound channels. The returned array is a snapshot and modifying it does not affect the channels managed by SoundManager.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "所有活动的声道。",
+              "value-en": "All active sound channels."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "`SoundManager` 是一个声音管理类。提供了对背景音乐、音效的播放控制方法。 - 引擎默认有两套声音方案：WebAudio和H5Audio。 - 播放音效时，优先使用WebAudio播放声音，如果WebAudio不可用，则用H5Audio播放。H5Audio在部分机器上有兼容问题（比如不能混音，播放有延迟等）",
+    "summary-en": "The `SoundManager` is a sound management class. It provides control methods for playing background music and sound effects. - The engine has two default sound s",
+    "letter": "S",
+    "keywords": "playbackRate useAudioMusic autoStopMusic musicVolume soundVolume muted soundMuted musicMuted playSound playMusic stopSound stopAll stopAllSound stopMusic setSoundVolume setMusicVolume findChannel getAllChannels"
+  }
+}

@@ -1,0 +1,273 @@
+{
+  "slug": "Texture2D",
+  "name": "Laya.Texture2D",
+  "shortName": "Texture2D",
+  "kind": "类",
+  "signature": "class Texture2D extends BaseTexture",
+  "signatures": [
+    "class Texture2D extends BaseTexture"
+  ],
+  "summary": "Texture2D 类用于生成2D纹理。",
+  "summary-en": "The Texture2D class is used to generate 2D textures.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.BaseTexture",
+      "slug": "BaseTexture"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-TEXTURE2D",
+          "name": "TEXTURE2D",
+          "signature": "static TEXTURE2D: string;",
+          "summary": "Texture2D资源。",
+          "summary-en": "Texture2D resources.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-grayTexture",
+          "name": "grayTexture",
+          "signature": "static grayTexture: Texture2D;",
+          "summary": "纯灰色纹理。",
+          "summary-en": "A pure gray texture.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-whiteTexture",
+          "name": "whiteTexture",
+          "signature": "static whiteTexture: Texture2D;",
+          "summary": "纯白色纹理。",
+          "summary-en": "A pure white texture.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-blackTexture",
+          "name": "blackTexture",
+          "signature": "static blackTexture: Texture2D;",
+          "summary": "纯黑色纹理。",
+          "summary-en": "A pure black texture.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-erroTextur",
+          "name": "erroTextur",
+          "signature": "static erroTextur: Texture2D;",
+          "summary": "错误纹理",
+          "summary-en": "Error texture",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-defaulteTexture",
+          "name": "get defaulteTexture",
+          "signature": "get defaulteTexture(): BaseTexture;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-load",
+          "name": "load",
+          "signature": "static load(url: string, complete: Handler): void;",
+          "summary": "加载Texture2D。",
+          "summary-en": "Load Textture2D.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "Texture2D地址。",
+              "value-en": "Texture2D address."
+            },
+            {
+              "label": "complete",
+              "value": "完成回掉。",
+              "value-en": "Finish the fall."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-loadImageSource",
+          "name": "loadImageSource",
+          "signature": "loadImageSource(source: any, premultiplyAlpha?: boolean): void;",
+          "summary": "通过图片源填充纹理,可为HTMLImageElement、HTMLCanvasElement、HTMLVideoElement、ImageBitmap、ImageData,\r\n设置之后纹理宽高可能会发生变化。",
+          "summary-en": "This is the first time that a person can be found in a photo source filled with textures that can be used to fill HTMLpageElement, HTMLCanvasElement, HTMLVideoElement, ImageBitmap, ImageData, etc.\nThe texture width may change after setting.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setPixels",
+          "name": "setPixels",
+          "signature": "setPixels(pixels: Uint8Array | Uint16Array | Float32Array, miplevel?: number): void;",
+          "summary": "通过像素填充纹理。",
+          "summary-en": "Fill the texture with pixels.",
+          "meta": [
+            {
+              "label": "pixels",
+              "value": "像素。",
+              "value-en": "Pixels."
+            },
+            {
+              "label": "miplevel",
+              "value": "层级。",
+              "value-en": "Level."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setSubPixels",
+          "name": "setSubPixels",
+          "signature": "setSubPixels(x: number, y: number, width: number, height: number, pixels: Uint8Array | Uint16Array | Float32Array, miplevel?: number): void;",
+          "summary": "通过像素填充部分纹理。",
+          "summary-en": "Fill partial texture with pixels.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "X轴像素起点。",
+              "value-en": "The X-axis pixel starting point."
+            },
+            {
+              "label": "y",
+              "value": "Y轴像素起点。",
+              "value-en": "Y axis pixel starting point."
+            },
+            {
+              "label": "width",
+              "value": "像素宽度。",
+              "value-en": "Pixels width."
+            },
+            {
+              "label": "height",
+              "value": "像素高度。",
+              "value-en": "Pixels height."
+            },
+            {
+              "label": "pixels",
+              "value": "像素数组。",
+              "value-en": "Pixels array."
+            },
+            {
+              "label": "miplevel",
+              "value": "层级。",
+              "value-en": "Level."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setCompressData",
+          "name": "setCompressData",
+          "signature": "setCompressData(data: ArrayBuffer): void;",
+          "summary": "通过压缩数据填充纹理。",
+          "summary-en": "Fill the texture by compressing the data.",
+          "meta": [
+            {
+              "label": "data",
+              "value": "压缩数据。",
+              "value-en": "Compressed data."
+            },
+            {
+              "label": "miplevel",
+              "value": "层级。",
+              "value-en": "Level."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getPixels",
+          "name": "getPixels",
+          "signature": "getPixels(): Uint8Array | Uint16Array | Float32Array;",
+          "summary": "返回图片像素。",
+          "summary-en": "Returns the picture pixels.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "图片像素。",
+              "value-en": "Picture pixels."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(width?: number, height?: number, format?: TextureFormat, mipmap?: boolean, canRead?: boolean);",
+          "summary": "创建一个 Texture2D 实例。",
+          "summary-en": "Creates a Texture2D instance.",
+          "meta": [
+            {
+              "label": "width",
+              "value": "宽。",
+              "value-en": "Wide."
+            },
+            {
+              "label": "height",
+              "value": "高。",
+              "value-en": "High."
+            },
+            {
+              "label": "format",
+              "value": "贴图格式。",
+              "value-en": "tabs."
+            },
+            {
+              "label": "mipmap",
+              "value": "是否生成mipmap。",
+              "value-en": "Whether to generate mipmaps after the update."
+            },
+            {
+              "label": "canRead",
+              "value": "是否可读像素,如果为true,会在内存保留像素数据。",
+              "value-en": "Whether pixels are readable or, if True, retain pixel data in the memory."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Texture2D 类用于生成2D纹理。",
+    "summary-en": "The Texture2D class is used to generate 2D textures.",
+    "letter": "T",
+    "keywords": "TEXTURE2D grayTexture whiteTexture blackTexture erroTextur load defaulteTexture constructor loadImageSource setPixels setSubPixels setCompressData getPixels"
+  }
+}

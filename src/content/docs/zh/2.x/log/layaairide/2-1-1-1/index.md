@@ -1,0 +1,56 @@
+---
+title: "LayaAirIDE 2.1.1.1 更新日志"
+description: "LayaAirIDE 2.1.1.1 更新日志"
+slug: "log/layaairide/2-1-1-1"
+draft: true
+---
+
+本次版本更新对应的公众号文章说明：
+
+https://mp.weixin.qq.com/s/7q5aze17tzEmouj5zD8BOg
+
+## 2.1.1.1修改
+
+- 公共
+  
+   增加了QQ小游戏渠道
+
+- 更新
+
+   更新了小米快游戏的qg-adapter.js
+
+- 修复bug
+
+   修复vivo发布icon找不到的bug
+
+## 2D
+
+- **核心库**
+
+  增加vivo小游戏发布的适配。
+
+  spine动画增加支持声音
+
+## IDE
+
+- **新增功能**
+
+  **增加vivo小游戏发布的支持**
+  
+  **增加3D物理示例demo**
+  
+- **功能优化**
+
+  **发布(旧)，部分渠道使用相对路径**
+  
+  **spine动画转换支持3.7.89，支持导出声音**
+
+- **修复bug**
+
+  修复类库管理功能不能正常切换bug
+
+  修复小米渠道发布，没有删除旧项目资源bug
+  
+  解决ts项目舞台无法居中的bug
+  
+  解决切换类库旧类库未删除的bug

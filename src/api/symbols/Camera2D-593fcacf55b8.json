@@ -1,0 +1,403 @@
+{
+  "slug": "Camera2D",
+  "name": "Laya.Camera2D",
+  "shortName": "Camera2D",
+  "kind": "类",
+  "signature": "class Camera2D extends Sprite",
+  "signatures": [
+    "class Camera2D extends Sprite"
+  ],
+  "summary": "",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Sprite",
+      "slug": "Sprite"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-ignoreRotation",
+          "name": "get ignoreRotation",
+          "signature": "get ignoreRotation(): boolean;",
+          "summary": "是否忽略旋转，如果值是true，camera2d的旋转值始终为0",
+          "summary-en": "Whether to ignore rotation, if the value is true, the rotation value of camera2d will always be 0",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "忽略旋转的值",
+              "value-en": "The x coordinate value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-ignoreRotation",
+          "name": "set ignoreRotation",
+          "signature": "set ignoreRotation(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-isMain",
+          "name": "get isMain",
+          "signature": "get isMain(): boolean;",
+          "summary": "场景的主摄像机，一个场景中只能有一个主摄像机",
+          "summary-en": "Scnene's main camera? Only one main camera can be used in a scene",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "是否为主相机",
+              "value-en": "value"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-isMain",
+          "name": "set isMain",
+          "signature": "set isMain(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-zoom",
+          "name": "get zoom",
+          "signature": "get zoom(): Vector2;",
+          "summary": "相机的缩放系数",
+          "summary-en": "Zoom factor of the camera",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-zoom",
+          "name": "set zoom",
+          "signature": "set zoom(value: Vector2);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-limit_Left",
+          "name": "get limit_Left",
+          "signature": "get limit_Left(): number;",
+          "summary": "相机位置的限制范围的左边界",
+          "summary-en": "The left boundary of the camera position limit range",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-limit_Left",
+          "name": "set limit_Left",
+          "signature": "set limit_Left(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-limit_Right",
+          "name": "get limit_Right",
+          "signature": "get limit_Right(): number;",
+          "summary": "相机位置的限制范围的右边界",
+          "summary-en": "The right boundary of the camera position limit range",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-limit_Right",
+          "name": "set limit_Right",
+          "signature": "set limit_Right(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-limit_Bottom",
+          "name": "get limit_Bottom",
+          "signature": "get limit_Bottom(): number;",
+          "summary": "相机位置的限制范围的下边界",
+          "summary-en": "The bottom boundary of the camera position limit range",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-limit_Bottom",
+          "name": "set limit_Bottom",
+          "signature": "set limit_Bottom(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-limit_Top",
+          "name": "get limit_Top",
+          "signature": "get limit_Top(): number;",
+          "summary": "相机位置的限制范围的上边界",
+          "summary-en": "The top boundary of the camera position limit range",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-limit_Top",
+          "name": "set limit_Top",
+          "signature": "set limit_Top(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-positionSmooth",
+          "name": "get positionSmooth",
+          "signature": "get positionSmooth(): boolean;",
+          "summary": "是否启用位置平滑",
+          "summary-en": "Whether to enable position smoothing",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-positionSmooth",
+          "name": "set positionSmooth",
+          "signature": "set positionSmooth(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-positionSpeed",
+          "name": "get positionSpeed",
+          "signature": "get positionSpeed(): number;",
+          "summary": "位置平滑的速度，值越大，速度越快",
+          "summary-en": "The speed of position smoothing, the larger the value, the faster the speed",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-positionSpeed",
+          "name": "set positionSpeed",
+          "signature": "set positionSpeed(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-rotationSmooth",
+          "name": "rotationSmooth",
+          "signature": "rotationSmooth: boolean;",
+          "summary": "是否启用旋转平滑",
+          "summary-en": "Whether to enable rotation smoothing",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-rotationSpeed",
+          "name": "rotationSpeed",
+          "signature": "rotationSpeed: number;",
+          "summary": "旋转平滑的速度，值越大，速度越快。取值范围0-1",
+          "summary-en": "The speed of rotation smoothing, the larger the value, the faster the speed. The value range is 0-1",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-dragHorizontalEnable",
+          "name": "get dragHorizontalEnable",
+          "signature": "get dragHorizontalEnable(): boolean;",
+          "summary": "是否启用水平拖拽",
+          "summary-en": "Whether to enable horizontal drag",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-dragHorizontalEnable",
+          "name": "set dragHorizontalEnable",
+          "signature": "set dragHorizontalEnable(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-dragVerticalEnable",
+          "name": "get dragVerticalEnable",
+          "signature": "get dragVerticalEnable(): boolean;",
+          "summary": "是否启用垂直拖拽",
+          "summary-en": "Whether to enable vertical drag",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-dragVerticalEnable",
+          "name": "set dragVerticalEnable",
+          "signature": "set dragVerticalEnable(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-drag_Left",
+          "name": "get drag_Left",
+          "signature": "get drag_Left(): number;",
+          "summary": "左拖拽边界。取值范围0-1",
+          "summary-en": "Left drag boundary. The value range is 0-1",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-drag_Left",
+          "name": "set drag_Left",
+          "signature": "set drag_Left(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-drag_Right",
+          "name": "get drag_Right",
+          "signature": "get drag_Right(): number;",
+          "summary": "右拖拽边界。取值范围0-1",
+          "summary-en": "Right drag boundary. The value range is 0-1",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-drag_Right",
+          "name": "set drag_Right",
+          "signature": "set drag_Right(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-drag_Top",
+          "name": "get drag_Top",
+          "signature": "get drag_Top(): number;",
+          "summary": "上拖拽边界。取值范围0-1",
+          "summary-en": "Top drag boundary. The value range is 0-1",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-drag_Top",
+          "name": "set drag_Top",
+          "signature": "set drag_Top(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-drag_Bottom",
+          "name": "get drag_Bottom",
+          "signature": "get drag_Bottom(): number;",
+          "summary": "下拖拽边界。取值范围0-1",
+          "summary-en": "Bottom drag boundary. The value range is 0-1",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-drag_Bottom",
+          "name": "set drag_Bottom",
+          "signature": "set drag_Bottom(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-visiableLayer",
+          "name": "visiableLayer",
+          "signature": "visiableLayer: number;",
+          "summary": "渲染层",
+          "summary-en": "The layer to be rendered",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-cameraMatrix",
+          "name": "get cameraMatrix",
+          "signature": "get cameraMatrix(): Matrix3x3;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getCameraPos",
+          "name": "getCameraPos",
+          "signature": "getCameraPos(): Vector2;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onEnable",
+          "name": "onEnable",
+          "signature": "onEnable(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onDisable",
+          "name": "onDisable",
+          "signature": "onDisable(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "",
+    "letter": "C",
+    "keywords": "ignoreRotation isMain zoom limit_Left limit_Right limit_Bottom limit_Top positionSmooth positionSpeed rotationSmooth rotationSpeed dragHorizontalEnable dragVerticalEnable drag_Left drag_Right drag_Top drag_Bottom visiableLayer cameraMatrix getCameraPos onEnable onDisable"
+  }
+}

@@ -1,0 +1,25 @@
+---
+title: "DirectionLight介绍"
+description: "LayaAir 2.x 开发教程，介绍DirectionLight介绍。"
+slug: "layaair-js/3d/light/directionlight"
+draft: true
+---
+
+##### **version :2.7.0beta   Update:2020-6-11**
+
+	DirectionLight(平行光)与点光区别较大，它有固定的一个方向，可通过弧度值设定，并且也没有衰减和光照范围，会对全场景所有模型进行照亮。3D世界中经常用来模拟固定方向的太阳光。
+
+```typescript
+//创建方向光
+this.directionLight = this.scene.addChild(new Laya.DirectionLight());
+//设置灯光颜色
+this.directionLight.color = new Laya.Vector3(1, 1, 1);
+//设置灯光方向
+var mat = this.directionLight.transform.worldMatrix;
+mat.setForward(new Laya.Vector3(-1.0, -1.0, -1.0));
+this.directionLight.transform.worldMatrix = mat;
+```
+
+**setForward** 平行光的方向，分别代表x、y、z轴上的方向，负数为负轴，正数为正轴，值的范围为-1—0—1，超过范围后为-1或1，初学者们可以在这个范围内设值观察方向的变化。
+
+![](/zh/2.x/layaair-ts/3d-light-directionlight-1-eb54dbab.png)<br>(图1)

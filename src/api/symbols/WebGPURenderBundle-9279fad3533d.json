@@ -1,0 +1,226 @@
+{
+  "slug": "WebGPURenderBundle",
+  "name": "Laya.WebGPURenderBundle",
+  "shortName": "WebGPURenderBundle",
+  "kind": "类",
+  "signature": "class WebGPURenderBundle",
+  "signatures": [
+    "class WebGPURenderBundle"
+  ],
+  "summary": "渲染指令缓存\n用于缓存渲染指令，提高渲染效率\n一个渲染指令缓存对象缓存了若干个渲染节点的渲染指令\n如果下一帧渲染流程中，缓存的渲染节点命中率高于一定的程度，则可以直接使用缓存的渲染指令\n对于动态节点，要求命中率为100%，对于静态节点，要求命中率可低于100%（比如70%）",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-renderBundle",
+          "name": "renderBundle",
+          "signature": "renderBundle: GPURenderBundle;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-renderTimeStamp",
+          "name": "renderTimeStamp",
+          "signature": "renderTimeStamp: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-renderTriangles",
+          "name": "renderTriangles",
+          "signature": "renderTriangles: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-id",
+          "name": "id",
+          "signature": "id: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-idCounter",
+          "name": "idCounter",
+          "signature": "static idCounter: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(device: GPUDevice, dest: WebGPUInternalRT, shotRateSet: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-render",
+          "name": "render",
+          "signature": "render(context: WebGPURenderContext3D, element: WebGPURenderElement3D): void;",
+          "summary": "添加渲染节点，将节点的渲染指令添加到命令缓存中",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-finish",
+          "name": "finish",
+          "signature": "finish(): void;",
+          "summary": "结束渲染指令的编码，生成渲染命令缓存对象",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-hasElement",
+          "name": "hasElement",
+          "signature": "hasElement(elementId: number): boolean;",
+          "summary": "判断是否包含某个渲染节点",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addShot",
+          "name": "addShot",
+          "signature": "addShot(): void;",
+          "summary": "增加命中的渲染节点数量",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeMyIds",
+          "name": "removeMyIds",
+          "signature": "removeMyIds(elements: Map<number, WebGPURenderBundle>): void;",
+          "summary": "把本缓存对象的所有渲染节点从总体渲染节点集合中移除",
+          "meta": [
+            {
+              "label": "elements",
+              "value": "总体渲染节点集合"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearShotNum",
+          "name": "clearShotNum",
+          "signature": "clearShotNum(): void;",
+          "summary": "清除命中的渲染节点数量",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isLowShotRate",
+          "name": "isLowShotRate",
+          "signature": "isLowShotRate(): boolean;",
+          "summary": "判断是否是低命中率",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setPipeline",
+          "name": "setPipeline",
+          "signature": "setPipeline(pipeline: GPURenderPipeline): void;",
+          "summary": "设置渲染管线",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setIndexBuffer",
+          "name": "setIndexBuffer",
+          "signature": "setIndexBuffer(buffer: GPUBuffer, indexFormat: GPUIndexFormat, byteSize: number, offset?: number): void;",
+          "summary": "设置索引缓冲区",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setVertexBuffer",
+          "name": "setVertexBuffer",
+          "signature": "setVertexBuffer(slot: number, buffer: GPUBuffer, offset?: number, size?: number): void;",
+          "summary": "设置顶点缓冲区",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setBindGroup",
+          "name": "setBindGroup",
+          "signature": "setBindGroup(index: GPUIndex32, bindGroup: GPUBindGroup, dynamicOffsets?: Iterable<GPUBufferDynamicOffset>): void;",
+          "summary": "设置绑定组",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-applyGeometry",
+          "name": "applyGeometry",
+          "signature": "applyGeometry(geometry: WebGPURenderGeometry, setBuffer?: boolean): number;",
+          "summary": "上传几何数据",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-applyGeometryPart",
+          "name": "applyGeometryPart",
+          "signature": "applyGeometryPart(geometry: WebGPURenderGeometry, part: number, setBuffer?: boolean): number;",
+          "summary": "上传几何数据",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "销毁",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "渲染指令缓存 用于缓存渲染指令，提高渲染效率 一个渲染指令缓存对象缓存了若干个渲染节点的渲染指令 如果下一帧渲染流程中，缓存的渲染节点命中率高于一定的程度，则可以直接使用缓存的渲染指令 对于动态节点，要求命中率为100%，对于静态节点，要求命中率可低于100%（比如70%）",
+    "letter": "W",
+    "keywords": "renderBundle renderTimeStamp renderTriangles id idCounter constructor render finish hasElement addShot removeMyIds clearShotNum isLowShotRate setPipeline setIndexBuffer setVertexBuffer setBindGroup applyGeometry applyGeometryPart destroy"
+  }
+}

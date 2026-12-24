@@ -1,0 +1,225 @@
+---
+title: "Potential Source Code Issues"
+description: "The document is prepared on the basis of a log of suspected problems detected by the plugin 1.1.7 source check and physicalization: the Help menu link, a read-only texture crash, custom Shader conversion, BlendTree, and 14 items, each containing, root and restoration direction."
+slug: "unity-plugin/known-issues"
+---
+
+:::caution
+This list is based on the plugin version **Suspected source problem.**, which has not been changed directly, and is recorded here by the plugin author. Each article contains: file + phenomenon + root cause + fix direction + status. The contents are based on the plugin version **1.1.7**, and subsequent versions may have been repaired.
+:::
+
+<span id="1-help-菜单两个链接打不开--打反"></span>
+
+## #1 Help menu links: cannot open + reverse
+
+**Documentation**: `Editor/Export/ServeConfig.cs` (menu at `LayaAir3D.cs:40-50`)
+
+**Phenomenon**: Point `Help/Study` (learning), `Help/Answsers` (question and answer) **Nothing.** (unable to open).
+
+**Root**：
+
+1. **Unable to open (main cause)**: Two URL Not hard encoding, but remote configuration when running `https://ldc-...myqcloud.com/layaair/unity/ExportPlugin.conf` Pull (`initConfig:34-53`) the address**Returned 403 Forbidden**(on-site) → `request.error` Non-empty → Only `ExportLogger.Error` Log, log,**Failed branch does not return `ac()`**（:40-43）→ `_openUrl` Do not execute → Click no reaction. No hard code will be used URL。
+2. **Reverse**: Even if the configuration can be loaded, `_openUrl` (65-74) the listings are picked up by opposite fields — `LayaAskURL` open `Study`, `StudyURL` open `LayaAsk`.
+3. **Attach**: `_isGetConfig` Declaration after false **Never set True** (successful branch: 44-52 missing) → Every click is to retrace the 403 address.
+
+**Remedial direction**: Two Help URL direct hard encoding (most steady, static links need not be remotely configured); or at least back hard encoding URL; and fix `_openUrl` to reverse + successful after-place `_isGetConfig=true`. (The 403 for remote.conf is author's COS barrel privileges, service-end processing.)
+
+**Status**: ✅ Source + physical confirmation (configuration 403).
+
+<span id="2-只读包内不可读纹理导致整个导出崩溃中断已复现"></span>
+
+## #2 Unread texture in read-only package causing whole export crash disruption (repeated)
+
+**Documentation**：`Editor/Export/filter/TextureFile.cs`（`getTextureInfo` / `SaveFile:425`）、`ResoureMap.cs:337`
+
+**Phenomenon**: Export 3D Game Kit `_TemplateScene` Times `Texture2D.GetPixels: texture data is not readable (GridBox_Default)` → whole export interruption.
+
+**Root**: crash texture from read-only package `PackageCache/com.unity.probuilder`（isReadable=0）。`getTextureInfo` I'm going to set it up on a temporary basis. isReadable=True reimport, but**The resources in read-only/non-changeable packages cannot be modified for import settings**Still unreadable `SaveFile` It's... `GetPixels()` (b) To throw out abnormalities; and `SaveAllFile` Save Cycle**No try-catch**, a bad picture = overall failed.
+
+**Remedial direction**: `GetPixels` plus try-catt skipping bad maps + `SaveAllFile` plus per-file try-catt (single file failure warning, uninterrupted).
+
+**Status**: Read/ Write is invalid for read-only packages. Currently bypassing: replacing a read-only Renderer in the scene with a one-time tool.
+
+<span id="3-自定义-shader-转-glsl-不可靠编译失败--静默失真"></span>
+
+## #3 Custom Shader Turn GLSL Unreliable (compile failed/ silently lost)
+
+**Documentation**: `Editor/Export/.../CustomShaderExporter.cs` (HLSL → GLSL Conversion)
+
+**Phenomenon**: `_TemplateScene` Exported 3 custom shader each with problems and none clean:
+
+- **Swish** (handwritten) → `Unlit_Swish_D3`: Laya end GLSL wrongly reported (0:126/128 `texture` Reload mismatch, `.rrrr` swizzle illegal, vec4/vec3 dimension mismatch).
+- **Shield**(surface shader) `#pragma surface`）→ `Custom_Shield_D3`: Silentness is lost.`surf()` Put it in. VS/FS But no one called. VS `gl_Position` Unvalued, active, FS Degrade to Universal Texture Map, uniformMap does not match the text variable name.
+- **ProBuilder Top Color** → `..._D3`: GLSL valid but converted to **2D BaseRender** (`D2_BaseRenderNode2D` / `Sprite2DFrag`) in contradiction with `_D3` mesh use, suspected of error of renderer type.
+
+**Summary**：`#pragma surface` Surface shadow is a conversion blind area; unknown HLSL Type Bottom `vec4` It's a conversion power boundary.
+
+**Go around.**: off "Initiating custom Shader Auto Export" → Unregistered Shader no longer generates compile but `_D3` (Cost: Custom appearance lost).
+
+**Status**: 3 failure patterns are sitting down, see [Custom Shader Export](/unity-plugin/custom-shader/).
+
+<span id="4-不导出-animator-blendtree混合树-状态变空壳"></span>
+
+## #4 Do not export Animator BlendTree status becomes empty shell
+
+**Documentation**：`ResoureMap.cs` `GetAnimaterLayerData`
+
+**Phenomenon**：`Ellen.controller` It's... `Hurt` Yes BlendTree (8 directional hit, clip), after export `Hurt` Empty state (no clip blendTree), all of which are lost; Laya refers to the empty state report `Cannot read properties of undefined (reading 'state')`。
+
+**Root**: `GetAnimaterLayerData` Export of clip only at `state.motion as AnimationClip`, not process `state.motion is BlendTree`. Direct listing of clip status (Death/Spaawn) is normal.
+
+**Remedial direction**: Increases the BlendTree branch (exports mixed trees, or at least the clip + default movement within them).
+
+**Legacy**: `set null.x` (`WebAnimatorApplier.js:1018`) Bone names are all null, suspected to be `.lani` path resolution problems, to be reversed.
+
+**Status**: BlendTree No sit-in (example); `set null.x` to be dug.
+
+<span id="5-相机由脚本-rig-驱动--laya-端视角不对非纯-bug"></span>
+
+## #5 Camera driven by Script Rig → Laya end angle (ingent bug)
+
+**Documentation**: `ResoureMap.cs:543-556` (MonoBehaviour Exported only when map is available UUID)
+
+**Phenomenon**: Export scenes do not match the game perspective in the Laya end camera position/ angle.
+
+**Root**: Camera is a `KeyboardAndMouseFreeLookRig` script driver for Game Kit; Script does not match UUID Map does not export → Laya camera only has static transform, non-operational rig drive. This is a script logical capability boundary (declared in [Summary of capabilities](/unity-plugin/)).
+
+**Go around.**: Laya manual modifier camera, or Unity fixed angle re-conduct.
+
+**Status**: Positioned, unblocked.
+
+<span id="6-exportloggerlog-是空实现--所有信息级日志被吞"></span>
+
+## # 6 `ExportLogger.Log` is an empty achievement → All information level logs are swallowed up
+
+**Documentation**：`Editor/Export/utils/ExportLogger.cs:5`
+
+`Log(msg){}` is an empty method (`Warning`/`Error` normal). `GenerateConversionSummary` (`CustomShaderExporter.cs:1438`) All `ExportLogger.Log(...)` progress/summary logs are excluded from Consol.
+
+**Impact**: Console does not see a summary of conversions like "Shader Export Summer" (the conversion results are actually in the product `.shader` file).
+
+**Remedial direction**: `Log` Answer `Debug.Log` (with detailed log switch) or summarize in the report document.
+
+**Status**: Sitting down.
+
+<span id="7-粒子-mesh-顶点上限检测被注释屏蔽"></span>
+
+## #7 Particle Mesh cap test is blocked by a note
+
+**Documentation**：`Editor/Export/LayaParticleExportV2.cs:52-53`
+
+`CheckParticleVertexLimit(...)` Call the annotated (methods and constants `MAX_PARTICLE_VERTEX_COUNT=65535` are still in place). The Mesh mode particle export does not go beyond the limit and is delayed until Laya runs wrong; the accompanying particle Mesh automatically simplified (`ENABLE_PARTICLE_MESH_OPTIMIZATION`) does not work either.
+
+**Remedial direction**: Resume call or export time limit alert.
+
+**Status**: Source confirmed.
+
+<span id="8-自定义-2d-精灵材质导出了-lmat-却从未接线"></span>
+
+## #8 Custom 2D sprite import exported `.lmat` And never connected.
+
+**Documentation**: `ResoureMap.cs:898-905` (export)/ `:1012-1023` (allocation)
+
+**Phenomenon**：`GetSpriteRendererComponentData` Detected SpriteRenderer A custom will be created after the attachment. `.lmat` But... `materialFile` Never been consumed since--`UI2DPrefabFile.sharedMaterial` Always only default. Custom participation only `DetectTransparentRenderMode` Resolves renderMode。
+
+**Impact**: A custom 2D model has been replaced, and the export has been exported with the default message, the effect has been lost; the disk has one more unquoted `.lmat`.
+
+**Remedial direction**: Give custom `materialFile.uuid` to prefab; or export it `.lmat` and state that "2D standard does not support customized material".
+
+**Status**: source confirmed; [2D prite Export](/unity-plugin/sprite-2d/) border description added.
+
+<span id="9-metarialpropdatajson-的-skyboxcubemap-键大小写写错"></span>
+
+## #9 `MetarialPropData.json` It's... `SkyBox/Cubemap` Key Case-Student Wrong
+
+**Documentation**：`Editor/MetarialPropData.json:474`
+
+Keys written `"SkyBox/Cubemap"` (Capital B), Unity Real Shader name `"Skybox/Cubemap"` (Lower b), Checklist Case sensitive → never hit (and this is empty).
+
+**Impact**: The single Cubemap skybox failed, skipped, and did not generate `.cubemap`. The conclusion is "not supported" right, but the root cause is a key spelling error.
+
+**Remedial direction**: Change of name and complete configuration, or delete misleading empty position.
+
+**Status**: Source confirmation; [Export to Metal and Shader](/unity-plugin/material-shader/) expressed neutral.
+
+<span id="10-needsetblinnphongspecular-判断恒不为-true疑似死逻辑"></span>
+
+## #10 `needSetBlinnPhongSpecular` Judgement is never true
+
+**Documentation**：`Editor/Export/utils/MetarialUitls.cs:899-901`
+
+`if (!needSet && cList.Value != "u_MaterialSpecular") needSet = false;` - There is no path to put `needSet` in True, suspected to be counter-conditions. The accompanying " BlinnPhong default default `(0.2,0.2,0.2,1)` " triggers doubt.
+
+**Remedial direction**: The review was intended (approximately the rate should be `== "u_MaterialSpecular" → needSet = true`).
+
+**Status**: Source static found, not measured.
+
+<span id="11-粒子-cutout-材质导出丢失-alpha-裁剪--laya-渲染成不透明方片"></span>
+
+## #11 Cutout particles export lost alpha crop → Laya renders opaque diamonds
+
+**Documentation**：`MetarialUitls.cs` `WriteParticleMaterial:1107`、`DetectTransparentRenderMode:460`
+
+**Phenomenon** (actually): `Spit` particles (Unity technical Cutout `_Mode:1`/`_Cutoff:0.034` exported after export to a non-transparent piece of diamonds in Laya.
+
+**Root**：`DetectTransparentRenderMode` Only return AlphaBlend (2)/Additive(3)、**None Cutout Branch**;particle paths `WriteParticleMaterial` **No writing.** `alphaTest`/`alphaTestValue`→ Cutout was taken AlphaBlend"Mixed factor photo." ONE/ZERO (untransparent), no alpha crop.
+
+**Remedial direction**: Identification Cutout to complete `alphaTest`/`alphaTestValue`, or press AlphaBlend Write the right mix factor (SrcAlpha/OneMinusSrcAlpha）。
+
+**Go around.**: Unity changes the maternal Rendering Mode from Cutout to Fade.
+
+**Status**: Source + physical confirmation. Link #12.
+
+<span id="12-convertunityblendtolaya-混合因子映射写反--alpha-混合粒子渲染错"></span>
+
+## # 12 `ConvertUnityBlendToLaya` Mixed Factor Map Reverse → Alpha mixed particle rendering error
+
+**Documentation**：`MetarialUitls.cs:1451` `ConvertUnityBlendToLaya`
+
+**Phenomenon** (actual): Fade material export `s_BlendSrc:6`/`s_BlendDst:3`, which should read 6/**7**; the particles in the camera are half-perfect in colour.
+
+**Root**:Unity Enumeration `6`=OneMinusSrcColor、`10`=OneMinusSrcAlpha；Laya `3`=OneMinusSourceColor、`7`=OneMinusSourceAlpha Code. `case 6:return 7` / `case 10:return 3` Reverse both (Comments) `[FIXED: was 3/7]` It's not the first time that a person has been arrested or sentenced to death.
+
+**Impact**: all alpha mix (Fade/Transparent) particles render error (mainstream half-way mode); Addive/Opaque unaffected.
+
+**Repair** (high confidence, equivalent to reduction error): `case 6: return 3;` / `case 10: return 7;`
+
+**Status**: Source + Factories + Double-in-triple confirmation. Link #11.
+
+<span id="13-stretch速度拉伸广告牌粒子在-laya-渲染塌陷"></span>
+
+## #13 Stretch particles in Laya rewrite collapse
+
+**Documentation**: `LayaParticleExportV2.cs:149-156` (parameter correctly written); phenomenon at Laya rendering end
+
+**Phenomenon** (actually): `HitParticle` In Unity is a radiation-spiriting star, and then the flashes are thrown out, leaving only the central rings.
+
+| Unity Normal | Laya, collapse. |
+| --- | --- |
+| ![HitParticle Normal effects in Unity](/zh/3.4/unity-plugin/issue-shots-issue-13-hitparticle-unity.png) | ![HitParticle Falling into a circle in Laya](/zh/3.4/unity-plugin/issue-shots-issue-13-hitparticle-laya.png) |
+
+**Data**: pointeder `m_RenderMode:1` (Stretch)/`LengthScale:0`/`VelocityScale:0.1`/`alignment:4` (Velocity) The product is correctly written `renderMode:1` + `stretchedBillboardSpeedScale:0.1` + `stretchedBillboardLengthScale:0`.
+
+**Root cause:** The exporter is correct. Laya’s renderer handles `stretchedBillboardLengthScale:0` (length derived entirely from velocity stretching) differently from Unity, causing the spikes to collapse to almost zero length. A secondary issue is that alignment is not exported (see #14).
+
+**Status**: The export end is correct, the Laya rendering is not restored and is confirmed on the Laya side.
+
+<span id="14-粒子渲染对齐方式renderalignment完全不导出--billboard-朝向错"></span>
+
+## # 14 Particle Rendering (RenderAlignment) does not export → Billboard on the wrong side
+
+**Documentation**: `LayaParticleExportV2.cs` (No `psr.alignment` Export logic, `:158-166` only annotated warnings)
+
+**Phenomenon** (actually): `AcidSplash` On Unity lay-down (world alignment), exported and stood up in Laya.
+
+| Unity Lie | Laya Stand Up (Error) |
+| --- | --- |
+| ![AcidSplash Lie flat on the floor in Unity](/zh/3.4/unity-plugin/issue-shots-issue-14-acidsplash-unity.png) | ![AcidSplash In Laya, neutral as of](/zh/3.4/unity-plugin/issue-shots-issue-14-acidsplash-laya.png) |
+
+**Data**: Reder 1 Billboard + `m_RenderAlignment:1` (World); no Alimentation field.
+
+**Root**: `ParticleSystemRenderer.alignment` (View/World/Local/Facing/Velocity) does not export → Laya returns default View (to camera) → to the wrong direction. Default that the particles of View are not affected.
+
+**Remedial direction**: Export `psr.alignment` and map the alignment field to Laya.
+
+**Status**: Source + physical confirmation. Link #13.

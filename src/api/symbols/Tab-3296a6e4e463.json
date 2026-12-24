@@ -1,0 +1,52 @@
+{
+  "slug": "Tab",
+  "name": "Laya.Tab",
+  "shortName": "Tab",
+  "kind": "类",
+  "signature": "class Tab extends UIGroup",
+  "signatures": [
+    "class Tab extends UIGroup"
+  ],
+  "summary": "Tab 组件用来定义选项卡按钮组。\t *\n\n属性：selectedIndex 的默认值为-1。",
+  "meta": [
+    {
+      "label": "事件 laya.events.Event",
+      "value": "当 Group 实例的 selectedIndex 属性发生变化时调度。"
+    },
+    {
+      "label": "示例",
+      "value": "import Tab = laya.ui.Tab;\nimport Handler = laya.utils.Handler;\nclass Tab_Example {\n    constructor() {\n        Laya.init(640, 800);//设置游戏画布宽高。\n        Laya.stage.bgColor = \"#efefef\";//设置画布的背景颜色。\n        Laya.loader.load([\"resource/ui/tab.png\"], Handler.create(this, this.onLoadComplete));//加载资源。\n    }\n    private onLoadComplete(): void {\n        var tab: Tab = new Tab();//创建一个 Tab 类的实例对象 tab 。\n        tab.skin = \"resource/ui/tab.png\";//设置 tab 的皮肤。\n        tab.labels = \"item0,item1,item2\";//设置 tab 的标签集。\n        tab.x = 100;//设置 tab 对象的属性 x 的值，用于控制 tab 对象的显示位置。\n        tab.y = 100;//设置 tab 对象的属性 y 的值，用于控制 tab 对象的显示位置。\n        tab.selectHandler = new Handler(this, this.onSelect);//设置 tab 的选择项发生改变时执行的处理器。\n        Laya.stage.addChild(tab);//将 tab 添到显示列表。\n    }\n    private onSelect(index: number): void {\n        console.log(\"当前选择的表情页索引: index= \", index);\n    }\n}"
+    }
+  ],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.UIGroup",
+      "slug": "UIGroup"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Tab 组件用来定义选项卡按钮组。 * 属性：selectedIndex 的默认值为-1。",
+    "letter": "T",
+    "keywords": "constructor"
+  }
+}

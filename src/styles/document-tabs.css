@@ -1,0 +1,46 @@
+/* Segmented document navigation */
+.docs-mode-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 9px;
+  background: #eef2f7;
+  border: 1px solid #e2e8f0;
+}
+
+.docs-mode-tabs a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #475569;
+  text-decoration: none;
+  white-space: nowrap;
+  border: 0 !important;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.docs-mode-tabs a:hover {
+  color: #111419;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.docs-mode-tabs a.is-active {
+  background: #ffffff;
+  color: #1d4ed8;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+:root[data-theme='dark'] .docs-mode-tabs { background: var(--sl-color-bg-sidebar); border-color: var(--sl-color-hairline); }
+:root[data-theme='dark'] .docs-mode-tabs a { color: var(--sl-color-text); }
+:root[data-theme='dark'] .docs-mode-tabs a.is-active { background: var(--sl-color-bg-nav); color: var(--sl-color-text-accent); }
+:root[data-theme='dark'] .docs-mode-tabs a:hover { background: var(--sl-color-accent-low); }

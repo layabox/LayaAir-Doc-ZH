@@ -1,0 +1,163 @@
+{
+  "slug": "IGraphicsCommandExecutor",
+  "name": "Laya.IGraphicsCommandExecutor",
+  "shortName": "IGraphicsCommandExecutor",
+  "kind": "接口",
+  "signature": "interface IGraphicsCommandExecutor",
+  "signatures": [
+    "interface IGraphicsCommandExecutor"
+  ],
+  "summary": "传给 IGraphicsCmd.run 的绘制上下文。编译时记录绘制操作，不保证每帧调用。\n不要保存上下文或依赖具体 runner 实现。修改命令数据后调用 Graphics.repaint()。\n自定义顶点布局和逐子网格材质请使用 Mesh2DRender。",
+  "summary-en": "Drawing context passed to IGraphicsCmd.run. Calls record drawing operations during compilation;\nthis is not a per-frame callback. Do not retain the context or depend on a concrete runner implementation.\nUse Graphics.repaint() after changing command data. Use Mesh2DRender for custom vertex layouts and per-submesh materials.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-sprite",
+          "name": "sprite",
+          "signature": "sprite: Sprite;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-globalAlpha",
+          "name": "globalAlpha",
+          "signature": "globalAlpha: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-globalCompositeOperation",
+          "name": "globalCompositeOperation",
+          "signature": "globalCompositeOperation: BlendMode;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-alpha",
+          "name": "alpha",
+          "signature": "alpha(value: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-save",
+          "name": "save",
+          "signature": "save(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-restore",
+          "name": "restore",
+          "signature": "restore(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-translate",
+          "name": "translate",
+          "signature": "translate(x: number, y: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-drawTexture",
+          "name": "drawTexture",
+          "signature": "drawTexture(texture: Texture, x: number, y: number, width: number, height: number, color?: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-drawTextureWithTransform",
+          "name": "drawTextureWithTransform",
+          "signature": "drawTextureWithTransform(texture: Texture, x: number, y: number, width: number, height: number, transform: Matrix, tx: number, ty: number, alpha: number, blendMode: BlendMode | string, uv?: number[], color?: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-drawTextures",
+          "name": "drawTextures",
+          "signature": "drawTextures(texture: Texture, pos: ArrayLike<number>, tx: number, ty: number, colors: number[]): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-drawRect",
+          "name": "drawRect",
+          "signature": "drawRect(x: number, y: number, width: number, height: number, fillColor: any, lineColor: any, lineWidth: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-fillTexture",
+          "name": "fillTexture",
+          "signature": "fillTexture(texture: Texture, x: number, y: number, width: number, height: number, type: string, offset: Point, color: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-drawCurves",
+          "name": "drawCurves",
+          "signature": "drawCurves(x: number, y: number, points: any[], lineColor: any, lineWidth: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-drawTriangles",
+          "name": "drawTriangles",
+          "signature": "drawTriangles(texture: Texture | BaseTexture, x: number, y: number, vertices: ArrayLike<number>, uvs: ArrayLike<number>, indices: ArrayLike<number>, matrix?: Matrix, alpha?: number, blendMode?: BlendMode | string, color?: number, colors?: ArrayLike<number>, uvRange?: ArrayLike<number>): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "传给 IGraphicsCmd.run 的绘制上下文。编译时记录绘制操作，不保证每帧调用。 不要保存上下文或依赖具体 runner 实现。修改命令数据后调用 Graphics.repaint()。 自定义顶点布局和逐子网格材质请使用 Mesh2DRender。",
+    "summary-en": "Drawing context passed to IGraphicsCmd.run. Calls record drawing operations during compilation; this is not a per-frame callback. Do not retain the context or d",
+    "letter": "I",
+    "keywords": "sprite globalAlpha globalCompositeOperation alpha save restore translate drawTexture drawTextureWithTransform drawTextures drawRect fillTexture drawCurves drawTriangles"
+  }
+}

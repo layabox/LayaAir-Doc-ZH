@@ -1,0 +1,359 @@
+{
+  "slug": "Vector2",
+  "name": "Laya.Vector2",
+  "shortName": "Vector2",
+  "kind": "类",
+  "signature": "class Vector2 implements IClone",
+  "signatures": [
+    "class Vector2 implements IClone"
+  ],
+  "summary": "`Vector2` 类用于创建二维向量。",
+  "summary-en": "The `Vector2` class is used to create two-dimensional vectors.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IClone",
+      "slug": "IClone"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-ZERO",
+          "name": "ZERO",
+          "signature": "static readonly ZERO: Readonly<Vector2>;",
+          "summary": "零向量，只读。",
+          "summary-en": "Zero vector, read-only.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ONE",
+          "name": "ONE",
+          "signature": "static readonly ONE: Readonly<Vector2>;",
+          "summary": "单位向量，只读。",
+          "summary-en": "One vector, read-only.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TEMP",
+          "name": "TEMP",
+          "signature": "static readonly TEMP: Vector2;",
+          "summary": "用于计算的临时 Vector2。",
+          "summary-en": "Temporary Vector2 for calculations.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-x",
+          "name": "x",
+          "signature": "x: number;",
+          "summary": "X 轴坐标。",
+          "summary-en": "X-axis coordinate.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-y",
+          "name": "y",
+          "signature": "y: number;",
+          "summary": "Y 轴坐标。",
+          "summary-en": "Y-axis coordinate.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(x?: number, y?: number);",
+          "summary": "构造方法",
+          "summary-en": "Constructor method.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "X 轴坐标。",
+              "value-en": "X-axis coordinate."
+            },
+            {
+              "label": "y",
+              "value": "Y 轴坐标。",
+              "value-en": "Y-axis coordinate."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-setValue",
+          "name": "setValue",
+          "signature": "setValue(x: number, y: number): Vector2;",
+          "summary": "设置向量的 x 和 y 值。",
+          "summary-en": "Sets the x and y values of the vector.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "要设置的 X 值。",
+              "value-en": "The x value to set."
+            },
+            {
+              "label": "y",
+              "value": "要设置的 Y 值。",
+              "value-en": "The y value to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-scale",
+          "name": "scale",
+          "signature": "static scale(a: Vector2, b: number, out: Vector2): void;",
+          "summary": "缩放二维向量。",
+          "summary-en": "Scales a two-dimensional vector.",
+          "meta": [
+            {
+              "label": "a",
+              "value": "源二维向量。",
+              "value-en": "Source two-dimensional vector."
+            },
+            {
+              "label": "b",
+              "value": "缩放值。",
+              "value-en": "Scale value."
+            },
+            {
+              "label": "out",
+              "value": "输出二维向量。",
+              "value-en": "Output two-dimensional vector."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-equals",
+          "name": "equals",
+          "signature": "static equals(a: Vector2, b: Vector2): boolean;",
+          "summary": "判断两个二维向量是否相等。",
+          "summary-en": "Determines whether two two-dimensional vectors are equal.",
+          "meta": [
+            {
+              "label": "a",
+              "value": "第一个二维向量。",
+              "value-en": "First two-dimensional vector."
+            },
+            {
+              "label": "b",
+              "value": "第二个二维向量。",
+              "value-en": "Second two-dimensional vector."
+            },
+            {
+              "label": "返回值",
+              "value": "是否相等。",
+              "value-en": "Whether the vectors are equal."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-fromArray",
+          "name": "fromArray",
+          "signature": "fromArray(array: ArrayLike<number>, offset?: number): void;",
+          "summary": "从数组中拷贝值。",
+          "summary-en": "Copies values from an array.",
+          "meta": [
+            {
+              "label": "array",
+              "value": "源数组。",
+              "value-en": "The source array."
+            },
+            {
+              "label": "offset",
+              "value": "数组偏移。默认值为 0。",
+              "value-en": "The offset in the array. Default is 0."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-toArray",
+          "name": "toArray",
+          "signature": "toArray(): Array<number>;",
+          "summary": "将向量转换为数组。",
+          "summary-en": "Converts the vector to an array.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "表示向量的数组。",
+              "value-en": "An array representation of the vector."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-writeTo",
+          "name": "writeTo",
+          "signature": "writeTo(array: {\n    [n: number]: number;\n}, offset?: number): void;",
+          "summary": "将向量写入数组。",
+          "summary-en": "Writes the vector to a array.",
+          "meta": [
+            {
+              "label": "array",
+              "value": "目标数组。",
+              "value-en": "The target array."
+            },
+            {
+              "label": "offset",
+              "value": "数组偏移。默认值为 0。",
+              "value-en": "The offset in the array. Default is 0."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cloneTo",
+          "name": "cloneTo",
+          "signature": "cloneTo(destObject: Vector2): Vector2;",
+          "summary": "将向量克隆到另一个对象。",
+          "summary-en": "Clones the vector to another object.",
+          "meta": [
+            {
+              "label": "destObject",
+              "value": "克隆的目标对象。",
+              "value-en": "The destination object to clone to."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-dot",
+          "name": "dot",
+          "signature": "static dot(a: Vector2, b: Vector2): number;",
+          "summary": "计算两个二维向量的点积。",
+          "summary-en": "Calculates the dot product of two 2D vectors.",
+          "meta": [
+            {
+              "label": "a",
+              "value": "左向量。",
+              "value-en": "The left vector."
+            },
+            {
+              "label": "b",
+              "value": "右向量。",
+              "value-en": "The right vector."
+            },
+            {
+              "label": "返回值",
+              "value": "点积。",
+              "value-en": "The dot product."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-normalize",
+          "name": "normalize",
+          "signature": "static normalize(s: Vector2, out: Vector2): void;",
+          "summary": "归一化二维向量。",
+          "summary-en": "Normalizes a 2D vector.",
+          "meta": [
+            {
+              "label": "s",
+              "value": "源二维向量。",
+              "value-en": "The source 2D vector."
+            },
+            {
+              "label": "out",
+              "value": "输出的归一化二维向量。",
+              "value-en": "The output normalized 2D vector."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-scalarLength",
+          "name": "scalarLength",
+          "signature": "static scalarLength(a: Vector2): number;",
+          "summary": "计算二维向量的标量长度。",
+          "summary-en": "Calculates the scalar length of a 2D vector.",
+          "meta": [
+            {
+              "label": "a",
+              "value": "源二维向量。",
+              "value-en": "The source 2D vector."
+            },
+            {
+              "label": "返回值",
+              "value": "标量长度。",
+              "value-en": "The scalar length."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-distance",
+          "name": "distance",
+          "signature": "static distance(a: Vector2, b: Vector2): number;",
+          "summary": "计算两个二维向量的距离",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clone",
+          "name": "clone",
+          "signature": "clone(): Vector2;",
+          "summary": "创建此Vector2的克隆。",
+          "summary-en": "Creates a clone of this Vector2.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "克隆副本。",
+              "value-en": "Cloned copy of Vector2."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "`Vector2` 类用于创建二维向量。",
+    "summary-en": "The `Vector2` class is used to create two-dimensional vectors.",
+    "letter": "V",
+    "keywords": "ZERO ONE TEMP x y constructor setValue scale equals fromArray toArray writeTo cloneTo dot normalize scalarLength distance clone"
+  }
+}

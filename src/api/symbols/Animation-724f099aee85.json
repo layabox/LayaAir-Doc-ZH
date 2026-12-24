@@ -1,0 +1,300 @@
+{
+  "slug": "Animation",
+  "name": "Laya.Animation",
+  "shortName": "Animation",
+  "kind": "类",
+  "signature": "class Animation extends AnimationPlayerBase",
+  "signatures": [
+    "class Animation extends AnimationPlayerBase"
+  ],
+  "summary": "Animation 是Graphics动画类。实现了基于Graphics的动画创建、播放、控制接口。\n\n\n本类使用了动画模版缓存池，它以一定的内存开销来节省CPU开销，当相同的动画模版被多次使用时，相比于每次都创建新的动画模版，使用动画模版缓存池，只需创建一次，缓存之后多次复用，从而节省了动画模版创建的开销。\n\n\n动画模版缓存池，以key-value键值对存储，key可以自定义，也可以从指定的配置文件中读取，value为对应的动画模版，是一个Graphics对象数组，每个Graphics对象对应一个帧图像，动画的播放实质就是定时切换Graphics对象。\n\n\n使用set source、loadImages(...)、loadAtlas(...)、loadAnimation(...)方法可以创建动画模版。使用play(...)可以播放指定动画。",
+  "summary-en": "Animation is the Graphics animation class. An animation based on Graphics is created, played, controlled.\n\n\nAnimated model caches are used in this category to save CPU costs by using a certain memory charge. When the same animated modules are used many times, new animated models are created each time, an animated model cisterns are used only once, and many times after the cache is created, thus saving the cost of animated model creation.\n\n\nAnimated model cache, stored with key-value values, can be custom-defined or read from a specified configuration file, value is an animation template corresponding to a Graphics object array, with each Graphics object corresponding to a frame image, and the animation material is a time-to-date switch of Graphics objects.\n\n\nYou can create an animation template using set source, loadImages (...), load Atlas (...), and loadAimation (...). Use Play (...) to play the specified animation.",
+  "meta": [
+    {
+      "label": "示例",
+      "value": "import Animation = laya.display.Animation;\nclass Animation_Example {\n    constructor() {\n        Laya.init(640, 800);//设置游戏画布宽高、渲染模式。\n        Laya.stage.bgColor = \"#efefef\";//设置画布的背景颜色。\n        this.init();\n    }\n    private init(): void {\n        var animation:Animation = new Laya.Animation();//创建一个 Animation 类的实例对象 animation 。\n        animation.loadAtlas(\"resource/ani/fighter.json\");//加载图集并播放\n        animation.x = 200;//设置 animation 对象的属性 x 的值，用于控制 animation 对象的显示位置。\n        animation.y = 200;//设置 animation 对象的属性 x 的值，用于控制 animation 对象的显示位置。\n        animation.interval = 50;//设置 animation 对象的动画播放间隔时间，单位：毫秒。\n        animation.play();//播放动画。\n        Laya.stage.addChild(animation);//将 animation 对象添加到显示列表。\n    }\n}\nnew Animation_Example();",
+      "value-en": "import Animation = laya.display.Animation;\nclass Animation_Example {\n    constructor() {\nLaya.init (640,800);// set up a wide-banded, rendering mode.\nLaya.staage. bgColor = \"#efefef\";// set the background color for the canvas.\n        this.init();\n    }\n    private init(): void {\nvar animation: Animation = new Laya. Animation(); / Create animation for an Animation class.\nAtlas (\"resource/ani/fighter.json\");//load and play Atlas\nAnimation.x = 200;/ sets the value of properties x of animation objects to control the display position of animation objects.\nAnimation.y = 200;/ sets the value of properties x of animation objects to control the display position of animation objects.\nAnimation. international = 50;/ set animation object's animation intervals in milliseconds.\nAnimation.play(); // Play animated.\nLaya.staage.adchild (amentation); / Adds animation objects to the display list.\n    }\n}\nnew Animation_Example();"
+    }
+  ],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.AnimationPlayerBase",
+      "slug": "AnimationPlayerBase"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-framesMap",
+          "name": "framesMap",
+          "signature": "static framesMap: any;",
+          "summary": "动画模版缓存池，以key-value键值对存储，key可以自定义，也可以从指定的配置文件中读取，value为对应的动画模版，是一个Graphics对象数组，每个Graphics对象对应一个帧图像，动画的播放实质就是定时切换Graphics对象。\n\n\n使用loadImages(...)、loadAtlas(...)、loadAnimation(...)、set source方法可以创建动画模版。使用play(...)可以播放指定动画。",
+          "summary-en": "Animated model cache, stored with key-value values, can be custom-defined or read from a specified configuration file, value is an animation template corresponding to a Graphics object array, with each Graphics object corresponding to a frame image, and the animation material is a time-to-date switch of Graphics objects.\n\n\nYou can create animated templates using the method of loadImages (...), loadAtlas (...), loadAimation (...), set source. Use Play (...) to play the specified animation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-frames",
+          "name": "frames",
+          "signature": "frames: Array<any>;",
+          "summary": "当前动画的帧图像数组。本类中，每个帧图像是一个Graphics对象，而动画播放就是定时切换Graphics对象的过程。",
+          "summary-en": "The current animation frame image array. In this class, each frame image is a Graphics object, and animation playback is essentially the process of switching Graphics objects at regular intervals.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-source",
+          "name": "source",
+          "signature": "source: string;",
+          "summary": "动画数据源。\n\n\n类型如下：\n\n1. LayaAir IDE动画文件路径：使用此类型需要预加载所需的图集资源，否则会创建失败，如果不想预加载或者需要创建完毕的回调，请使用loadAnimation(...)方法；\n\n2. 图集路径：使用此类型创建的动画模版不会被缓存到动画模版缓存池中，如果需要缓存或者创建完毕的回调，请使用loadAtlas(...)方法；\n\n3. 图片路径集合：使用此类型创建的动画模版不会被缓存到动画模版缓存池中，如果需要缓存，请使用loadImages(...)方法。",
+          "summary-en": "Animated data source.\n\n\nThe types are as follows:\n\n1. LayaAir IDE animated file path: using this type requires preloading of the required atlas resources, otherwise creating a failure, if you do not want preloading or need to create a full-created return, use the loadAimation(...) method;\n\n2. Atlas path: Animated templates created using this type will not be cached into animated model caches, using the laad Atlas(...) method if a cache or a created echo is required;\n\n3. Picture path pools: Animated templates created using this type will not be cached into animated model caches. If you need to be cached, please use the laadImages(...) method.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "数据源。比如：图集：\"xx/a1.atlas\"；图片集合：\"a1.png,a2.png,a3.png\"；LayaAir IDE动画\"xx/a1.ani\"。",
+              "value-en": "Data source. For example: Atlas: \"xx/a1.atlas\"; photo collection: \"a1.png, a2.png, a3.png\"; LayaAir IDE animation\"xx/a1.ani."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-autoAnimation",
+          "name": "autoAnimation",
+          "signature": "autoAnimation: string;",
+          "summary": "设置自动播放的动画名称，在LayaAir IDE中可以创建的多个动画组成的动画集合，选择其中一个动画名称进行播放。",
+          "summary-en": "Sets an animation name that can be automatically played, an animation collection of multiple animations that can be created in LayaAir IDE, and selects one of the animated names to play.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-autoPlay",
+          "name": "autoPlay",
+          "signature": "autoPlay: boolean;",
+          "summary": "是否自动播放，默认为false。如果设置为true，则动画被创建并添加到舞台后自动播放。",
+          "summary-en": "Whether to auto-play, default is false. If set to true, the animation will automatically play after being created and added to the stage.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "创建一个新的 Animation 实例。",
+          "summary-en": "Creates a Animation instance.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(destroyChild?: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-play",
+          "name": "play",
+          "signature": "play(start?: any, loop?: boolean, name?: string, showWarn?: boolean): void;",
+          "summary": "开始播放动画。会在动画模版缓存池中查找key值为name的动画模版，存在则用此动画模版初始化当前序列帧， 如果不存在，则使用当前序列帧。\n\n\nplay(...)方法被设计为在创建实例后的任何时候都可以被调用，调用后就处于播放状态，当相应的资源加载完毕、调用动画帧填充方法(set frames)或者将实例显示在舞台上时，会判断是否处于播放状态，如果是，则开始播放。\n\n\n配合wrapMode属性，可设置动画播放顺序类型。",
+          "summary-en": "Starts playing animated drawings. Animated templates are found in the animation template cache with the key value name, and the animation template is used to initialize the current sequence frame or, if it does not exist, the current sequence frame.\n\n\nPlay (...) is designed to be called at any time after the creation of an example and is called in a play state, which, when the corresponding resource is loaded, calls animated frame filling methods (set frames) or shows examples on the stage, determines whether or not to be played and, if so, starts playing.\n\n\nYou can set animated play sequence type with the wrapMode properties.",
+          "meta": [
+            {
+              "label": "start",
+              "value": "（可选）指定动画播放开始的索引(int)或帧标签(String)。帧标签可以通过addLabel(...)和removeLabel(...)进行添加和删除。",
+              "value-en": "Specifies (optional) the index (int) or frame label (String) that starts with animated play. The frame labels can be added and removed by addLabel (...) and removeLabel (...)."
+            },
+            {
+              "label": "loop",
+              "value": "（可选）是否循环播放。",
+              "value-en": "(Optional) Whether to loop playback."
+            },
+            {
+              "label": "name",
+              "value": "（可选）动画模板在动画模版缓存池中的key，也可认为是动画名称。如果name为空，则播放当前动画序列帧；如果不为空，则在动画模版缓存池中寻找key值为name的动画模版，如果存在则用此动画模版初始化当前序列帧并播放，如果不存在，则仍然播放当前动画序列帧；如果没有当前动画的帧数据，则不播放，但该实例仍然处于播放状态。",
+              "value-en": "(Optional) The key of the animation template in the animation template cache pool, which can also be considered as the animation name. If name is empty, it will play the current animation sequence frame; if it is not empty, it will look for an animation template with the key value \"name\" in the animation template cache pool. If it exists, it will initialize the current sequence frame with this animation template and play it. If it doesn't exist, it will still play the current animation sequence frame. If there is no frame data for the current animation, it will not play, but the instance will still be in a playing state."
+            },
+            {
+              "label": "showWarn",
+              "value": "（可选）是否动画不存在时打印警告",
+              "value-en": "(optional) Print a warning if animation does not exist"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clear",
+          "name": "clear",
+          "signature": "clear(): void;",
+          "summary": "停止动画播放，并清理对象属性。之后可存入对象池，方便对象复用。",
+          "summary-en": "Stops animated play and clears object properties. You can then put them into the object pool to facilitate the object ' s reuse.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-loadImages",
+          "name": "loadImages",
+          "signature": "loadImages(urls: Array<any>, cacheName?: string): Animation;",
+          "summary": "根据指定的动画模版初始化当前动画序列帧。选择动画模版的过程如下：1. 动画模版缓存池中key为cacheName的动画模版；2. 如果不存在，则加载指定的图片集合并创建动画模版。注意：只有指定不为空的cacheName，才能将创建好的动画模版以此为key缓存到动画模版缓存池，否则不进行缓存。\n\n\n动画模版缓存池是以一定的内存开销来节省CPU开销，当相同的动画模版被多次使用时，相比于每次都创建新的动画模版，使用动画模版缓存池，只需创建一次，缓存之后多次复用，从而节省了动画模版创建的开销。\n\n\n因为返回值为Animation对象本身，所以可以使用如下语法：ani.loadImages(...).loadImages(...).play(...);。",
+          "summary-en": "Initializes the current animated sequence frame according to the specified animation template. The process for selecting an animated template is as follows: 1. Animated model for key to cacheName in the animated model cache; 2. If not available, load the specified picture collection and create an animated template. Note: Only a non-empty cacheName is specified to create a good animated template to save the animated template to an an animated template cache for a key, otherwise no cache is held.\n\n\nAnimated model cisterns save CPU costs by using a certain memory charge. When the same animated molds are used many times, they save costs for animated molds by creating new animated molds, using an animated mold cisterns only once, and then repeated after the cache.\n\n\nSince the return value is the Animation object itself, the following syntax can be used: ani.loadImages (...).loadImages (...).play (...);",
+          "meta": [
+            {
+              "label": "urls",
+              "value": "图片路径集合。需要创建动画模版时，会以此为数据源。参数形如：[url1,url2,url3,...]。",
+              "value-en": "image path collection. When animated templates are created, this is used as a source of data. Parameters such as: [url1, url2, url3,...]"
+            },
+            {
+              "label": "cacheName",
+              "value": "（可选）动画模板在动画模版缓存池中的key。如果此参数不为空，表示使用动画模版缓存池。如果动画模版缓存池中存在key为cacheName的动画模版，则使用此模版。否则，创建新的动画模版，如果cacheName不为空，则以cacheName为key缓存到动画模版缓存池中，如果cacheName为空，不进行缓存。",
+              "value-en": "(Optional) The key of the animation template in the animation template cache pool. If this parameter is not empty, it means using the animation template cache pool. If an animation template with the key cacheName exists in the animation template cache pool, this template is used. Otherwise, a new animation template is created. If cacheName is not empty, it is cached in the animation template cache pool with cacheName as the key. If cacheName is empty, no caching is performed."
+            },
+            {
+              "label": "返回值",
+              "value": "返回Animation对象本身。",
+              "value-en": "Returns the Animation object itself."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-loadAtlas",
+          "name": "loadAtlas",
+          "signature": "loadAtlas(url: string, loaded?: Handler, cacheName?: string): Animation;",
+          "summary": "根据指定的动画模版初始化当前动画序列帧。选择动画模版的过程如下：1. 动画模版缓存池中key为cacheName的动画模版；2. 如果不存在，则加载指定的图集并创建动画模版。\n\n\n注意：只有指定不为空的cacheName，才能将创建好的动画模版以此为key缓存到动画模版缓存池，否则不进行缓存。\n\n\n动画模版缓存池是以一定的内存开销来节省CPU开销，当相同的动画模版被多次使用时，相比于每次都创建新的动画模版，使用动画模版缓存池，只需创建一次，缓存之后多次复用，从而节省了动画模版创建的开销。\n\n\n因为返回值为Animation对象本身，所以可以使用如下语法：ani.loadAtlas(...).loadAtlas(...).play(...);。",
+          "summary-en": "Initializes the current animated sequence frame according to the specified animated template. Select the animated template as follows: 1. An animated model with an animated model in the animated model cache. 2. If it does not exist, load the specified atlas and create an animated model.\n\n\nCaution: Only a cacheName that is not empty is specified to create a good animation template to cache it to an animated model cache. Otherwise, no cache is made.\n\n\nAnimated model cisterns save CPU costs by using a certain memory charge. When the same animated molds are used many times, they save costs for animated molds by creating new animated molds, using an animated mold cisterns only once, and then repeated after the cache.\n\n\nAs the return value is the Animation object itself, the following syntax can be used: ai.load Atlas (...).load Atlas (...).play (...);",
+          "meta": [
+            {
+              "label": "url",
+              "value": "图集路径。需要创建动画模版时，会以此为数据源。",
+              "value-en": "Atlas path. When creating an animation template, this will be used as the data source."
+            },
+            {
+              "label": "loaded",
+              "value": "（可选）使用指定图集初始化动画完毕的回调。",
+              "value-en": "(Optional) Callback when the animation is initialized using the specified atlas."
+            },
+            {
+              "label": "cacheName",
+              "value": "（可选）动画模板在动画模版缓存池中的key。如果此参数不为空，表示使用动画模版缓存池。如果动画模版缓存池中存在key为cacheName的动画模版，则使用此模版。否则，创建新的动画模版，如果cacheName不为空，则以cacheName为key缓存到动画模版缓存池中，如果cacheName为空，不进行缓存。",
+              "value-en": "(Optional) The key of the animation template in the animation template cache pool. If this parameter is not empty, it means using the animation template cache pool. If an animation template with the key cacheName exists in the animation template cache pool, this template is used. Otherwise, a new animation template is created. If cacheName is not empty, it is cached in the animation template cache pool with cacheName as the key. If cacheName is empty, no caching is performed."
+            },
+            {
+              "label": "返回值",
+              "value": "返回动画本身。",
+              "value-en": "Returns the Animation object itself."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-loadAnimation",
+          "name": "loadAnimation",
+          "signature": "loadAnimation(url: string, loaded?: Handler, atlas?: string): Animation;",
+          "summary": "加载并解析由LayaAir IDE制作的动画文件，此文件中可能包含多个动画。默认帧率为在IDE中设计的帧率，如果调用过set interval，则使用此帧间隔对应的帧率。加载后创建动画模版，并缓存到动画模版缓存池，key \"url#动画名称\" 对应相应动画名称的动画模板，key \"url#\" 对应动画模版集合的默认动画模版。\n\n\n注意：如果调用本方法前，还没有预加载动画使用的图集，请将atlas参数指定为对应的图集路径，否则会导致动画创建失败。\n\n\n动画模版缓存池是以一定的内存开销来节省CPU开销，当相同的动画模版被多次使用时，相比于每次都创建新的动画模版，使用动画模版缓存池，只需创建一次，缓存之后多次复用，从而节省了动画模版创建的开销。\n\n\n因为返回值为Animation对象本身，所以可以使用如下语法：ani.loadAnimation(...).loadAnimation(...).play(...);。",
+          "summary-en": "Loads and parses animated files produced by LayaAir IDE, which may contain several animations. The default frame rate is the frame rate designed in the IDE, and if set interval is called, uses the frame rate corresponding to the frame interval. After loading, an animation template is created and cached to the animation model cache, an animation template for the corresponding animation name, and a default animation template for the set of animation templates for Key \"url#\" corresponds to the animation.\n\n\nNote: If the atlas used for animations has not been preloaded before this method is called, then specify the atlas parameter as the corresponding atlas path, otherwise it will cause animation creation to fail.\n\n\nAnimated model cisterns save CPU costs by using a certain memory charge. When the same animated molds are used many times, they save costs for animated molds by creating new animated molds, using an animated mold cisterns only once, and then repeated after the cache.\n\n\nSince the return value is the Animation object itself, the following syntax can be used: ai.loadAimation (...).loadAment (...).play (...).",
+          "meta": [
+            {
+              "label": "url",
+              "value": "动画文件路径。可由LayaAir IDE创建并发布。",
+              "value-en": "Animation file path. Can be created and published by LayaAir IDE."
+            },
+            {
+              "label": "loaded",
+              "value": "（可选）使用指定动画资源初始化动画完毕的回调。",
+              "value-en": "(Optional) Callback when the animation is initialized using the specified animation resource."
+            },
+            {
+              "label": "atlas",
+              "value": "（可选）动画用到的图集地址（可选）。",
+              "value-en": "(Optional) The atlas address used by the animation (optional)."
+            },
+            {
+              "label": "返回值",
+              "value": "返回动画本身。",
+              "value-en": "Returns the Animation object itself."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createFrames",
+          "name": "createFrames",
+          "signature": "static createFrames(url: any, name: string): Array<any>;",
+          "summary": "创建动画模板，多个动画可共享同一份动画模板，而不必每次都创建一份新的，从而节省创建Graphics集合的开销。",
+          "summary-en": "Creates an animation template. Multiple animations can share the same animation template without having to create a new one each time, thus saving the overhead of creating a Graphics collection.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "图集路径或者图片路径数组。如果是图集路径，需要相应图集已经被预加载，如果没有预加载，会导致创建失败。",
+              "value-en": "Atlas path or image path array. If it's an atlas path, the corresponding atlas needs to be preloaded. If it's not preloaded, it will cause creation failure."
+            },
+            {
+              "label": "name",
+              "value": "动画模板在动画模版缓存池中的key。如果不为空，则以此为key缓存动画模板，否则不缓存。",
+              "value-en": "The key of the animation template in the animation template cache pool. If it's not empty, the animation template is cached with this as the key, otherwise it's not cached."
+            },
+            {
+              "label": "返回值",
+              "value": "动画模板。",
+              "value-en": "Animated template."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearCache",
+          "name": "clearCache",
+          "signature": "static clearCache(key: string): void;",
+          "summary": "从动画模版缓存池中清除指定key值的动画数据。\n\n\n开发者在调用创建动画模版函数时，可以手动指定此值。而如果是由LayaAir IDE创建的动画集，解析后的key格式为：\"url#\"：表示动画集的默认动画模版，如果以此值为参数，会清除整个动画集数据；\"url#aniName\"：表示相应名称的动画模版。",
+          "summary-en": "Removes animated data from the animated model cache that specifies the key values.\n\n\nDevelopers can specify this value manually when calling to create animated template functions. If an animation collection is created by Layair IDE, the following key format is parsed as: \"url#\": the default animation template for animated animated animated a collection, and if this value is used as a parameter, the entire animated set of data is removed; \"url#aniName\": an animation template for the corresponding name.",
+          "meta": [
+            {
+              "label": "key",
+              "value": "动画模板在动画模版缓存池中的key。",
+              "value-en": "The key of the animation template in the animation template cache pool."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Animation 是Graphics动画类。实现了基于Graphics的动画创建、播放、控制接口。 本类使用了动画模版缓存池，它以一定的内存开销来节省CPU开销，当相同的动画模版被多次使用时，相比于每次都创建新的动画模版，使用动画模版缓存池，只需创建一次，缓存之后多次复用，从而节省了动画模版创建的开销。 动画模版缓存",
+    "summary-en": "Animation is the Graphics animation class. An animation based on Graphics is created, played, controlled. Animated model caches are used in this category to sav",
+    "letter": "A",
+    "keywords": "framesMap constructor destroy play frames source autoAnimation autoPlay clear loadImages loadAtlas loadAnimation createFrames clearCache"
+  }
+}

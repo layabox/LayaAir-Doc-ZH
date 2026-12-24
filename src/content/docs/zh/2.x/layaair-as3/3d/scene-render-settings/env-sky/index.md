@@ -1,0 +1,61 @@
+---
+title: "场景天空"
+description: "LayaAir 2.x 开发教程，介绍场景天空。"
+slug: "layaair-as3/3d/scene-render-settings/env-sky"
+draft: true
+---
+
+##### *version :2.7.0beta   Update:2020-6-11*
+
+天空盒是一种让场景看上去更广阔无垠的一种视觉技术，用无缝对接的封闭纹理将摄像机的视口360度无死角的包裹起来。在这里我们简单的展示下天空盒使用，天空盒会在后续的 **LayaAir3D之天空** 篇讲解。
+
+### 如何使用Unity设置环境天空
+
+在Lighting的 `Scene` 场景标签页，找到Environment环境中的`SkyBox Material`天空盒材质这一项。
+
+![](/zh/2.x/layaair-ts/3d-scene-render-settings-env-sky-1-3731ff57.png)<br>(图1)
+
+**注意** :使用的材质必须是LayaAir3D--Sky下的Shader；
+
+将自己预先准备好的天空盒材质拖入到其中就可以了。（或者点下右边的设置按钮，选择自己预先准备好的天空盒材质）。
+
+![](/zh/2.x/layaair-ts/3d-scene-render-settings-env-sky-2-628a57b5.gif)<br>(图2)
+
+设置好后就可以导出使用天空盒了。
+
+### 使用代码设置场景天空
+
+```typescript
+var camera:Camera = scene.getChildByName("Main Camera") as Camera;
+//加入摄像机移动控制脚本
+camera.addComponent(CameraMoveScript);
+
+//加载相机天空盒材质
+BaseMaterial.load("res/threeDimen/skyBox/skyBox1/SkyBox.lmat", Handler.create(null, function(mat:BaseMaterial):void {
+    var skyRenderer:SkyRenderer = camera.skyRenderer;
+    skyRenderer.mesh = SkyBox.instance;
+    skyRenderer.material = mat;
+}));
+```
+
+效果如下（图3）：
+
+![](/zh/2.x/layaair-ts/3d-scene-render-settings-env-sky-3-7e2e6909.png)<br>（图3）
+
+
+
+**使用Unity的全景天空盒**
+
+1.在Unity的Assets资源路径下创建一个Material，命名为LayaPanoramaSkyBoxMaterial。
+
+2.在Inspector面板选择Shader为LayaAir/Sky/Panoramic。选择Spherical(HDR)的纹理，选择一张HDR的天空盒图片panorama_512.hdr。
+
+![](/zh/2.x/layaair-ts/3d-scene-render-settings-env-sky-layapanoramaskyboxmaterial-3100d724.jpg)
+
+3.在场景配置中使用这个天空盒材质。打开Window->Rendering->Lighting Settings。
+
+Environment->Skybox Material选择要使用的天空盒材质。
+
+![](/zh/2.x/layaair-ts/3d-scene-render-settings-env-sky-skyset-cbf3573a.jpg)
+
+4.导出资源时，无需做其他额外的配置，全景天空盒即可导出，加载场景文件ls时，将一起加载全景天空盒。

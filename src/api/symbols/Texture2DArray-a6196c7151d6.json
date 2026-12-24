@@ -1,0 +1,232 @@
+{
+  "slug": "Texture2DArray",
+  "name": "Laya.Texture2DArray",
+  "shortName": "Texture2DArray",
+  "kind": "类",
+  "signature": "class Texture2DArray extends BaseTexture",
+  "signatures": [
+    "class Texture2DArray extends BaseTexture"
+  ],
+  "summary": "`Texture2DArray` 类表示一个2D纹理数组。",
+  "summary-en": "`Texture2DArray` represents a 2D texture array.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.BaseTexture",
+      "slug": "BaseTexture"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-defaultTexture",
+          "name": "get defaultTexture",
+          "signature": "static get defaultTexture(): Texture2DArray;",
+          "summary": "默认纹理。",
+          "summary-en": "The default texture.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-depth",
+          "name": "depth",
+          "signature": "depth: number;",
+          "summary": "纹理层的数量。",
+          "summary-en": "The number of texture layers.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(width: number, height: number, depth: number, format: TextureFormat, mipmap: boolean, canRead: boolean, sRGB?: boolean);",
+          "summary": "Texture2DArray 的构造函数",
+          "summary-en": "Creates a `Texture2DArray` instance.",
+          "meta": [
+            {
+              "label": "width",
+              "value": "纹理的宽度",
+              "value-en": "The width of the texture"
+            },
+            {
+              "label": "height",
+              "value": "纹理的高度",
+              "value-en": "The height of the texture"
+            },
+            {
+              "label": "depth",
+              "value": "纹理数组的深度",
+              "value-en": "The depth of the texture array"
+            },
+            {
+              "label": "format",
+              "value": "纹理的格式",
+              "value-en": "The format of the texture"
+            },
+            {
+              "label": "mipmap",
+              "value": "是否生成 mipmap",
+              "value-en": "Whether to generate mipmaps"
+            },
+            {
+              "label": "canRead",
+              "value": "纹理是否可读",
+              "value-en": "Whether the texture can be read"
+            },
+            {
+              "label": "sRGB",
+              "value": "纹理是否在 sRGB 颜色空间中",
+              "value-en": "Whether the texture is in sRGB color space"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-setImageData",
+          "name": "setImageData",
+          "signature": "setImageData(sources: HTMLImageElement[] | HTMLCanvasElement[] | ImageBitmap[], premultiplyAlpha: boolean, invertY: boolean): void;",
+          "summary": "设置纹理的图像数据。",
+          "summary-en": "Sets the image data for the texture.",
+          "meta": [
+            {
+              "label": "sources",
+              "value": "要设置的图像数组。",
+              "value-en": "The array of images to set."
+            },
+            {
+              "label": "premultiplyAlpha",
+              "value": "是否预乘 alpha。",
+              "value-en": "Whether to premultiply the alpha channel."
+            },
+            {
+              "label": "invertY",
+              "value": "是否反转图像 Y 轴。",
+              "value-en": "Whether to invert the Y-axis of the image."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setPixelsData",
+          "name": "setPixelsData",
+          "signature": "setPixelsData(source: ArrayBufferView, premultiplyAlpha: boolean, invertY: boolean): void;",
+          "summary": "设置纹理的像素数据。",
+          "summary-en": "Sets the pixel data for the texture.",
+          "meta": [
+            {
+              "label": "source",
+              "value": "要设置的像素数据。",
+              "value-en": "The pixel data to set."
+            },
+            {
+              "label": "premultiplyAlpha",
+              "value": "是否预乘 alpha。",
+              "value-en": "Whether to premultiply the alpha channel."
+            },
+            {
+              "label": "invertY",
+              "value": "是否反转图像 Y 轴。",
+              "value-en": "Whether to invert the Y-axis of the image."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setSubPixelsData",
+          "name": "setSubPixelsData",
+          "signature": "setSubPixelsData(xOffset: number, yOffset: number, zOffset: number, width: number, height: number, depth: number, pixels: ArrayBufferView, mipmapLevel: number, generateMipmap: boolean, premultiplyAlpha: boolean, invertY: boolean): void;",
+          "summary": "更新纹理的子像素数据。",
+          "summary-en": "Updates the sub-pixel data for the texture.",
+          "meta": [
+            {
+              "label": "xOffset",
+              "value": "x 偏移",
+              "value-en": "The x-offset."
+            },
+            {
+              "label": "yOffset",
+              "value": "y 偏移",
+              "value-en": "The y-offset."
+            },
+            {
+              "label": "zOffset",
+              "value": "z 偏移",
+              "value-en": "The z-offset."
+            },
+            {
+              "label": "width",
+              "value": "要更新的数据的宽度。",
+              "value-en": "The width of the data to update."
+            },
+            {
+              "label": "height",
+              "value": "要更新的数据的高度。",
+              "value-en": "The height of the data to update."
+            },
+            {
+              "label": "depth",
+              "value": "要更新的数据的深度。",
+              "value-en": "The depth level of the data to update."
+            },
+            {
+              "label": "pixels",
+              "value": "要更新的像素数据。",
+              "value-en": "The pixel data to update."
+            },
+            {
+              "label": "mipmapLevel",
+              "value": "要更新的 mipmap 等级。",
+              "value-en": "The mipmap level to update."
+            },
+            {
+              "label": "generateMipmap",
+              "value": "是否在更新后生成 mipmap。",
+              "value-en": "Whether to generate mipmaps after the update."
+            },
+            {
+              "label": "premultiplyAlpha",
+              "value": "是否预乘 alpha。",
+              "value-en": "Whether to premultiply the alpha channel."
+            },
+            {
+              "label": "invertY",
+              "value": "是否反转图像 Y 轴。",
+              "value-en": "Whether to invert the Y-axis of the image."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "`Texture2DArray` 类表示一个2D纹理数组。",
+    "summary-en": "`Texture2DArray` represents a 2D texture array.",
+    "letter": "T",
+    "keywords": "defaultTexture depth constructor setImageData setPixelsData setSubPixelsData"
+  }
+}

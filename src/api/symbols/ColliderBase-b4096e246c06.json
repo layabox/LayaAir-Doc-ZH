@@ -1,0 +1,386 @@
+{
+  "slug": "ColliderBase",
+  "name": "Laya.ColliderBase",
+  "shortName": "ColliderBase",
+  "kind": "类",
+  "signature": "class ColliderBase extends Component",
+  "signatures": [
+    "class ColliderBase extends Component"
+  ],
+  "summary": "2D物理碰撞体基类",
+  "summary-en": "2DPhysics Collider base class",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Component",
+      "slug": "Component"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-label",
+          "name": "label",
+          "signature": "label: string;",
+          "summary": "标签",
+          "summary-en": "label",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-owner",
+          "name": "owner",
+          "signature": "readonly owner: Sprite;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-isConnectedJoint",
+          "name": "get isConnectedJoint",
+          "signature": "get isConnectedJoint(): boolean;",
+          "summary": "是否连接到关节",
+          "summary-en": "weather connect to joint",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-isConnectedJoint",
+          "name": "set isConnectedJoint",
+          "signature": "set isConnectedJoint(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-inertia",
+          "name": "get inertia",
+          "signature": "get inertia(): number;",
+          "summary": "刚体惯性张量（只在未开启自动质量计算时才有效）",
+          "summary-en": "The Rigidbody's resistance to changes in angular velocity (rotation).(Only valid when not using automatic mass calculation)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-inertia",
+          "name": "set inertia",
+          "signature": "set inertia(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-centerOfMass",
+          "name": "get centerOfMass",
+          "signature": "get centerOfMass(): IV2 | Vector2;",
+          "summary": "刚体质心（只在未开启自动质量计算时才有效）",
+          "summary-en": "The center of mass of the rigid body. (Only valid when not using automatic mass calculation)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-centerOfMass",
+          "name": "set centerOfMass",
+          "signature": "set centerOfMass(value: IV2 | Vector2);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-mass",
+          "name": "get mass",
+          "signature": "get mass(): number;",
+          "summary": "刚体质量（只在未开启自动质量计算时才有效）",
+          "summary-en": "The rigid body mass. (Only valid when not using automatic mass calculation)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-mass",
+          "name": "set mass",
+          "signature": "set mass(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-useAutoMass",
+          "name": "get useAutoMass",
+          "signature": "get useAutoMass(): boolean;",
+          "summary": "是否根据碰撞体计算刚体质量",
+          "summary-en": "Is the rigid body mass calculated based on the collider",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-useAutoMass",
+          "name": "set useAutoMass",
+          "signature": "set useAutoMass(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-isAwake",
+          "name": "get isAwake",
+          "signature": "get isAwake(): boolean;",
+          "summary": "当前碰撞体在物理世界中是否在激活状态",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-isAwake",
+          "name": "set isAwake",
+          "signature": "set isAwake(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-x",
+          "name": "get x",
+          "signature": "get x(): number;",
+          "summary": "相对于节点的 x 轴偏移。",
+          "summary-en": "The x-axis offset relative to the node.",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "此接口已标记为弃用。",
+              "value-en": "This API is deprecated."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "此接口已标记为弃用。",
+          "deprecatedReason-en": "This API is deprecated."
+        },
+        {
+          "id": "m-set-x",
+          "name": "set x",
+          "signature": "set x(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-y",
+          "name": "get y",
+          "signature": "get y(): number;",
+          "summary": "相对于节点的 y 轴偏移。",
+          "summary-en": "The y-axis offset relative to the node.",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "此接口已标记为弃用。",
+              "value-en": "This API is deprecated."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "此接口已标记为弃用。",
+          "deprecatedReason-en": "This API is deprecated."
+        },
+        {
+          "id": "m-set-y",
+          "name": "set y",
+          "signature": "set y(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-isSensor",
+          "name": "get isSensor",
+          "signature": "get isSensor(): boolean;",
+          "summary": "是否是传感器，传感器能够触发碰撞事件，但不会产生碰撞反应",
+          "summary-en": "Whether the object is a sensor. A sensor can trigger collision events but does not produce collision responses.",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "This is only for compatibility. In subsequent versions, you can set whether the shape is a sensor.",
+              "value-en": "这个只做兼容，后续版本在shape中设置是否为传感器"
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "This is only for compatibility. In subsequent versions, you can set whether the shape is a sensor.",
+          "deprecatedReason-en": "这个只做兼容，后续版本在shape中设置是否为传感器"
+        },
+        {
+          "id": "m-set-isSensor",
+          "name": "set isSensor",
+          "signature": "set isSensor(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-density",
+          "name": "get density",
+          "signature": "get density(): number;",
+          "summary": "密度值。值可以为零或者是正数，建议使用相似的密度以改善堆叠稳定性。默认值为 10。",
+          "summary-en": "The density value. The value can be zero or a positive number. It is recommended to use similar densities to improve stacking stability. The default value is 10.",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "This is only for compatibility, and subsequent versions will set the density value in shape.",
+              "value-en": "这个只做兼容，后续版本在shape中设置密度值大小."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "This is only for compatibility, and subsequent versions will set the density value in shape.",
+          "deprecatedReason-en": "这个只做兼容，后续版本在shape中设置密度值大小."
+        },
+        {
+          "id": "m-set-density",
+          "name": "set density",
+          "signature": "set density(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-friction",
+          "name": "get friction",
+          "signature": "get friction(): number;",
+          "summary": "摩擦力。取值范围0-1，值越大，摩擦越大。默认值为0.2。",
+          "summary-en": "The friction coefficient. The value ranges from 0 to 1, the larger the value, the greater the friction. The default value is 0.2.",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "This is only for compatibility, and subsequent versions will set friction in the shape.",
+              "value-en": "这个只做兼容,后续版本在shape中设置摩擦力."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "This is only for compatibility, and subsequent versions will set friction in the shape.",
+          "deprecatedReason-en": "这个只做兼容,后续版本在shape中设置摩擦力."
+        },
+        {
+          "id": "m-set-friction",
+          "name": "set friction",
+          "signature": "set friction(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-restitution",
+          "name": "get restitution",
+          "signature": "get restitution(): number;",
+          "summary": "弹性系数。取值范围0-1，值越大，弹性越大。默认值为0。",
+          "summary-en": "The restitution coefficient. The value ranges from 0 to 1, the larger the value, the greater the elasticity. The default value is 0.",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "此接口已标记为弃用。",
+              "value-en": "This API is deprecated."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "此接口已标记为弃用。",
+          "deprecatedReason-en": "This API is deprecated."
+        },
+        {
+          "id": "m-set-restitution",
+          "name": "set restitution",
+          "signature": "set restitution(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "构造方法",
+          "summary-en": "constructor method",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getBox2DBody",
+          "name": "getBox2DBody",
+          "signature": "getBox2DBody(): any;",
+          "summary": "获取对应box2D的碰撞体",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getInertia",
+          "name": "getInertia",
+          "signature": "getInertia(): number;",
+          "summary": "获得刚体的惯性张量。",
+          "summary-en": "Get the inertia of the rigid body.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getWorldPoint",
+          "name": "getWorldPoint",
+          "signature": "getWorldPoint(x: number, y: number): Readonly<Point>;",
+          "summary": "获得相对于 body 的世界坐标。",
+          "summary-en": "Get the world coordinates relative to the body.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "像素坐标的 x 值。",
+              "value-en": "The x-coordinate in pixels."
+            },
+            {
+              "label": "y",
+              "value": "像素坐标的 y 值。",
+              "value-en": "The y-coordinate in pixels."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "2D物理碰撞体基类",
+    "summary-en": "2DPhysics Collider base class",
+    "letter": "C",
+    "keywords": "label owner isConnectedJoint inertia centerOfMass mass useAutoMass isAwake x y constructor getBox2DBody getInertia getWorldPoint isSensor density friction restitution"
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "slug": "RenderTexture",
+  "name": "Laya.RenderTexture",
+  "shortName": "RenderTexture",
+  "kind": "类",
+  "signature": "class RenderTexture extends BaseTexture",
+  "signatures": [
+    "class RenderTexture extends BaseTexture"
+  ],
+  "summary": "RenderTexture 类用于创建渲染目标。",
+  "summary-en": "The RenderTexture class creates render targets.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.BaseTexture",
+      "slug": "BaseTexture"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-currentActive",
+          "name": "get currentActive",
+          "signature": "static get currentActive(): RenderTexture;",
+          "summary": "获取当前激活的Rendertexture。",
+          "summary-en": "Gets the current active Redertexture.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-bindCanvasRender",
+          "name": "get bindCanvasRender",
+          "signature": "static get bindCanvasRender(): RenderTexture;",
+          "summary": "绑定到主画布上的RenderTexture",
+          "summary-en": "RenderTexture tied to the main canvas.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-bindCanvasRender",
+          "name": "set bindCanvasRender",
+          "signature": "static set bindCanvasRender(value: RenderTexture);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-depthStencilFormat",
+          "name": "get depthStencilFormat",
+          "signature": "get depthStencilFormat(): number;",
+          "summary": "深度格式。",
+          "summary-en": "Depth format.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-defaulteTexture",
+          "name": "get defaulteTexture",
+          "signature": "get defaulteTexture(): BaseTexture;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-mulSampler",
+          "name": "get mulSampler",
+          "signature": "get mulSampler(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-depthStencilTexture",
+          "name": "get depthStencilTexture",
+          "signature": "get depthStencilTexture(): BaseTexture;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-depthAttachMode",
+          "name": "set depthAttachMode",
+          "signature": "set depthAttachMode(value: RTDEPTHATTACHMODE);",
+          "summary": "FramBuffer的DepthAttach绑定模式",
+          "summary-en": "DepthAttach binding mode for FramBuffer",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-depthAttachMode",
+          "name": "get depthAttachMode",
+          "signature": "get depthAttachMode(): RTDEPTHATTACHMODE;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-createFromPool",
+          "name": "createFromPool",
+          "signature": "static createFromPool(width: number, height: number, format?: number, depthStencilFormat?: RenderTextureDepthFormat, mulSamples?: number, mipmap?: boolean): RenderTexture;",
+          "summary": "从对象池获取临时渲染目标。",
+          "summary-en": "Get a temporary rendering target from the object pool.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-recoverToPool",
+          "name": "recoverToPool",
+          "signature": "static recoverToPool(renderTexture: RenderTexture): void;",
+          "summary": "回收渲染目标到对象池,释放后可通过createFromPool复用。",
+          "summary-en": "Relay the target to the object pool and then reuse it through the CreateFromPool.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getData",
+          "name": "getData",
+          "signature": "getData(x: number, y: number, width: number, height: number, out: Uint8Array | Float32Array): Uint8Array | Float32Array;",
+          "summary": "获得像素数据。",
+          "summary-en": "Get pixel data.",
+          "meta": [
+            {
+              "label": "x",
+              "value": "X像素坐标。",
+              "value-en": "X pixel coordinates."
+            },
+            {
+              "label": "y",
+              "value": "Y像素坐标。",
+              "value-en": "Y-pixels coordinates."
+            },
+            {
+              "label": "width",
+              "value": "宽度。",
+              "value-en": "Width."
+            },
+            {
+              "label": "height",
+              "value": "高度。",
+              "value-en": "Height."
+            },
+            {
+              "label": "返回值",
+              "value": "像素数据。",
+              "value-en": "Pixel data."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(width: number, height: number, format?: RenderTextureFormat, depthStencilFormat?: RenderTextureDepthFormat, mipmap?: boolean);",
+          "summary": "创建一个 RenderTexture 实例。",
+          "summary-en": "Creates a RenderTexture instance.",
+          "meta": [
+            {
+              "label": "width",
+              "value": "宽度。",
+              "value-en": "Width."
+            },
+            {
+              "label": "height",
+              "value": "高度。",
+              "value-en": "Height."
+            },
+            {
+              "label": "format",
+              "value": "纹理格式。",
+              "value-en": "The texture format."
+            },
+            {
+              "label": "depthStencilFormat",
+              "value": "深度格式。",
+              "value-en": "Depth format."
+            },
+            {
+              "label": "mipmap",
+              "value": "是否生成mipmap。",
+              "value-en": "Whether to generate mipmaps after the update."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "RenderTexture 类用于创建渲染目标。",
+    "summary-en": "The RenderTexture class creates render targets.",
+    "letter": "R",
+    "keywords": "currentActive createFromPool recoverToPool bindCanvasRender depthStencilFormat defaulteTexture mulSampler depthStencilTexture depthAttachMode constructor getData"
+  }
+}

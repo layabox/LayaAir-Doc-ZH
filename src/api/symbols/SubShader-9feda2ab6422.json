@@ -1,0 +1,132 @@
+{
+  "slug": "SubShader",
+  "name": "Laya.SubShader",
+  "shortName": "SubShader",
+  "kind": "类",
+  "signature": "class SubShader",
+  "signatures": [
+    "class SubShader"
+  ],
+  "summary": "SubShader 类用于创建SubShader。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-IncludeUniformMap",
+          "name": "IncludeUniformMap",
+          "signature": "static IncludeUniformMap: any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-DefaultAttributeMap",
+          "name": "DefaultAttributeMap",
+          "signature": "static readonly DefaultAttributeMap: {\n    [name: string]: [\n        number,\n        ShaderDataType\n    ];\n};",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-regIncludeBindUnifrom",
+          "name": "regIncludeBindUnifrom",
+          "signature": "static regIncludeBindUnifrom(includeName: string, uniformMap: {\n    [name: string]: ShaderDataType;\n}, defaultValue: {\n    [key: string]: any;\n}): void;",
+          "summary": "注册glsl所用到的Uniform\n会在生成Uniformmap的时候根据包含的Include文件，添加所需要的uniform因素",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setFlag",
+          "name": "setFlag",
+          "signature": "setFlag(key: string, value: string): void;",
+          "summary": "添加标记。",
+          "meta": [
+            {
+              "label": "key",
+              "value": "标记键。"
+            },
+            {
+              "label": "value",
+              "value": "标记值。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getFlag",
+          "name": "getFlag",
+          "signature": "getFlag(key: string): string;",
+          "summary": "获取标记值。",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "key 标记键。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addShaderPass",
+          "name": "addShaderPass",
+          "signature": "addShaderPass(vs: string, ps: string, pipelineMode?: string): ShaderPass;",
+          "summary": "添加着色器Pass",
+          "meta": [
+            {
+              "label": "pipelineMode",
+              "value": "渲染管线模式。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(attributeMap?: {\n    [name: string]: [\n        number,\n        ShaderDataType\n    ];\n}, uniformMap?: UniformMapType, uniformDefaultValue?: {\n    [name: string]: ShaderDataItem;\n});",
+          "summary": "创建一个 SubShader 实例。",
+          "meta": [
+            {
+              "label": "attributeMap",
+              "value": "顶点属性表。"
+            },
+            {
+              "label": "uniformMap",
+              "value": "uniform属性表。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "SubShader 类用于创建SubShader。",
+    "letter": "S",
+    "keywords": "IncludeUniformMap regIncludeBindUnifrom DefaultAttributeMap constructor setFlag getFlag addShaderPass"
+  }
+}

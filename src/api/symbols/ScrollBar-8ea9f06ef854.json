@@ -1,0 +1,551 @@
+{
+  "slug": "ScrollBar",
+  "name": "Laya.ScrollBar",
+  "shortName": "ScrollBar",
+  "kind": "类",
+  "signature": "class ScrollBar extends UIComponent",
+  "signatures": [
+    "class ScrollBar extends UIComponent"
+  ],
+  "summary": "ScrollBar 组件是一个滚动条组件。\n\n当数据太多以至于显示区域无法容纳时，最终用户可以使用 ScrollBar 组件控制所显示的数据部分。\n\n\n 滚动条由四部分组成：两个箭头按钮、一个轨道和一个滑块。 \n\t *",
+  "meta": [
+    {
+      "label": "事件 laya.events.Event",
+      "value": "结束滑动。"
+    }
+  ],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.UIComponent",
+      "slug": "UIComponent"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-rollRatio",
+          "name": "rollRatio",
+          "signature": "rollRatio: number;",
+          "summary": "滚动衰减系数",
+          "summary-en": "The ratio of scroll decay.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-changeHandler",
+          "name": "changeHandler",
+          "signature": "changeHandler: Handler;",
+          "summary": "滚动变化时回调，回传value参数。",
+          "summary-en": "Callback when scrolling changes, return value parameter.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-scaleBar",
+          "name": "scaleBar",
+          "signature": "scaleBar: boolean;",
+          "summary": "是否缩放滑动条，默认值为true。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-autoHide",
+          "name": "autoHide",
+          "signature": "autoHide: boolean;",
+          "summary": "一个布尔值，指定是否自动隐藏滚动条(无需滚动时)，默认值为false。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-elasticDistance",
+          "name": "elasticDistance",
+          "signature": "elasticDistance: number;",
+          "summary": "橡皮筋效果极限距离，0为没有橡皮筋效果。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-elasticBackTime",
+          "name": "elasticBackTime",
+          "signature": "elasticBackTime: number;",
+          "summary": "橡皮筋回弹时间，单位为毫秒。",
+          "summary-en": "The time in milliseconds for the rubber band effect to rebound.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-upButton",
+          "name": "upButton",
+          "signature": "upButton: Button;",
+          "summary": "上按钮",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-downButton",
+          "name": "downButton",
+          "signature": "downButton: Button;",
+          "summary": "下按钮",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-slider",
+          "name": "slider",
+          "signature": "slider: Slider;",
+          "summary": "滑条",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-topMoveLimit",
+          "name": "topMoveLimit",
+          "signature": "topMoveLimit: number;",
+          "summary": "顶部移动限制（达到限制后，会抛出dragTopLimit事件，配合stopMoveLimit()，可让开发者做一些动态数据更新的操作）",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-bottomMoveLimit",
+          "name": "bottomMoveLimit",
+          "signature": "bottomMoveLimit: number;",
+          "summary": "底部移动限制（达到限制后，会抛出dragTopLimit事件，配合stopMoveLimit()，可让开发者做一些动态数据更新的操作）",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-disableDrag",
+          "name": "disableDrag",
+          "signature": "disableDrag: boolean;",
+          "summary": "调用滚动停止接口stopMoveLimit时，是否禁止内容的拖拽",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-skin",
+          "name": "get skin",
+          "signature": "get skin(): string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-skin",
+          "name": "set skin",
+          "signature": "set skin(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-max",
+          "name": "get max",
+          "signature": "get max(): number;",
+          "summary": "获取或设置表示最高滚动位置的数字。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-max",
+          "name": "set max",
+          "signature": "set max(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-min",
+          "name": "get min",
+          "signature": "get min(): number;",
+          "summary": "获取或设置表示最低滚动位置的数字。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-min",
+          "name": "set min",
+          "signature": "set min(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-value",
+          "name": "get value",
+          "signature": "get value(): number;",
+          "summary": "获取或设置表示当前滚动位置的数字。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-value",
+          "name": "set value",
+          "signature": "set value(v: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-isVertical",
+          "name": "get isVertical",
+          "signature": "get isVertical(): boolean;",
+          "summary": "一个布尔值，指示滚动条是否为垂直滚动。如果值为true，则为垂直滚动，否则为水平滚动。\n\n默认值为：true。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-isVertical",
+          "name": "set isVertical",
+          "signature": "set isVertical(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sizeGrid",
+          "name": "get sizeGrid",
+          "signature": "get sizeGrid(): string;",
+          "summary": "当前实例的 Slider 实例的有效缩放网格数据。\n\n\n数据格式：\"上边距,右边距,下边距,左边距,是否重复填充(值为0：不重复填充，1：重复填充)\"，以逗号分隔。\n<ul><li>例如：\"4,4,4,4,1\"</li></ul>",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-sizeGrid",
+          "name": "set sizeGrid",
+          "signature": "set sizeGrid(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-scrollSize",
+          "name": "get scrollSize",
+          "signature": "get scrollSize(): number;",
+          "summary": "获取或设置一个值，该值表示按下滚动条轨道时页面滚动的增量。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-scrollSize",
+          "name": "set scrollSize",
+          "signature": "set scrollSize(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-thumbPercent",
+          "name": "get thumbPercent",
+          "signature": "get thumbPercent(): number;",
+          "summary": "获取或设置一个值，该值表示滑条长度比例，值为：（0-1）。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-thumbPercent",
+          "name": "set thumbPercent",
+          "signature": "set thumbPercent(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-target",
+          "name": "get target",
+          "signature": "get target(): Sprite;",
+          "summary": "设置滚动对象。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-target",
+          "name": "set target",
+          "signature": "set target(value: Sprite);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-hide",
+          "name": "get hide",
+          "signature": "get hide(): boolean;",
+          "summary": "是否隐藏滚动条，不显示滚动条，但是可以正常滚动，默认为false。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-hide",
+          "name": "set hide",
+          "signature": "set hide(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-showButtons",
+          "name": "get showButtons",
+          "signature": "get showButtons(): boolean;",
+          "summary": "一个布尔值，指定是否显示向上、向下按钮，默认值为true。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-showButtons",
+          "name": "set showButtons",
+          "signature": "set showButtons(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-touchScrollEnable",
+          "name": "get touchScrollEnable",
+          "signature": "get touchScrollEnable(): boolean;",
+          "summary": "一个布尔值，指定是否开启触摸，默认值为true。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-touchScrollEnable",
+          "name": "set touchScrollEnable",
+          "signature": "set touchScrollEnable(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-mouseWheelEnable",
+          "name": "get mouseWheelEnable",
+          "signature": "get mouseWheelEnable(): boolean;",
+          "summary": "一个布尔值，指定是否滑轮滚动，默认值为true。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-mouseWheelEnable",
+          "name": "set mouseWheelEnable",
+          "signature": "set mouseWheelEnable(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isLockedFun",
+          "name": "isLockedFun",
+          "signature": "isLockedFun: Function;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-triggerDownDragLimit",
+          "name": "triggerDownDragLimit",
+          "signature": "triggerDownDragLimit: Function;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-triggerUpDragLimit",
+          "name": "triggerUpDragLimit",
+          "signature": "triggerUpDragLimit: Function;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-stopMoveLimit",
+          "name": "stopMoveLimit",
+          "signature": "stopMoveLimit: Function;",
+          "summary": "暂停滚动的重载方法-add:xiaosong",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-lastOffset",
+          "name": "get lastOffset",
+          "signature": "get lastOffset(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-tick",
+          "name": "get tick",
+          "signature": "get tick(): number;",
+          "summary": "滚动的刻度值，滑动数值为tick的整数倍。默认值为1。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-tick",
+          "name": "set tick",
+          "signature": "set tick(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(skin?: string);",
+          "summary": "创建一个新的 ScrollBar 实例。",
+          "meta": [
+            {
+              "label": "skin",
+              "value": "皮肤资源地址。",
+              "value-en": "The address of the skin resource."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(destroyChild?: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setScroll",
+          "name": "setScroll",
+          "signature": "setScroll(min: number, max: number, value: number): void;",
+          "summary": "设置滚动条信息。",
+          "meta": [
+            {
+              "label": "min",
+              "value": "滚动条最小位置值。"
+            },
+            {
+              "label": "max",
+              "value": "滚动条最大位置值。"
+            },
+            {
+              "label": "value",
+              "value": "滚动条当前位置值。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_dataSource",
+          "name": "set_dataSource",
+          "signature": "set_dataSource(value: any): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-startDragForce",
+          "name": "startDragForce",
+          "signature": "startDragForce(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-startTweenMoveForce",
+          "name": "startTweenMoveForce",
+          "signature": "startTweenMoveForce(lastOffset: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-stopScroll",
+          "name": "stopScroll",
+          "signature": "stopScroll(): void;",
+          "summary": "停止滑动。",
+          "summary-en": "Stops the scrolling action.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-backToNormal",
+          "name": "backToNormal",
+          "signature": "backToNormal(): void;",
+          "summary": "恢复到正常的弹性缓动效果",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "ScrollBar 组件是一个滚动条组件。 当数据太多以至于显示区域无法容纳时，最终用户可以使用 ScrollBar 组件控制所显示的数据部分。 滚动条由四部分组成：两个箭头按钮、一个轨道和一个滑块。 *",
+    "letter": "S",
+    "keywords": "rollRatio changeHandler scaleBar autoHide elasticDistance elasticBackTime upButton downButton slider topMoveLimit bottomMoveLimit disableDrag constructor destroy skin setScroll max min value isVertical sizeGrid scrollSize set_dataSource thumbPercent target hide showButtons touchScrollEnable mouseWheelEnable isLockedFun startDragForce triggerDownDragLimit triggerUpDragLimit stopMoveLimit lastOffset startTweenMoveForce stopScroll tick backToNormal"
+  }
+}

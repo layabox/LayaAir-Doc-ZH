@@ -1,0 +1,82 @@
+{
+  "slug": "Media",
+  "name": "Laya.Media",
+  "shortName": "Media",
+  "kind": "类",
+  "signature": "class Media",
+  "signatures": [
+    "class Media"
+  ],
+  "summary": "Media用于捕捉摄像头和麦克风。可以捕捉任意之一，或者同时捕捉两者。getCamera前可以使用supported()检查当前浏览器是否支持。\r\nNOTE:\r\n\n目前Media在移动平台只支持Android，不支持IOS。只可在FireFox完整地使用，Chrome测试时无法捕捉视频。",
+  "summary-en": "Media is used to capture cameras and microphones. You can capture either or both.\nNOTE:\r\n\nMedia currently supports only Android on mobile platforms and not IOS. Only FireFox is fully available, and Chrame is not able to capture the video during the testing.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-supported",
+          "name": "supported",
+          "signature": "static supported(): boolean;",
+          "summary": "检查浏览器兼容性。",
+          "summary-en": "Check browser compatibility",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getMedia",
+          "name": "getMedia",
+          "signature": "static getMedia(options: any, onSuccess: Handler, onError: Handler): void;",
+          "summary": "获取用户媒体。",
+          "summary-en": "Access to user media.",
+          "meta": [
+            {
+              "label": "options",
+              "value": "简单的可选项可以使{ audio:true, video:true }表示同时捕捉两者。详情见https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia。",
+              "value-en": "Simple options allow {udio:true, video:true} to mean both. See https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia for more information."
+            },
+            {
+              "label": "onSuccess",
+              "value": "获取成功的处理器，唯一参数返回媒体的Blob地址，可以将其传给Video。",
+              "value-en": "Get a successful processor and the only parameter returns to the media ' s Blob address, which can be passed to Video."
+            },
+            {
+              "label": "onError",
+              "value": "获取失败的处理器，唯一参数是Error。",
+              "value-en": "Fetching failed processor, the only parameter is Error."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Media用于捕捉摄像头和麦克风。可以捕捉任意之一，或者同时捕捉两者。getCamera前可以使用supported()检查当前浏览器是否支持。 NOTE: 目前Media在移动平台只支持Android，不支持IOS。只可在FireFox完整地使用，Chrome测试时无法捕捉视频。",
+    "summary-en": "Media is used to capture cameras and microphones. You can capture either or both. NOTE: Media currently supports only Android on mobile platforms and not IOS. O",
+    "letter": "M",
+    "keywords": "constructor supported getMedia"
+  }
+}

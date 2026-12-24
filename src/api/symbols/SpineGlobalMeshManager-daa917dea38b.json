@@ -1,0 +1,141 @@
+{
+  "slug": "SpineGlobalMeshManager",
+  "name": "Laya.SpineGlobalMeshManager",
+  "shortName": "SpineGlobalMeshManager",
+  "kind": "类",
+  "signature": "class SpineGlobalMeshManager",
+  "signatures": [
+    "class SpineGlobalMeshManager"
+  ],
+  "summary": "Spine normal 渲染的全局 buffer 管理器。\n管理 buffer 池,超过 uint16 顶点限制时自动分配新的 buffer。",
+  "summary-en": "Global mesh manager for Spine normal rendering.\nManages a pool of buffers with automatic allocation when exceeding uint16 vertex limit.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-instance",
+          "name": "get instance",
+          "signature": "static get instance(): SpineGlobalMeshManager;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-outBufferIndex",
+          "name": "outBufferIndex",
+          "signature": "outBufferIndex: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-outView",
+          "name": "outView",
+          "signature": "outView: SpineBufferView;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-outBufferState",
+          "name": "outBufferState",
+          "signature": "outBufferState: IBufferState;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-assignViewToBuffer",
+          "name": "assignViewToBuffer",
+          "signature": "assignViewToBuffer(view: SpineBufferView, vertexCount: number): void;",
+          "summary": "将 view 分配到合适的 buffer\n结果存储在输出字段中: outBufferState, outBufferIndex",
+          "summary-en": "Assign a view to an appropriate buffer\nResults are stored in output fields: outBufferState, outBufferIndex",
+          "meta": [
+            {
+              "label": "view",
+              "value": "要分配的 view",
+              "value-en": "The view to assign"
+            },
+            {
+              "label": "vertexCount",
+              "value": "view 中的顶点数",
+              "value-en": "Number of vertices in the view"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-allocateView",
+          "name": "allocateView",
+          "signature": "allocateView(vertexCount: number, indexCount: number): void;",
+          "summary": "申请 buffer view,自动选择或创建合适的 buffer。\n结果存储在输出字段中: outView, outBufferState, outBufferIndex",
+          "summary-en": "Allocate a buffer view, automatically selecting or creating a suitable buffer.\nResults are stored in output fields: outView, outBufferState, outBufferIndex",
+          "meta": [
+            {
+              "label": "vertexCount",
+              "value": "需要的顶点数 (以顶点为单位,不是 float 数量)",
+              "value-en": "Number of vertices needed (in vertices, not float count)"
+            },
+            {
+              "label": "indexCount",
+              "value": "需要的索引数",
+              "value-en": "Number of indices needed"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-releaseView",
+          "name": "releaseView",
+          "signature": "releaseView(view: SpineBufferView): void;",
+          "summary": "释放 view (重置时调用)",
+          "summary-en": "Release a view (called during reset)",
+          "meta": [
+            {
+              "label": "view",
+              "value": "要释放的视图",
+              "value-en": "The view to release"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clear",
+          "name": "clear",
+          "signature": "clear(): void;",
+          "summary": "清理所有 buffers (用于热重载或资源清理)",
+          "summary-en": "Clear all buffers (used for hot reload or resource cleanup)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Spine normal 渲染的全局 buffer 管理器。 管理 buffer 池,超过 uint16 顶点限制时自动分配新的 buffer。",
+    "summary-en": "Global mesh manager for Spine normal rendering. Manages a pool of buffers with automatic allocation when exceeding uint16 vertex limit.",
+    "letter": "S",
+    "keywords": "instance outBufferIndex outView outBufferState assignViewToBuffer allocateView releaseView clear"
+  }
+}

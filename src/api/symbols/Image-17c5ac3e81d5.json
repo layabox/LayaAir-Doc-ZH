@@ -1,0 +1,204 @@
+{
+  "slug": "Image",
+  "name": "Laya.Image",
+  "shortName": "Image",
+  "kind": "类",
+  "signature": "class Image extends UIComponent",
+  "signatures": [
+    "class Image extends UIComponent"
+  ],
+  "summary": "Image类是用于表示位图图像或绘制图形的显示对象。\nImage和Clip组件是唯一支持异步加载的两个组件，比如`img.skin = \"abc/xxx.png\"`，其他UI组件均不支持异步加载。\nEvent.LOADED：资源加载完成后调度。",
+  "summary-en": "The Image class represents a bitmap image or drawing graphics display object.\nImage and Clip are the only two components that support asynchronous loading. For example, `img.skin = \"abc/xxx.png\"`, other UI components do not support asynchronous loading.\nEvent.LOADED: When the resource is loaded.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.UIComponent",
+      "slug": "UIComponent"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-skin",
+          "name": "get skin",
+          "signature": "get skin(): string;",
+          "summary": "图片对象的皮肤纹理资源地址，以字符串表示。\n如果资源未加载，则先自动加载资源，加载完成后应用于此对象。\n注意：资源加载完成后，会自动缓存至资源库中。",
+          "summary-en": "The skin address of the object, represented as a string.\nIf the resource is not loaded, it will be loaded first and then applied to this object after loading is complete.\nNote: After the resource is loaded, it will be automatically cached in the resource library.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-skin",
+          "name": "set skin",
+          "signature": "set skin(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sizeGrid",
+          "name": "get sizeGrid",
+          "signature": "get sizeGrid(): string;",
+          "summary": "纹理的九宫格数据。\n九宫格是一种将纹理分成3x3格的方式，使得纹理缩放时保持角和边缘不失真。\n数组包含五个值，分别代表上边距、右边距、下边距、左边距以及是否重复填充（0：不重复填充，1：重复填充）。\n值以逗号分隔。例如：\"6,6,6,6,1\"。",
+          "summary-en": "The size grid of the texture.\nThe size grid is a 3x3 division of the texture, allowing it to be scaled without distorting the corners and edges.\nThe array contains five values representing the top, right, bottom, and left margins, and whether to repeat the fill (0: no repeat, 1: repeat).\nThe values are separated by commas. For example: \"6,6,6,6,1\".",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-sizeGrid",
+          "name": "set sizeGrid",
+          "signature": "set sizeGrid(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-source",
+          "name": "get source",
+          "signature": "get source(): Texture;",
+          "summary": "图片对象的纹理。\n注意，这里不是图片的地址，而是图片的纹理。建议使用skin属性，避免图片资源未加载完成时，直接使用texture。",
+          "summary-en": "The texture of the object.\nNote, this is not the image URL, but the image texture. It is recommended to use the skin property to avoid directly using the texture when the image resource has not finished loading.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-source",
+          "name": "set source",
+          "signature": "set source(value: Texture);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-color",
+          "name": "get color",
+          "signature": "get color(): string;",
+          "summary": "图片的纹理颜色。",
+          "summary-en": "The color of the Image.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-color",
+          "name": "set color",
+          "signature": "set color(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-group",
+          "name": "get group",
+          "signature": "get group(): string;",
+          "summary": "资源分组。",
+          "summary-en": "The resource group.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-group",
+          "name": "set group",
+          "signature": "set group(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-useSourceSize",
+          "name": "get useSourceSize",
+          "signature": "get useSourceSize(): boolean;",
+          "summary": "是否使用资源的原始大小。",
+          "summary-en": "Whether to use the original size of the resource.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-useSourceSize",
+          "name": "set useSourceSize",
+          "signature": "set useSourceSize(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(skin?: string | null);",
+          "summary": "构造方法",
+          "summary-en": "consruct method.",
+          "meta": [
+            {
+              "label": "skin",
+              "value": "皮肤资源地址。",
+              "value-en": "The skin resource address."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-set_dataSource",
+          "name": "set_dataSource",
+          "signature": "set_dataSource(value: any): void;",
+          "summary": "设置对象的数据源。",
+          "summary-en": "Set the data source of the object.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "数据源。",
+              "value-en": "The data source."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-dispose",
+          "name": "dispose",
+          "signature": "dispose(): void;",
+          "summary": "销毁对象并释放加载的皮肤资源。",
+          "summary-en": "Destroy the object and release the loaded skin resources.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Image类是用于表示位图图像或绘制图形的显示对象。 Image和Clip组件是唯一支持异步加载的两个组件，比如`img.skin = \"abc/xxx.png\"`，其他UI组件均不支持异步加载。 Event.LOADED：资源加载完成后调度。",
+    "summary-en": "The Image class represents a bitmap image or drawing graphics display object. Image and Clip are the only two components that support asynchronous loading. For ",
+    "letter": "I",
+    "keywords": "skin sizeGrid source color group useSourceSize constructor set_dataSource dispose"
+  }
+}

@@ -1,0 +1,186 @@
+---
+title: "Core Concepts"
+description: "Presentation of Shader Blueprint's positioning and working principles: the difference between the two blueprint resources, the copile pipe from node to GLSL, the type of data available and the automatic conversion rules, port colour protocols, and the capability boundary for handwritten Shader."
+slug: "shader-blueprint/concepts"
+---
+
+<span id="着色器蓝图是什么"></span>
+
+## What is Shader Blueprint?
+
+Shader Blueprint. Yes. LayaAir IDE Internal**Visualize Shader Build Tool**. You put node on the canvas and you connect the output port to
+Input port, IDE translates this map into the GLSL code and becomes the Shader resource available for the engine.
+
+It addresses the following issues:
+
+- **No writing. GLSL And you can do it, matrinal.** Antist can pull out the effects of solute, sweep, flow, Féner's edge light, etc., without having to change the program every time.
+- **You get what you see.**. The editor carries a preview ball, and the link is updated as soon as it is changed. It is not used to switch back to the command, run, see the effect.
+- **Reuse and dissemination**. The figure is easier to read and adapt than the code, and once it's done, you can copy node, derivative variants.
+
+The blueprint is not a simplified version of Shader -- it's generated.**Full Standard Shader**We're running a normal engine. Support.
+PBR Lighting, shadow projection, depth line, Pass, GPU Instantate, reflection probe, and handwritten Shader have no affinities for rendering.
+
+:::note[The difference between the program blueprints.]
+LayaAir There are two sets of functions called "blueprints":**Program Blueprint**（`.bp` Write on line.**Script Logic**, Replace TypeScript component ；
+**Shader Blueprint**（`.bps` Write on line.**shader**. The editor of the two is similar, but the mode of operation of the node system is completely different.
+This document only talks about Shader Blueprint, and the program blueprint is available in [The Blueprint of Procedures](/ide/shaderblueprint/blueprint/).
+:::
+
+<span id="两种蓝图资源"></span>
+
+## Two blueprint resources
+
+| Resources | Extension | Role | Do you have a terminal node? |
+|---|---|---|---|
+| Shader Blueprint | `.bps` | A complete Shader that can be selected by the matrinal | Yes: vertex terminal + meta terminal |
+| Shader Blueprint function | `.bpsf` | A reusable operational subchart called by `.bps` | No, define parameters and returns with Input In/ Output |
+
+`.bps` is the end product: when it is opened, IDE creates the corresponding Shader file and completes the blueprint and Shader map.
+`.bpsf` Like a custom function - wraps up a series of commonly used operations as a single node in multiple blueprints,
+Replace all of them with one.
+
+<span id="从节点图到-shader"></span>
+
+## From node to Shader
+
+The blueprint's compile link is:
+
+```
+.bps 节点图
+  → ShaderBuild 解析（拓扑排序 / 类型推导 / 常量折叠）
+  → 生成 GLSL 顶点与片元代码
+  → 编译成 .shader 产物（写入工程 library/）
+  → 材质引用该 Shader → 场景渲染
+```
+
+There are three things to know first:
+
+**1 Only node that "accesss the terminal" will be available.** Compile machine retraces from the meta terminal and the apex terminal and extracts all pairs of final
+Output node that contributes. Node that hangs on one side without a connection produces no code, no expendable performance -- you can keep it as an option.
+
+**2 The blueprint output is GLSL ES 3.00 code.** This means `dFdx` / `dFdy` / `fwidth` function,
+`sampler2DArray` / `sampler3D` Sampling,`inverse()`、`transpose()` You can use all properties directly in the blueprints.
+(WebGL1 Engine-supplemented `GL_OES_standard_derivatives` extension in the environment).
+
+**3 compile is triggered on demand.** A blueprint will only be used when the preview is opened in IDE, or when it is actually used in the scene.
+Output result.
+
+:::caution[Open the blueprints first.]
+If one `.bps` Never been there. IDE Opened in, engineering. `library/` There's no product of it. Get the project out.
+If you follow the path, Shader will get 404.**Public confirms that every blueprint used has been opened or previewed at least once.**
+:::
+
+<span id="数据类型"></span>
+
+## Data type
+
+The blueprint port uses the same type as GLSL:
+
+| Category | Type |
+|---|---|
+| scalar | `bool`、`int`、`float` |
+| vector | `vec2`, `vec3`, `vec4`, `color` (equivalent to vec4, edited with a color reader in IDE) |
+| matrix | `mat2`、`mat3`、`mat4` |
+| Sampler | `sampler2D`、`samplerCube`、`sampler2DArray`、`sampler3D` |
+| Special | `any` (Adjusted, see below), `define` (Magnifical switch) |
+
+<span id="多态节点"></span>
+
+### Polygon node
+
+A large number of port types are not fixed, but rather**Group of candidates**. For example, `math/basic/add` both inputes are declared as
+`float / int / vec2 / vec3 / vec4 / mat2 / mat3 / mat4`- Picking up the type, node just working the type,
+The output type is determined accordingly. This type of port is marked as " dynamic " in the manual and lists the candidates.
+
+:::caution[No dynamic dimension decomposition]
+A polymorphic node in use at once**You can only lock one type.**: Concure deduces the uniform type by using the connected input, the rest of the input
+It will be converted to the same type. It will not automatically deduce the dimensions of the "vec3-float" to the "vic3-to-float" like some engines.
+If both routes enter different dimensions and are not in the following automatic conversion tables, they are required to use them themselves `append`, `mask`, `swizzle` visible alignment.
+:::
+
+<span id="自动类型转换"></span>
+
+### Autotype Conversion
+
+When connected, IDE allows connection and automatic insertion of conversion if the two ends are different but within the following table relationship:
+
+| Source Type | But it's connected. |
+|---|---|
+| `float` | `int`、`bool`、`vec2`、`vec3`、`vec4`、`color` |
+| `vec2` | `float`、`vec3`、`vec4`、`color` |
+| `vec3` | `float`、`vec4`、`color` |
+| `vec4` | `float`、`color` |
+| `int` | `bool`、`color`、`float` |
+| `any` | Any type |
+
+The relationship is two-way (a combination that appears in the table, with a rectangular link). **Up to the top, 0, down to the top.** is a default;
+Use `channel/swizzle` or `math/expression/mask` when precise measurement is required.
+`mat3` Even `vec3` will be rejected and the port will not be highlighted.
+
+<span id="端口颜色"></span>
+
+### Port Colour
+
+The editor divides the type by port colours, and a quick look in front of the line will determine whether it can be answered:
+
+| Colours | Type |
+|---|---|
+| Light Blue | `float` / number |
+| Green | `vec2` |
+| Yellow | `vec3` |
+| Pink. | `vec4` / `color` |
+| Blue | `mat2` / `mat3` / `mat4` |
+| Purple | `bool` |
+| Red | `sampler2D` / `sampler2DArray` / `sampler3D` / array |
+| Dark Blue | `samplerCube` |
+| Ash | `int` / `string` / `any` |
+
+<span id="节点分类总览"></span>
+
+## Node Catalogue Overview
+
+The level-I classification of context menu is as follows (number of nodes in parentheses for this classification, total 186):
+
+| Menu | Contents | Details |
+|---|---|---|
+| `basic` (12) | Constants and Vector Structures | [Input and Coordinates](/shader-blueprint/nodes-input/) |
+| `inputdata` (32) | vertex, geometry, camera, scene, lighting, object,PBR constant | [Input and Coordinates](/shader-blueprint/nodes-input/) |
+| `uv` (11) | UV Change | [Input and Coordinates](/shader-blueprint/nodes-input/) |
+| `texture` (6) | Texture Sample | [Input and Coordinates](/shader-blueprint/nodes-input/) |
+| `procedural` (6) | Programmatic Graphics Mask | [Input and Coordinates](/shader-blueprint/nodes-input/) |
+| `math` (76) | All mathematical operations, with matrix and guide | [Math and Logic](/shader-blueprint/nodes-math/) |
+| `logic` (11) | Boolean Operations and Branches | [Math and Logic](/shader-blueprint/nodes-math/) |
+| `channel` (3) | Flip, rehash, mask | [Math and Logic](/shader-blueprint/nodes-math/) |
+| `color` (19) | Colour space, color saturation, mixing, line processing | [Colours and Artistic Effects](/shader-blueprint/nodes-color/) |
+| `function` (8) | Noise, custom GLSL, compatible none | [Colours and Artistic Effects](/shader-blueprint/nodes-color/) |
+| `utility` (1) | Dithering | [Colours and Artistic Effects](/shader-blueprint/nodes-color/) |
+| `debug` (1) | Debug Straight Colours | [Colours and Artistic Effects](/shader-blueprint/nodes-color/) |
+
+In addition to the node in the menu, there are two categories that are not in the menu:
+
+- **Nodes added from the Params panel:** Color constants, Texture2D, TextureCube, Texture2DArray, and Texture3D.
+  Texture assets, Devine macros. They represent external exposure variables that can only be dragged into the canvas after the Params panel statement.
+- **Hide Internal Realization**: Noise Hashi, Colour Space Conversion, UV Rotates the functions that are called by other node inside.
+  They're involved in the compile, but not in the menu.
+
+<span id="能力边界"></span>
+
+## Capacity boundary
+
+The blueprint can do a lot, but there are a few limitations that stem from the framework itself, and there is no need to suspect that it was the wrong person:
+
+- **A sampler cannot be a parameter for a custom function.** The blueprint's texture sample can only be "single sample." It needs to be repeated in the loop.
+  Same algorithm for texture (typically a masked map for view differences) POM I can't make it out with node. I have to go. `function/custom` Embedded
+  GLSL or change of course.
+- **The vertex segment cannot be guided.** `DDX` / `DDY` / `DDXY` And dependencies. `fwidth` Programmatic graphic anti-sawing only
+  Fragment Shader is meaningful and will be rejected on the top end side.
+- **Cut-line space changes are not available.** `math/matrix/transform` Support for Object / World / View / Clip /
+  AbsoluteWorld Intersect, but not Tangent (need) TBN matrix. Use when required `inputdata/geometry/TBNMatrix`
+  Take it yourself.
+
+<span id="下一步"></span>
+
+## Next
+
+When the concept is clear, you can do it: [IDE Operating process](/shader-blueprint/ide-workflow/) from the creation of the first one, `.bps`
+Use it on the martial.

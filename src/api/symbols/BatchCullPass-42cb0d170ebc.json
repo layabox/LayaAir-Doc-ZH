@@ -1,0 +1,446 @@
+{
+  "slug": "BatchCullPass",
+  "name": "Laya.BatchCullPass",
+  "shortName": "BatchCullPass",
+  "kind": "类",
+  "signature": "class BatchCullPass",
+  "signatures": [
+    "class BatchCullPass"
+  ],
+  "summary": "",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-CULLING_WORKGROUP_SIZE",
+          "name": "CULLING_WORKGROUP_SIZE",
+          "signature": "static CULLING_WORKGROUP_SIZE: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-oneBatchMarks",
+          "name": "oneBatchMarks",
+          "signature": "oneBatchMarks: SingleLeakList<OneBatchMark>;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-renderNodes",
+          "name": "renderNodes",
+          "signature": "renderNodes: SingleLeakList<WebGPUBaseRenderNode>;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-renderOneBatchs",
+          "name": "renderOneBatchs",
+          "signature": "renderOneBatchs: SingletonList<OneBatchMark>;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-deviceBuffer_CullInfos",
+          "name": "deviceBuffer_CullInfos",
+          "signature": "deviceBuffer_CullInfos: WebGPUDeviceBuffer;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-bufferUpdate_CullNodes",
+          "name": "bufferUpdate_CullNodes",
+          "signature": "bufferUpdate_CullNodes: Vector2;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-buffer_CullNodes",
+          "name": "buffer_CullNodes",
+          "signature": "buffer_CullNodes: Float32Array;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-buffer_CullNodes_uint32",
+          "name": "buffer_CullNodes_uint32",
+          "signature": "buffer_CullNodes_uint32: Uint32Array;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-deviceBuffer_InstanceData",
+          "name": "deviceBuffer_InstanceData",
+          "signature": "deviceBuffer_InstanceData: WebGPUDeviceBuffer;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-bufferUpdate_InstanceData",
+          "name": "bufferUpdate_InstanceData",
+          "signature": "bufferUpdate_InstanceData: Vector2;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-buffer_InstanceData",
+          "name": "buffer_InstanceData",
+          "signature": "buffer_InstanceData: Float32Array;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-deviceBuffer_CullResourse",
+          "name": "deviceBuffer_CullResourse",
+          "signature": "deviceBuffer_CullResourse: WebGPUDeviceBuffer;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-deviceBuffer_IndirectDrawBuffer",
+          "name": "deviceBuffer_IndirectDrawBuffer",
+          "signature": "deviceBuffer_IndirectDrawBuffer: WebGPUDeviceBuffer;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-bufferUpdate_IndirectDrawBuffer",
+          "name": "bufferUpdate_IndirectDrawBuffer",
+          "signature": "bufferUpdate_IndirectDrawBuffer: Vector2;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-buffer_IndirectDrawBuffer",
+          "name": "buffer_IndirectDrawBuffer",
+          "signature": "buffer_IndirectDrawBuffer: Uint32Array;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-deviceBuffer_renderElementsInfo",
+          "name": "deviceBuffer_renderElementsInfo",
+          "signature": "deviceBuffer_renderElementsInfo: WebGPUDeviceBuffer;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-bufferUpdate_renderElementsInfo",
+          "name": "bufferUpdate_renderElementsInfo",
+          "signature": "bufferUpdate_renderElementsInfo: Vector2;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-buffer_renderElementsInfo",
+          "name": "buffer_renderElementsInfo",
+          "signature": "buffer_renderElementsInfo: Uint32Array;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-deviceBuffer_batchPosBuffer",
+          "name": "deviceBuffer_batchPosBuffer",
+          "signature": "deviceBuffer_batchPosBuffer: WebGPUDeviceBuffer;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-batchPosBuffer",
+          "name": "batchPosBuffer",
+          "signature": "batchPosBuffer: Uint32Array;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-deviceBuffer_worldInstance",
+          "name": "deviceBuffer_worldInstance",
+          "signature": "deviceBuffer_worldInstance: WebGPUDeviceBuffer;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-vertexBuffer_worldInstance",
+          "name": "vertexBuffer_worldInstance",
+          "signature": "vertexBuffer_worldInstance: WebGPUVertexBuffer;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-worldInstanceStride",
+          "name": "worldInstanceStride",
+          "signature": "worldInstanceStride: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-deviceBuffer_LightmapScaleOffset",
+          "name": "deviceBuffer_LightmapScaleOffset",
+          "signature": "deviceBuffer_LightmapScaleOffset: WebGPUDeviceBuffer;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-vertexBuffer_LightmapScaleOffset",
+          "name": "vertexBuffer_LightmapScaleOffset",
+          "signature": "vertexBuffer_LightmapScaleOffset: WebGPUVertexBuffer;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-LightmapScaleOffsetStride",
+          "name": "LightmapScaleOffsetStride",
+          "signature": "LightmapScaleOffsetStride: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-deviceBuffer_simpleSkinInstance",
+          "name": "deviceBuffer_simpleSkinInstance",
+          "signature": "deviceBuffer_simpleSkinInstance: WebGPUDeviceBuffer;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-vertexBuffer_simpleSkinInstance",
+          "name": "vertexBuffer_simpleSkinInstance",
+          "signature": "vertexBuffer_simpleSkinInstance: WebGPUVertexBuffer;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-simpleSkinInstanceStride",
+          "name": "simpleSkinInstanceStride",
+          "signature": "simpleSkinInstanceStride: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-needUpdateElemenetIndex",
+          "name": "needUpdateElemenetIndex",
+          "signature": "needUpdateElemenetIndex: boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TotleCullNeedV4Count",
+          "name": "TotleCullNeedV4Count",
+          "signature": "static TotleCullNeedV4Count: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-oneCullNeedFloatCount",
+          "name": "oneCullNeedFloatCount",
+          "signature": "static oneCullNeedFloatCount: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-renderType",
+          "name": "get renderType",
+          "signature": "get renderType(): BaseRenderType;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(renderType: BaseRenderType);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-addNode",
+          "name": "addNode",
+          "signature": "addNode(insCullInfo: WebGPUBaseRenderNode): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeNode",
+          "name": "removeNode",
+          "signature": "removeNode(insCullInfo: WebGPUBaseRenderNode): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-hasNode",
+          "name": "hasNode",
+          "signature": "hasNode(insCullInfo: WebGPUBaseRenderNode): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateData",
+          "name": "updateData",
+          "signature": "updateData(nodes: SingletonList<WebGPUBaseRenderNode>): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setCullingCamera",
+          "name": "setCullingCamera",
+          "signature": "setCullingCamera(cameraCullInfo: CameraCullInfo[], directLightCullInfo: ShadowCullInfo[], spotCullInfo: CameraCullInfo[]): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-applyComputeCull",
+          "name": "applyComputeCull",
+          "signature": "applyComputeCull(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-applyGetResoultCull",
+          "name": "applyGetResoultCull",
+          "signature": "applyGetResoultCull(cullMode: BatchCullMode, cullInfoIndex: number, agent: WebGPUMeshRenderBatchAgent): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-appendRenderELement",
+          "name": "appendRenderELement",
+          "signature": "appendRenderELement(cullMode: BatchCullMode, cullInfoIndex: number, batchQueue: WebGPUBatchQueue, cullData: any, context: WebGPURenderContext3D, agnet: WebGPUMeshRenderBatchAgent): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addOneBatchMark",
+          "name": "addOneBatchMark",
+          "signature": "addOneBatchMark(oneBathMark: OneBatchMark): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeOneBatchMark",
+          "name": "removeOneBatchMark",
+          "signature": "removeOneBatchMark(oneBathMark: OneBatchMark): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-release",
+          "name": "release",
+          "signature": "release(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "",
+    "letter": "B",
+    "keywords": "CULLING_WORKGROUP_SIZE oneBatchMarks renderNodes renderOneBatchs deviceBuffer_CullInfos bufferUpdate_CullNodes buffer_CullNodes buffer_CullNodes_uint32 deviceBuffer_InstanceData bufferUpdate_InstanceData buffer_InstanceData deviceBuffer_CullResourse deviceBuffer_IndirectDrawBuffer bufferUpdate_IndirectDrawBuffer buffer_IndirectDrawBuffer deviceBuffer_renderElementsInfo bufferUpdate_renderElementsInfo buffer_renderElementsInfo deviceBuffer_batchPosBuffer batchPosBuffer deviceBuffer_worldInstance vertexBuffer_worldInstance worldInstanceStride deviceBuffer_LightmapScaleOffset vertexBuffer_LightmapScaleOffset LightmapScaleOffsetStride deviceBuffer_simpleSkinInstance vertexBuffer_simpleSkinInstance simpleSkinInstanceStride needUpdateElemenetIndex TotleCullNeedV4Count oneCullNeedFloatCount renderType constructor addNode removeNode hasNode updateData setCullingCamera applyComputeCull applyGetResoultCull appendRenderELement addOneBatchMark removeOneBatchMark release"
+  }
+}

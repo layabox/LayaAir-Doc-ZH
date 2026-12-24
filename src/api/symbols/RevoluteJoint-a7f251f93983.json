@@ -1,0 +1,190 @@
+{
+  "slug": "RevoluteJoint",
+  "name": "Laya.RevoluteJoint",
+  "shortName": "RevoluteJoint",
+  "kind": "类",
+  "signature": "class RevoluteJoint extends JointBase",
+  "signatures": [
+    "class RevoluteJoint extends JointBase"
+  ],
+  "summary": "旋转关节强制两个物体共享一个锚点，两个物体相对旋转",
+  "summary-en": "Rotating joint forces two objects to share an anchor point, and the two objects rotate relative to each other",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.JointBase",
+      "slug": "JointBase"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-selfBody",
+          "name": "selfBody",
+          "signature": "selfBody: RigidBody;",
+          "summary": "[首次设置有效]关节的自身刚体",
+          "summary-en": "[First effective set] The own new body of the joint",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-otherBody",
+          "name": "otherBody",
+          "signature": "otherBody: RigidBody;",
+          "summary": "[首次设置有效]关节的连接刚体，可不设置",
+          "summary-en": "[First effective] joint connection rigidity, not set",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-anchor",
+          "name": "anchor",
+          "signature": "anchor: any[];",
+          "summary": "[首次设置有效]关节的链接点，是相对于自身刚体的左上角位置偏移",
+          "summary-en": "[First effective set] link point for joints is a deviation from the upper left corner of their own body",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-collideConnected",
+          "name": "collideConnected",
+          "signature": "collideConnected: boolean;",
+          "summary": "[首次设置有效]两个刚体是否可以发生碰撞，默认为false",
+          "summary-en": "[First set-up is valid] Whether the two rigids can collide, defaulting to false",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-enableMotor",
+          "name": "get enableMotor",
+          "signature": "get enableMotor(): boolean;",
+          "summary": "是否开启马达，开启马达可使目标刚体运动",
+          "summary-en": "Whether to open motors or not to open motors can make the target movement",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-enableMotor",
+          "name": "set enableMotor",
+          "signature": "set enableMotor(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-motorSpeed",
+          "name": "get motorSpeed",
+          "signature": "get motorSpeed(): number;",
+          "summary": "启用马达后，可以达到的最大旋转速度",
+          "summary-en": "Maximum rotation speed that can be achieved when motors are enabled",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-motorSpeed",
+          "name": "set motorSpeed",
+          "signature": "set motorSpeed(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-maxMotorTorque",
+          "name": "get maxMotorTorque",
+          "signature": "get maxMotorTorque(): number;",
+          "summary": "启用马达后，可以施加的最大扭距，如果最大扭矩太小，会导致不旋转",
+          "summary-en": "When motors are enabled, the maximum sprainable distance that can be applied and if the maximum torque is too small, it leads to no rotation",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-maxMotorTorque",
+          "name": "set maxMotorTorque",
+          "signature": "set maxMotorTorque(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-enableLimit",
+          "name": "get enableLimit",
+          "signature": "get enableLimit(): boolean;",
+          "summary": "是否对刚体的旋转范围加以约束",
+          "summary-en": "Whether to constrain the rotation range of the rigid body",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-enableLimit",
+          "name": "set enableLimit",
+          "signature": "set enableLimit(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-lowerAngle",
+          "name": "get lowerAngle",
+          "signature": "get lowerAngle(): number;",
+          "summary": "启用约束后，刚体旋转范围的下限弧度",
+          "summary-en": "Lower radians of the rigid rotation range when enabled",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-lowerAngle",
+          "name": "set lowerAngle",
+          "signature": "set lowerAngle(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-upperAngle",
+          "name": "get upperAngle",
+          "signature": "get upperAngle(): number;",
+          "summary": "启用约束后，刚体旋转范围的上限弧度",
+          "summary-en": "Maximum radians of the rigid rotation range after the constraint is enabled",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-upperAngle",
+          "name": "set upperAngle",
+          "signature": "set upperAngle(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "旋转关节强制两个物体共享一个锚点，两个物体相对旋转",
+    "summary-en": "Rotating joint forces two objects to share an anchor point, and the two objects rotate relative to each other",
+    "letter": "R",
+    "keywords": "selfBody otherBody anchor collideConnected enableMotor motorSpeed maxMotorTorque enableLimit lowerAngle upperAngle"
+  }
+}

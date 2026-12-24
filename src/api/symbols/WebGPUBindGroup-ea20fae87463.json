@@ -1,0 +1,113 @@
+{
+  "slug": "WebGPUBindGroup",
+  "name": "Laya.WebGPUBindGroup",
+  "shortName": "WebGPUBindGroup",
+  "kind": "类",
+  "signature": "class WebGPUBindGroup",
+  "signatures": [
+    "class WebGPUBindGroup"
+  ],
+  "summary": "",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-info",
+          "name": "info",
+          "signature": "info: WebGPUBindGroupLayoutInfo;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-layout",
+          "name": "layout",
+          "signature": "layout: GPUBindGroupLayout;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-gpuRS",
+          "name": "gpuRS",
+          "signature": "gpuRS: GPUBindGroup;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-texRefs",
+          "name": "texRefs",
+          "signature": "texRefs: {\n    tex: WebGPUInternalTex;\n    ver: number;\n}[];",
+          "summary": "建缓存时用到的纹理及其当时的 resourceVersion；命中时据此判断底层是否已更换/销毁",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-bufferRefs",
+          "name": "bufferRefs",
+          "signature": "bufferRefs: {\n    token: WebGPUBufferResourceVersion;\n    ver: number;\n}[];",
+          "summary": "Buffer version tokens captured at creation. Tokens deliberately do not\nreference their owning UBO, avoiding cache -> UBO -> ShaderData retention.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(info: WebGPUBindGroupLayoutInfo);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-isBufferValid",
+          "name": "isBufferValid",
+          "signature": "isBufferValid(): boolean;",
+          "summary": "Common draw-path validation: O(1) unless some buffer resource changed.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isValid",
+          "name": "isValid",
+          "signature": "isValid(): boolean;",
+          "summary": "缓存条目是否仍有效：所引用的 buffer/纹理底层都没被换过/销毁过",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "",
+    "letter": "W",
+    "keywords": "info layout gpuRS texRefs bufferRefs constructor isBufferValid isValid"
+  }
+}

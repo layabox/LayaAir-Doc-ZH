@@ -1,0 +1,223 @@
+{
+  "slug": "Image",
+  "name": "Laya.Image",
+  "shortName": "Image",
+  "kind": "类",
+  "signature": "class Image extends UIComponent",
+  "signatures": [
+    "class Image extends UIComponent"
+  ],
+  "summary": "Image 类是用于表示位图图像或绘制图形的显示对象。\r\nImage和Clip组件是唯一支持异步加载的两个组件，比如img.skin = \"abc/xxx.png\"，其他UI组件均不支持异步加载。",
+  "summary-en": "Image is a display object that represents a bitmap image or drawn graphics. Image and Clip are the only UI components that support asynchronous loading, for example img.skin = \"abc/xxx.png\". Other UI components do not support asynchronous loading.",
+  "meta": [
+    {
+      "label": "事件 Event.LOADED",
+      "value": "资源加载完成后调度。",
+      "value-en": "Movement control upon completion of loading."
+    },
+    {
+      "label": "示例",
+      "value": "class Image_Example {\rconstructor() {\rLaya.init(640, 800);//设置游戏画布宽高。\rLaya.stage.bgColor = \"#efefef\";//设置画布的背景颜色。\rthis.onInit();\r}\rprivate onInit(): void {\rvar bg: laya.ui.Image = new laya.ui.Image(\"resource/ui/bg.png\");//创建一个 Image 类的实例对象 bg ,并传入它的皮肤。\rbg.x = 100;//设置 bg 对象的属性 x 的值，用于控制 bg 对象的显示位置。\rbg.y = 100;//设置 bg 对象的属性 y 的值，用于控制 bg 对象的显示位置。\rbg.sizeGrid = \"40,10,5,10\";//设置 bg 对象的网格信息。\rbg.width = 150;//设置 bg 对象的宽度。\rbg.height = 250;//设置 bg 对象的高度。\rLaya.stage.addChild(bg);//将此 bg 对象添加到显示列表。\rvar image: laya.ui.Image = new laya.ui.Image(\"resource/ui/image.png\");//创建一个 Image 类的实例对象 image ,并传入它的皮肤。\rimage.x = 100;//设置 image 对象的属性 x 的值，用于控制 image 对象的显示位置。\rimage.y = 100;//设置 image 对象的属性 y 的值，用于控制 image 对象的显示位置。\rLaya.stage.addChild(image);//将此 image 对象添加到显示列表。\r}\r}",
+      "value-en": "class Image_Example {\nconstructor() {\nLaya.init(640, 800);// Sets the layout width of the game.\nLaya.stage.bgColor = \"#efefef\";// Sets the background colour for the canvas.\nthis.onInit();\n}\nprivate onInit(): void {\nvar bg: laya.ui.Image = new laya.ui.Image(\"resource/ui/bg.png\");// Create Image Type of example object bg, And pass it on to the skin.\nbg.x = 100;// Settings bg Properties of the object x value, for control bg displays the position of the object.\nbg.y = 100;// Settings bg Properties of the object y value, for control bg displays the position of the object.\nbg.sizeGrid = \"40,10,5,10\";// Settings bg is the grid information of the object.\nbg.width = 150;// Settings bg The width of the object.\nbg.height = 250;// Settings bg The height of the object.\nLaya.stage.addChild(bg);// Take this bg object is added to the display list.\nvar image: laya.ui.Image = new laya.ui.Image(\"resource/ui/image.png\");// Create Image Type of example object image, And pass it on to the skin.\nimage.x = 100;// Settings image Properties of the object x value, for control image displays the position of the object.\nimage.y = 100;// Settings image Properties of the object y value, for control image displays the position of the object.\nLaya.stage.addChild(image);// Take this image object is added to the display list.\n}\n}"
+    }
+  ],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.UIComponent",
+      "slug": "UIComponent"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(skin?: string | null);",
+          "summary": "创建一个 Image 实例。",
+          "summary-en": "Creates a Image instance.",
+          "meta": [
+            {
+              "label": "skin",
+              "value": "皮肤资源地址。",
+              "value-en": "The skin resource address."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(destroyChild?: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-dispose",
+          "name": "dispose",
+          "signature": "dispose(): void;",
+          "summary": "销毁对象并释放加载的皮肤资源。",
+          "summary-en": "Destroy the object and release the loaded skin resources.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-skin",
+          "name": "get skin",
+          "signature": "get skin(): string;",
+          "summary": "对象的皮肤地址，以字符串表示。\n\r\n\n如果资源未加载，则先加载资源，加载完成后应用于此对象。\n\r\n注意：资源加载完成后，会自动缓存至资源库中。",
+          "summary-en": "is the skin address of the object, in a string.\n\r\n\nIf the resources are not loaded, the resources are loaded and the load is completed and applied to the object.\n\r\nNote: Once the resources are loaded, they are automatically cached to the resource pool.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-skin",
+          "name": "set skin",
+          "signature": "set skin(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-source",
+          "name": "get source",
+          "signature": "get source(): Texture;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-source",
+          "name": "set source",
+          "signature": "set source(value: Texture);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-group",
+          "name": "get group",
+          "signature": "get group(): string;",
+          "summary": "资源分组。",
+          "summary-en": "The resource group.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-group",
+          "name": "set group",
+          "signature": "set group(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-width",
+          "name": "set width",
+          "signature": "set width(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-width",
+          "name": "get width",
+          "signature": "get width(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-height",
+          "name": "set height",
+          "signature": "set height(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-height",
+          "name": "get height",
+          "signature": "get height(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sizeGrid",
+          "name": "get sizeGrid",
+          "signature": "get sizeGrid(): string;",
+          "summary": "当前实例的位图 AutoImage 实例的有效缩放网格数据。\n\r\n\n数据格式：\"上边距,右边距,下边距,左边距,是否重复填充(值为0：不重复填充，1：重复填充)\"，以逗号分隔。\r\n<ul><li>例如：\"4,4,4,4,1\"。</li></ul>",
+          "summary-en": "A valid scaling grid data for the AutoImage example of the current example.\n\r\n\nData format: \"Up margin, right margin, lower margin, left margin, whether to double fill (value 0: no repeat fill, 1: repeated fill)\", separated by comma.\nFor example: \"4,4,4,4,1\".",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-sizeGrid",
+          "name": "set sizeGrid",
+          "signature": "set sizeGrid(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-dataSource",
+          "name": "set dataSource",
+          "signature": "set dataSource(value: any);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-dataSource",
+          "name": "get dataSource",
+          "signature": "get dataSource(): any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Image 类是用于表示位图图像或绘制图形的显示对象。 Image和Clip组件是唯一支持异步加载的两个组件，比如img.skin = \"abc/xxx.png\"，其他UI组件均不支持异步加载。",
+    "summary-en": "Image is a display object that represents a bitmap image or drawn graphics. Image and Clip are the only UI components that support asynchronous loading, for exa",
+    "letter": "I",
+    "keywords": "constructor destroy dispose skin source group width height sizeGrid dataSource"
+  }
+}

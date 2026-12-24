@@ -1,0 +1,313 @@
+{
+  "slug": "BaseNavMeshSurface",
+  "name": "Laya.BaseNavMeshSurface",
+  "shortName": "BaseNavMeshSurface",
+  "kind": "类",
+  "signature": "class BaseNavMeshSurface extends Component",
+  "signatures": [
+    "class BaseNavMeshSurface extends Component"
+  ],
+  "summary": "BaseNavMeshSurface 是一个用于生成导航网格的基础组件，2d 和 3d 分别集成该类。",
+  "summary-en": "BaseNavMeshSurface is a base component used to generate navigation mesh. 2d and 3d integrate this class respectively.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Component",
+      "slug": "Component"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-set-agentType",
+          "name": "set agentType",
+          "signature": "set agentType(value: string);",
+          "summary": "代理类型",
+          "summary-en": "Agent type",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-agentType",
+          "name": "get agentType",
+          "signature": "get agentType(): string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-areaFlag",
+          "name": "set areaFlag",
+          "signature": "set areaFlag(value: string);",
+          "summary": "区域类型",
+          "summary-en": "Area type",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-areaFlag",
+          "name": "get areaFlag",
+          "signature": "get areaFlag(): string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-asyn",
+          "name": "set asyn",
+          "signature": "set asyn(value: boolean);",
+          "summary": "是否需要异步处理",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-asyn",
+          "name": "get asyn",
+          "signature": "get asyn(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-partitionType",
+          "name": "set partitionType",
+          "signature": "set partitionType(value: PartitionType);",
+          "summary": "设置生成导航网格的方法",
+          "summary-en": "Set the method for generating navMesh",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-partitionType",
+          "name": "get partitionType",
+          "signature": "get partitionType(): PartitionType;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-min",
+          "name": "get min",
+          "signature": "get min(): Vector3;",
+          "summary": "导航网格的最小边界",
+          "summary-en": "The minimum bounds of the navigation mesh",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-max",
+          "name": "get max",
+          "signature": "get max(): Vector3;",
+          "summary": "导航网格的最大边界",
+          "summary-en": "The maximum bounds of the navigation mesh",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-datas",
+          "name": "set datas",
+          "signature": "set datas(value: TextResource);",
+          "summary": "设置导航数据",
+          "summary-en": "Set navigation data",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-datas",
+          "name": "get datas",
+          "signature": "get datas(): TextResource;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-maxSimplificationError",
+          "name": "set maxSimplificationError",
+          "signature": "set maxSimplificationError(value: number);",
+          "summary": "简化多边形边框可偏移的最大量",
+          "summary-en": "The maximum amount of simplification error for the border of the polygon.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-maxSimplificationError",
+          "name": "get maxSimplificationError",
+          "signature": "get maxSimplificationError(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "<code>实例化一个寻路功能<code>",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getPolyFlags",
+          "name": "getPolyFlags",
+          "signature": "getPolyFlags(pos: Vector3, fiter?: any): number;",
+          "summary": "获得当前点的Flag",
+          "summary-en": "Get the current point's Flag",
+          "meta": [
+            {
+              "label": "pos",
+              "value": "世界坐标",
+              "value-en": "World coordinates;"
+            },
+            {
+              "label": "fiter",
+              "value": "可选的查询过滤器。",
+              "value-en": "Optional query filter."
+            },
+            {
+              "label": "返回值",
+              "value": "flag"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-findNearestPoly",
+          "name": "findNearestPoly",
+          "signature": "findNearestPoly(pos: Vector3, fiter: any, out: Vector3): number;",
+          "summary": "查找指定位置最近的多边形。",
+          "summary-en": "Find the nearest polygon to the specified position.",
+          "meta": [
+            {
+              "label": "pos",
+              "value": "世界坐标。",
+              "value-en": "World coordinates."
+            },
+            {
+              "label": "fiter",
+              "value": "可选的查询过滤器。",
+              "value-en": "Optional filter for the query."
+            },
+            {
+              "label": "out",
+              "value": "用于存储位置。",
+              "value-en": "Used to store the position."
+            },
+            {
+              "label": "返回值",
+              "value": "最近多边形的引用id。",
+              "value-en": "Information about the nearest polygon."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-findFllowPath",
+          "name": "findFllowPath",
+          "signature": "findFllowPath(outPaths: NavigationPathData[], startPos: Vector3, endPos: Vector3, speed: number, filter?: any): boolean;",
+          "summary": "为指定代理查找跟随路径。",
+          "summary-en": "Find a follow path for the specified agent.",
+          "meta": [
+            {
+              "label": "outPaths",
+              "value": "生成的路径。",
+              "value-en": "The generated path."
+            },
+            {
+              "label": "startPos",
+              "value": "起始位置。",
+              "value-en": "The starting position."
+            },
+            {
+              "label": "endPos",
+              "value": "目标位置。",
+              "value-en": "The destination position."
+            },
+            {
+              "label": "speed",
+              "value": "代理的速度。",
+              "value-en": "The speed of the agent."
+            },
+            {
+              "label": "filter",
+              "value": "可选的查询过滤器。",
+              "value-en": "Optional filter for the query."
+            },
+            {
+              "label": "返回值",
+              "value": "如果找到路径则返回 true。",
+              "value-en": "True if the path is found."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-findDistanceToWall",
+          "name": "findDistanceToWall",
+          "signature": "findDistanceToWall(pos: Vector3, filter: any): {\n    dist: number;\n    pos: Array<number>;\n    normal: Array<number>;\n};",
+          "summary": "查找指定位置到最近墙壁的距离。",
+          "summary-en": "Find the distance to the nearest wall for the specified position.",
+          "meta": [
+            {
+              "label": "pos",
+              "value": "世界位置。",
+              "value-en": "The world position."
+            },
+            {
+              "label": "filter",
+              "value": "可选的查询过滤器。",
+              "value-en": "Optional filter for the query."
+            },
+            {
+              "label": "返回值",
+              "value": "包含最近墙壁的距离、位置和法线的对象，如果未找到则返回 null。",
+              "value-en": "An object containing the distance, position, and normal of the nearest wall, or null if not found."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "BaseNavMeshSurface 是一个用于生成导航网格的基础组件，2d 和 3d 分别集成该类。",
+    "summary-en": "BaseNavMeshSurface is a base component used to generate navigation mesh. 2d and 3d integrate this class respectively.",
+    "letter": "B",
+    "keywords": "agentType areaFlag asyn partitionType min max datas maxSimplificationError constructor getPolyFlags findNearestPoly findFllowPath findDistanceToWall"
+  }
+}

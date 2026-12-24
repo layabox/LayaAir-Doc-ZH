@@ -1,0 +1,351 @@
+{
+  "slug": "Gradient",
+  "name": "Laya.Gradient",
+  "shortName": "Gradient",
+  "kind": "类",
+  "signature": "class Gradient implements IClone",
+  "signatures": [
+    "class Gradient implements IClone"
+  ],
+  "summary": "Gradient 类用于创建颜色渐变。",
+  "summary-en": "Gradient class is used to create color gradients.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IClone",
+      "slug": "IClone"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-mode",
+          "name": "get mode",
+          "signature": "get mode(): number;",
+          "summary": "获取梯度模式。",
+          "summary-en": "Get the gradient mode.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "梯度模式。",
+              "value-en": "The gradient mode."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-mode",
+          "name": "set mode",
+          "signature": "set mode(value: number);",
+          "summary": "设置梯度模式。",
+          "summary-en": "Set the gradient mode.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "梯度模式。",
+              "value-en": "The gradient mode."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-colorRGBKeysCount",
+          "name": "get colorRGBKeysCount",
+          "signature": "get colorRGBKeysCount(): number;",
+          "summary": "获取颜色RGB数量。",
+          "summary-en": "Gets the number of colours RGBs.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "颜色RGB数量。",
+              "value-en": "Number of colours."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-colorAlphaKeysCount",
+          "name": "get colorAlphaKeysCount",
+          "signature": "get colorAlphaKeysCount(): number;",
+          "summary": "获取颜色Alpha数量。",
+          "summary-en": "Gets the number of alpha colours.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "颜色Alpha数量。",
+              "value-en": "Number of colors Alpha."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-maxColorRGBKeysCount",
+          "name": "get maxColorRGBKeysCount",
+          "signature": "get maxColorRGBKeysCount(): number;",
+          "summary": "获取最大颜色RGB帧数量。",
+          "summary-en": "Get the maximum number of RGB frames.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "最大RGB帧数量。",
+              "value-en": "Maximum number of RGB frames."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-maxColorAlphaKeysCount",
+          "name": "get maxColorAlphaKeysCount",
+          "signature": "get maxColorAlphaKeysCount(): number;",
+          "summary": "获取最大颜色Alpha帧数量。",
+          "summary-en": "Get the maximum number of alpha frames.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "最大Alpha帧数量。",
+              "value-en": "Maximum number of alpha frames."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(maxColorRGBKeyCount: number, maxColorAlphaKeyCount: number);",
+          "summary": "创建一个 Gradient 实例。",
+          "summary-en": "Creates a Gradient instance.",
+          "meta": [
+            {
+              "label": "maxColorRGBKeyCount",
+              "value": "最大RGB帧个数。",
+              "value-en": "Maximum number of RGB frames."
+            },
+            {
+              "label": "maxColorAlphaKeyCount",
+              "value": "最大Alpha帧个数。",
+              "value-en": "Maximum number of Alpha frames."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-addColorRGB",
+          "name": "addColorRGB",
+          "signature": "addColorRGB(key: number, value: Color): void;",
+          "summary": "增加颜色RGB帧。",
+          "summary-en": "Adds the color RGB frame.",
+          "meta": [
+            {
+              "label": "key",
+              "value": "生命周期，范围为0到1。",
+              "value-en": "Life cycle, range 0 to 1."
+            },
+            {
+              "label": "value",
+              "value": "RGB值。",
+              "value-en": "RGB value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addColorAlpha",
+          "name": "addColorAlpha",
+          "signature": "addColorAlpha(key: number, value: number): void;",
+          "summary": "增加颜色Alpha帧。",
+          "summary-en": "Add a color to the Alpha frame.",
+          "meta": [
+            {
+              "label": "key",
+              "value": "生命周期，范围为0到1。",
+              "value-en": "Life cycle, range 0 to 1."
+            },
+            {
+              "label": "value",
+              "value": "Alpha值。",
+              "value-en": "Alpha value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateColorRGB",
+          "name": "updateColorRGB",
+          "signature": "updateColorRGB(index: number, key: number, value: Color): void;",
+          "summary": "更新颜色RGB帧。",
+          "summary-en": "Updates the color RGB frame.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "索引。",
+              "value-en": "The index."
+            },
+            {
+              "label": "key",
+              "value": "生命周期，范围为0到1。",
+              "value-en": "Life cycle, range 0 to 1."
+            },
+            {
+              "label": "value",
+              "value": "RGB值。",
+              "value-en": "RGB value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateColorAlpha",
+          "name": "updateColorAlpha",
+          "signature": "updateColorAlpha(index: number, key: number, value: number): void;",
+          "summary": "更新颜色Alpha帧。",
+          "summary-en": "Updates the alpha frame.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "索引。",
+              "value-en": "The index."
+            },
+            {
+              "label": "key",
+              "value": "生命周期，范围为0到1。",
+              "value-en": "Life cycle, range 0 to 1."
+            },
+            {
+              "label": "value",
+              "value": "Alpha值。",
+              "value-en": "Alpha value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-evaluateColorRGB",
+          "name": "evaluateColorRGB",
+          "signature": "evaluateColorRGB(lerpFactor: number, out: Color, startSearchIndex?: number, reverseSearch?: boolean): number;",
+          "summary": "通过插值获取RGB颜色。",
+          "summary-en": "Get RGB color through interpolation.",
+          "meta": [
+            {
+              "label": "lerpFactor",
+              "value": "插值因子。",
+              "value-en": "The interpolation factor."
+            },
+            {
+              "label": "out",
+              "value": "颜色结果。",
+              "value-en": "The resulting color."
+            },
+            {
+              "label": "开始查找索引",
+              "value": "。"
+            },
+            {
+              "label": "返回值",
+              "value": "结果索引。",
+              "value-en": "The resulting index."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-evaluateColorAlpha",
+          "name": "evaluateColorAlpha",
+          "signature": "evaluateColorAlpha(lerpFactor: number, outColor: Color, startSearchIndex?: number, reverseSearch?: boolean): number;",
+          "summary": "通过插值获取透明值。",
+          "summary-en": "Get the alpha value through interpolation.",
+          "meta": [
+            {
+              "label": "lerpFactor",
+              "value": "插值因子。",
+              "value-en": "The interpolation factor."
+            },
+            {
+              "label": "out",
+              "value": "颜色结果。",
+              "value-en": "The resulting color."
+            },
+            {
+              "label": "开始查找索引",
+              "value": "。"
+            },
+            {
+              "label": "返回值",
+              "value": "结果索引 。",
+              "value-en": "Results index."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cloneTo",
+          "name": "cloneTo",
+          "signature": "cloneTo(destObject: any): void;",
+          "summary": "克隆。",
+          "summary-en": "Cloning.",
+          "meta": [
+            {
+              "label": "destObject",
+              "value": "克隆源。",
+              "value-en": "Cloning source."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clone",
+          "name": "clone",
+          "signature": "clone(): any;",
+          "summary": "克隆。",
+          "summary-en": "Cloning.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "克隆副本。",
+              "value-en": "Copy of clone."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Gradient 类用于创建颜色渐变。",
+    "summary-en": "Gradient class is used to create color gradients.",
+    "letter": "G",
+    "keywords": "mode colorRGBKeysCount colorAlphaKeysCount maxColorRGBKeysCount maxColorAlphaKeysCount constructor addColorRGB addColorAlpha updateColorRGB updateColorAlpha evaluateColorRGB evaluateColorAlpha cloneTo clone"
+  }
+}

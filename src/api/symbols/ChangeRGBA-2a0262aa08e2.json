@@ -1,0 +1,147 @@
+{
+  "slug": "ChangeRGBA",
+  "name": "Laya.ChangeRGBA",
+  "shortName": "ChangeRGBA",
+  "kind": "类",
+  "signature": "class ChangeRGBA implements IVBChange",
+  "signatures": [
+    "class ChangeRGBA implements IVBChange"
+  ],
+  "summary": "表示骨骼动画中一个插槽的RGBA颜色变化。",
+  "summary-en": "Represents a change in RGBA color for a slot in a spine animation.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IVBChange",
+      "slug": "IVBChange"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-slotId",
+          "name": "slotId",
+          "signature": "slotId: number;",
+          "summary": "受此颜色变化影响的插槽ID。",
+          "summary-en": "The ID of the slot affected by this color change.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sizeMap",
+          "name": "sizeMap",
+          "signature": "sizeMap: Map<string, TAttamentPos>;",
+          "summary": "存储插槽附件位置的映射。",
+          "summary-en": "Map storing the attachment positions for the slot.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(slotId: number);",
+          "summary": "创建ChangeRGBA的新实例。",
+          "summary-en": "Creates a new instance of ChangeRGBA.",
+          "meta": [
+            {
+              "label": "slotId",
+              "value": "要更改的插槽ID。",
+              "value-en": "The ID of the slot to change."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-initChange",
+          "name": "initChange",
+          "signature": "initChange(vb: VBCreator): boolean;",
+          "summary": "使用给定的VBCreator初始化变化。",
+          "summary-en": "Initializes the change with the given VBCreator.",
+          "meta": [
+            {
+              "label": "vb",
+              "value": "用于初始化的VBCreator。",
+              "value-en": "The VBCreator to initialize with."
+            },
+            {
+              "label": "返回值",
+              "value": "如果初始化成功则返回true，否则返回false。",
+              "value-en": "True if initialization is successful, false otherwise."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateVB",
+          "name": "updateVB",
+          "signature": "updateVB(vb: VBCreator, slots: spine.Slot[]): boolean;",
+          "summary": "使用新的RGBA值更新顶点缓冲区。",
+          "summary-en": "Updates the vertex buffer with new RGBA values.",
+          "meta": [
+            {
+              "label": "vb",
+              "value": "要更新的VBCreator。",
+              "value-en": "The VBCreator to update."
+            },
+            {
+              "label": "slots",
+              "value": "骨骼插槽数组。",
+              "value-en": "Array of spine slots."
+            },
+            {
+              "label": "返回值",
+              "value": "如果更新成功则返回true，否则返回false。",
+              "value-en": "True if the update is successful, false otherwise."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clone",
+          "name": "clone",
+          "signature": "clone(): IVBChange;",
+          "summary": "创建此ChangeRGBA实例的克隆。",
+          "summary-en": "Creates a clone of this ChangeRGBA instance.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "具有相同插槽ID的新IVBChange实例。",
+              "value-en": "A new IVBChange instance with the same slot ID."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "表示骨骼动画中一个插槽的RGBA颜色变化。",
+    "summary-en": "Represents a change in RGBA color for a slot in a spine animation.",
+    "letter": "C",
+    "keywords": "slotId sizeMap constructor initChange updateVB clone"
+  }
+}

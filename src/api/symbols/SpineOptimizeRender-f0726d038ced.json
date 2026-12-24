@@ -1,0 +1,350 @@
+{
+  "slug": "SpineOptimizeRender",
+  "name": "Laya.SpineOptimizeRender",
+  "shortName": "SpineOptimizeRender",
+  "kind": "类",
+  "signature": "class SpineOptimizeRender implements ISpineOptimizeRender",
+  "signatures": [
+    "class SpineOptimizeRender implements ISpineOptimizeRender"
+  ],
+  "summary": "SpineOptimizeRender 类用于优化 Spine 动画的渲染。",
+  "summary-en": "SpineOptimizeRender used for optimized rendering of Spine animations.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.ISpineOptimizeRender",
+      "slug": "ISpineOptimizeRender"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-enableCache",
+          "name": "enableCache",
+          "signature": "enableCache: boolean;",
+          "summary": "指示是否启用缓存。",
+          "summary-en": "Indicates whether caching is enabled.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-animatorMap",
+          "name": "animatorMap",
+          "signature": "animatorMap: Map<string, AnimationRenderProxy>;",
+          "summary": "动画名称到 AnimationRenderProxy 对象的映射。",
+          "summary-en": "Map of animation names to AnimationRenderProxy objects.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-currentAnimation",
+          "name": "currentAnimation",
+          "signature": "currentAnimation: AnimationRenderProxy;",
+          "summary": "当前正在渲染的动画。",
+          "summary-en": "Current animation being rendered.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-skinRenderArray",
+          "name": "skinRenderArray",
+          "signature": "skinRenderArray: SkinRenderUpdate[];",
+          "summary": "SkinRender 对象数组。",
+          "summary-en": "Array of SkinRender objects.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-currentRender",
+          "name": "currentRender",
+          "signature": "currentRender: SkinRenderUpdate;",
+          "summary": "当前使用的 SkinRender。",
+          "summary-en": "Current SkinRender being used.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-spineColor",
+          "name": "spineColor",
+          "signature": "spineColor: Color;",
+          "summary": "Spine 对象的颜色。",
+          "summary-en": "Color of the Spine object.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-renderProxy",
+          "name": "renderProxy",
+          "signature": "renderProxy: IRender;",
+          "summary": "当前渲染代理。",
+          "summary-en": "Current render proxy.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-renderProxyMap",
+          "name": "renderProxyMap",
+          "signature": "renderProxyMap: Map<ERenderProxyType, IRender>;",
+          "summary": "ERenderProxyType 到 IRender 对象的映射。",
+          "summary-en": "Map of ERenderProxyType to IRender objects.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-boneMat",
+          "name": "boneMat",
+          "signature": "boneMat: Float32Array;",
+          "summary": "用于骨骼矩阵的 Float32Array。",
+          "summary-en": "Float32Array for bone matrices.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isBake",
+          "name": "isBake",
+          "signature": "isBake: boolean;",
+          "summary": "指示动画是否被烘焙。",
+          "summary-en": "Indicates if the animation is baked.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-bakeData",
+          "name": "bakeData",
+          "signature": "bakeData: TSpineBakeData;",
+          "summary": "Spine 动画的烘焙数据。",
+          "summary-en": "Bake data for the Spine animation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-renderProxytype",
+          "name": "get renderProxytype",
+          "signature": "get renderProxytype(): ERenderProxyType;",
+          "summary": "当前渲染代理类型。",
+          "summary-en": "The current render proxy type.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-renderProxytype",
+          "name": "set renderProxytype",
+          "signature": "set renderProxytype(value: ERenderProxyType);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(spineOptimize: SketonOptimise);",
+          "summary": "创建 SpineOptimizeRender 的新实例。",
+          "summary-en": "Create a new SpineOptimizeRender instance.",
+          "meta": [
+            {
+              "label": "spineOptimize",
+              "value": "包含优化数据的 SketonOptimise 对象。",
+              "value-en": "SketonOptimise object containing optimization data."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getSpineColor",
+          "name": "getSpineColor",
+          "signature": "getSpineColor(): Color;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "销毁 SpineOptimizeRender 实例。",
+          "summary-en": "Destroy the SpineOptimizeRender instance.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-initBake",
+          "name": "initBake",
+          "signature": "initBake(obj: TSpineBakeData): void;",
+          "summary": "初始化 Spine 动画的烘焙数据。",
+          "summary-en": "Initialize bake data for the Spine animation.",
+          "meta": [
+            {
+              "label": "obj",
+              "value": "烘焙数据对象。",
+              "value-en": "Bake data object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-changeSkeleton",
+          "name": "changeSkeleton",
+          "signature": "changeSkeleton(skeleton: spine.Skeleton): void;",
+          "summary": "更改当前骨骼。",
+          "summary-en": "Change the current skeleton.",
+          "meta": [
+            {
+              "label": "skeleton",
+              "value": "要使用的新 spine 骨骼。",
+              "value-en": "The new spine skeleton to use."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-init",
+          "name": "init",
+          "signature": "init(skeleton: spine.Skeleton, templet: SpineTemplet, renderNode: Spine2DRenderNode, state: spine.AnimationState): void;",
+          "summary": "使用必要的组件初始化 SpineOptimizeRender。",
+          "summary-en": "Initialize the SpineOptimizeRender with necessary components.",
+          "meta": [
+            {
+              "label": "skeleton",
+              "value": "Spine 骨骼。",
+              "value-en": "The spine skeleton."
+            },
+            {
+              "label": "templet",
+              "value": "Spine 模板。",
+              "value-en": "The spine templet."
+            },
+            {
+              "label": "renderNode",
+              "value": "Spine2DRenderNode。",
+              "value-en": "The Spine2DRenderNode."
+            },
+            {
+              "label": "state",
+              "value": "Spine 动画状态。",
+              "value-en": "The spine animation state."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setSkinIndex",
+          "name": "setSkinIndex",
+          "signature": "setSkinIndex(index: number): void;",
+          "summary": "设置用于渲染的皮肤索引。",
+          "summary-en": "Set the skin index for rendering.",
+          "meta": [
+            {
+              "label": "index",
+              "value": "要设置的皮肤索引。",
+              "value-en": "The index of the skin to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getDynamicMesh",
+          "name": "getDynamicMesh",
+          "signature": "getDynamicMesh(vertexDeclaration: VertexDeclaration, create?: boolean): Mesh2D;",
+          "summary": "获取对应类型的 Dynamic mesh",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-play",
+          "name": "play",
+          "signature": "play(animationName: string): void;",
+          "summary": "播放特定的动画。",
+          "summary-en": "Play a specific animation.",
+          "meta": [
+            {
+              "label": "animationName",
+              "value": "要播放的动画名称。",
+              "value-en": "The name of the animation to play."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearCacheMaterials",
+          "name": "clearCacheMaterials",
+          "signature": "clearCacheMaterials(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-complete",
+          "name": "complete",
+          "signature": "complete(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-render",
+          "name": "render",
+          "signature": "render(time: number): void;",
+          "summary": "在特定时间渲染当前动画。",
+          "summary-en": "Render the current animation at a specific time.",
+          "meta": [
+            {
+              "label": "time",
+              "value": "要渲染动画的时间。",
+              "value-en": "The time to render the animation at."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "SpineOptimizeRender 类用于优化 Spine 动画的渲染。",
+    "summary-en": "SpineOptimizeRender used for optimized rendering of Spine animations.",
+    "letter": "S",
+    "keywords": "enableCache animatorMap currentAnimation skinRenderArray currentRender spineColor renderProxy renderProxyMap boneMat isBake bakeData constructor getSpineColor destroy initBake changeSkeleton init renderProxytype setSkinIndex getDynamicMesh play clearCacheMaterials complete render"
+  }
+}

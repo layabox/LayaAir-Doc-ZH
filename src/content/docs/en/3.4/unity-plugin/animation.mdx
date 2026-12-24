@@ -1,0 +1,80 @@
+---
+title: "Animation Export"
+description: "Unity Animation data takes different export paths by type: property curves written.lani binary, Animator state organize state and conversion, SpriteRenderer Color animations to 2D.mc, which indicates no export BlendTree The power boundaries of mixed trees."
+slug: "unity-plugin/animation"
+---
+
+- **Entrance**：`ResoureMap.GetAnimatorComponentData`
+- **Curve**：`AnimationCurveGroup` → `.lani`
+- **2D**：`AnimClip2DFile`（`.mc`）
+
+:::note[This chapter's thinking]
+Unity Animation data take a different export path by type: 1 profile curve wrote `.lani` → 2 Animator state machine uses the snippet tissue as a state and conversion 3 SpriteRenderer colour animation special case, which is diverted to 2D `.mc` → 4 Capability boundary: no export BlendTree.
+:::
+
+:::note[This page's on-the-spot.]
+3D Game Kit **Ellen** Animator. Its state machines are `Respawn` / `EllenDeath` (each directly hanging a clip), `BeginResapwn`, `Hurt` (one **BlendTree**). After export: **Death, Spawn, two animations are normal.**, Hurt is a mixed tree **Export to an empty state**.
+:::
+
+<span id="-曲线--lani按属性名分发类型"></span>
+
+## 1 Curve →.lani (by property name distribution type)
+
+**Base - Disaggregates each of the selected animation curves by type and writes to `.lani` binary; the follow-on state machine organization is the animation segment produced here.** Transform class curve by `propertyName` One down. `KeyFrameValueType` Write it again. `.lani` binary (path index table + propertyName Index table + keyframe; material class (Color/ /) MaterialSwap) and press**Shacher profile**Match distribution, not a pure property hit. Coordinate system is converted to a curved layer (left hand → right hand),**Each product takes the corresponding fractions by the following table**, not the full xyz reorder (with [Mesh Export](/unity-plugin/mesh/) X mirrors the same source.
+
+![Unity Animated Curve List](/zh/3.4/unity-plugin/animation-clip-curves.png)
+
+**Prior to export:** A curve bound by a clip -- a skeletal skeletal belt **Position / Rotate / Scale** (i.e. position / Rotation / Scale in the table below). These are keyframes that are converted by strip into `.lani`.
+
+| Unity  property | Laya Type | order of the fractions | Coordinate conversion |
+| --- | --- | --- | --- |
+| `m_LocalPosition` | Position | `x, y, z` | X Negative |
+| `m_LocalScale` | Scale | `x, y, z` | None<sup>※</sup> |
+| `localEulerAnglesRaw` | RotationEuler | `x, y, z` | Y, Z negative |
+| `m_LocalRotation` | Rotation (four dollars) | `x, y, z, w` | X.W. CONGRESS |
+| `material._Color` | Color | `r, g, b, a` (short of a default 1.0) | None |
+| `m_Materials` / `sharedMaterials` | MaterialSwap（=11） | Quote Switch (. lmat Path) | — |
+
+<sup> </sup> Normal 3D node scale **Don't do anything negative.**. Only node (whose static `localScale.x` is also taken off) that has been hung `SpriteRenderer` will take negative`scale.x` keyframe to keep with static change.
+
+<span id="-animator-状态机"></span>
+
+## 2 Animator state machine
+
+**Queue machine to organize the last output of the segment as "state + conversion".** The list of export states per layer (layer) + conversion.**Status**：`speed` / `clipStart=0` / `clipEnd=1` / Position x, y/ `clip` (directional) `.lani` uuid / id. Take clip with `state.motion as AnimationClip`。**Convert**（soloTransitions）：`exitByTime` / `exitTime` / `transduration` / `transstartoffset` / `solo` / `mute`;target state nud or non-existent → warning skips.
+
+![Unity Animator state machine](/zh/3.4/unity-plugin/animation-controller.png)
+
+**Prior to export:** Ellen state machine--`Respawn` (default)/ `BeginResapwn` / `EllenDeath` / `Hurt` + Any State。
+
+![State machine exported by Laya](/zh/3.4/unity-plugin/animation-laya-controller.png)
+
+**After Export... LayaAir：** State Machine Structure**Convergence**— Status, connection, default status (Respawon) is faithfully transferred.`Hurt` It's... BlendTree Exception in content, see 4)
+
+:::note
+The status chart **Bones (status/ conversion/ default) are faithfully transferred**, Unitity ↔ Laya, corresponds; the difference is only the content of the status BlendTree (4).
+:::
+
+<span id="-spriterenderer-色彩动画--2dmc"></span>
+
+## 3 SpriteRenderer Colour Animation → 2D(.mc)
+
+**Special case - Sprite's colour animation does not take a 3D path, is diverted to 2D `.mc`.** Sub-object content SpriteRenderer 3D Animator skips the color animation if only the color animation is available **Animator2D** + `.mc`（`LAYAANIMATION2D:01`) Export; 3D/ 2D animations are timed, synchronizing status script (`syncScriptUuid`) Keep playing synchronised. See details [2D prite Export](/unity-plugin/sprite-2d/)。
+
+<span id="-不支持blendtree混合树"></span>
+
+## 4 Not supported: BlendTree (mixed trees)
+
+**Capability boundary - current version does not export BlendTree.** Plugins**Do not export Animator BlendTree (mixed tree)**. The position in the state machine is BlendTree The state will be induced.**Empty state (no animation)**, and the clip quoted in the mixed tree**It's not going to be exported.**. The rest of the 'directly hanging' AnimationClip The state (as in this case, Death / Spawn) is exported normal.
+
+![Ellen Hurt BlendTree](/zh/3.4/unity-plugin/animation-blendtree.png)
+
+Ellen's `Hurt` status is `HurtBlendTree` (including 8 hit in direction) - this mixed tree and its inner clip **Not exported.**, `Hurt` empty at the Laya end.
+
+:::tip[Export Recommendations]
+When these animations are needed to play in Laya, then export them from BlendTree to **♪ Just hang on to one ♪ AnimationClip*The state of the *** in Unity.
+:::
+
+---
+
+This page is based on plugins 1.1.7 source code and actual measurement.

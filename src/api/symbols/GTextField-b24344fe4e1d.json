@@ -1,0 +1,604 @@
+{
+  "slug": "GTextField",
+  "name": "Laya.GTextField",
+  "shortName": "GTextField",
+  "kind": "类",
+  "signature": "class GTextField extends GWidget",
+  "signatures": [
+    "class GTextField extends GWidget"
+  ],
+  "summary": "GTextField 是一个显示文本的小部件，支持多种格式选项，包括字体、大小、颜色、对齐方式等。",
+  "summary-en": "GTextField is a widget that displays text with various formatting options, including font, size, color, alignment, and more.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.GWidget",
+      "slug": "GWidget"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-textIns",
+          "name": "textIns",
+          "signature": "readonly textIns: Text;",
+          "summary": "用于渲染文本的 Text 组件。",
+          "summary-en": "The Text component used for rendering the text.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-textWidth",
+          "name": "get textWidth",
+          "signature": "get textWidth(): number;",
+          "summary": "文本的宽度，以像素为单位。",
+          "summary-en": "The width of the text in pixels.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-textHeight",
+          "name": "get textHeight",
+          "signature": "get textHeight(): number;",
+          "summary": "文本的高度，以像素为单位。",
+          "summary-en": "The height of the text in pixels.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-text",
+          "name": "get text",
+          "signature": "get text(): string;",
+          "summary": "当前文本的内容字符串。",
+          "summary-en": "The current content string of the text.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-text",
+          "name": "set text",
+          "signature": "set text(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-font",
+          "name": "get font",
+          "signature": "get font(): string;",
+          "summary": "文本的字体名称，以字符串形式表示。\n默认值为：\"Arial\"，可以通过Config.defaultFont设置默认字体。\n如果运行时系统找不到设定的字体，则用系统默认的字体渲染文字，从而导致显示异常。(通常电脑上显示正常，在一些移动端因缺少设置的字体而显示异常)。",
+          "summary-en": "The font name of the text, represented as a string.\nThe default value is \"Arial\", which can be set through Config.defaultFont.\nIf the runtime system cannot find the specified font, it will render the text with the system default font, which may cause display anomalies. (Usually, it displays normally on computers, but may display abnormally on some mobile devices due to the lack of the set font.)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-font",
+          "name": "set font",
+          "signature": "set font(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-fontSize",
+          "name": "get fontSize",
+          "signature": "get fontSize(): number;",
+          "summary": "指定文本的字体大小（以像素为单位）。\n默认为20像素，可以通过 Config.defaultFontSize 设置默认大小。",
+          "summary-en": "Specifies the font size of the text in pixels.\nThe default is 20 pixels, which can be set through Config.defaultFontSize.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-fontSize",
+          "name": "set fontSize",
+          "signature": "set fontSize(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-color",
+          "name": "get color",
+          "signature": "get color(): string;",
+          "summary": "表示文本的颜色值。可以通过 Text.defaultColor 设置默认颜色。\n默认值为黑色。",
+          "summary-en": "Represents the color value of the text. The default color can be set through Text.defaultColor.\nThe default value is black.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-color",
+          "name": "set color",
+          "signature": "set color(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-bold",
+          "name": "get bold",
+          "signature": "get bold(): boolean;",
+          "summary": "指定文本是否为粗体字。\n默认值为 false，这意味着不使用粗体字。如果值为 true，则文本为粗体字。",
+          "summary-en": "Specifies whether the text is bold.\nThe default value is false, which means bold is not used. If the value is true, the text is bold.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-bold",
+          "name": "set bold",
+          "signature": "set bold(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-italic",
+          "name": "get italic",
+          "signature": "get italic(): boolean;",
+          "summary": "表示使用此文本格式的文本是否为斜体。\n默认值为 false，这意味着不使用斜体。如果值为 true，则文本为斜体。",
+          "summary-en": "Indicates whether the text using this text format is italic.\nThe default value is false, which means italic is not used. If the value is true, the text is italic.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-italic",
+          "name": "set italic",
+          "signature": "set italic(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-align",
+          "name": "get align",
+          "signature": "get align(): string;",
+          "summary": "表示文本的水平显示方式。\n取值：\n- \"left\"： 居左对齐显示。\n- \"center\"： 居中对齐显示。\n- \"right\"： 居右对齐显示。",
+          "summary-en": "Represents the horizontal alignment of the text.\nPossible values:\n- \"left\": Left-aligned.\n- \"center\": Center-aligned.\n- \"right\": Right-aligned.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-align",
+          "name": "set align",
+          "signature": "set align(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-valign",
+          "name": "get valign",
+          "signature": "get valign(): string;",
+          "summary": "表示文本的垂直显示方式。\n取值：\n- \"top\"： 居顶部对齐显示。\n- \"middle\"： 居中对齐显示。\n- \"bottom\"： 居底部对齐显示。",
+          "summary-en": "Represents the vertical alignment of the text.\nPossible values:\n- \"top\": Top-aligned.\n- \"middle\": Middle-aligned.\n- \"bottom\": Bottom-aligned.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-valign",
+          "name": "set valign",
+          "signature": "set valign(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-alignItems",
+          "name": "get alignItems",
+          "signature": "get alignItems(): string;",
+          "summary": "图文混排时图片和文字的对齐方式。可选值是 top, middle, bottom。",
+          "summary-en": "Alignment of images and text in mixed content. Possible values are top, middle, bottom.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-alignItems",
+          "name": "set alignItems",
+          "signature": "set alignItems(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-wordWrap",
+          "name": "get wordWrap",
+          "signature": "get wordWrap(): boolean;",
+          "summary": "表示文本是否自动换行，默认为 false。\n若值为 true，则自动换行；否则不自动换行。",
+          "summary-en": "Indicates whether the text automatically wraps, default is false.\nIf true, the text will automatically wrap; otherwise, it will not.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-wordWrap",
+          "name": "set wordWrap",
+          "signature": "set wordWrap(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-fitContent",
+          "name": "get fitContent",
+          "signature": "get fitContent(): TextFitContent;",
+          "summary": "文本内容适应方式。",
+          "summary-en": "The way text content fits.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-fitContent",
+          "name": "set fitContent",
+          "signature": "set fitContent(value: TextFitContent);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-leading",
+          "name": "get leading",
+          "signature": "get leading(): number;",
+          "summary": "垂直行间距（以像素为单位）。",
+          "summary-en": "Vertical line spacing in pixels.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-leading",
+          "name": "set leading",
+          "signature": "set leading(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-padding",
+          "name": "get padding",
+          "signature": "get padding(): number[];",
+          "summary": "边距信息。\n数据格式：[上边距，右边距，下边距，左边距]（边距以像素为单位）。",
+          "summary-en": "Margin information.\nData format: [top margin, right margin, bottom margin, left margin] (margins in pixels).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-padding",
+          "name": "set padding",
+          "signature": "set padding(value: number[]);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-stroke",
+          "name": "get stroke",
+          "signature": "get stroke(): number;",
+          "summary": "描边宽度（以像素为单位）。\n默认值0，表示不描边。",
+          "summary-en": "Stroke width in pixels.\nThe default value is 0, which means no stroke.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-stroke",
+          "name": "set stroke",
+          "signature": "set stroke(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-strokeColor",
+          "name": "get strokeColor",
+          "signature": "get strokeColor(): string;",
+          "summary": "描边颜色，以字符串表示。\n默认值为 \"#000000\"（黑色）。",
+          "summary-en": "Stroke color, represented as a string.\nThe default value is \"#000000\" (black).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-strokeColor",
+          "name": "set strokeColor",
+          "signature": "set strokeColor(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-overflow",
+          "name": "get overflow",
+          "signature": "get overflow(): string;",
+          "summary": "指定文本超出文本域后的行为。\n值为：可见visible、隐藏hidden、滚动scroll、自动收缩shrink、显示省略号ellipsis。\n作用：\n- 可见：文本不受文本宽高约束全部可见。\n- 隐藏：超过文本宽高就会被裁切掉，性能最好。\n- 滚动：超出宽高的部分被隐藏，可以通过划动控制显示在宽高内区域。\n- 自动收缩：文本会跟随宽高的大小而自动调整文本的大小，始终全部显示在文本宽高内。\n- 显示省略号：当文本超出宽高后，未尾的几位字符会替换为省略号，表示当前文本还有未显示的内容。",
+          "summary-en": "Specifies the behavior when text exceeds the text area.\nValues: visible, hidden, scroll, shrink, ellipsis.\nEffects:\n- visible: All text is visible regardless of text width and height constraints.\n- hidden: Text exceeding width and height will be clipped, best for performance.\n- scroll: Parts exceeding width and height are hidden, can be controlled by scrolling.\n- shrink: Text size automatically adjusts to fit within the width and height.\n- ellipsis: When text exceeds width and height, last few characters are replaced with ellipsis.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-overflow",
+          "name": "set overflow",
+          "signature": "set overflow(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-underline",
+          "name": "get underline",
+          "signature": "get underline(): boolean;",
+          "summary": "是否显示下划线。",
+          "summary-en": "Whether to display underline.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-underline",
+          "name": "set underline",
+          "signature": "set underline(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-underlineColor",
+          "name": "get underlineColor",
+          "signature": "get underlineColor(): string;",
+          "summary": "下划线的颜色。如果为null，则使用字体颜色。",
+          "summary-en": "The color of the underline. If null, it uses the font color.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-underlineColor",
+          "name": "set underlineColor",
+          "signature": "set underlineColor(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-strikethrough",
+          "name": "get strikethrough",
+          "signature": "get strikethrough(): boolean;",
+          "summary": "是否显示删除线。",
+          "summary-en": "Whether to display strikethrough.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-strikethrough",
+          "name": "set strikethrough",
+          "signature": "set strikethrough(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-strikethroughColor",
+          "name": "get strikethroughColor",
+          "signature": "get strikethroughColor(): string;",
+          "summary": "删除线的颜色。如果为null，则使用字体颜色。",
+          "summary-en": "The color of the strikethrough. If null, it uses the font color.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-strikethroughColor",
+          "name": "set strikethroughColor",
+          "signature": "set strikethroughColor(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-html",
+          "name": "get html",
+          "signature": "get html(): boolean;",
+          "summary": "是否启用富文本，支持HTML语法。",
+          "summary-en": "Whether rich text is enabled, supporting HTML syntax.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-html",
+          "name": "set html",
+          "signature": "set html(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-ubb",
+          "name": "get ubb",
+          "signature": "get ubb(): boolean;",
+          "summary": "是否启用UBB语法解析文本。",
+          "summary-en": "Whether UBB syntax parsing is enabled for text.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-ubb",
+          "name": "set ubb",
+          "signature": "set ubb(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-maxWidth",
+          "name": "get maxWidth",
+          "signature": "get maxWidth(): number;",
+          "summary": "文本允许的最大宽度。当文本达到这个宽度时，将自动换行。设置为0则此限制不生效。",
+          "summary-en": "The maximum width allowed for text. When text reaches this width, it will automatically wrap. Set to 0 to disable this limit.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-maxWidth",
+          "name": "set maxWidth",
+          "signature": "set maxWidth(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-singleCharRender",
+          "name": "get singleCharRender",
+          "signature": "get singleCharRender(): boolean;",
+          "summary": "是否启用单个字符渲染。如果文字内容一直改变，例如是一个增加的数字，就设置这个，防止无效占用缓存",
+          "summary-en": "Whether single character rendering is enabled. Enable this if the text content changes frequently, such as an increasing number, to prevent inefficient use of cache.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-singleCharRender",
+          "name": "set singleCharRender",
+          "signature": "set singleCharRender(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-templateVars",
+          "name": "get templateVars",
+          "signature": "get templateVars(): Record<string, any>;",
+          "summary": "文本模板",
+          "summary-en": "Text Template",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-templateVars",
+          "name": "set templateVars",
+          "signature": "set templateVars(value: Record<string, any> | boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-setVar",
+          "name": "setVar",
+          "signature": "setVar(name: string, value: any): this;",
+          "summary": "设置模板值。",
+          "summary-en": "Set the value of a template variable.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "模板名",
+              "value-en": "The name of the template variable."
+            },
+            {
+              "label": "value",
+              "value": "值",
+              "value-en": "The value to set."
+            },
+            {
+              "label": "返回值",
+              "value": "当前 Text 实例。",
+              "value-en": "The current Text instance."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-typeset",
+          "name": "typeset",
+          "signature": "typeset(force?: boolean): this;",
+          "summary": "对文本进行排版，应用对文本格式的任何更改。",
+          "summary-en": "Typeset the text, applying any changes made to the text formatting.",
+          "meta": [
+            {
+              "label": "force",
+              "value": "是否强制排版。",
+              "value-en": "Whether to force typesetting."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "GTextField 是一个显示文本的小部件，支持多种格式选项，包括字体、大小、颜色、对齐方式等。",
+    "summary-en": "GTextField is a widget that displays text with various formatting options, including font, size, color, alignment, and more.",
+    "letter": "G",
+    "keywords": "textIns constructor textWidth textHeight text font fontSize color bold italic align valign alignItems wordWrap fitContent leading padding stroke strokeColor overflow underline underlineColor strikethrough strikethroughColor html ubb maxWidth singleCharRender templateVars setVar typeset"
+  }
+}

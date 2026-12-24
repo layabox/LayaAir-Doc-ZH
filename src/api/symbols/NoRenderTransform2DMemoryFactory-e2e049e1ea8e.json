@@ -1,0 +1,61 @@
+{
+  "slug": "NoRenderTransform2DMemoryFactory",
+  "name": "Laya.NoRenderTransform2DMemoryFactory",
+  "shortName": "NoRenderTransform2DMemoryFactory",
+  "kind": "类",
+  "signature": "class NoRenderTransform2DMemoryFactory implements ITransform2DMemoryFactory",
+  "signatures": [
+    "class NoRenderTransform2DMemoryFactory implements ITransform2DMemoryFactory"
+  ],
+  "summary": "NoRender(headless / 空渲染)后端的 2D Transform 内存工厂。\n\nNoRender 运行在纯 JS、无 native 后端，但 2D Transform SoA 计算(世界矩阵等)仍需正常运行，\n因此每个 chunk 的列直接用 JS TypedArray 分配，与 Web 后端语义一致。\n独立于 WebModuleData，避免 NoRenderDriver 反向依赖 Web 模块。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.ITransform2DMemoryFactory",
+      "slug": "ITransform2DMemoryFactory"
+    }
+  ],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-createChunkBuffers",
+          "name": "createChunkBuffers",
+          "signature": "createChunkBuffers(_chunkIndex: number, capacity: number, dirtyWords: number): ITransform2DChunkBuffers;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createControlBuffer",
+          "name": "createControlBuffer",
+          "signature": "createControlBuffer(length: number): Int32Array;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createChangedBuffers",
+          "name": "createChangedBuffers",
+          "signature": "createChangedBuffers(capacity: number): {\n    slots: Int32Array;\n    masks: Int32Array;\n};",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "NoRender(headless / 空渲染)后端的 2D Transform 内存工厂。 NoRender 运行在纯 JS、无 native 后端，但 2D Transform SoA 计算(世界矩阵等)仍需正常运行， 因此每个 chunk 的列直接用 JS TypedArray 分配，与 Web 后端语义一致。 ",
+    "letter": "N",
+    "keywords": "createChunkBuffers createControlBuffer createChangedBuffers"
+  }
+}

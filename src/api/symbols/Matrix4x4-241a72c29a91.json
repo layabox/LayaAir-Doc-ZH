@@ -1,0 +1,749 @@
+{
+  "slug": "Matrix4x4",
+  "name": "Laya.Matrix4x4",
+  "shortName": "Matrix4x4",
+  "kind": "类",
+  "signature": "class Matrix4x4 implements IClone",
+  "signatures": [
+    "class Matrix4x4 implements IClone"
+  ],
+  "summary": "Matrix4x4 类用于创建4x4矩阵。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-DEFAULT",
+          "name": "DEFAULT",
+          "signature": "static readonly DEFAULT: Readonly<Matrix4x4>;",
+          "summary": "默认矩阵,禁止修改",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-DEFAULTINVERT",
+          "name": "DEFAULTINVERT",
+          "signature": "static readonly DEFAULTINVERT: Readonly<Matrix4x4>;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ZERO",
+          "name": "ZERO",
+          "signature": "static readonly ZERO: Readonly<Matrix4x4>;",
+          "summary": "默认矩阵,禁止修改",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-elements",
+          "name": "elements",
+          "signature": "elements: Float32Array;",
+          "summary": "矩阵元素数组",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-createRotationX",
+          "name": "createRotationX",
+          "signature": "static createRotationX(rad: number, out: Matrix4x4): void;",
+          "summary": "绕X轴旋转",
+          "meta": [
+            {
+              "label": "rad",
+              "value": "旋转角度"
+            },
+            {
+              "label": "out",
+              "value": "输出矩阵"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createRotationY",
+          "name": "createRotationY",
+          "signature": "static createRotationY(rad: number, out: Matrix4x4): void;",
+          "summary": "绕Y轴旋转",
+          "meta": [
+            {
+              "label": "rad",
+              "value": "旋转角度"
+            },
+            {
+              "label": "out",
+              "value": "输出矩阵"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createRotationZ",
+          "name": "createRotationZ",
+          "signature": "static createRotationZ(rad: number, out: Matrix4x4): void;",
+          "summary": "绕Z轴旋转",
+          "meta": [
+            {
+              "label": "rad",
+              "value": "旋转角度"
+            },
+            {
+              "label": "out",
+              "value": "输出矩阵"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createRotationYawPitchRoll",
+          "name": "createRotationYawPitchRoll",
+          "signature": "static createRotationYawPitchRoll(yaw: number, pitch: number, roll: number, result: Matrix4x4): void;",
+          "summary": "通过yaw pitch roll旋转创建旋转矩阵。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createRotationAxis",
+          "name": "createRotationAxis",
+          "signature": "static createRotationAxis(axis: Vector3, angle: number, result: Matrix4x4): void;",
+          "summary": "通过旋转轴axis和旋转角度angle计算旋转矩阵。",
+          "meta": [
+            {
+              "label": "axis",
+              "value": "旋转轴,假定已经归一化。"
+            },
+            {
+              "label": "angle",
+              "value": "旋转角度。",
+              "value-en": "The rotation angle."
+            },
+            {
+              "label": "result",
+              "value": "结果矩阵。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createRotationQuaternion",
+          "name": "createRotationQuaternion",
+          "signature": "static createRotationQuaternion(rotation: Quaternion, result: Matrix4x4): void;",
+          "summary": "通过四元数创建旋转矩阵。",
+          "summary-en": "Create a rotation matrix from a quaternion.",
+          "meta": [
+            {
+              "label": "rotation",
+              "value": "旋转四元数。",
+              "value-en": "The rotation quaternion."
+            },
+            {
+              "label": "result",
+              "value": "输出旋转矩阵"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createTranslate",
+          "name": "createTranslate",
+          "signature": "static createTranslate(trans: Vector3, out: Matrix4x4): void;",
+          "summary": "根据平移计算输出矩阵",
+          "meta": [
+            {
+              "label": "trans",
+              "value": "平移向量"
+            },
+            {
+              "label": "out",
+              "value": "输出矩阵"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createScaling",
+          "name": "createScaling",
+          "signature": "static createScaling(scale: Vector3, out: Matrix4x4): void;",
+          "summary": "根据缩放计算输出矩阵",
+          "meta": [
+            {
+              "label": "scale",
+              "value": "缩放值"
+            },
+            {
+              "label": "out",
+              "value": "输出矩阵"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-multiply",
+          "name": "multiply",
+          "signature": "static multiply(left: Matrix4x4, right: Matrix4x4, out: Matrix4x4): void;",
+          "summary": "计算两个矩阵的乘法",
+          "meta": [
+            {
+              "label": "left",
+              "value": "left矩阵"
+            },
+            {
+              "label": "right",
+              "value": "right矩阵"
+            },
+            {
+              "label": "out",
+              "value": "输出矩阵"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createFromQuaternion",
+          "name": "createFromQuaternion",
+          "signature": "static createFromQuaternion(rotation: Quaternion, out: Matrix4x4): void;",
+          "summary": "从四元数计算旋转矩阵",
+          "meta": [
+            {
+              "label": "rotation",
+              "value": "四元数"
+            },
+            {
+              "label": "out",
+              "value": "输出矩阵"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createAffineTransformation",
+          "name": "createAffineTransformation",
+          "signature": "static createAffineTransformation(trans: Vector3, rot: Quaternion, scale: Vector3, out: Matrix4x4): void;",
+          "summary": "计算仿射矩阵",
+          "meta": [
+            {
+              "label": "trans",
+              "value": "平移"
+            },
+            {
+              "label": "rot",
+              "value": "旋转"
+            },
+            {
+              "label": "scale",
+              "value": "缩放"
+            },
+            {
+              "label": "out",
+              "value": "输出矩阵"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createLookAt",
+          "name": "createLookAt",
+          "signature": "static createLookAt(eye: Vector3, target: Vector3, up: Vector3, out: Matrix4x4): void;",
+          "summary": "计算观察矩阵",
+          "meta": [
+            {
+              "label": "eye",
+              "value": "视点位置"
+            },
+            {
+              "label": "target",
+              "value": "视点目标"
+            },
+            {
+              "label": "up",
+              "value": "向上向量"
+            },
+            {
+              "label": "out",
+              "value": "输出矩阵"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createPerspective",
+          "name": "createPerspective",
+          "signature": "static createPerspective(fov: number, aspect: number, znear: number, zfar: number, out: Matrix4x4): void;",
+          "summary": "通过FOV创建透视投影矩阵。",
+          "summary-en": "Create a perspective projection matrix using FOV.",
+          "meta": [
+            {
+              "label": "fov",
+              "value": "视角。"
+            },
+            {
+              "label": "aspect",
+              "value": "横纵比。"
+            },
+            {
+              "label": "near",
+              "value": "近裁面。"
+            },
+            {
+              "label": "far",
+              "value": "远裁面。"
+            },
+            {
+              "label": "out",
+              "value": "输出矩阵。",
+              "value-en": "The output matrix."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createPerspectiveOffCenter",
+          "name": "createPerspectiveOffCenter",
+          "signature": "static createPerspectiveOffCenter(left: number, right: number, bottom: number, top: number, znear: number, zfar: number, out: Matrix4x4): void;",
+          "summary": "创建透视投影矩阵。",
+          "summary-en": "Create a perspective projection matrix.",
+          "meta": [
+            {
+              "label": "left",
+              "value": "视椎左边界。",
+              "value-en": "The left boundary of the frustum."
+            },
+            {
+              "label": "right",
+              "value": "视椎右边界。",
+              "value-en": "The right boundary of the frustum."
+            },
+            {
+              "label": "bottom",
+              "value": "视椎底边界。",
+              "value-en": "The bottom boundary of the frustum."
+            },
+            {
+              "label": "top",
+              "value": "视椎顶边界。",
+              "value-en": "The top boundary of the frustum."
+            },
+            {
+              "label": "znear",
+              "value": "视椎近边界。",
+              "value-en": "The near boundary of the frustum."
+            },
+            {
+              "label": "zfar",
+              "value": "视椎远边界。",
+              "value-en": "The far boundary of the frustum."
+            },
+            {
+              "label": "out",
+              "value": "输出矩阵。",
+              "value-en": "The output matrix."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createOrthoOffCenter",
+          "name": "createOrthoOffCenter",
+          "signature": "static createOrthoOffCenter(left: number, right: number, bottom: number, top: number, znear: number, zfar: number, out: Matrix4x4): void;",
+          "summary": "计算正交投影矩阵。",
+          "summary-en": "Calculate the orthographic projection matrix.",
+          "meta": [
+            {
+              "label": "left",
+              "value": "视椎左边界。",
+              "value-en": "The left boundary of the frustum."
+            },
+            {
+              "label": "right",
+              "value": "视椎右边界。",
+              "value-en": "The right boundary of the frustum."
+            },
+            {
+              "label": "bottom",
+              "value": "视椎底边界。",
+              "value-en": "The bottom boundary of the frustum."
+            },
+            {
+              "label": "top",
+              "value": "视椎顶边界。",
+              "value-en": "The top boundary of the frustum."
+            },
+            {
+              "label": "near",
+              "value": "视椎近边界。"
+            },
+            {
+              "label": "far",
+              "value": "视椎远边界。"
+            },
+            {
+              "label": "out",
+              "value": "输出矩阵。",
+              "value-en": "The output matrix."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setRotation",
+          "name": "setRotation",
+          "signature": "setRotation(rotation: Quaternion): void;",
+          "summary": "四元数生成矩阵",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setPosition",
+          "name": "setPosition",
+          "signature": "setPosition(position: Vector3): void;",
+          "summary": "位置",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-equalsOtherMatrix",
+          "name": "equalsOtherMatrix",
+          "signature": "equalsOtherMatrix(other: Matrix4x4): boolean;",
+          "summary": "判断两个4x4矩阵的值是否相等。",
+          "summary-en": "Determine if two 4x4 matrices have equal values.",
+          "meta": [
+            {
+              "label": "other",
+              "value": "4x4矩阵"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-decomposeTransRotScale",
+          "name": "decomposeTransRotScale",
+          "signature": "decomposeTransRotScale(translation: Vector3, rotation: Quaternion, scale: Vector3): boolean;",
+          "summary": "分解矩阵为平移向量、旋转四元数、缩放向量。",
+          "summary-en": "Decompose the matrix into translation vector, rotation quaternion, and scale vector.",
+          "meta": [
+            {
+              "label": "translation",
+              "value": "平移向量。",
+              "value-en": "The translation vector."
+            },
+            {
+              "label": "rotation",
+              "value": "旋转四元数。",
+              "value-en": "The rotation quaternion."
+            },
+            {
+              "label": "scale",
+              "value": "缩放向量。",
+              "value-en": "The scale vector."
+            },
+            {
+              "label": "返回值",
+              "value": "是否分解成功。",
+              "value-en": "Whether the decomposition was successful."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-decomposeTransRotMatScale",
+          "name": "decomposeTransRotMatScale",
+          "signature": "decomposeTransRotMatScale(translation: Vector3, rotationMatrix: Matrix4x4, scale: Vector3): boolean;",
+          "summary": "分解矩阵为平移向量、旋转矩阵、缩放向量。",
+          "summary-en": "Decompose the matrix into translation vector, rotation matrix, and scale vector.",
+          "meta": [
+            {
+              "label": "translation",
+              "value": "平移向量。",
+              "value-en": "The translation vector."
+            },
+            {
+              "label": "rotationMatrix",
+              "value": "旋转矩阵。",
+              "value-en": "The rotation matrix."
+            },
+            {
+              "label": "scale",
+              "value": "缩放向量。",
+              "value-en": "The scale vector."
+            },
+            {
+              "label": "返回值",
+              "value": "是否分解成功。",
+              "value-en": "Whether the decomposition was successful."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-decomposeYawPitchRoll",
+          "name": "decomposeYawPitchRoll",
+          "signature": "decomposeYawPitchRoll(yawPitchRoll: Vector3): void;",
+          "summary": "分解旋转矩阵的旋转为YawPitchRoll欧拉角。",
+          "meta": [
+            {
+              "label": "out",
+              "value": "float roll"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-normalize",
+          "name": "normalize",
+          "signature": "normalize(): void;",
+          "summary": "归一化矩阵",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-transpose",
+          "name": "transpose",
+          "signature": "transpose(): Matrix4x4;",
+          "summary": "计算矩阵的转置矩阵",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-invert",
+          "name": "invert",
+          "signature": "invert(out: Matrix4x4): void;",
+          "summary": "计算一个矩阵的逆矩阵",
+          "meta": [
+            {
+              "label": "out",
+              "value": "输出矩阵"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-billboard",
+          "name": "billboard",
+          "signature": "static billboard(objectPosition: Vector3, cameraPosition: Vector3, cameraUp: Vector3, cameraForward: Vector3, mat: Matrix4x4): void;",
+          "summary": "计算BlillBoard矩阵",
+          "meta": [
+            {
+              "label": "objectPosition",
+              "value": "物体位置",
+              "value-en": "The position of the object"
+            },
+            {
+              "label": "cameraPosition",
+              "value": "相机位置",
+              "value-en": "The position of the camera"
+            },
+            {
+              "label": "cameraUp",
+              "value": "相机上向量",
+              "value-en": "The up vector of the camera"
+            },
+            {
+              "label": "cameraForward",
+              "value": "相机前向量",
+              "value-en": "The forward vector of the camera"
+            },
+            {
+              "label": "mat",
+              "value": "变换矩阵"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-identity",
+          "name": "identity",
+          "signature": "identity(): void;",
+          "summary": "归一化",
+          "summary-en": "Normalization",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isIdentity",
+          "name": "isIdentity",
+          "signature": "isIdentity(): boolean;",
+          "summary": "判断是否是单位矩阵",
+          "summary-en": "Check if the matrix is an identity matrix",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cloneTo",
+          "name": "cloneTo",
+          "signature": "cloneTo(destObject: any): void;",
+          "summary": "克隆。",
+          "meta": [
+            {
+              "label": "destObject",
+              "value": "克隆源。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cloneByArray",
+          "name": "cloneByArray",
+          "signature": "cloneByArray(destObject: Float32Array): void;",
+          "summary": "克隆",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clone",
+          "name": "clone",
+          "signature": "clone(): any;",
+          "summary": "克隆。",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "克隆副本。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-translation",
+          "name": "translation",
+          "signature": "static translation(v3: Vector3, out: Matrix4x4): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getTranslationVector",
+          "name": "getTranslationVector",
+          "signature": "getTranslationVector(out: Vector3): void;",
+          "summary": "获取平移向量。",
+          "meta": [
+            {
+              "label": "out",
+              "value": "平移向量。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setTranslationVector",
+          "name": "setTranslationVector",
+          "signature": "setTranslationVector(translate: Vector3): void;",
+          "summary": "设置平移向量。",
+          "meta": [
+            {
+              "label": "translate",
+              "value": "平移向量。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getForward",
+          "name": "getForward",
+          "signature": "getForward(out: Vector3): void;",
+          "summary": "获取前向量。",
+          "meta": [
+            {
+              "label": "out",
+              "value": "前向量。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setForward",
+          "name": "setForward",
+          "signature": "setForward(forward: Vector3): void;",
+          "summary": "设置前向量。",
+          "meta": [
+            {
+              "label": "forward",
+              "value": "前向量。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getInvertFront",
+          "name": "getInvertFront",
+          "signature": "getInvertFront(): boolean;",
+          "summary": "判断此矩阵是否是反向矩阵",
+          "summary-en": "Determine if this matrix is an inverted matrix",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(m11?: number, m12?: number, m13?: number, m14?: number, m21?: number, m22?: number, m23?: number, m24?: number, m31?: number, m32?: number, m33?: number, m34?: number, m41?: number, m42?: number, m43?: number, m44?: number, elements?: Float32Array);",
+          "summary": "创建一个 Matrix4x4 实例。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Matrix4x4 类用于创建4x4矩阵。",
+    "letter": "M",
+    "keywords": "DEFAULT DEFAULTINVERT ZERO createRotationX createRotationY createRotationZ createRotationYawPitchRoll createRotationAxis createRotationQuaternion createTranslate createScaling multiply createFromQuaternion createAffineTransformation createLookAt createPerspective createPerspectiveOffCenter createOrthoOffCenter elements constructor setRotation setPosition equalsOtherMatrix decomposeTransRotScale decomposeTransRotMatScale decomposeYawPitchRoll normalize transpose invert billboard identity isIdentity cloneTo cloneByArray clone translation getTranslationVector setTranslationVector getForward setForward getInvertFront"
+  }
+}

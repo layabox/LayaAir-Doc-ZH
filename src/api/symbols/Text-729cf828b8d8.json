@@ -1,0 +1,554 @@
+{
+  "slug": "Text",
+  "name": "Laya.Text",
+  "shortName": "Text",
+  "kind": "类",
+  "signature": "class Text extends Sprite",
+  "signatures": [
+    "class Text extends Sprite"
+  ],
+  "summary": "Text 类用于创建显示对象以显示文本。\n\n\n\n注意：如果运行时系统找不到设定的字体，则用系统默认的字体渲染文字，从而导致显示异常。(通常电脑上显示正常，在一些移动端因缺少设置的字体而显示异常)。",
+  "summary-en": "Text class is used to create display objects to display text.\n\n\n\nNote: If the system does not find the font set at the time of running, the default font of the system is used to render the text, which leads to the display of anomalies. (As a rule, the computer shows normal and some of the moving ends display anomalies due to the lack of the font set.)",
+  "meta": [
+    {
+      "label": "示例",
+      "value": "class Text_Example {\n    constructor() {\n        Laya.init(640, 800);//设置游戏画布宽高、渲染模式。\n        Laya.stage.bgColor = \"#efefef\";//设置画布的背景颜色。\n        this.onInit();\n    }\n    private onInit(): void {\n        var text: laya.display.Text = new laya.display.Text();//创建一个 Text 类的实例对象 text 。\n        text.text = \"这个是一个 Text 文本示例。\";\n        text.color = \"#008fff\";//设置 text 的文本颜色。\n        text.font = \"Arial\";//设置 text 的文本字体。\n        text.bold = true;//设置 text 的文本显示为粗体。\n        text.fontSize = 30;//设置 text 的字体大小。\n        text.wordWrap = true;//设置 text 的文本自动换行。\n        text.x = 100;//设置 text 对象的属性 x 的值，用于控制 text 对象的显示位置。\n        text.y = 100;//设置 text 对象的属性 y 的值，用于控制 text 对象的显示位置。\n        text.width = 300;//设置 text 的宽度。\n        text.height = 200;//设置 text 的高度。\n        text.italic = true;//设置 text 的文本显示为斜体。\n        text.borderColor = \"#fff000\";//设置 text 的文本边框颜色。\n        Laya.stage.addChild(text);//将 text 添加到显示列表。\n    }\n}",
+      "value-en": "class Text_Example {\n    constructor() {\nLaya.init (640,800);// set up a wide-banded, rendering mode.\nLaya.staage. bgColor = \"#efefef\";// set the background color for the canvas.\n        this.onInit();\n    }\n    private onInit(): void {\nvar text: laya. display. Text = new playa.display. Text(); / Create a Text class example object\nText. text = \"This is an example of Text text. \";\ntext. color = \"#008ff\";// set text color for text.\nText.font = \"Arial \";/ set text fonts for text text.\nText.bold = true;/ sets text in bold.\nText. FontSize = 30;/ set font size for text.\nText. WordWrap = true;// set text breaks automatically.\nText.x = 100;/ sets the value of properties x of a text object to control the display position of a text object.\nText.y = 100;/ sets the value of the properties y of the text object to control the display position of the text object.\nText. width = 300;/ set the width of text.\nText. hearing = 200;/ set the height of text.\nText. = true;/ set text to appear in italics.\nText. borderColor = \"#fff000 \";/ sets text border color for text text.\nLaya.staage.adchild(text); / Add text to the display list.\n    }\n}"
+    }
+  ],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Sprite",
+      "slug": "Sprite"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-langPacks",
+          "name": "langPacks",
+          "signature": "static langPacks: any;",
+          "summary": "语言包",
+          "summary-en": "Language bag",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-VISIBLE",
+          "name": "VISIBLE",
+          "signature": "static VISIBLE: string;",
+          "summary": "visible不进行任何裁切。",
+          "summary-en": "Visible without any clipping.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SCROLL",
+          "name": "SCROLL",
+          "signature": "static SCROLL: string;",
+          "summary": "scroll 不显示文本域外的字符像素，并且支持 scroll 接口。",
+          "summary-en": "Scroll does not display character pixels outside the text area and supports the scroll interface.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-HIDDEN",
+          "name": "HIDDEN",
+          "signature": "static HIDDEN: string;",
+          "summary": "hidden 不显示超出文本域的字符。",
+          "summary-en": "Hidden does not display characters beyond the text area.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-CharacterCache",
+          "name": "CharacterCache",
+          "signature": "static CharacterCache: boolean;",
+          "summary": "WebGL渲染文字时是否启用字符缓存，对于字形多的语种，禁用缓存。\n\n对于字形随字母组合变化的语种，如阿拉伯文，启用将使显示错误。但是即使禁用，自动换行也会在错误的地方截断。",
+          "summary-en": "Whether to use a character cache when the text is rendered on WebGL and to disable the cache for languages with multiple fonts.\n\nEnables the word combinations of languages, such as Arabic, to display errors. But, even when disabled, automatically breaks the line at the wrong place.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-RightToLeft",
+          "name": "RightToLeft",
+          "signature": "static RightToLeft: boolean;",
+          "summary": "是否是从右向左的显示顺序",
+          "summary-en": "Whether to display order from right to left",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-overflow",
+          "name": "overflow",
+          "signature": "overflow: string;",
+          "summary": "overflow 指定文本超出文本域后的行为。其值为\"hidden\"、\"visible\"和\"scroll\"之一。\n\n\n性能从高到低依次为：hidden > visible > scroll。",
+          "summary-en": "Overflow specifies the behaviour of the text beyond the text domain. It is worth one of \"hidden\", \"visible\" and \"scroll\".\n\n\nPerformance from high to low is: hidden > visitble > Scroll.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-underline",
+          "name": "underline",
+          "signature": "underline: boolean;",
+          "summary": "是否显示下划线。",
+          "summary-en": "Whether to display underline.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-width",
+          "name": "width",
+          "signature": "width: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-height",
+          "name": "height",
+          "signature": "height: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-textWidth",
+          "name": "textWidth",
+          "signature": "readonly textWidth: number;",
+          "summary": "表示文本的宽度，以像素为单位。",
+          "summary-en": "represents the width of the text in pixels.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-textHeight",
+          "name": "textHeight",
+          "signature": "readonly textHeight: number;",
+          "summary": "表示文本的高度，以像素为单位。",
+          "summary-en": "represents the height of the text in pixels.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-text",
+          "name": "text",
+          "signature": "text: string;",
+          "summary": "当前文本的内容字符串。",
+          "summary-en": "The current content string of the text.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-font",
+          "name": "font",
+          "signature": "font: string;",
+          "summary": "文本的字体名称，以字符串形式表示。\n\n\n默认值为：\"Arial\"，可以通过Font.defaultFont设置默认字体。\n\n\n如果运行时系统找不到设定的字体，则用系统默认的字体渲染文字，从而导致显示异常。(通常电脑上显示正常，在一些移动端因缺少设置的字体而显示异常)。",
+          "summary-en": "text, in the form of a string.\n\n\nThe default value is: \"Arial\", and the default font can be set by Font.defaultFont.\n\n\nIf the system does not find the font set at the time of running, the default font of the system is used to render the text, which leads to the display of anomalies. (As a rule, the computer shows normal, and some of the moving ends display anomalies due to the lack of the font set.)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-fontSize",
+          "name": "fontSize",
+          "signature": "fontSize: number;",
+          "summary": "指定文本的字体大小（以像素为单位）。\n\n\n默认为20像素，可以通过 Text.defaultSize 设置默认大小。",
+          "summary-en": "Specifies the font size of the text (in pixels).\n\n\nDefault is 20 pixels. The default size can be set by Text. defaultSize.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-bold",
+          "name": "bold",
+          "signature": "bold: boolean;",
+          "summary": "指定文本是否为粗体字。\n\n\n默认值为 false，这意味着不使用粗体字。如果值为 true，则文本为粗体字。",
+          "summary-en": "Specifies whether the text is bold.\n\n\nThe default value is false, which means that bold is not used. If true is the value, the text is bold.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-color",
+          "name": "color",
+          "signature": "color: string;",
+          "summary": "表示文本的颜色值。可以通过 Text.defaultColor 设置默认颜色。\n\n\n默认值为黑色。",
+          "summary-en": "Displays the color value of the text. The default color can be set by Text. defaultColor.\n\n\nThe default value is black.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-italic",
+          "name": "italic",
+          "signature": "italic: boolean;",
+          "summary": "表示使用此文本格式的文本是否为斜体。\n\n\n默认值为 false，这意味着不使用斜体。如果值为 true，则文本为斜体。",
+          "summary-en": "represents whether the text in this text format is in italics.\n\n\nThe default value is false, which means that it is not in italics. If the value is true, the text is in italics.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-align",
+          "name": "align",
+          "signature": "align: string;",
+          "summary": "表示文本的水平显示方式。\n\n\n取值：\n<li>\"left\"： 居左对齐显示。</li>\n<li>\"center\"： 居中对齐显示。</li>\n<li>\"right\"： 居右对齐显示。</li>",
+          "summary-en": "is the horizontal display of text.\n\n\nValue taken:\n<li>\" left\": display left alignment. </li>\n<li>\"center\": centered. </li>\n<li>\"right\": display right alignment. </li>",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-valign",
+          "name": "valign",
+          "signature": "valign: string;",
+          "summary": "表示文本的垂直显示方式。\n\n\n取值：\n<li>\"top\"： 居顶部对齐显示。</li>\n<li>\"middle\"： 居中对齐显示。</li>\n<li>\"bottom\"： 居底部对齐显示。</li>",
+          "summary-en": "is the vertical display of the text.\n\n\nValue taken:\n<li>\"top\": display up. </li>\n<li>\"middle\": center up. </li>\n<li> \"bottom\": display bottom alignment.</li>",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-wordWrap",
+          "name": "wordWrap",
+          "signature": "wordWrap: boolean;",
+          "summary": "表示文本是否自动换行，默认为false。\n\n\n若值为true，则自动换行；否则不自动换行。",
+          "summary-en": "is the text that automatically breaks, defaults to false.\n\n\nIf the value is True, the line is automatically changed; otherwise, there is no line break.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-leading",
+          "name": "leading",
+          "signature": "leading: number;",
+          "summary": "垂直行间距（以像素为单位）。",
+          "summary-en": "Vertical line spacing in pixels.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-padding",
+          "name": "padding",
+          "signature": "padding: Array<any>;",
+          "summary": "边距信息。\n\n\n数据格式：[上边距，右边距，下边距，左边距]（边距以像素为单位）。",
+          "summary-en": "Margin information.\n\n\nData format: [top margin, right margin, lower margin, left margin] (in pixels).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-bgColor",
+          "name": "bgColor",
+          "signature": "bgColor: string;",
+          "summary": "文本背景颜色，以字符串表示。",
+          "summary-en": "Text background color, represented as a string.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-borderColor",
+          "name": "borderColor",
+          "signature": "borderColor: string;",
+          "summary": "文本边框背景颜色，以字符串表示。",
+          "summary-en": "Text border background color, represented as a string.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-stroke",
+          "name": "stroke",
+          "signature": "stroke: number;",
+          "summary": "描边宽度（以像素为单位）。\n\n\n默认值0，表示不描边。",
+          "summary-en": "The edge width (in pixels).\n\n\nDefault value 0, which means no side.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-strokeColor",
+          "name": "strokeColor",
+          "signature": "strokeColor: string;",
+          "summary": "描边颜色，以字符串表示。\n\n\n默认值为 \"#000000\"（黑色）;",
+          "summary-en": "Draws a side color, which is expressed in string.\n\n\nThe default value is \"#000000\" (black);",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-scrollX",
+          "name": "scrollX",
+          "signature": "scrollX: number;",
+          "summary": "设置横向滚动量。\n\n\n即使设置超出滚动范围的值，也会被自动限制在可能的最大值处。",
+          "summary-en": "Sets the volume to scroll horizontally.\n\n\nIf you set a value beyond the rolling range, it is automatically limited to the maximum value possible.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-scrollY",
+          "name": "scrollY",
+          "signature": "scrollY: number;",
+          "summary": "设置纵向滚动量（px)。即使设置超出滚动范围的值，也会被自动限制在可能的最大值处。",
+          "summary-en": "Sets the vertical rolling volume (px). Even if you set a value beyond the rolling range, it is automatically limited to the maximum value possible.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-maxScrollX",
+          "name": "maxScrollX",
+          "signature": "readonly maxScrollX: number;",
+          "summary": "获取横向可滚动最大值。",
+          "summary-en": "Gets the maximum value that you can scroll horizontally.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-maxScrollY",
+          "name": "maxScrollY",
+          "signature": "readonly maxScrollY: number;",
+          "summary": "获取纵向可滚动最大值。",
+          "summary-en": "Gets the maximum value that can be rolled vertically.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-lines",
+          "name": "lines",
+          "signature": "readonly lines: Array<any>;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-underlineColor",
+          "name": "underlineColor",
+          "signature": "underlineColor: string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "创建一个新的 Text 实例。",
+          "summary-en": "Creates a Text instance.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-registerBitmapFont",
+          "name": "registerBitmapFont",
+          "signature": "static registerBitmapFont(name: string, bitmapFont: BitmapFont): void;",
+          "summary": "注册位图字体。",
+          "summary-en": "Register a bitmap font.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "位图字体的名称。",
+              "value-en": "The name of the bitmap font."
+            },
+            {
+              "label": "bitmapFont",
+              "value": "位图字体文件。",
+              "value-en": "The bitmap font file."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-unregisterBitmapFont",
+          "name": "unregisterBitmapFont",
+          "signature": "static unregisterBitmapFont(name: string, destroy?: boolean): void;",
+          "summary": "移除注册的位图字体文件。",
+          "summary-en": "Remove a registered bitmap font file.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "位图字体的名称。",
+              "value-en": "The name of the bitmap font."
+            },
+            {
+              "label": "destroy",
+              "value": "是否销毁指定的字体文件。",
+              "value-en": "Whether to destroy the specified font file."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setTextRightToLeft",
+          "name": "setTextRightToLeft",
+          "signature": "static setTextRightToLeft(): void;",
+          "summary": "设置文字排版模式为右到左。",
+          "summary-en": "Sets the text layout mode to the right to the left.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(destroyChild?: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getGraphicBounds",
+          "name": "getGraphicBounds",
+          "signature": "getGraphicBounds(realSize?: boolean): Rectangle;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-lang",
+          "name": "lang",
+          "signature": "lang(text: string, arg1?: any, arg2?: any, arg3?: any, arg4?: any, arg5?: any, arg6?: any, arg7?: any, arg8?: any, arg9?: any, arg10?: any): void;",
+          "summary": "根据指定的文本，从语言包中取当前语言的文本内容。并对此文本中的\n\n设置Text.langPacks语言包后，即可使用lang获取里面的语言\n\n\n例如：\n<li>（1）text 的值为“我的名字”，先取到这个文本对应的当前语言版本里的值“My name”，将“My name”设置为当前文本的内容。</li>\n<li>（2）text 的值为“恭喜你赢得\n\t\t\t则先取到这个文本对应的当前语言版本里的值“Congratulations on your winning\n\t\t\t然后将文本里的\n\t\t\t将替换处理后的文本“Congratulations on your winning 100 diamonds, 200 experience.”设置为当前文本的内容。\n</li>",
+          "summary-en": "Take the text content of the current language from the language package according to the specified text.\n\nSet Text.langPacks language packs to use lang to get the language inside\n\n\nFor example:\n<li>(1)text has the value \"My Name\" before the value \"My Name\" in the current language version of this text. Set \"My Name\" to the content of the current text. </li>\n<li>(2)text's worth is \"Congratulations on winning.\"\nthen take the value from the current language version of this text, 'Congratations on your wining'\nAnd then we'll put it in the text.\nSets the text that replaces the processed text \"Congratations on your winning 100 worlds, 200 events. \" to the content of the current text.\n</li>",
+          "meta": [
+            {
+              "label": "text",
+              "value": "文本内容。",
+              "value-en": "Text content."
+            },
+            {
+              "label": "...args",
+              "value": "文本替换参数。",
+              "value-en": "Text replacement parameters."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-typeset",
+          "name": "typeset",
+          "signature": "typeset(): void;",
+          "summary": "排版文本。\n\n\n进行宽高计算，渲染、重绘文本。",
+          "summary-en": "Layout text.\n\n\nA wide calculation is performed, the text is rendered and rewritten.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-changeText",
+          "name": "changeText",
+          "signature": "changeText(text: string): void;",
+          "summary": "快速更改显示文本。不进行排版计算，效率较高。\n\n\n如果只更改文字内容，不更改文字样式，建议使用此接口，能提高效率。",
+          "summary-en": "Quick changes display text. It is more efficient without a layout calculation.\n\n\nIt is suggested that using this interface would enhance efficiency if only text is changed and no text style is changed.",
+          "meta": [
+            {
+              "label": "text",
+              "value": "文本内容。",
+              "value-en": "Text content."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getCharPoint",
+          "name": "getCharPoint",
+          "signature": "getCharPoint(charIndex: number, out?: Point): Point;",
+          "summary": "返回字符在本类实例的父坐标系下的坐标。",
+          "summary-en": "Returns the coordinates under the parent's coordinate system for this type of example.",
+          "meta": [
+            {
+              "label": "charIndex",
+              "value": "索引位置。",
+              "value-en": "Index location."
+            },
+            {
+              "label": "out",
+              "value": "（可选）输出的Point引用。",
+              "value-en": "(optional) output point."
+            },
+            {
+              "label": "返回值",
+              "value": "Point 字符在本类实例的父坐标系下的坐标。如果out参数不为空，则将结果赋值给指定的Point对象，否则创建一个新的Point对象返回。建议使用Point.TEMP作为out参数，可以省去Point对象创建和垃圾回收的开销，尤其是在需要频繁执行的逻辑中，比如帧循环和MOUSE_MOVE事件回调函数里面。",
+              "value-en": "Point character is the coordinates of the parent's coordinate of this type of example. If the out parameter is not empty, give the result value to the specified Point object, or create a new Point object back. Using Point.TEMP as an out parameter is recommended to save the cost of the Point object creation and waste recovery, especially in logic that requires frequent execution, such as frame loops and the Mouse_MOVE event echo function."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-supportFont",
+          "name": "supportFont",
+          "signature": "static supportFont(font: string): boolean;",
+          "summary": "判断系统是否支持指定的font。",
+          "summary-en": "The system will determine whether the specified Font is supported.",
+          "meta": [
+            {
+              "label": "font",
+              "value": "对font进行支持测试",
+              "value-en": "Support test for font"
+            },
+            {
+              "label": "返回值",
+              "value": "true表示系统支持",
+              "value-en": "True indicates system support"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Text 类用于创建显示对象以显示文本。 注意：如果运行时系统找不到设定的字体，则用系统默认的字体渲染文字，从而导致显示异常。(通常电脑上显示正常，在一些移动端因缺少设置的字体而显示异常)。",
+    "summary-en": "Text class is used to create display objects to display text. Note: If the system does not find the font set at the time of running, the default font of the sys",
+    "letter": "T",
+    "keywords": "langPacks VISIBLE SCROLL HIDDEN CharacterCache RightToLeft overflow underline constructor registerBitmapFont unregisterBitmapFont setTextRightToLeft destroy getGraphicBounds width height textWidth textHeight text lang font fontSize bold color italic align valign wordWrap leading padding bgColor borderColor stroke strokeColor typeset changeText getCharPoint scrollX scrollY maxScrollX maxScrollY lines underlineColor supportFont"
+  }
+}

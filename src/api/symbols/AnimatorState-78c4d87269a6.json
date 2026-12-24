@@ -1,0 +1,320 @@
+{
+  "slug": "AnimatorState",
+  "name": "Laya.AnimatorState",
+  "shortName": "AnimatorState",
+  "kind": "类",
+  "signature": "class AnimatorState extends EventDispatcher implements IClone",
+  "signatures": [
+    "class AnimatorState extends EventDispatcher implements IClone"
+  ],
+  "summary": "AnimatorState 类用于创建动画状态。",
+  "summary-en": "The AnimatorState class is used to create animation states.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.EventDispatcher",
+      "slug": "EventDispatcher"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-EVENT_OnStateEnter",
+          "name": "EVENT_OnStateEnter",
+          "signature": "static EVENT_OnStateEnter: string;",
+          "summary": "动画事件，在进入状态时调用。",
+          "summary-en": "Animation event called when the state is entered.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-EVENT_OnStateUpdate",
+          "name": "EVENT_OnStateUpdate",
+          "signature": "static EVENT_OnStateUpdate: string;",
+          "summary": "动画事件，在更新状态时调用。",
+          "summary-en": "Animation event called when the state is updated.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-EVENT_OnStateLoop",
+          "name": "EVENT_OnStateLoop",
+          "signature": "static EVENT_OnStateLoop: string;",
+          "summary": "动画事件，在循环完成时调用。",
+          "summary-en": "Animation event called when a loop is completed.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-EVENT_OnStateExit",
+          "name": "EVENT_OnStateExit",
+          "signature": "static EVENT_OnStateExit: string;",
+          "summary": "动画事件，在离开状态时调用。",
+          "summary-en": "Animation event called when the state is exited.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-curTransition",
+          "name": "curTransition",
+          "signature": "curTransition: AnimatorTransition;",
+          "summary": "当前过渡内容。",
+          "summary-en": "Current transition content.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-name",
+          "name": "name",
+          "signature": "name: string;",
+          "summary": "动画状态的名称。",
+          "summary-en": "Name of the animator state.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-speed",
+          "name": "speed",
+          "signature": "speed: number;",
+          "summary": "动画播放速度。1.0为正常播放速度。",
+          "summary-en": "Animation playback speed. 1.0 is normal playback speed.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clipStart",
+          "name": "clipStart",
+          "signature": "clipStart: number;",
+          "summary": "动画播放的起始时间。",
+          "summary-en": "Start time of animation playback.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clipEnd",
+          "name": "clipEnd",
+          "signature": "clipEnd: number;",
+          "summary": "动画播放的结束时间。",
+          "summary-en": "End time of animation playback.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cycleOffset",
+          "name": "cycleOffset",
+          "signature": "cycleOffset: number;",
+          "summary": "唤醒时播放的起始偏移量。",
+          "summary-en": "Play on awake start offset.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-clip",
+          "name": "get clip",
+          "signature": "get clip(): AnimationClip | null;",
+          "summary": "动画片段。",
+          "summary-en": "The animation clip.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-clip",
+          "name": "set clip",
+          "signature": "set clip(value: AnimationClip | null);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-islooping",
+          "name": "get islooping",
+          "signature": "get islooping(): boolean;",
+          "summary": "动画是否循环播放。",
+          "summary-en": "Whether the animation is looping.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-transitions",
+          "name": "get transitions",
+          "signature": "get transitions(): AnimatorTransition[];",
+          "summary": "动画过渡内容（IDE使用）。",
+          "summary-en": "The animation transition content (used by IDE).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-transitions",
+          "name": "set transitions",
+          "signature": "set transitions(value: AnimatorTransition[]);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-soloTransitions",
+          "name": "get soloTransitions",
+          "signature": "get soloTransitions(): AnimatorTransition[];",
+          "summary": "优先动画过渡内容（IDE使用）。",
+          "summary-en": "The priority animation transition content (used by IDE).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-soloTransitions",
+          "name": "set soloTransitions",
+          "signature": "set soloTransitions(value: AnimatorTransition[]);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "动画状态的构造方法",
+          "summary-en": "consrtuctor of AnimatorState",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-addScript",
+          "name": "addScript",
+          "signature": "addScript(type: typeof AnimatorStateScript): AnimatorStateScript;",
+          "summary": "向动画状态添加脚本。",
+          "summary-en": "Add a script to the animator state.",
+          "meta": [
+            {
+              "label": "type",
+              "value": "要添加的脚本类型。",
+              "value-en": "The type of the script to add."
+            },
+            {
+              "label": "返回值",
+              "value": "添加的脚本实例。",
+              "value-en": "The added script instance."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getScript",
+          "name": "getScript",
+          "signature": "getScript(type: typeof AnimatorStateScript): AnimatorStateScript | null;",
+          "summary": "从动画状态获取指定类型的脚本。",
+          "summary-en": "Get a script of the specified type from the animator state.",
+          "meta": [
+            {
+              "label": "type",
+              "value": "要获取的脚本类型。",
+              "value-en": "The type of the script to get."
+            },
+            {
+              "label": "返回值",
+              "value": "指定类型的脚本，如果未找到则返回null。",
+              "value-en": "The script of the specified type, or null if not found."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getScripts",
+          "name": "getScripts",
+          "signature": "getScripts(type: typeof AnimatorStateScript): AnimatorStateScript[] | null;",
+          "summary": "从动画状态获取所有指定类型的脚本。",
+          "summary-en": "Get all scripts of the specified type from the animator state.",
+          "meta": [
+            {
+              "label": "type",
+              "value": "要获取的脚本类型。",
+              "value-en": "The type of the scripts to get."
+            },
+            {
+              "label": "返回值",
+              "value": "指定类型的脚本数组，如果未找到则返回null。",
+              "value-en": "An array of scripts of the specified type, or null if none found."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cloneTo",
+          "name": "cloneTo",
+          "signature": "cloneTo(destObject: AnimatorState): void;",
+          "summary": "将当前AnimatorState克隆到另一个对象。",
+          "summary-en": "Clone the current AnimatorState to another object.",
+          "meta": [
+            {
+              "label": "destObject",
+              "value": "克隆的目标对象。",
+              "value-en": "The target object to clone to."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clone",
+          "name": "clone",
+          "signature": "clone(): any;",
+          "summary": "创建当前AnimatorState的克隆。",
+          "summary-en": "Create a clone of the current AnimatorState.",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "一个新的AnimatorState对象，具有与当前对象相同的属性。",
+              "value-en": "A new AnimatorState object with the same properties as the current one."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "AnimatorState 类用于创建动画状态。",
+    "summary-en": "The AnimatorState class is used to create animation states.",
+    "letter": "A",
+    "keywords": "EVENT_OnStateEnter EVENT_OnStateUpdate EVENT_OnStateLoop EVENT_OnStateExit curTransition name speed clipStart clipEnd cycleOffset clip islooping transitions soloTransitions constructor addScript getScript getScripts cloneTo clone"
+  }
+}

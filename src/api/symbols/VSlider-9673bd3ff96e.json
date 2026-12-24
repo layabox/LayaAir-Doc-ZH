@@ -1,0 +1,35 @@
+{
+  "slug": "VSlider",
+  "name": "Laya.VSlider",
+  "shortName": "VSlider",
+  "kind": "类",
+  "signature": "class VSlider extends Slider",
+  "signatures": [
+    "class VSlider extends Slider"
+  ],
+  "summary": "使用 VSlider 控件，用户可以通过在滑块轨道的终点之间移动滑块来选择值。\n\n VSlider 控件采用垂直方向。滑块轨道从下往上扩展，而标签位于轨道的左右两侧。",
+  "summary-en": "Using the VSlider control, the user selects the value by moving the slider between the end of the slide track.\n\nThe VSlider control is vertical. The slider orbit expands from the bottom up, and the labels are on the right and left sides of the orbit.",
+  "meta": [
+    {
+      "label": "示例",
+      "value": "import HSlider = laya.ui.HSlider;\nimport VSlider = laya.ui.VSlider;\nimport Handler = laya.utils.Handler;\nclass VSlider_Example {\n    private vSlider: VSlider;\n    constructor() {\n        Laya.init(640, 800);//设置游戏画布宽高。\n        Laya.stage.bgColor = \"#efefef\";//设置画布的背景颜色。\n        Laya.loader.load([\"resource/ui/vslider.png\", \"resource/ui/vslider$bar.png\"], Handler.create(this, this.onLoadComplete));//加载资源。\n    }\n    private onLoadComplete(): void {\n        this.vSlider = new VSlider();//创建一个 VSlider 类的实例对象 vSlider 。\n        this.vSlider.skin = \"resource/ui/vslider.png\";//设置 vSlider 的皮肤。\n        this.vSlider.min = 0;//设置 vSlider 最低位置值。\n        this.vSlider.max = 10;//设置 vSlider 最高位置值。\n        this.vSlider.value = 2;//设置 vSlider 当前位置值。\n        this.vSlider.tick = 1;//设置 vSlider 刻度值。\n        this.vSlider.x = 100;//设置 vSlider 对象的属性 x 的值，用于控制 vSlider 对象的显示位置。\n        this.vSlider.y = 100;//设置 vSlider 对象的属性 y 的值，用于控制 vSlider 对象的显示位置。\n        this.vSlider.changeHandler = new Handler(this, this.onChange);//设置 vSlider 位置变化处理器。\n        Laya.stage.addChild(this.vSlider);//把 vSlider 添加到显示列表。\n    }\n    private onChange(value: number): void {\n        console.log(\"滑块的位置： value=\" + value);\n    }\n}",
+      "value-en": "import HSlider = laya.ui.HSlider;\nimport VSlider = laya.ui.VSlider;\nimport Handler = laya.utils.Handler;\nclass VSlider_Example {\n    private vSlider: VSlider;\n    constructor() {\nLaya.init (640,800);// set up a wide canvas.\nLaya.staage. bgColor = \"#efefef\";// set the background color for the canvas.\nLaya.loader.load ([\"resource/ui/vslider.png\", \"resource/ui/vslider$bar.png\"), Handler.create (this.onLoadComplete));//loading resources.\n    }\n    private onLoadComplete(): void {\nThis. vSlider = new VSlider(); / Creates an example object for VSlider class vSlider.\nThis.vSlider.skin = \"resource/ui/vslider.png\";// set vSlider's skin.\nThis.vSlider.min = 0;// set the VSlider minimum position value.\nThis.vSlider.max = 10;// set the vSlider maximum position value.\nThis.vSlider.value = 2;// Sets the current location value for vSlider.\nThis.vSlider.tick = 1;// set vSlider tic.\nThis.vSlider.x = 100;/ sets the value x of the properties of the vSlider object to control the display position of the vSlider object.\nThis.vSlider.y = 100;/ sets the value of the properties y of the vSlider object to control the display position of the vSlider object.\nThis.vSlider.changeHandler = new Handler (this, this.onChange);// set up vSlider Position Change Processor.\nLaya.staage.adchild (this. vSlider); / Add vSlider to the display list.\n    }\n    private onChange(value: number): void {\nConsole.log(\"Slide position: value=\" + value);\n    }\n}"
+    }
+  ],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Slider",
+      "slug": "Slider"
+    }
+  ],
+  "implements": [],
+  "sections": [],
+  "search": {
+    "summary": "使用 VSlider 控件，用户可以通过在滑块轨道的终点之间移动滑块来选择值。 VSlider 控件采用垂直方向。滑块轨道从下往上扩展，而标签位于轨道的左右两侧。",
+    "summary-en": "Using the VSlider control, the user selects the value by moving the slider between the end of the slide track. The VSlider control is vertical. The slider orbit",
+    "letter": "V",
+    "keywords": ""
+  }
+}

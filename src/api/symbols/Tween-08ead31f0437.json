@@ -1,0 +1,377 @@
+{
+  "slug": "Tween",
+  "name": "Laya.Tween",
+  "shortName": "Tween",
+  "kind": "类",
+  "signature": "class Tween",
+  "signatures": [
+    "class Tween"
+  ],
+  "summary": "Tween  是一个缓动类。使用此类能够实现对目标对象属性的渐变。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-update",
+          "name": "update",
+          "signature": "update: Handler;",
+          "summary": "更新回调，缓动数值发生变化时，回调变化的值",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-repeat",
+          "name": "repeat",
+          "signature": "repeat: number;",
+          "summary": "重播次数，如果repeat=0，则表示无限循环播放",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-progress",
+          "name": "set progress",
+          "signature": "set progress(v: number);",
+          "summary": "设置当前执行比例*",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-to",
+          "name": "to",
+          "signature": "static to(target: any, props: any, duration: number, ease?: Function | null, complete?: Handler | null, delay?: number, coverBefore?: boolean, autoRecover?: boolean): Tween;",
+          "summary": "缓动对象的props属性到目标值。",
+          "summary-en": "Tweens the object's properties to the target values.",
+          "meta": [
+            {
+              "label": "target",
+              "value": "目标对象(即将更改属性值的对象)。",
+              "value-en": "The target object whose properties will be tweened."
+            },
+            {
+              "label": "props",
+              "value": "变化的属性列表，比如{x:100,y:20,ease:Ease.backOut,complete:Handler.create(this,onComplete),update:new Handler(this,onComplete)}。",
+              "value-en": "The list of properties to change, e.g., {x:100, y:20, ease:Ease.backOut, complete:Handler.create(this,onComplete), update:new Handler(this,onUpdate)}."
+            },
+            {
+              "label": "duration",
+              "value": "花费的时间，单位毫秒。",
+              "value-en": "The time taken for the tween in milliseconds."
+            },
+            {
+              "label": "ease",
+              "value": "缓动类型，默认为匀速运动。",
+              "value-en": "The type of easing, defaults to linear motion."
+            },
+            {
+              "label": "complete",
+              "value": "结束回调函数。",
+              "value-en": "The callback function when the tween completes."
+            },
+            {
+              "label": "delay",
+              "value": "延迟执行时间。",
+              "value-en": "The delay before the tween starts."
+            },
+            {
+              "label": "coverBefore",
+              "value": "是否覆盖之前的缓动。",
+              "value-en": "Whether to override the previous tween."
+            },
+            {
+              "label": "autoRecover",
+              "value": "是否自动回收，默认为true，缓动结束之后自动回收到对象池。",
+              "value-en": "Whether to automatically recover after the tween ends, defaults to true."
+            },
+            {
+              "label": "返回值",
+              "value": "返回Tween对象。",
+              "value-en": "Returns the Tween object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-from",
+          "name": "from",
+          "signature": "static from(target: any, props: any, duration: number, ease?: Function, complete?: Handler, delay?: number, coverBefore?: boolean, autoRecover?: boolean): Tween;",
+          "summary": "从props属性，缓动到当前状态。",
+          "summary-en": "From the props attribute, tween to the current state.",
+          "meta": [
+            {
+              "label": "target",
+              "value": "目标对象(即将更改属性值的对象)。",
+              "value-en": "The target object whose properties will be tweened."
+            },
+            {
+              "label": "props",
+              "value": "变化的属性列表，比如{x:100,y:20,ease:Ease.backOut,complete:Handler.create(this,onComplete),update:new Handler(this,onComplete)}。",
+              "value-en": "The list of properties to change, e.g., {x:100, y:20, ease:Ease.backOut, complete:Handler.create(this,onComplete), update:new Handler(this,onUpdate)}."
+            },
+            {
+              "label": "duration",
+              "value": "花费的时间，单位毫秒。",
+              "value-en": "The time taken for the tween in milliseconds."
+            },
+            {
+              "label": "ease",
+              "value": "缓动类型，默认为匀速运动。",
+              "value-en": "The type of easing, defaults to linear motion."
+            },
+            {
+              "label": "complete",
+              "value": "结束回调函数。",
+              "value-en": "The callback function when the tween completes."
+            },
+            {
+              "label": "delay",
+              "value": "延迟执行时间。",
+              "value-en": "The delay before the tween starts."
+            },
+            {
+              "label": "coverBefore",
+              "value": "是否覆盖之前的缓动。",
+              "value-en": "Whether to override the previous tween."
+            },
+            {
+              "label": "autoRecover",
+              "value": "是否自动回收，默认为true，缓动结束之后自动回收到对象池。",
+              "value-en": "Whether to automatically recover after the tween ends, defaults to true."
+            },
+            {
+              "label": "返回值",
+              "value": "返回Tween对象。",
+              "value-en": "Returns the Tween object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-to-2",
+          "name": "to",
+          "signature": "to(target: any, props: any, duration: number, ease?: Function, complete?: Handler, delay?: number, coverBefore?: boolean): Tween;",
+          "summary": "缓动对象的props属性到目标值。",
+          "summary-en": "Tweens the props attribute of the object to the target value.",
+          "meta": [
+            {
+              "label": "target",
+              "value": "目标对象(即将更改属性值的对象)。",
+              "value-en": "The target object whose properties will be tweened."
+            },
+            {
+              "label": "props",
+              "value": "变化的属性列表，比如{x:100,y:20,ease:Ease.backOut,complete:Handler.create(this,onComplete),update:new Handler(this,onComplete)}。",
+              "value-en": "The list of properties to change, e.g., {x:100, y:20, ease:Ease.backOut, complete:Handler.create(this,onComplete), update:new Handler(this,onUpdate)}."
+            },
+            {
+              "label": "duration",
+              "value": "花费的时间，单位毫秒。",
+              "value-en": "The time taken for the tween in milliseconds."
+            },
+            {
+              "label": "ease",
+              "value": "缓动类型，默认为匀速运动。",
+              "value-en": "The type of easing, defaults to linear motion."
+            },
+            {
+              "label": "complete",
+              "value": "结束回调函数。",
+              "value-en": "The callback function when the tween completes."
+            },
+            {
+              "label": "delay",
+              "value": "延迟执行时间。",
+              "value-en": "The delay before the tween starts."
+            },
+            {
+              "label": "coverBefore",
+              "value": "是否覆盖之前的缓动。",
+              "value-en": "Whether to override the previous tween."
+            },
+            {
+              "label": "返回值",
+              "value": "返回Tween对象。",
+              "value-en": "Returns the Tween object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-from-2",
+          "name": "from",
+          "signature": "from(target: any, props: any, duration: number, ease?: Function | null, complete?: Handler | null, delay?: number, coverBefore?: boolean): Tween;",
+          "summary": "从props属性，缓动到当前状态。",
+          "summary-en": "From the props attribute, slow down to the current state.",
+          "meta": [
+            {
+              "label": "target",
+              "value": "目标对象(即将更改属性值的对象)。",
+              "value-en": "The target object (the object whose property values will be changed)."
+            },
+            {
+              "label": "props",
+              "value": "变化的属性列表，比如{x:100,y:20,ease:Ease.backOut,complete:Handler.create(this,onComplete),update:new Handler(this,onComplete)}。",
+              "value-en": "A list of changing properties, such as {x:100, y:20, ease:Ease.backOut, complete:Handler.create(this,onComplete), update:new Handler(this,onComplete)}."
+            },
+            {
+              "label": "duration",
+              "value": "花费的时间，单位毫秒。",
+              "value-en": "The time spent, in milliseconds."
+            },
+            {
+              "label": "ease",
+              "value": "缓动类型，默认为匀速运动。",
+              "value-en": "The easing type, default is uniform motion. Default value is null."
+            },
+            {
+              "label": "complete",
+              "value": "结束回调函数。",
+              "value-en": "The callback function at the end. Default value is null."
+            },
+            {
+              "label": "delay",
+              "value": "延迟执行时间。",
+              "value-en": "The delay time before execution. Default value is 0."
+            },
+            {
+              "label": "coverBefore",
+              "value": "是否覆盖之前的缓动。",
+              "value-en": "Whether to cover the previous tween. Default value is false."
+            },
+            {
+              "label": "返回值",
+              "value": "返回Tween对象。",
+              "value-en": "Returns a Tween object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-complete",
+          "name": "complete",
+          "signature": "complete(): void;",
+          "summary": "立即结束缓动并到终点。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-pause",
+          "name": "pause",
+          "signature": "pause(): void;",
+          "summary": "暂停缓动，可以通过resume或restart重新开始。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setStartTime",
+          "name": "setStartTime",
+          "signature": "setStartTime(startTime: number): void;",
+          "summary": "设置开始时间。",
+          "meta": [
+            {
+              "label": "startTime",
+              "value": "开始时间。",
+              "value-en": "The start time."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearAll",
+          "name": "clearAll",
+          "signature": "static clearAll(target: any): void;",
+          "summary": "清理指定目标对象上的所有缓动。",
+          "summary-en": "Clear all tweens on the specified target object.",
+          "meta": [
+            {
+              "label": "target",
+              "value": "目标对象。",
+              "value-en": "The target object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clear",
+          "name": "clear",
+          "signature": "static clear(tween: Tween): void;",
+          "summary": "清理某个缓动。",
+          "meta": [
+            {
+              "label": "tween",
+              "value": "缓动对象。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clear-2",
+          "name": "clear",
+          "signature": "clear(): void;",
+          "summary": "停止并清理当前缓动。",
+          "summary-en": "Stop and clear the current tween.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-recover",
+          "name": "recover",
+          "signature": "recover(): void;",
+          "summary": "回收到对象池。",
+          "summary-en": "Recycle to the object pool.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-restart",
+          "name": "restart",
+          "signature": "restart(): void;",
+          "summary": "重新开始暂停的缓动。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-resume",
+          "name": "resume",
+          "signature": "resume(): void;",
+          "summary": "恢复暂停的缓动。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Tween 是一个缓动类。使用此类能够实现对目标对象属性的渐变。",
+    "letter": "T",
+    "keywords": "update repeat to from progress complete pause setStartTime clearAll clear recover restart resume"
+  }
+}

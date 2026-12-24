@@ -1,0 +1,443 @@
+{
+  "slug": "PhysicsSimulation",
+  "name": "Laya.PhysicsSimulation",
+  "shortName": "PhysicsSimulation",
+  "kind": "类",
+  "signature": "class PhysicsSimulation",
+  "signatures": [
+    "class PhysicsSimulation"
+  ],
+  "summary": "Simulation 类用于创建物理模拟器。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-disableSimulation",
+          "name": "disableSimulation",
+          "signature": "static disableSimulation: boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-maxSubSteps",
+          "name": "maxSubSteps",
+          "signature": "maxSubSteps: number;",
+          "summary": "物理引擎在一帧中用于补偿减速的最大次数：模拟器每帧允许的最大模拟次数，如果引擎运行缓慢,可能需要增加该次数，否则模拟器会丢失“时间\",引擎间隔时间小于maxSubSteps*fixedTimeStep非常重要。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-fixedTimeStep",
+          "name": "fixedTimeStep",
+          "signature": "fixedTimeStep: number;",
+          "summary": "物理模拟器帧的间隔时间:通过减少fixedTimeStep可增加模拟精度，默认是1.0 / 60.0。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-dt",
+          "name": "dt",
+          "signature": "dt: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-continuousCollisionDetection",
+          "name": "get continuousCollisionDetection",
+          "signature": "get continuousCollisionDetection(): boolean;",
+          "summary": "是否进行连续碰撞检测。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-continuousCollisionDetection",
+          "name": "set continuousCollisionDetection",
+          "signature": "set continuousCollisionDetection(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-gravity",
+          "name": "get gravity",
+          "signature": "get gravity(): Vector3;",
+          "summary": "获取重力。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-gravity",
+          "name": "set gravity",
+          "signature": "set gravity(value: Vector3);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-createConstraint",
+          "name": "createConstraint",
+          "signature": "static createConstraint(): void;",
+          "summary": "创建限制刚体运动的约束条件。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-enableDebugDrawer",
+          "name": "enableDebugDrawer",
+          "signature": "enableDebugDrawer(b: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-raycastFromTo",
+          "name": "raycastFromTo",
+          "signature": "raycastFromTo(from: Vector3, to: Vector3, out?: HitResult, collisonGroup?: number, collisionMask?: number): boolean;",
+          "summary": "射线检测第一个碰撞物体。",
+          "meta": [
+            {
+              "label": "from",
+              "value": "起始位置。"
+            },
+            {
+              "label": "to",
+              "value": "结束位置。"
+            },
+            {
+              "label": "out",
+              "value": "碰撞结果。"
+            },
+            {
+              "label": "collisonGroup",
+              "value": "射线所属碰撞组。"
+            },
+            {
+              "label": "collisionMask",
+              "value": "与射线可产生碰撞的组。"
+            },
+            {
+              "label": "返回值",
+              "value": "是否成功。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-raycastAllFromTo",
+          "name": "raycastAllFromTo",
+          "signature": "raycastAllFromTo(from: Vector3, to: Vector3, out: HitResult[], collisonGroup?: number, collisionMask?: number): boolean;",
+          "summary": "射线检测所有碰撞的物体。",
+          "meta": [
+            {
+              "label": "from",
+              "value": "起始位置。"
+            },
+            {
+              "label": "to",
+              "value": "结束位置。"
+            },
+            {
+              "label": "out",
+              "value": "碰撞结果[数组元素会被回收]。"
+            },
+            {
+              "label": "collisonGroup",
+              "value": "射线所属碰撞组。"
+            },
+            {
+              "label": "collisionMask",
+              "value": "与射线可产生碰撞的组。"
+            },
+            {
+              "label": "返回值",
+              "value": "是否成功。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-rayCast",
+          "name": "rayCast",
+          "signature": "rayCast(ray: Ray, outHitResult?: HitResult, distance?: number, collisonGroup?: number, collisionMask?: number): boolean;",
+          "summary": "射线检测第一个碰撞物体。",
+          "meta": [
+            {
+              "label": "ray",
+              "value": "射线"
+            },
+            {
+              "label": "outHitInfo",
+              "value": "与该射线发生碰撞的第一个碰撞器的碰撞信息"
+            },
+            {
+              "label": "distance",
+              "value": "射线长度,默认为最大值"
+            },
+            {
+              "label": "collisonGroup",
+              "value": "射线所属碰撞组。"
+            },
+            {
+              "label": "collisionMask",
+              "value": "与射线可产生碰撞的组。"
+            },
+            {
+              "label": "返回值",
+              "value": "是否检测成功。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-rayCastAll",
+          "name": "rayCastAll",
+          "signature": "rayCastAll(ray: Ray, out: HitResult[], distance?: number, collisonGroup?: number, collisionMask?: number): boolean;",
+          "summary": "射线检测所有碰撞的物体。",
+          "meta": [
+            {
+              "label": "ray",
+              "value": "射线"
+            },
+            {
+              "label": "out",
+              "value": "碰撞结果[数组元素会被回收]。"
+            },
+            {
+              "label": "distance",
+              "value": "射线长度,默认为最大值"
+            },
+            {
+              "label": "collisonGroup",
+              "value": "射线所属碰撞组。"
+            },
+            {
+              "label": "collisionMask",
+              "value": "与射线可产生碰撞的组。"
+            },
+            {
+              "label": "返回值",
+              "value": "是否检测成功。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-shapeCast",
+          "name": "shapeCast",
+          "signature": "shapeCast(shape: ColliderShape, fromPosition: Vector3, toPosition: Vector3, out?: HitResult, fromRotation?: Quaternion, toRotation?: Quaternion, collisonGroup?: number, collisionMask?: number, allowedCcdPenetration?: number): boolean;",
+          "summary": "形状检测第一个碰撞的物体。",
+          "meta": [
+            {
+              "label": "shape",
+              "value": "形状。"
+            },
+            {
+              "label": "fromPosition",
+              "value": "世界空间起始位置。"
+            },
+            {
+              "label": "toPosition",
+              "value": "世界空间结束位置。"
+            },
+            {
+              "label": "out",
+              "value": "碰撞结果。"
+            },
+            {
+              "label": "fromRotation",
+              "value": "起始旋转。"
+            },
+            {
+              "label": "toRotation",
+              "value": "结束旋转。"
+            },
+            {
+              "label": "collisonGroup",
+              "value": "射线所属碰撞组。"
+            },
+            {
+              "label": "collisionMask",
+              "value": "与射线可产生碰撞的组。"
+            },
+            {
+              "label": "返回值",
+              "value": "是否成功。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-shapeCastAll",
+          "name": "shapeCastAll",
+          "signature": "shapeCastAll(shape: ColliderShape, fromPosition: Vector3, toPosition: Vector3, out: HitResult[], fromRotation?: Quaternion, toRotation?: Quaternion, collisonGroup?: number, collisionMask?: number, allowedCcdPenetration?: number): boolean;",
+          "summary": "形状检测所有碰撞的物体。",
+          "meta": [
+            {
+              "label": "shape",
+              "value": "形状。"
+            },
+            {
+              "label": "fromPosition",
+              "value": "世界空间起始位置。"
+            },
+            {
+              "label": "toPosition",
+              "value": "世界空间结束位置。"
+            },
+            {
+              "label": "out",
+              "value": "碰撞结果[数组元素会被回收]。"
+            },
+            {
+              "label": "fromRotation",
+              "value": "起始旋转。"
+            },
+            {
+              "label": "toRotation",
+              "value": "结束旋转。"
+            },
+            {
+              "label": "collisonGroup",
+              "value": "射线所属碰撞组。"
+            },
+            {
+              "label": "collisionMask",
+              "value": "与射线可产生碰撞的组。"
+            },
+            {
+              "label": "返回值",
+              "value": "是否成功。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addConstraint",
+          "name": "addConstraint",
+          "signature": "addConstraint(constraint: ConstraintComponent, disableCollisionsBetweenLinkedBodies?: boolean): void;",
+          "summary": "添加刚体运动的约束条件。",
+          "meta": [
+            {
+              "label": "constraint",
+              "value": "约束。"
+            },
+            {
+              "label": "disableCollisionsBetweenLinkedBodies",
+              "value": "是否禁用"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeConstraint",
+          "name": "removeConstraint",
+          "signature": "removeConstraint(constraint: ConstraintComponent): void;",
+          "summary": "移除刚体运动的约束条件。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setHitsRayResultCallbackFlag",
+          "name": "setHitsRayResultCallbackFlag",
+          "signature": "setHitsRayResultCallbackFlag(flag?: number): void;",
+          "summary": "设置射线检测回调",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-dispatchCollideEvent",
+          "name": "dispatchCollideEvent",
+          "signature": "dispatchCollideEvent(): void;",
+          "summary": "这个只是给对象发送事件，不会挨个组件调用碰撞函数\n组件要响应碰撞的话，要通过监听事件",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clearForces",
+          "name": "clearForces",
+          "signature": "clearForces(): void;",
+          "summary": "清除力。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createRaycastVehicle",
+          "name": "createRaycastVehicle",
+          "signature": "createRaycastVehicle(body: Rigidbody3D): RaycastVehicle;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addVehicle",
+          "name": "addVehicle",
+          "signature": "addVehicle(v: RaycastVehicle): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeVehicle",
+          "name": "removeVehicle",
+          "signature": "removeVehicle(v: RaycastVehicle): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sphereQuery",
+          "name": "sphereQuery",
+          "signature": "sphereQuery(pos: Vector3, radius: number, result: PhysicsComponent[], collisionmask?: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Simulation 类用于创建物理模拟器。",
+    "letter": "P",
+    "keywords": "disableSimulation createConstraint maxSubSteps fixedTimeStep dt continuousCollisionDetection gravity enableDebugDrawer raycastFromTo raycastAllFromTo rayCast rayCastAll shapeCast shapeCastAll addConstraint removeConstraint setHitsRayResultCallbackFlag dispatchCollideEvent clearForces createRaycastVehicle addVehicle removeVehicle sphereQuery"
+  }
+}

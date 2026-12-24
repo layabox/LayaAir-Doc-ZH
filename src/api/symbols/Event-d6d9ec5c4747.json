@@ -1,0 +1,902 @@
+{
+  "slug": "Event",
+  "name": "Laya.Event",
+  "shortName": "Event",
+  "kind": "类",
+  "signature": "class Event",
+  "signatures": [
+    "class Event"
+  ],
+  "summary": "Event 是事件类型的集合。一般当发生事件时，Event 对象将作为参数传递给事件侦听器。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-EMPTY",
+          "name": "EMPTY",
+          "signature": "static readonly EMPTY: Readonly<Event>;",
+          "summary": "一个空的 Event 对象。用于事件派发中转使用。",
+          "summary-en": "An empty Event object. Used for event dispatch transfer.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-MOUSE_DOWN",
+          "name": "MOUSE_DOWN",
+          "signature": "static MOUSE_DOWN: string;",
+          "summary": "定义 mousedown 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-MOUSE_UP",
+          "name": "MOUSE_UP",
+          "signature": "static MOUSE_UP: string;",
+          "summary": "定义 mouseup 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-RIGHT_MOUSE_DOWN",
+          "name": "RIGHT_MOUSE_DOWN",
+          "signature": "static RIGHT_MOUSE_DOWN: string;",
+          "summary": "定义 rightmousedown 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-RIGHT_MOUSE_UP",
+          "name": "RIGHT_MOUSE_UP",
+          "signature": "static RIGHT_MOUSE_UP: string;",
+          "summary": "定义 rightmouseup 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-CLICK",
+          "name": "CLICK",
+          "signature": "static CLICK: string;",
+          "summary": "定义 click 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-RIGHT_CLICK",
+          "name": "RIGHT_CLICK",
+          "signature": "static RIGHT_CLICK: string;",
+          "summary": "定义 rightclick 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-MOUSE_MOVE",
+          "name": "MOUSE_MOVE",
+          "signature": "static MOUSE_MOVE: string;",
+          "summary": "定义 mousemove 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-MOUSE_OVER",
+          "name": "MOUSE_OVER",
+          "signature": "static MOUSE_OVER: string;",
+          "summary": "定义 mouseover 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-MOUSE_OUT",
+          "name": "MOUSE_OUT",
+          "signature": "static MOUSE_OUT: string;",
+          "summary": "定义 mouseout 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-MOUSE_WHEEL",
+          "name": "MOUSE_WHEEL",
+          "signature": "static MOUSE_WHEEL: string;",
+          "summary": "定义 mousewheel 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ROLL_OVER",
+          "name": "ROLL_OVER",
+          "signature": "static ROLL_OVER: string;",
+          "summary": "定义 mouseover 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ROLL_OUT",
+          "name": "ROLL_OUT",
+          "signature": "static ROLL_OUT: string;",
+          "summary": "定义 mouseout 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-DOUBLE_CLICK",
+          "name": "DOUBLE_CLICK",
+          "signature": "static DOUBLE_CLICK: string;",
+          "summary": "定义 doubleclick 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-MOUSE_DRAG",
+          "name": "MOUSE_DRAG",
+          "signature": "static MOUSE_DRAG: string;",
+          "summary": "定义 mousemove 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-MOUSE_DRAG_END",
+          "name": "MOUSE_DRAG_END",
+          "signature": "static MOUSE_DRAG_END: string;",
+          "summary": "定义 mousemove 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-DRAG_START",
+          "name": "DRAG_START",
+          "signature": "static DRAG_START: string;",
+          "summary": "定义 dragstart 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-DRAG_MOVE",
+          "name": "DRAG_MOVE",
+          "signature": "static DRAG_MOVE: string;",
+          "summary": "定义 dragmove 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-DRAG_END",
+          "name": "DRAG_END",
+          "signature": "static DRAG_END: string;",
+          "summary": "定义 dragend 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-KEY_DOWN",
+          "name": "KEY_DOWN",
+          "signature": "static KEY_DOWN: string;",
+          "summary": "定义 keydown 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-KEY_PRESS",
+          "name": "KEY_PRESS",
+          "signature": "static KEY_PRESS: string;",
+          "summary": "定义 keypress 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-KEY_UP",
+          "name": "KEY_UP",
+          "signature": "static KEY_UP: string;",
+          "summary": "定义 keyup 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-CHANGE",
+          "name": "CHANGE",
+          "signature": "static CHANGE: string;",
+          "summary": "定义 change 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-CHANGED",
+          "name": "CHANGED",
+          "signature": "static CHANGED: string;",
+          "summary": "定义 changed 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-WILL_RESIZE",
+          "name": "WILL_RESIZE",
+          "signature": "static WILL_RESIZE: string;",
+          "summary": "定义 willResize 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-RESIZE",
+          "name": "RESIZE",
+          "signature": "static RESIZE: string;",
+          "summary": "定义 resize 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ADDED",
+          "name": "ADDED",
+          "signature": "static ADDED: string;",
+          "summary": "定义 added 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-REMOVED",
+          "name": "REMOVED",
+          "signature": "static REMOVED: string;",
+          "summary": "定义 removed 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-DISPLAY",
+          "name": "DISPLAY",
+          "signature": "static DISPLAY: string;",
+          "summary": "定义 display 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-UNDISPLAY",
+          "name": "UNDISPLAY",
+          "signature": "static UNDISPLAY: string;",
+          "summary": "定义 undisplay 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ERROR",
+          "name": "ERROR",
+          "signature": "static ERROR: string;",
+          "summary": "定义 error 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-COMPLETE",
+          "name": "COMPLETE",
+          "signature": "static COMPLETE: string;",
+          "summary": "定义 complete 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-LOADED",
+          "name": "LOADED",
+          "signature": "static LOADED: string;",
+          "summary": "定义 loaded 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-READY",
+          "name": "READY",
+          "signature": "static READY: string;",
+          "summary": "定义 loaded 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-PROGRESS",
+          "name": "PROGRESS",
+          "signature": "static PROGRESS: string;",
+          "summary": "定义 progress 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-INPUT",
+          "name": "INPUT",
+          "signature": "static INPUT: string;",
+          "summary": "定义 input 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-RENDER",
+          "name": "RENDER",
+          "signature": "static RENDER: string;",
+          "summary": "定义 render 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-OPEN",
+          "name": "OPEN",
+          "signature": "static OPEN: string;",
+          "summary": "定义 open 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-MESSAGE",
+          "name": "MESSAGE",
+          "signature": "static MESSAGE: string;",
+          "summary": "定义 message 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-CLOSE",
+          "name": "CLOSE",
+          "signature": "static CLOSE: string;",
+          "summary": "定义 close 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-FRAME",
+          "name": "FRAME",
+          "signature": "static FRAME: string;",
+          "summary": "定义 frame 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-ENTER",
+          "name": "ENTER",
+          "signature": "static ENTER: string;",
+          "summary": "定义 enter 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-SELECT",
+          "name": "SELECT",
+          "signature": "static SELECT: string;",
+          "summary": "定义 select 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-BLUR",
+          "name": "BLUR",
+          "signature": "static BLUR: string;",
+          "summary": "定义 blur 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-FOCUS",
+          "name": "FOCUS",
+          "signature": "static FOCUS: string;",
+          "summary": "定义 focus 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-VISIBILITY_CHANGE",
+          "name": "VISIBILITY_CHANGE",
+          "signature": "static VISIBILITY_CHANGE: string;",
+          "summary": "定义 visibilitychange 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-FOCUS_CHANGE",
+          "name": "FOCUS_CHANGE",
+          "signature": "static FOCUS_CHANGE: string;",
+          "summary": "定义 focuschange 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-PLAYED",
+          "name": "PLAYED",
+          "signature": "static PLAYED: string;",
+          "summary": "定义 played 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-PAUSED",
+          "name": "PAUSED",
+          "signature": "static PAUSED: string;",
+          "summary": "定义 paused 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-STOPPED",
+          "name": "STOPPED",
+          "signature": "static STOPPED: string;",
+          "summary": "定义 stopped 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-START",
+          "name": "START",
+          "signature": "static START: string;",
+          "summary": "定义 start 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-END",
+          "name": "END",
+          "signature": "static END: string;",
+          "summary": "定义 end 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-LINK",
+          "name": "LINK",
+          "signature": "static LINK: string;",
+          "summary": "定义 link 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-LABEL",
+          "name": "LABEL",
+          "signature": "static LABEL: string;",
+          "summary": "定义 label 事件对象的 type 属性值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-FULL_SCREEN_CHANGE",
+          "name": "FULL_SCREEN_CHANGE",
+          "signature": "static FULL_SCREEN_CHANGE: string;",
+          "summary": "浏览器全屏更改时触发",
+          "summary-en": "Triggered when the full screen state changes in the browser.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-DEVICE_LOST",
+          "name": "DEVICE_LOST",
+          "signature": "static DEVICE_LOST: string;",
+          "summary": "显卡设备丢失时触发",
+          "summary-en": "Triggered when the GPU device is lost.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TRANSFORM_CHANGED",
+          "name": "TRANSFORM_CHANGED",
+          "signature": "static TRANSFORM_CHANGED: string;",
+          "summary": "世界矩阵更新时触发。",
+          "summary-en": "Triggered when the world matrix is updated.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-LAYERCHANGE",
+          "name": "LAYERCHANGE",
+          "signature": "static LAYERCHANGE: string;",
+          "summary": "3D layer改变时触发。",
+          "summary-en": "Triggered when a 3D layer changes.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-staticMask",
+          "name": "staticMask",
+          "signature": "static staticMask: string;",
+          "summary": "3D Static改变时触发",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TRIGGER_ENTER",
+          "name": "TRIGGER_ENTER",
+          "signature": "static TRIGGER_ENTER: string;",
+          "summary": "物理碰撞开始",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TRIGGER_STAY",
+          "name": "TRIGGER_STAY",
+          "signature": "static TRIGGER_STAY: string;",
+          "summary": "物理碰撞持续",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TRIGGER_EXIT",
+          "name": "TRIGGER_EXIT",
+          "signature": "static TRIGGER_EXIT: string;",
+          "summary": "物理碰撞结束",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-COLLISION_ENTER",
+          "name": "COLLISION_ENTER",
+          "signature": "static COLLISION_ENTER: string;",
+          "summary": "物理碰撞开始",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-COLLISION_STAY",
+          "name": "COLLISION_STAY",
+          "signature": "static COLLISION_STAY: string;",
+          "summary": "物理碰撞持续",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-COLLISION_EXIT",
+          "name": "COLLISION_EXIT",
+          "signature": "static COLLISION_EXIT: string;",
+          "summary": "物理碰撞结束",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-JOINT_BREAK",
+          "name": "JOINT_BREAK",
+          "signature": "static JOINT_BREAK: string;",
+          "summary": "关节破坏",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-type",
+          "name": "type",
+          "signature": "type: string;",
+          "summary": "事件类型。",
+          "summary-en": "The event type.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-target",
+          "name": "target",
+          "signature": "target: any;",
+          "summary": "事件目标触发对象。",
+          "summary-en": "The triggering object of the event.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-currentTarget",
+          "name": "currentTarget",
+          "signature": "currentTarget: any;",
+          "summary": "事件当前冒泡对象。",
+          "summary-en": "The current propagation object of the event.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-touchId",
+          "name": "touchId",
+          "signature": "touchId: number;",
+          "summary": "分配给触摸点的唯一标识号（作为 int）。",
+          "summary-en": "Unique identifier assigned to the touch point (as an int).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-touchPos",
+          "name": "touchPos",
+          "signature": "readonly touchPos: Point;",
+          "summary": "点击坐标",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isDblClick",
+          "name": "isDblClick",
+          "signature": "isDblClick: boolean;",
+          "summary": "是否双击",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-delta",
+          "name": "delta",
+          "signature": "delta: number;",
+          "summary": "滚轮滑动增量",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-button",
+          "name": "button",
+          "signature": "button: number;",
+          "summary": "鼠标按键，\n0：主按键，通常指鼠标左键\n1：辅助按键，通常指鼠标滚轮中键\n2：次按键，通常指鼠标右键\n3：第四个按钮，通常指浏览器后退按钮\n4：第五个按钮，通常指浏览器的前进按钮",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-nativeEvent",
+          "name": "nativeEvent",
+          "signature": "nativeEvent: MouseEvent | TouchEvent | WheelEvent | KeyboardEvent;",
+          "summary": "原生浏览器事件。",
+          "summary-en": "The original browser event.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-touches",
+          "name": "get touches",
+          "signature": "get touches(): ReadonlyArray<Readonly<ITouchInfo>>;",
+          "summary": "触摸点列表。",
+          "summary-en": "The list of touch points.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-altKey",
+          "name": "get altKey",
+          "signature": "get altKey(): boolean;",
+          "summary": "表示 Alt 键是处于活动状态 (true) 还是非活动状态 (false)。",
+          "summary-en": "Indicates whether the Alt key is active (true) or inactive (false).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-ctrlKey",
+          "name": "get ctrlKey",
+          "signature": "get ctrlKey(): boolean;",
+          "summary": "表示 Ctrl 键是处于活动状态 (true) 还是非活动状态 (false)。",
+          "summary-en": "Indicates whether the Ctrl key is active (true) or inactive (false).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-shiftKey",
+          "name": "get shiftKey",
+          "signature": "get shiftKey(): boolean;",
+          "summary": "表示 Shift 键是处于活动状态 (true) 还是非活动状态 (false)。",
+          "summary-en": "Indicates whether the Shift key is active (true) or inactive (false).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-metaKey",
+          "name": "get metaKey",
+          "signature": "get metaKey(): boolean;",
+          "summary": "表示 Shift 键是处于活动状态 (true) 还是非活动状态 (false)。",
+          "summary-en": "Indicates whether the Shift key is active (true) or inactive (false).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-key",
+          "name": "get key",
+          "signature": "get key(): string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-keyCode",
+          "name": "get keyCode",
+          "signature": "get keyCode(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-charCode",
+          "name": "get charCode",
+          "signature": "get charCode(): string;",
+          "summary": "包含按下或释放的键的字符代码值。字符代码值为英文键盘值。",
+          "summary-en": "Contains the character code value of the key pressed or released. The character code value is for English keyboard.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-keyLocation",
+          "name": "get keyLocation",
+          "signature": "get keyLocation(): number;",
+          "summary": "表示键在键盘上的位置。这对于区分在键盘上多次出现的键非常有用。\n\n例如，您可以根据此属性的值来区分左 Shift 键和右 Shift 键：左 Shift 键的值为 KeyLocation.LEFT，右 Shift 键的值为 KeyLocation.RIGHT。另一个示例是区分标准键盘 (KeyLocation.STANDARD) 与数字键盘 (KeyLocation.NUM_PAD) 上按下的数字键。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-stageX",
+          "name": "get stageX",
+          "signature": "get stageX(): number;",
+          "summary": "鼠标在 Stage 上的 X 轴坐标",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-stageY",
+          "name": "get stageY",
+          "signature": "get stageY(): number;",
+          "summary": "鼠标在 Stage 上的 Y 轴坐标",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-isMouseEvent",
+          "name": "isMouseEvent",
+          "signature": "static isMouseEvent(type: string): boolean;",
+          "summary": "检测指定事件类型是否是鼠标事件。",
+          "summary-en": "Checks whether the specified event type is a mouse event.",
+          "meta": [
+            {
+              "label": "type",
+              "value": "事件的类型。",
+              "value-en": "The type of the event."
+            },
+            {
+              "label": "返回值",
+              "value": "如果是鼠标事件，则值为 true;否则，值为 false。",
+              "value-en": "True if the specified event type is a mouse event; otherwise, false."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setTo",
+          "name": "setTo",
+          "signature": "setTo(type: string, currentTarget: any, target: any): Event;",
+          "summary": "设置事件数据。",
+          "summary-en": "Sets the event data.",
+          "meta": [
+            {
+              "label": "type",
+              "value": "事件类型。",
+              "value-en": "The type of the event."
+            },
+            {
+              "label": "currentTarget",
+              "value": "事件目标触发对象。",
+              "value-en": "The triggering object of the event."
+            },
+            {
+              "label": "target",
+              "value": "事件当前冒泡对象。",
+              "value-en": "The current propagation object of the event."
+            },
+            {
+              "label": "返回值",
+              "value": "返回当前 Event 对象。",
+              "value-en": "The current Event object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-stopPropagation",
+          "name": "stopPropagation",
+          "signature": "stopPropagation(): void;",
+          "summary": "阻止对事件流中当前节点的后续节点中的所有事件侦听器进行处理。此方法不会影响当前节点 (currentTarget) 中的任何事件侦听器。",
+          "summary-en": "Prevents processing of all event listeners on the current node in the event flow after the current one.\nThis method does not affect any event listeners on the current node (currentTarget).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Event 是事件类型的集合。一般当发生事件时，Event 对象将作为参数传递给事件侦听器。",
+    "letter": "E",
+    "keywords": "EMPTY MOUSE_DOWN MOUSE_UP RIGHT_MOUSE_DOWN RIGHT_MOUSE_UP CLICK RIGHT_CLICK MOUSE_MOVE MOUSE_OVER MOUSE_OUT MOUSE_WHEEL ROLL_OVER ROLL_OUT DOUBLE_CLICK MOUSE_DRAG MOUSE_DRAG_END DRAG_START DRAG_MOVE DRAG_END KEY_DOWN KEY_PRESS KEY_UP CHANGE CHANGED WILL_RESIZE RESIZE ADDED REMOVED DISPLAY UNDISPLAY ERROR COMPLETE LOADED READY PROGRESS INPUT RENDER OPEN MESSAGE CLOSE FRAME ENTER SELECT BLUR FOCUS VISIBILITY_CHANGE FOCUS_CHANGE PLAYED PAUSED STOPPED START END LINK LABEL FULL_SCREEN_CHANGE DEVICE_LOST TRANSFORM_CHANGED LAYERCHANGE staticMask TRIGGER_ENTER TRIGGER_STAY TRIGGER_EXIT COLLISION_ENTER COLLISION_STAY COLLISION_EXIT JOINT_BREAK isMouseEvent type target currentTarget touchId touchPos isDblClick delta button nativeEvent constructor setTo stopPropagation touches altKey ctrlKey shiftKey metaKey key keyCode charCode keyLocation stageX stageY"
+  }
+}

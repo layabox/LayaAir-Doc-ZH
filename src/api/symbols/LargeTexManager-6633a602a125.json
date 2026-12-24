@@ -1,0 +1,204 @@
+{
+  "slug": "LargeTexManager",
+  "name": "Laya.LargeTexManager",
+  "shortName": "LargeTexManager",
+  "kind": "类",
+  "signature": "class LargeTexManager extends LargeTexBase",
+  "signatures": [
+    "class LargeTexManager extends LargeTexBase"
+  ],
+  "summary": "大图合集类（通用）",
+  "summary-en": "Large texture manager class (general)",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.LargeTexBase",
+      "slug": "LargeTexBase"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-COLOR_ITEM_SIZE",
+          "name": "COLOR_ITEM_SIZE",
+          "signature": "COLOR_ITEM_SIZE: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-active",
+          "name": "active",
+          "signature": "active: boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(lts: number[], ltn: number, tsm?: number, exs?: number, texFormat?: RenderTargetFormat);",
+          "summary": "构造函数",
+          "meta": [
+            {
+              "label": "lts",
+              "value": "大纹理像素尺寸"
+            },
+            {
+              "label": "ltn",
+              "value": "大纹理数量上限"
+            },
+            {
+              "label": "tsm",
+              "value": "小纹理单元尺寸"
+            },
+            {
+              "label": "exs",
+              "value": "小纹理扩边尺寸"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-addDummySideTexture",
+          "name": "addDummySideTexture",
+          "signature": "addDummySideTexture(largeTextureIndex?: number): void;",
+          "summary": "添加空白边框纹理",
+          "meta": [
+            {
+              "label": "largeTextureIndex",
+              "value": "大纹理序号"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addColor",
+          "name": "addColor",
+          "signature": "addColor(color: Vector4, largeTextureIndex?: number): number;",
+          "summary": "添加颜色",
+          "meta": [
+            {
+              "label": "color",
+              "value": "颜色"
+            },
+            {
+              "label": "largeTextureIndex",
+              "value": "大图纹理编号（-1:不指定）"
+            },
+            {
+              "label": "返回值",
+              "value": "成功大纹理编号，失败-1"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getColor",
+          "name": "getColor",
+          "signature": "getColor(color: Vector4, uv?: Vector4, largeTextureIndex?: number): LargeTex;",
+          "summary": "获取颜色所在的大纹理",
+          "meta": [
+            {
+              "label": "color",
+              "value": "颜色"
+            },
+            {
+              "label": "uv",
+              "value": "纹理坐标（不输入表示不获取）"
+            },
+            {
+              "label": "largeTextureIndex",
+              "value": "大纹理编号（-1:不指定）"
+            },
+            {
+              "label": "返回值",
+              "value": "大纹理或null"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getReserve",
+          "name": "getReserve",
+          "signature": "getReserve(): boolean;",
+          "summary": "获得大图合集是否有保留空间",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setReserve",
+          "name": "setReserve",
+          "signature": "setReserve(rv: boolean): void;",
+          "summary": "设置大图合集是否要保留空间",
+          "meta": [
+            {
+              "label": "rv",
+              "value": "是否保留"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(keepRes?: boolean): void;",
+          "summary": "销毁对象，清理内存",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeAllTextures",
+          "name": "removeAllTextures",
+          "signature": "removeAllTextures(): void;",
+          "summary": "清除所有纹理",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getBase64",
+          "name": "getBase64",
+          "signature": "getBase64(): Promise<string[]>;",
+          "summary": "获取大图的Base64编码",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "大图合集类（通用）",
+    "summary-en": "Large texture manager class (general)",
+    "letter": "L",
+    "keywords": "COLOR_ITEM_SIZE active constructor addDummySideTexture addColor getColor getReserve setReserve destroy removeAllTextures getBase64"
+  }
+}

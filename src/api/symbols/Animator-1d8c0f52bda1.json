@@ -1,0 +1,474 @@
+{
+  "slug": "Animator",
+  "name": "Laya.Animator",
+  "shortName": "Animator",
+  "kind": "类",
+  "signature": "class Animator extends Component",
+  "signatures": [
+    "class Animator extends Component"
+  ],
+  "summary": "`Animator` 类用于创建3D动画组件。\n 每帧推进和数据回写由 AnimatorManager + 工厂 TaskSlot 接管，本类只保留对外 API + 必要状态字段。",
+  "summary-en": "The `Animator` class is used to create 3D animation components.\n Per-frame推进和回写均由 AnimatorManager + 工厂的 TaskSlot 接管；本类只保留对外 API + 必要状态字段。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Component",
+      "slug": "Component"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-CULLINGMODE_ALWAYSANIMATE",
+          "name": "CULLINGMODE_ALWAYSANIMATE",
+          "signature": "static readonly CULLINGMODE_ALWAYSANIMATE: number;",
+          "summary": "裁剪模式：始终播放动画。",
+          "summary-en": "Culling mode: Always animate.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-CULLINGMODE_CULLCOMPLETELY",
+          "name": "CULLINGMODE_CULLCOMPLETELY",
+          "signature": "static readonly CULLINGMODE_CULLCOMPLETELY: number;",
+          "summary": "裁剪模式：不可见时完全不播放动画。",
+          "summary-en": "Culling mode: Don't animate when not visible.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cullingMode",
+          "name": "cullingMode",
+          "signature": "cullingMode: number;",
+          "summary": "裁剪模式。默认为不可见时完全不播放动画。",
+          "summary-en": "Culling mode. Defaults to don't animate when not visible.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-controller",
+          "name": "get controller",
+          "signature": "get controller(): AnimatorController;",
+          "summary": "动画控制器。",
+          "summary-en": "The animation controller.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-controller",
+          "name": "set controller",
+          "signature": "set controller(val: AnimatorController);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-speed",
+          "name": "get speed",
+          "signature": "get speed(): number;",
+          "summary": "动画的播放速度。1.0 为正常播放速度。",
+          "summary-en": "The playback speed of the animation. 1.0 is the normal playback speed.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-speed",
+          "name": "set speed",
+          "signature": "set speed(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-updateMode",
+          "name": "set updateMode",
+          "signature": "set updateMode(value: AnimatorUpdateMode);",
+          "summary": "动画更新模式。",
+          "summary-en": "The update mode for the animator.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-lowUpdateDelty",
+          "name": "set lowUpdateDelty",
+          "signature": "set lowUpdateDelty(value: number);",
+          "summary": "低更新模式步长。",
+          "summary-en": "Low update interval.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-controllerLayerCount",
+          "name": "get controllerLayerCount",
+          "signature": "get controllerLayerCount(): number;",
+          "summary": "状态机动画层的数量。",
+          "summary-en": "The number of layers in the state machine animation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-animatorParams",
+          "name": "get animatorParams",
+          "signature": "get animatorParams(): AnimatorParams;",
+          "summary": "状态机参数map。",
+          "summary-en": "The map of animator parameters.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-animatorParams",
+          "name": "set animatorParams",
+          "signature": "set animatorParams(values: AnimatorParams);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sleep",
+          "name": "get sleep",
+          "signature": "get sleep(): boolean;",
+          "summary": "动画完成后是否停止更新。",
+          "summary-en": "Whether to stop updating after the animation is completed.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-sleep",
+          "name": "set sleep",
+          "signature": "set sleep(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-resetAdditiveBaseValues",
+          "name": "resetAdditiveBaseValues",
+          "signature": "resetAdditiveBaseValues(): void;",
+          "summary": "重置additive动画的基础值。当手动修改了被动画控制的属性，并希望additive动画基于新值叠加时调用此方法。",
+          "summary-en": "Reset the base values for additive animations. Call this when you manually modify animated properties and want the additive animation to use the new values as base.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getDefaultState",
+          "name": "getDefaultState",
+          "signature": "getDefaultState(layerIndex?: number): AnimatorState;",
+          "summary": "获取默认动画状态。",
+          "summary-en": "Gets the default animation state.",
+          "meta": [
+            {
+              "label": "layerIndex",
+              "value": "层索引。",
+              "value-en": "The layer index."
+            },
+            {
+              "label": "返回值",
+              "value": "默认动画状态。",
+              "value-en": "The default animation state."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addState",
+          "name": "addState",
+          "signature": "addState(state: AnimatorState, layerIndex?: number): void;",
+          "summary": "添加动画状态。",
+          "summary-en": "Adds an animation state.",
+          "meta": [
+            {
+              "label": "state",
+              "value": "动画状态。",
+              "value-en": "The animation state to add."
+            },
+            {
+              "label": "layerIndex",
+              "value": "层索引。",
+              "value-en": "The layer index."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeState",
+          "name": "removeState",
+          "signature": "removeState(state: AnimatorState, layerIndex?: number): void;",
+          "summary": "移除动画状态。",
+          "summary-en": "Removes an animation state.",
+          "meta": [
+            {
+              "label": "state",
+              "value": "动画状态。",
+              "value-en": "The animation state to remove."
+            },
+            {
+              "label": "layerIndex",
+              "value": "层索引。",
+              "value-en": "The layer index."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addControllerLayer",
+          "name": "addControllerLayer",
+          "signature": "addControllerLayer(controllerLayer: AnimatorControllerLayer): void;",
+          "summary": "添加控制器层。",
+          "summary-en": "Adds a controller layer.",
+          "meta": [
+            {
+              "label": "controllerLayer",
+              "value": "动画控制层。",
+              "value-en": "The animation controller layer to add."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getControllerLayer",
+          "name": "getControllerLayer",
+          "signature": "getControllerLayer(layerIndex?: number): AnimatorControllerLayer;",
+          "summary": "获取控制器层。",
+          "summary-en": "Gets the controller layer.",
+          "meta": [
+            {
+              "label": "layerIndex",
+              "value": "层索引。",
+              "value-en": "The layer index. Defaults to 0."
+            },
+            {
+              "label": "返回值",
+              "value": "指定索引处的AnimatorControllerLayer。",
+              "value-en": "The AnimatorControllerLayer at the specified index."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-play",
+          "name": "play",
+          "signature": "play(name?: string | null, layerIndex?: number, normalizedTime?: number): void;",
+          "summary": "播放动画。",
+          "summary-en": "Plays an animation.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "如果为null则播放默认动画，否则按名字播放动画片段。",
+              "value-en": "If null, plays the default animation; otherwise, plays the animation clip with the specified name."
+            },
+            {
+              "label": "layerIndex",
+              "value": "层索引。",
+              "value-en": "The layer index. Defaults to 0."
+            },
+            {
+              "label": "normalizedTime",
+              "value": "归一化的播放起始时间。",
+              "value-en": "The normalized start time of the animation. Defaults to Number.NEGATIVE_INFINITY."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-crossFade",
+          "name": "crossFade",
+          "signature": "crossFade(name: string, transitionDuration: number, layerIndex?: number, normalizedTime?: number): void;",
+          "summary": "在当前动画状态和目标动画状态之间进行融合过渡播放。",
+          "summary-en": "Performs a crossfade transition between the current animation state and the target animation state.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "目标动画状态。",
+              "value-en": "The name of the target animation state."
+            },
+            {
+              "label": "transitionDuration",
+              "value": "过渡时间,该值为当前动画状态的归一化时间，值在0.0~1.0之间。",
+              "value-en": "The transition duration, normalized to the current animation state's duration. Value should be between 0.0 and 1.0."
+            },
+            {
+              "label": "layerIndex",
+              "value": "层索引。",
+              "value-en": "The layer index. Defaults to 0."
+            },
+            {
+              "label": "normalizedTime",
+              "value": "归一化的播放起始时间。",
+              "value-en": "The normalized start time of the animation. Defaults to Number.NEGATIVE_INFINITY."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setParamsTrigger",
+          "name": "setParamsTrigger",
+          "signature": "setParamsTrigger(name: number): void;",
+          "summary": "启用触发条件参数。",
+          "summary-en": "Enables a trigger parameter.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "触发条件的名字或者索引",
+              "value-en": "The name or index of the trigger parameter."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setParamsTrigger-2",
+          "name": "setParamsTrigger",
+          "signature": "setParamsTrigger(name: string): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setParamsNumber",
+          "name": "setParamsNumber",
+          "signature": "setParamsNumber(name: number, value: number): void;",
+          "summary": "设置数值类型参数的值。",
+          "summary-en": "Sets the value of a number parameter.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性的名字或者索引",
+              "value-en": "The name or index of the parameter."
+            },
+            {
+              "label": "value",
+              "value": "属性值",
+              "value-en": "The value to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setParamsNumber-2",
+          "name": "setParamsNumber",
+          "signature": "setParamsNumber(name: string, value: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setParamsBool",
+          "name": "setParamsBool",
+          "signature": "setParamsBool(name: number, value: boolean): void;",
+          "summary": "设置布尔类型参数的值。",
+          "summary-en": "Sets the value of a boolean parameter.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性的名字或者索引",
+              "value-en": "The name or index of the parameter."
+            },
+            {
+              "label": "value",
+              "value": "属性值",
+              "value-en": "The value to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setParamsBool-2",
+          "name": "setParamsBool",
+          "signature": "setParamsBool(name: string, value: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getParamsvalue",
+          "name": "getParamsvalue",
+          "signature": "getParamsvalue(name: number): number | boolean;",
+          "summary": "获取参数的值。",
+          "summary-en": "Gets the value of a parameter.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "属性的名字或者索引",
+              "value-en": "The name or index of the parameter."
+            },
+            {
+              "label": "返回值",
+              "value": "属性值",
+              "value-en": "The value of the parameter."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getParamsvalue-2",
+          "name": "getParamsvalue",
+          "signature": "getParamsvalue(name: string): number | boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getCurrentAnimatorPlayState",
+          "name": "getCurrentAnimatorPlayState",
+          "signature": "getCurrentAnimatorPlayState(layerIndex?: number): AnimatorPlayState;",
+          "summary": "",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "请使用animator.getControllerLayer(layerIndex).getCurrentPlayState()替换。"
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "请使用animator.getControllerLayer(layerIndex).getCurrentPlayState()替换。"
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "`Animator` 类用于创建3D动画组件。 每帧推进和数据回写由 AnimatorManager + 工厂 TaskSlot 接管，本类只保留对外 API + 必要状态字段。",
+    "summary-en": "The `Animator` class is used to create 3D animation components. Per-frame推进和回写均由 AnimatorManager + 工厂的 TaskSlot 接管；本类只保留对外 API + 必要状态字段。",
+    "letter": "A",
+    "keywords": "CULLINGMODE_ALWAYSANIMATE CULLINGMODE_CULLCOMPLETELY cullingMode controller speed updateMode lowUpdateDelty controllerLayerCount animatorParams sleep resetAdditiveBaseValues getDefaultState addState removeState addControllerLayer getControllerLayer play crossFade setParamsTrigger setParamsNumber setParamsBool getParamsvalue getCurrentAnimatorPlayState"
+  }
+}

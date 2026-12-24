@@ -1,0 +1,313 @@
+{
+  "slug": "BoundsOctree",
+  "name": "Laya.BoundsOctree",
+  "shortName": "BoundsOctree",
+  "kind": "类",
+  "signature": "class BoundsOctree implements ISceneRenderManager",
+  "signatures": [
+    "class BoundsOctree implements ISceneRenderManager"
+  ],
+  "summary": "BoundsOctree 类用于创建八叉树。",
+  "summary-en": "BoundsOctree class is used to create an eight-fork tree.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.ISceneRenderManager",
+      "slug": "ISceneRenderManager"
+    }
+  ],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(initialWorldSize: number, initialWorldPos: Vector3, minNodeSize: number, looseness: number);",
+          "summary": "创建一个 BoundsOctree 实例。",
+          "summary-en": "Creates a BoundsOctree instance.",
+          "meta": [
+            {
+              "label": "initialWorldSize",
+              "value": "八叉树尺寸",
+              "value-en": "Eight fork tree size."
+            },
+            {
+              "label": "initialWorldPos",
+              "value": "八叉树中心",
+              "value-en": "Fork Tree Center"
+            },
+            {
+              "label": "minNodeSize",
+              "value": "节点最小尺寸",
+              "value-en": "Minimum size of node"
+            },
+            {
+              "label": "loosenessVal",
+              "value": "松散值",
+              "value-en": "Loose"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-addRender",
+          "name": "addRender",
+          "signature": "addRender(object: IOctreeObject): void;",
+          "summary": "添加物体",
+          "summary-en": "Add object",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeRender",
+          "name": "removeRender",
+          "signature": "removeRender(object: IOctreeObject): boolean;",
+          "summary": "移除物体",
+          "summary-en": "Remove object",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "是否成功",
+              "value-en": "Success"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-update",
+          "name": "update",
+          "signature": "update(object: IOctreeObject): boolean;",
+          "summary": "更新物体",
+          "summary-en": "Update object",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-shrinkRootIfPossible",
+          "name": "shrinkRootIfPossible",
+          "signature": "shrinkRootIfPossible(): void;",
+          "summary": "如果可能则收缩根节点。",
+          "summary-en": "If possible, shrink root nodes.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addMotionObject",
+          "name": "addMotionObject",
+          "signature": "addMotionObject(object: IOctreeObject): void;",
+          "summary": "添加运动物体。",
+          "summary-en": "Add moving objects.",
+          "meta": [
+            {
+              "label": "运动物体",
+              "value": "。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeMotionObject",
+          "name": "removeMotionObject",
+          "signature": "removeMotionObject(object: IOctreeObject): void;",
+          "summary": "移除运动物体。",
+          "summary-en": "Remove moving objects.",
+          "meta": [
+            {
+              "label": "运动物体",
+              "value": "。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-preFruUpdate",
+          "name": "preFruUpdate",
+          "signature": "preFruUpdate(): void;",
+          "summary": "裁剪更新",
+          "summary-en": "Crop Update",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-cullingShadow",
+          "name": "cullingShadow",
+          "signature": "cullingShadow(cullInfo: ShadowCullInfo, context: RenderContext3D): void;",
+          "summary": "直射光阴影裁剪",
+          "summary-en": "Directshot Shadow Crop",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateMotionObjects",
+          "name": "updateMotionObjects",
+          "signature": "updateMotionObjects(): void;",
+          "summary": "更新所有运动物体。",
+          "summary-en": "Update all motion objects.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isCollidingWithBoundBox",
+          "name": "isCollidingWithBoundBox",
+          "signature": "isCollidingWithBoundBox(checkBounds: BoundBox): boolean;",
+          "summary": "获取是否与指定包围盒相交。",
+          "summary-en": "Gets whether to interlock with the specified encirclement box.",
+          "meta": [
+            {
+              "label": "checkBound",
+              "value": "AABB包围盒。",
+              "value-en": "AABB surrounded the box."
+            },
+            {
+              "label": "返回值",
+              "value": "是否相交。",
+              "value-en": "Whether or not there is a intersection."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isCollidingWithRay",
+          "name": "isCollidingWithRay",
+          "signature": "isCollidingWithRay(ray: Ray, maxDistance?: number): boolean;",
+          "summary": "获取是否与指定射线相交。",
+          "summary-en": "Gets whether to interact with the specified rays.",
+          "meta": [
+            {
+              "label": "ray",
+              "value": "射线。",
+              "value-en": "The ray."
+            },
+            {
+              "label": "maxDistance",
+              "value": "射线的最大距离。",
+              "value-en": "The maximum distance of the rays."
+            },
+            {
+              "label": "返回值",
+              "value": "是否相交。",
+              "value-en": "Whether or not there is a intersection."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getCollidingWithBoundBox",
+          "name": "getCollidingWithBoundBox",
+          "signature": "getCollidingWithBoundBox(checkBound: BoundBox, result: any[]): void;",
+          "summary": "获取与指定包围盒相交的物体列表。",
+          "summary-en": "Gets a list of objects that intersect with the specified encirclement box.",
+          "meta": [
+            {
+              "label": "checkBound",
+              "value": "AABB包围盒。",
+              "value-en": "AABB surrounded the box."
+            },
+            {
+              "label": "result",
+              "value": "相交物体列表",
+              "value-en": "List of interlocking objects"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getCollidingWithRay",
+          "name": "getCollidingWithRay",
+          "signature": "getCollidingWithRay(ray: Ray, result: any[], maxDistance?: number): void;",
+          "summary": "获取与指定射线相交的的物理列表。",
+          "summary-en": "Gets a physical list of interactions with the specified rays.",
+          "meta": [
+            {
+              "label": "ray",
+              "value": "射线。",
+              "value-en": "The ray."
+            },
+            {
+              "label": "result",
+              "value": "相交物体列表。",
+              "value-en": "Lists of objects in cross-section."
+            },
+            {
+              "label": "maxDistance",
+              "value": "射线的最大距离。",
+              "value-en": "The maximum distance of the rays."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getCollidingWithFrustum",
+          "name": "getCollidingWithFrustum",
+          "signature": "getCollidingWithFrustum(cameraCullInfo: CameraCullInfo, context: RenderContext3D, shader: Shader3D, replacementTag: string, isShadowCasterCull: boolean): void;",
+          "summary": "获取与指定视锥相交的的物理列表。",
+          "summary-en": "Gets a physical list of the contacts with the specified cone.",
+          "meta": [
+            {
+              "label": "渲染上下文",
+              "value": "。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getMaxBounds",
+          "name": "getMaxBounds",
+          "signature": "getMaxBounds(): BoundBox;",
+          "summary": "获取最大包围盒",
+          "summary-en": "Get Maximum Entangle Box",
+          "meta": [
+            {
+              "label": "返回值",
+              "value": "最大包围盒",
+              "value-en": "Maximum Encirclement Box"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "BoundsOctree 类用于创建八叉树。",
+    "summary-en": "BoundsOctree class is used to create an eight-fork tree.",
+    "letter": "B",
+    "keywords": "constructor addRender removeRender update shrinkRootIfPossible addMotionObject removeMotionObject preFruUpdate cullingShadow updateMotionObjects isCollidingWithBoundBox isCollidingWithRay getCollidingWithBoundBox getCollidingWithRay getCollidingWithFrustum getMaxBounds destroy"
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "slug": "BitmapFont",
+  "name": "Laya.BitmapFont",
+  "shortName": "BitmapFont",
+  "kind": "类",
+  "signature": "class BitmapFont",
+  "signatures": [
+    "class BitmapFont"
+  ],
+  "summary": "BitmapFont 是位图字体类，用于定义位图字体信息。",
+  "summary-en": "BitmapFont is a bitmap font class used to define bitmap font information.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-fontSize",
+          "name": "fontSize",
+          "signature": "fontSize: number;",
+          "summary": "当前位图字体字号。",
+          "summary-en": "The font number for the current bitmap.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-autoScaleSize",
+          "name": "autoScaleSize",
+          "signature": "autoScaleSize: boolean;",
+          "summary": "表示是否根据实际使用的字体大小缩放位图字体大小。",
+          "summary-en": "Indicates whether to scale the bitmap font size according to the actual font size used.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-letterSpacing",
+          "name": "letterSpacing",
+          "signature": "letterSpacing: number;",
+          "summary": "字符间距（以像素为单位）。",
+          "summary-en": "Character spacing (in pixels).",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-loadFont",
+          "name": "loadFont",
+          "signature": "loadFont(path: string, complete: Handler): void;",
+          "summary": "通过指定位图字体文件路径，加载位图字体文件，加载完成后会自动解析。",
+          "summary-en": "Load the bitmap font file by specifying the file path. After loading, it will be automatically parsed.",
+          "meta": [
+            {
+              "label": "path",
+              "value": "位图字体文件的路径。",
+              "value-en": "The path of the bitmap font file."
+            },
+            {
+              "label": "complete",
+              "value": "加载并解析完成的回调。如果成功返回this,如果失败返回null",
+              "value-en": "Loads and parses completed returns. If this returns successfully, if this fails to return null"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-parseFont",
+          "name": "parseFont",
+          "signature": "parseFont(xml: any, texture: Texture): void;",
+          "summary": "解析字体文件。",
+          "summary-en": "Parse the font file.",
+          "meta": [
+            {
+              "label": "xml",
+              "value": "字体文件XML。",
+              "value-en": "The XML of the font file."
+            },
+            {
+              "label": "texture",
+              "value": "字体的纹理。",
+              "value-en": "The texture of the font."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getCharTexture",
+          "name": "getCharTexture",
+          "signature": "getCharTexture(char: string): Texture;",
+          "summary": "获取指定字符的字体纹理对象。",
+          "summary-en": "Gets the font texture object for the specified character.",
+          "meta": [
+            {
+              "label": "char",
+              "value": "字符。",
+              "value-en": "character."
+            },
+            {
+              "label": "返回值",
+              "value": "指定的字体纹理对象。",
+              "value-en": "Specifies the font texture object."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "销毁位图字体，调用Text.unregisterBitmapFont 时，默认会销毁。",
+          "summary-en": "Destroys bitmap fonts, defaults to destroy when calling Text.unregisterBitmapFont.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setSpaceWidth",
+          "name": "setSpaceWidth",
+          "signature": "setSpaceWidth(spaceWidth: number): void;",
+          "summary": "设置空格的宽（如果字体库有空格，这里就可以不用设置了）。",
+          "summary-en": "Sets the width of the spaces (if the font library is free, there is no need to set them here).",
+          "meta": [
+            {
+              "label": "spaceWidth",
+              "value": "宽度，单位为像素。",
+              "value-en": "Width, in pixels."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getCharWidth",
+          "name": "getCharWidth",
+          "signature": "getCharWidth(char: string): number;",
+          "summary": "获取指定字符的宽度。",
+          "summary-en": "Gets the width of the specified character.",
+          "meta": [
+            {
+              "label": "char",
+              "value": "字符。",
+              "value-en": "character."
+            },
+            {
+              "label": "返回值",
+              "value": "宽度。",
+              "value-en": "Width."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getTextWidth",
+          "name": "getTextWidth",
+          "signature": "getTextWidth(text: string): number;",
+          "summary": "获取指定文本内容的宽度。",
+          "summary-en": "Get the width of the specified text content.",
+          "meta": [
+            {
+              "label": "text",
+              "value": "文本内容。",
+              "value-en": "Text content."
+            },
+            {
+              "label": "返回值",
+              "value": "宽度。",
+              "value-en": "Width."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getMaxWidth",
+          "name": "getMaxWidth",
+          "signature": "getMaxWidth(): number;",
+          "summary": "获取最大字符宽度。",
+          "summary-en": "Get the maximum character width.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getMaxHeight",
+          "name": "getMaxHeight",
+          "signature": "getMaxHeight(): number;",
+          "summary": "获取最大字符高度。",
+          "summary-en": "Get the maximum character height.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "BitmapFont 是位图字体类，用于定义位图字体信息。",
+    "summary-en": "BitmapFont is a bitmap font class used to define bitmap font information.",
+    "letter": "B",
+    "keywords": "fontSize autoScaleSize letterSpacing loadFont parseFont getCharTexture destroy setSpaceWidth getCharWidth getTextWidth getMaxWidth getMaxHeight"
+  }
+}

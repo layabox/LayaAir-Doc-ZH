@@ -1,0 +1,405 @@
+{
+  "slug": "BaseRender",
+  "name": "Laya.BaseRender",
+  "shortName": "BaseRender",
+  "kind": "类",
+  "signature": "class BaseRender extends Component implements IBoundsCell",
+  "signatures": [
+    "class BaseRender extends Component implements IBoundsCell"
+  ],
+  "summary": "Render 类用于渲染器的父类，抽象类不允许实例。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Component",
+      "slug": "Component"
+    }
+  ],
+  "implements": [
+    {
+      "name": "Laya.IBoundsCell",
+      "slug": "IBoundsCell"
+    }
+  ],
+  "sections": [
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-changeVertexDefine",
+          "name": "changeVertexDefine",
+          "signature": "static changeVertexDefine(oldMesh: Mesh, mesh: Mesh, defineDatas: ShaderData): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-shaderValueInit",
+          "name": "shaderValueInit",
+          "signature": "static shaderValueInit(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-shadowCullPass",
+          "name": "shadowCullPass",
+          "signature": "shadowCullPass(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setRenderbitFlag",
+          "name": "setRenderbitFlag",
+          "signature": "setRenderbitFlag(flag: number, pass: boolean): void;",
+          "summary": "设置渲染flag,每一位都代表不同的淘汰原因，1表示lod淘汰",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-sortingFudge",
+          "name": "sortingFudge",
+          "signature": "sortingFudge: number;",
+          "summary": "排序矫正值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-ratioIgnor",
+          "name": "set ratioIgnor",
+          "signature": "set ratioIgnor(value: number);",
+          "summary": "DistanceVolumCull\n根据距离和包围盒进行裁剪，越大越容易被裁",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-ratioIgnor",
+          "name": "get ratioIgnor",
+          "signature": "get ratioIgnor(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-renderbitFlag",
+          "name": "get renderbitFlag",
+          "signature": "get renderbitFlag(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-boundsChange",
+          "name": "set boundsChange",
+          "signature": "set boundsChange(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-boundsChange",
+          "name": "get boundsChange",
+          "signature": "get boundsChange(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-renderNode",
+          "name": "get renderNode",
+          "signature": "get renderNode(): IBaseRenderNode;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-distanceForSort",
+          "name": "set distanceForSort",
+          "signature": "set distanceForSort(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-distanceForSort",
+          "name": "get distanceForSort",
+          "signature": "get distanceForSort(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-geometryBounds",
+          "name": "get geometryBounds",
+          "signature": "get geometryBounds(): Bounds;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-id",
+          "name": "get id",
+          "signature": "get id(): number;",
+          "summary": "获取唯一标识ID,通常用于识别。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-lightmapIndex",
+          "name": "get lightmapIndex",
+          "signature": "get lightmapIndex(): number;",
+          "summary": "光照贴图的索引。",
+          "summary-en": "The lightmap index.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-lightmapIndex",
+          "name": "set lightmapIndex",
+          "signature": "set lightmapIndex(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-irradientMode",
+          "name": "get irradientMode",
+          "signature": "get irradientMode(): IrradianceMode;",
+          "summary": "光照功能查询",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-lightmapScaleOffset",
+          "name": "get lightmapScaleOffset",
+          "signature": "get lightmapScaleOffset(): Vector4;",
+          "summary": "光照贴图的缩放和偏移。",
+          "summary-en": "The lightmap scale and offset.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-lightmapScaleOffset",
+          "name": "set lightmapScaleOffset",
+          "signature": "set lightmapScaleOffset(value: Vector4);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-material",
+          "name": "get material",
+          "signature": "get material(): Material;",
+          "summary": "返回第一个实例材质,第一次使用会拷贝实例对象。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-material",
+          "name": "set material",
+          "signature": "set material(value: Material);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-materials",
+          "name": "get materials",
+          "signature": "get materials(): Material[];",
+          "summary": "潜拷贝实例材质列表,第一次使用会拷贝实例对象。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-materials",
+          "name": "set materials",
+          "signature": "set materials(value: Material[]);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sharedMaterial",
+          "name": "get sharedMaterial",
+          "signature": "get sharedMaterial(): Material;",
+          "summary": "返回第一个材质。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-sharedMaterial",
+          "name": "set sharedMaterial",
+          "signature": "set sharedMaterial(value: Material);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sharedMaterials",
+          "name": "get sharedMaterials",
+          "signature": "get sharedMaterials(): Material[];",
+          "summary": "浅拷贝材质列表。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-sharedMaterials",
+          "name": "set sharedMaterials",
+          "signature": "set sharedMaterials(value: Material[]);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-bounds",
+          "name": "get bounds",
+          "signature": "get bounds(): Bounds;",
+          "summary": "包围盒,只读,不允许修改其值。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-receiveShadow",
+          "name": "set receiveShadow",
+          "signature": "set receiveShadow(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-receiveShadow",
+          "name": "get receiveShadow",
+          "signature": "get receiveShadow(): boolean;",
+          "summary": "是否接收阴影属性",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-castShadow",
+          "name": "get castShadow",
+          "signature": "get castShadow(): boolean;",
+          "summary": "是否产生阴影。",
+          "summary-en": "Whether the object casts shadows.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-castShadow",
+          "name": "set castShadow",
+          "signature": "set castShadow(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-reflectionMode",
+          "name": "set reflectionMode",
+          "signature": "set reflectionMode(value: ReflectionProbeMode);",
+          "summary": "反射模式",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-reflectionMode",
+          "name": "get reflectionMode",
+          "signature": "get reflectionMode(): ReflectionProbeMode;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-volume",
+          "name": "set volume",
+          "signature": "set volume(value: Volume);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-volume",
+          "name": "get volume",
+          "signature": "get volume(): Volume;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-lightProb",
+          "name": "set lightProb",
+          "signature": "set lightProb(volumetricGI: VolumetricGI);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "创建一个新的 BaseRender 实例。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Render 类用于渲染器的父类，抽象类不允许实例。",
+    "letter": "B",
+    "keywords": "changeVertexDefine shaderValueInit sortingFudge ratioIgnor renderbitFlag boundsChange shadowCullPass renderNode distanceForSort geometryBounds id lightmapIndex irradientMode lightmapScaleOffset material materials sharedMaterial sharedMaterials bounds receiveShadow castShadow reflectionMode volume lightProb constructor setRenderbitFlag"
+  }
+}

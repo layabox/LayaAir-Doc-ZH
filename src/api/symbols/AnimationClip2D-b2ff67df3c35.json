@@ -1,0 +1,165 @@
+{
+  "slug": "AnimationClip2D",
+  "name": "Laya.AnimationClip2D",
+  "shortName": "AnimationClip2D",
+  "kind": "类",
+  "signature": "class AnimationClip2D extends Resource",
+  "signatures": [
+    "class AnimationClip2D extends Resource"
+  ],
+  "summary": "用于处理2D动画片段的类。",
+  "summary-en": "Class for parsing and storing 2D animation data.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Resource",
+      "slug": "Resource"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-tween",
+          "name": "tween",
+          "signature": "static tween: {\n    Linear: (t: number, b: number, c: number, d: number) => number;\n    Quad_EaseIn: (t: number, b: number, c: number, d: number) => number;\n    Quad_EaseOut: (t: number, b: number, c: number, d: number) => number;\n    Quad_EaseInOut: (t: number, b: number, c: number, d: number) => number;\n    Cubic_EaseIn: (t: number, b: number, c: number, d: number) => number;\n    Cubic_EaseOut: (t: number, b: number, c: number, d: number) => number;\n    Cubic_EaseInOut: (t: number, b: number, c: number, d: number) => number;\n    Quart_EaseIn: (t: number, b: number, c: number, d: number) => number;\n    Quart_EaseOut: (t: number, b: number, c: number, d: number) => number;\n    Quart_EaseInOut: (t: number, b: number, c: number, d: number) => number;\n    Quint_EaseIn: (t: number, b: number, c: number, d: number) => number;\n    Quint_EaseOut: (t: number, b: number, c: number, d: number) => number;\n    Quint_EaseInOut: (t: number, b: number, c: number, d: number) => number;\n    Sine_EaseIn: (t: number, b: number, c: number, d: number) => number;\n    Sine_EaseOut: (t: number, b: number, c: number, d: number) => number;\n    Sine_EaseInOut: (t: number, b: number, c: number, d: number) => number;\n    Expo_EaseIn: (t: number, b: number, c: number, d: number) => number;\n    Expo_EaseOut: (t: number, b: number, c: number, d: number) => number;\n    Expo_EaseInOut: (t: number, b: number, c: number, d: number) => number;\n    Circ_EaseIn: (t: number, b: number, c: number, d: number) => number;\n    Circ_EaseOut: (t: number, b: number, c: number, d: number) => number;\n    Circ_EaseInOut: (t: number, b: number, c: number, d: number) => number;\n    Elastic_EaseIn: (t: number, b: number, c: number, d: number, a: number, p: number) => number;\n    Elastic_EaseOut: (t: number, b: number, c: number, d: number, a: number, p: number) => number;\n    Elastic_EaseInOut: (t: number, b: number, c: number, d: number, a: number, p: number) => number;\n    Back_EaseIn: (t: number, b: number, c: number, d: number, s?: number) => number;\n    Back_EaseOut: (t: number, b: number, c: number, d: number, s?: number) => number;\n    Back_EaseInOut: (t: number, b: number, c: number, d: number, s?: number) => number;\n    Bounce_EaseIn: (t: number, b: number, c: number, d: number) => number;\n    Bounce_EaseOut: (t: number, b: number, c: number, d: number) => number;\n    Bounce_EaseInOut: (t: number, b: number, c: number, d: number) => number;\n    hermiteInterpolate: (outTangent: number, inTangent: number, startValue: number, endValue: number, t: number, dur: number) => number;\n};",
+          "summary": "动画补帧函数",
+          "summary-en": "Animation frame filling function",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-islooping",
+          "name": "islooping",
+          "signature": "islooping: boolean;",
+          "summary": "是否循环",
+          "summary-en": "Is it a loop?",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "构造方法，创建AnimationClip2D对象。",
+          "summary-en": "Constructor method. ctructs a AnimationClip2D object.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-duration",
+          "name": "duration",
+          "signature": "duration(): number;",
+          "summary": "动画时长",
+          "summary-en": "Animation duration",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-hermiteCurveSplineWeight",
+          "name": "hermiteCurveSplineWeight",
+          "signature": "hermiteCurveSplineWeight(frameValue: number, frametime: number, frameOutWeight: number, frameOutTangent: number, nextframeValue: number, nextframetime: number, nextframeInweight: number, nextframeIntangent: number, time: number): number;",
+          "summary": "hermite插值算法",
+          "summary-en": "hermite interpolation algorithm",
+          "meta": [
+            {
+              "label": "frameValue",
+              "value": "上一帧值",
+              "value-en": "The value of the previous keyframe."
+            },
+            {
+              "label": "frametime",
+              "value": "上一帧时间",
+              "value-en": "The time point of the previous keyframe."
+            },
+            {
+              "label": "frameOutWeight",
+              "value": "上一帧权重",
+              "value-en": "The weight of the outgoing tangent for the previous keyframe."
+            },
+            {
+              "label": "frameOutTangent",
+              "value": "上一帧切线",
+              "value-en": "The outgoing tangent value for the previous keyframe."
+            },
+            {
+              "label": "nextframeValue",
+              "value": "下一帧值",
+              "value-en": "The value of the next keyframe."
+            },
+            {
+              "label": "nextframetime",
+              "value": "下一帧时间",
+              "value-en": "The time point of the next keyframe."
+            },
+            {
+              "label": "nextframeInweight",
+              "value": "下一帧权重",
+              "value-en": "The weight of the incoming tangent for the next keyframe."
+            },
+            {
+              "label": "nextframeIntangent",
+              "value": "下一帧切线",
+              "value-en": "The incoming tangent value for the next keyframe."
+            },
+            {
+              "label": "time",
+              "value": "时间",
+              "value-en": "The current time."
+            },
+            {
+              "label": "返回值",
+              "value": "指定时间的插值。",
+              "value-en": "The interpolated value at the specified time."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addEvent",
+          "name": "addEvent",
+          "signature": "addEvent(event: Animation2DEvent): void;",
+          "summary": "添加动画事件",
+          "summary-en": "Adds an animation event to the animation timeline.",
+          "meta": [
+            {
+              "label": "event",
+              "value": "动画事件",
+              "value-en": "The animation event to be added."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "用于处理2D动画片段的类。",
+    "summary-en": "Class for parsing and storing 2D animation data.",
+    "letter": "A",
+    "keywords": "tween islooping constructor duration hermiteCurveSplineWeight addEvent"
+  }
+}

@@ -1,0 +1,261 @@
+{
+  "slug": "CurvePath",
+  "name": "Laya.CurvePath",
+  "shortName": "CurvePath",
+  "kind": "类",
+  "signature": "class CurvePath",
+  "signatures": [
+    "class CurvePath"
+  ],
+  "summary": "",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-rotationType",
+          "name": "rotationType",
+          "signature": "rotationType: RotationType;",
+          "summary": "0或者null为不旋转，1为沿路径曲线路径旋转，2为沿运动路径旋转",
+          "summary-en": "0 or null for no rotation, 1 for rotating along the path curve, 2 for rotating along the motion path",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-length",
+          "name": "get length",
+          "signature": "get length(): number;",
+          "summary": "曲线的总长度。",
+          "summary-en": "The total length of the curve.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-segmentCount",
+          "name": "get segmentCount",
+          "signature": "get segmentCount(): number;",
+          "summary": "获得曲线上的分段数。",
+          "summary-en": "Get the segment count of the curve.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor();",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-create",
+          "name": "create",
+          "signature": "create(...points: ReadonlyArray<PathPoint>): void;",
+          "summary": "创建一条曲线。",
+          "summary-en": "Create a curve.",
+          "meta": [
+            {
+              "label": "points",
+              "value": "点列表。",
+              "value-en": "Point list."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clear",
+          "name": "clear",
+          "signature": "clear(): void;",
+          "summary": "清空曲线。",
+          "summary-en": "Clear the curve.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getRotationAt",
+          "name": "getRotationAt",
+          "signature": "getRotationAt(t: number, is2D?: boolean, out?: Vector3): Vector3;",
+          "summary": "获取曲线上指定距离点的旋转角度（切线方向）。\n自动检测2D/3D数据并返回相应的旋转格式。\n对于2D数据（z=0），返回Vector3(0, 0, 旋转角度)。\n对于3D数据，返回Vector3(俯仰角, 偏航角, 滚转角)。",
+          "summary-en": "Get the rotation (tangent direction) on the curve at the specified distance.\nAutomatically detects 2D/3D data and returns appropriate rotation format.\nFor 2D data (z=0), returns Vector3(0, 0, rotationAngle).\nFor 3D data, returns Vector3(pitch, yaw, roll).",
+          "meta": [
+            {
+              "label": "t",
+              "value": "距离值，它应该是0到1之间的值。",
+              "value-en": "Distance value. It should be a value between 0 and 1."
+            },
+            {
+              "label": "is2D",
+              "value": "曲线是否为2D。如果为true，方法将返回2D格式的旋转；如果为false，将返回3D格式的旋转。",
+              "value-en": "Whether the curve is 2D. If true, the method will return rotation in 2D format. If false, it will return rotation in 3D format."
+            },
+            {
+              "label": "out",
+              "value": "可选的输出Vector3用于存储结果。如果未提供，将创建新的Vector3。",
+              "value-en": "Optional output Vector3 to store the result. If not provided, a new Vector3 will be created."
+            },
+            {
+              "label": "返回值",
+              "value": "表示指定点切线方向的旋转角度（度）。",
+              "value-en": "The rotation angles in degrees representing the tangent direction at the specified point."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getPointAt",
+          "name": "getPointAt",
+          "signature": "getPointAt(t: number): Readonly<Vector3>;",
+          "summary": "获取曲线上的指定距离的点。",
+          "summary-en": "Get the point on the curve at the specified distance.",
+          "meta": [
+            {
+              "label": "t",
+              "value": "距离值，它应该是0到1之间的值。",
+              "value-en": "Distance value. It should be a value between 0 and 1."
+            },
+            {
+              "label": "返回值",
+              "value": "曲线上的指定距离的点。",
+              "value-en": "The point on the curve at the specified distance."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getAnchorsInSegment",
+          "name": "getAnchorsInSegment",
+          "signature": "getAnchorsInSegment(segmentIndex: number, out?: Array<Vector3>): Array<Readonly<Vector3>>;",
+          "summary": "获取指定分段的锚点。",
+          "summary-en": "Get the anchor points of the specified segment.",
+          "meta": [
+            {
+              "label": "segmentIndex",
+              "value": "分段的索引。",
+              "value-en": "The index of the segment."
+            },
+            {
+              "label": "out",
+              "value": "用于存储结果的数组。",
+              "value-en": "The array to store the result."
+            },
+            {
+              "label": "返回值",
+              "value": "指定分段的锚点。",
+              "value-en": "The anchor points of the specified segment."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getPointsInSegment",
+          "name": "getPointsInSegment",
+          "signature": "getPointsInSegment(segmentIndex: number, t0: number, t1: number, outPoints?: Array<Vector3>, outTs?: Array<number>, pointDensity?: number): Array<Vector3>;",
+          "summary": "获取指定分段中的点。",
+          "summary-en": "Get the points in the specified segment.",
+          "meta": [
+            {
+              "label": "segmentIndex",
+              "value": "分段的索引。",
+              "value-en": "The index of the segment."
+            },
+            {
+              "label": "t0",
+              "value": "分段的起始距离值，应该是0到1之间的值。",
+              "value-en": "The start distance of the segment. It should be a value between 0 and 1."
+            },
+            {
+              "label": "t1",
+              "value": "分段的结束距离值，应该是0到1之间的值。",
+              "value-en": "The end distance of the segment. It should be a value between 0 and 1."
+            },
+            {
+              "label": "outPoints",
+              "value": "用于存储结果的数组。",
+              "value-en": "The array to store the result."
+            },
+            {
+              "label": "outTs",
+              "value": "用于存储每个点的距离值的数组。",
+              "value-en": "The array to store the distance value of each point."
+            },
+            {
+              "label": "pointDensity",
+              "value": "点的密度，表示两个点之间的距离值的步长。默认是0.1。",
+              "value-en": "The density of the points. It means the step of distance value between two points. Default is 0.1."
+            },
+            {
+              "label": "返回值",
+              "value": "指定分段中的点。",
+              "value-en": "The points in the specified segment."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getAllPoints",
+          "name": "getAllPoints",
+          "signature": "getAllPoints(out?: Array<Vector3>, outTs?: Array<number>, pointDensity?: number): Array<Vector3>;",
+          "summary": "获取曲线上的所有点。",
+          "summary-en": "Get all the points on the curve.",
+          "meta": [
+            {
+              "label": "out",
+              "value": "用于存储结果的数组。",
+              "value-en": "The array to store the result."
+            },
+            {
+              "label": "outTs",
+              "value": "用于存储每个点的距离值的数组。",
+              "value-en": "The array to store the distance value of each point."
+            },
+            {
+              "label": "pointDensity",
+              "value": "点的密度，表示两个点之间的距离值的步长。默认是0.1。",
+              "value-en": "The density of the points. It means the step of distance value between two points. Default is 0.1."
+            },
+            {
+              "label": "返回值",
+              "value": "曲线上的所有点。",
+              "value-en": "All the points on the curve."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "",
+    "letter": "C",
+    "keywords": "rotationType constructor length create clear getRotationAt getPointAt segmentCount getAnchorsInSegment getPointsInSegment getAllPoints"
+  }
+}

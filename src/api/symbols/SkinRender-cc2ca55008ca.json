@@ -1,0 +1,283 @@
+{
+  "slug": "SkinRender",
+  "name": "Laya.SkinRender",
+  "shortName": "SkinRender",
+  "kind": "类",
+  "signature": "class SkinRender implements IVBIBUpdate",
+  "signatures": [
+    "class SkinRender implements IVBIBUpdate"
+  ],
+  "summary": "SkinRender 类用于渲染 Spine 皮肤。",
+  "summary-en": "SkinRender used for rendering Spine skins.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IVBIBUpdate",
+      "slug": "IVBIBUpdate"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-owner",
+          "name": "owner",
+          "signature": "owner: SpineOptimizeRender;",
+          "summary": "此 SkinRender 的所有者。",
+          "summary-en": "The owner of this SkinRender.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-name",
+          "name": "name",
+          "signature": "name: string;",
+          "summary": "皮肤的名称。",
+          "summary-en": "The name of the skin.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-geo",
+          "name": "geo",
+          "signature": "geo: IRenderGeometryElement;",
+          "summary": "用于渲染的几何体。",
+          "summary-en": "The geometry for rendering.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-elements",
+          "name": "elements",
+          "signature": "elements: [\n    Material,\n    number,\n    number\n][];",
+          "summary": "渲染元素数组。",
+          "summary-en": "Array of rendering elements.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-elementsMap",
+          "name": "elementsMap",
+          "signature": "elementsMap: Map<number, ElementCreator>;",
+          "summary": "元素创建器的映射。",
+          "summary-en": "Map of element creators.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-templet",
+          "name": "templet",
+          "signature": "templet: SpineTemplet;",
+          "summary": "Spine 模板。",
+          "summary-en": "The Spine template.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-skinAttachType",
+          "name": "skinAttachType",
+          "signature": "skinAttachType: ESpineRenderType;",
+          "summary": "皮肤附件的类型。",
+          "summary-en": "The type of skin attachment.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-currentData",
+          "name": "currentData",
+          "signature": "currentData: {\n    material?: Material;\n    textureName: string;\n    blendMode: number;\n    offset: number;\n    length: number;\n};",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-currentMaterials",
+          "name": "currentMaterials",
+          "signature": "currentMaterials: Material[];",
+          "summary": "当前材质数组。",
+          "summary-en": "Array of current materials.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-vertexBones",
+          "name": "vertexBones",
+          "signature": "vertexBones: number;",
+          "summary": "影响一个顶点的最大骨骼数。",
+          "summary-en": "The number of bones that affect a vertex.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(owner: SpineOptimizeRender, skinAttach: SkinAttach);",
+          "summary": "创建 SkinRender 的新实例。",
+          "summary-en": "Create a new instance of SkinRender.",
+          "meta": [
+            {
+              "label": "owner",
+              "value": "拥有此 SkinRender 的 SpineOptimizeRender。",
+              "value-en": "The SpineOptimizeRender that owns this SkinRender."
+            },
+            {
+              "label": "skinAttach",
+              "value": "SkinAttach 数据。",
+              "value-en": "The SkinAttach data."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getMaterialByName",
+          "name": "getMaterialByName",
+          "signature": "getMaterialByName(name: string, blendMode: number): Material;",
+          "summary": "通过名称和混合模式获取材质。",
+          "summary-en": "Get material by name and blend mode.",
+          "meta": [
+            {
+              "label": "name",
+              "value": "纹理的名称。",
+              "value-en": "The name of the texture."
+            },
+            {
+              "label": "blendMode",
+              "value": "混合模式。",
+              "value-en": "The blend mode."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateVB",
+          "name": "updateVB",
+          "signature": "updateVB(vertexArray: Float32Array, vbLength: number): void;",
+          "summary": "更新顶点缓冲区。",
+          "summary-en": "Update the vertex buffer.",
+          "meta": [
+            {
+              "label": "vertexArray",
+              "value": "新的顶点数据。",
+              "value-en": "The new vertex data."
+            },
+            {
+              "label": "vbLength",
+              "value": "顶点数据的长度。",
+              "value-en": "The length of the vertex data."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateIB",
+          "name": "updateIB",
+          "signature": "updateIB(indexArray: Uint16Array | Uint32Array, type: IndexFormat, size: number, ibLength: number, mutiRenderData: MultiRenderData, isMuti: boolean): void;",
+          "summary": "更新索引缓冲区。",
+          "summary-en": "Update the index buffer.",
+          "meta": [
+            {
+              "label": "indexArray",
+              "value": "新的索引数据。",
+              "value-en": "The new index data."
+            },
+            {
+              "label": "ibLength",
+              "value": "索引数据的长度。",
+              "value-en": "The length of the index data."
+            },
+            {
+              "label": "mutiRenderData",
+              "value": "多重渲染数据。",
+              "value-en": "Multi-render data."
+            },
+            {
+              "label": "isMuti",
+              "value": "指示是否为多重渲染。",
+              "value-en": "Indicates if it's multi-rendering."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-init",
+          "name": "init",
+          "signature": "init(skeleton: spine.Skeleton, templet: SpineTemplet, renderNode: Spine2DRenderNode): void;",
+          "summary": "初始化 SkinRender。",
+          "summary-en": "Initialize the SkinRender.",
+          "meta": [
+            {
+              "label": "skeleton",
+              "value": "Spine 骨骼。",
+              "value-en": "The Spine skeleton."
+            },
+            {
+              "label": "templet",
+              "value": "Spine 模板。",
+              "value-en": "The Spine template."
+            },
+            {
+              "label": "renderNode",
+              "value": "Spine2D 渲染节点。",
+              "value-en": "The Spine2D render node."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-render",
+          "name": "render",
+          "signature": "render(time: number): void;",
+          "summary": "在特定时间渲染皮肤。",
+          "summary-en": "Render the skin at a specific time.",
+          "meta": [
+            {
+              "label": "time",
+              "value": "要渲染的时间。",
+              "value-en": "The time to render at."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "SkinRender 类用于渲染 Spine 皮肤。",
+    "summary-en": "SkinRender used for rendering Spine skins.",
+    "letter": "S",
+    "keywords": "owner name geo elements elementsMap templet skinAttachType currentData currentMaterials vertexBones constructor getMaterialByName updateVB updateIB init render"
+  }
+}

@@ -1,0 +1,817 @@
+{
+  "slug": "LargeTexBase",
+  "name": "Laya.LargeTexBase",
+  "shortName": "LargeTexBase",
+  "kind": "类",
+  "signature": "class LargeTexBase",
+  "signatures": [
+    "class LargeTexBase"
+  ],
+  "summary": "",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-EXTEND_SIZE",
+          "name": "EXTEND_SIZE",
+          "signature": "EXTEND_SIZE: number;",
+          "summary": "纹理扩边量（可减少黑边）",
+          "summary-en": "The texture expansion size (can reduce black edges)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TEX_SIZE_MIN",
+          "name": "TEX_SIZE_MIN",
+          "signature": "TEX_SIZE_MIN: number;",
+          "summary": "参与合并的小纹理最小允许尺寸，超过这个尺寸将不参与合并",
+          "summary-en": "The minimum size of small textures that can be merged, beyond which they will not be merged",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-TEX_SIZE_MAX",
+          "name": "TEX_SIZE_MAX",
+          "signature": "TEX_SIZE_MAX: number;",
+          "summary": "参与合并的小纹理最大允许尺寸，超过这个尺寸将不参与合并",
+          "summary-en": "The maximum allowed size of small textures that can be merged, beyond which they will not be merged",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-mipMap",
+          "name": "mipMap",
+          "signature": "mipMap: boolean;",
+          "summary": "是否启用MipMap",
+          "summary-en": "Whether to enable MipMap",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-texWrap",
+          "name": "texWrap",
+          "signature": "texWrap: WrapMode;",
+          "summary": "纹理重复模式",
+          "summary-en": "Texture repeat mode",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-texMode",
+          "name": "texMode",
+          "signature": "texMode: FilterMode;",
+          "summary": "纹理采样模式",
+          "summary-en": "Texture sampling mode",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-texAnisoLevel",
+          "name": "texAnisoLevel",
+          "signature": "texAnisoLevel: number;",
+          "summary": "各向异性值",
+          "summary-en": "Anisotropic value",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-texFormat",
+          "name": "texFormat",
+          "signature": "texFormat: RenderTargetFormat;",
+          "summary": "大纹理像素格式",
+          "summary-en": "Large texture pixel format",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-backColor",
+          "name": "backColor",
+          "signature": "backColor: Vector4;",
+          "summary": "背景色",
+          "summary-en": "Background color",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-LARGE_TEX_W",
+          "name": "LARGE_TEX_W",
+          "signature": "LARGE_TEX_W: number;",
+          "summary": "大纹理宽度",
+          "summary-en": "Large texture width",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-LARGE_TEX_H",
+          "name": "LARGE_TEX_H",
+          "signature": "LARGE_TEX_H: number;",
+          "summary": "大纹理高度",
+          "summary-en": "Large texture height",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-LARGE_TEX_N",
+          "name": "LARGE_TEX_N",
+          "signature": "LARGE_TEX_N: number;",
+          "summary": "大纹理最大数量",
+          "summary-en": "Large texture maximum number",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-delay",
+          "name": "delay",
+          "signature": "delay: number;",
+          "summary": "延迟时间 30ms",
+          "summary-en": "Delay time 30ms",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-totalCapacity",
+          "name": "totalCapacity",
+          "signature": "totalCapacity: number;",
+          "summary": "总容量",
+          "summary-en": "Total capacity",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-usedCapacity",
+          "name": "usedCapacity",
+          "signature": "usedCapacity: number;",
+          "summary": "已经使用的容量",
+          "summary-en": "Used capacity",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-sRGB",
+          "name": "sRGB",
+          "signature": "sRGB: boolean;",
+          "summary": "是否sRGB空间",
+          "summary-en": "Whether sRGB space",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-gammaCorrection",
+          "name": "gammaCorrection",
+          "signature": "gammaCorrection: number;",
+          "summary": "纹理的伽马校正值。如果设置为1.0，则纹理采样将为线性，不进行任何校正。",
+          "summary-en": "The gamma correction value of the texture. If set to 1.0, texture sampling will be linear without any correction.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-checkDup",
+          "name": "checkDup",
+          "signature": "checkDup: boolean;",
+          "summary": "是否查重",
+          "summary-en": "Whether to check duplicates",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-autoExtend",
+          "name": "autoExtend",
+          "signature": "autoExtend: boolean;",
+          "summary": "是否自动扩展大图数量",
+          "summary-en": "Whether to automatically extend the number of large textures",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-immediately",
+          "name": "immediately",
+          "signature": "immediately: boolean;",
+          "summary": "是否立即执行合并",
+          "summary-en": "Whether to immediately execute merging",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-largeTexs",
+          "name": "largeTexs",
+          "signature": "largeTexs: LargeTex[];",
+          "summary": "合并的大纹理对象",
+          "summary-en": "Merged large texture objects",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroyed",
+          "name": "destroyed",
+          "signature": "destroyed: boolean;",
+          "summary": "是否已销毁",
+          "summary-en": "Whether destroyed",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-gpuMemory",
+          "name": "gpuMemory",
+          "signature": "gpuMemory: number;",
+          "summary": "显存使用量",
+          "summary-en": "GPU memory usage",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-id",
+          "name": "id",
+          "signature": "id: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-name",
+          "name": "name",
+          "signature": "name: string;",
+          "summary": "大图合集名称",
+          "summary-en": "Large texture set name",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateHook",
+          "name": "updateHook",
+          "signature": "updateHook: (index: number, completedIds: number[]) => void;",
+          "summary": "更新钩子",
+          "summary-en": "Update hook",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(largeTexsize: number[], ltn: number, tsm?: number, exs?: number, texFormat?: RenderTargetFormat);",
+          "summary": "",
+          "meta": [
+            {
+              "label": "largeTexsize",
+              "value": "大纹理像素尺寸（尺寸要符合2次幂）",
+              "value-en": "large texture size(size must be a power of 2)"
+            },
+            {
+              "label": "ltn",
+              "value": "大纹理数量上限",
+              "value-en": "large texture number limit"
+            },
+            {
+              "label": "tsm",
+              "value": "小纹理单元尺寸（小纹理最小尺寸）",
+              "value-en": "small texture unit size (small texture minimum size)"
+            },
+            {
+              "label": "exs",
+              "value": "小纹理扩边尺寸",
+              "value-en": "small texture extend size"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-onUpdate",
+          "name": "onUpdate",
+          "signature": "onUpdate(force?: boolean): boolean;",
+          "summary": "响应更新",
+          "summary-en": "Response update",
+          "meta": [
+            {
+              "label": "force",
+              "value": "强制更新",
+              "value-en": "force update"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-adjustLtn",
+          "name": "adjustLtn",
+          "signature": "adjustLtn(add?: number): void;",
+          "summary": "调整大纹理数量上限",
+          "summary-en": "Adjust the maximum number of large textures",
+          "meta": [
+            {
+              "label": "add",
+              "value": "增加量",
+              "value-en": "add amount"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-calculateGpuMemory",
+          "name": "calculateGpuMemory",
+          "signature": "calculateGpuMemory(): number;",
+          "summary": "统计显存使用量",
+          "summary-en": "Calculate the GPU memory usage",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getLoadUsageRate",
+          "name": "getLoadUsageRate",
+          "signature": "getLoadUsageRate(): number;",
+          "summary": "获取当前使用率（百分比）",
+          "summary-en": "Get the current usage rate (percentage)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-fillWithColor",
+          "name": "fillWithColor",
+          "signature": "fillWithColor(largeTextureIndex: number, x: number, y: number, w: number, h: number, r: number, g: number, b: number, a?: number): void;",
+          "summary": "大图指定位置用颜色填充",
+          "meta": [
+            {
+              "label": "largeTextureIndex",
+              "value": "大纹理序号"
+            },
+            {
+              "label": "x",
+              "value": "位置x"
+            },
+            {
+              "label": "y",
+              "value": "位置y"
+            },
+            {
+              "label": "w",
+              "value": "宽度"
+            },
+            {
+              "label": "h",
+              "value": "高度"
+            },
+            {
+              "label": "r",
+              "value": "红色成分（0~255）"
+            },
+            {
+              "label": "g",
+              "value": "绿色成分（0~255）"
+            },
+            {
+              "label": "b",
+              "value": "蓝色成分（0~255）"
+            },
+            {
+              "label": "a",
+              "value": "Alpha（0~255）"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-calcFitTexSize",
+          "name": "calcFitTexSize",
+          "signature": "static calcFitTexSize(tex: Texture2D[], scale: number, tsm: number, exs: number, tp?: any): number[];",
+          "summary": "根据一批小纹理计算大纹理尺寸和高宽",
+          "meta": [
+            {
+              "label": "tp",
+              "value": "合并情况"
+            },
+            {
+              "label": "返回值",
+              "value": "[宽，高，利用率]"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-areTextureMerged",
+          "name": "areTextureMerged",
+          "signature": "areTextureMerged(ui: number | string, largeTextureIndex?: number): boolean;",
+          "summary": "指定的贴图是否都已经在大图合集上",
+          "meta": [
+            {
+              "label": "ui",
+              "value": "贴图id或url"
+            },
+            {
+              "label": "largeTextureIndex",
+              "value": "大纹理序号"
+            },
+            {
+              "label": "返回值",
+              "value": "是否都已经在大图合集上"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-areAllTexturesIncluded",
+          "name": "areAllTexturesIncluded",
+          "signature": "areAllTexturesIncluded(texs: Texture2D[]): boolean;",
+          "summary": "指定的贴图是否都已经在大图合集上",
+          "meta": [
+            {
+              "label": "texs",
+              "value": "贴图组"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-hasEnoughSpace",
+          "name": "hasEnoughSpace",
+          "signature": "hasEnoughSpace(tex: Texture2D[], scale: number, largeTextureIndex: number): boolean;",
+          "summary": "大图合集指定纹理空间是否够用",
+          "meta": [
+            {
+              "label": "tex",
+              "value": "小纹理数组"
+            },
+            {
+              "label": "scale",
+              "value": "放缩系数"
+            },
+            {
+              "label": "largeTextureIndex",
+              "value": "大纹理序号"
+            },
+            {
+              "label": "返回值",
+              "value": "够用true，不够用false"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-findAvailableLargeTextureCode",
+          "name": "findAvailableLargeTextureCode",
+          "signature": "findAvailableLargeTextureCode(tex: Texture2D[], scale: number): number;",
+          "summary": "获取具有足够空间的大纹理编号",
+          "meta": [
+            {
+              "label": "tex",
+              "value": "小纹理数组"
+            },
+            {
+              "label": "scale",
+              "value": "放缩系数"
+            },
+            {
+              "label": "返回值",
+              "value": "成功大纹理编号，失败-1"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addTexturesToLargeTexture",
+          "name": "addTexturesToLargeTexture",
+          "signature": "addTexturesToLargeTexture(texs: Texture2D[], scale: number, largeTextureIndex: number, needRemove?: boolean): boolean;",
+          "summary": "将一组小纹理合并到指定的大纹理中",
+          "meta": [
+            {
+              "label": "texs",
+              "value": "小纹理数组"
+            },
+            {
+              "label": "scale",
+              "value": "放缩系数"
+            },
+            {
+              "label": "largeTextureIndex",
+              "value": "大纹理编号"
+            },
+            {
+              "label": "needRemove",
+              "value": "小纹理用完后是否需要删除"
+            },
+            {
+              "label": "返回值",
+              "value": "成功true，失败false，如果失败，所有的小纹理都没有合并进大纹理中"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addTexture",
+          "name": "addTexture",
+          "signature": "addTexture(tex: Texture2D, scale?: number, largeTextureIndex?: number, url?: string, needRemove?: boolean): number;",
+          "summary": "添加小纹理",
+          "meta": [
+            {
+              "label": "tex",
+              "value": "纹理对象"
+            },
+            {
+              "label": "scale",
+              "value": "放缩系数（0.1~10.0）"
+            },
+            {
+              "label": "largeTextureIndex",
+              "value": "指定大图纹理编号（-1：不指定）"
+            },
+            {
+              "label": "url",
+              "value": "纹理URL"
+            },
+            {
+              "label": "needRemove",
+              "value": "小纹理用完后是否需要删除"
+            },
+            {
+              "label": "返回值",
+              "value": "成功大纹理编号，失败-1"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-addPlaceholder",
+          "name": "addPlaceholder",
+          "signature": "addPlaceholder(url: string, w: number, h: number, scale?: number, largeTextureIndex?: number): number;",
+          "summary": "添加纹理占位符",
+          "meta": [
+            {
+              "label": "url",
+              "value": "纹理资源"
+            },
+            {
+              "label": "w",
+              "value": "纹理宽度"
+            },
+            {
+              "label": "h",
+              "value": "纹理高度"
+            },
+            {
+              "label": "scale",
+              "value": "放缩系数（0.1~10.0）"
+            },
+            {
+              "label": "largeTextureIndex",
+              "value": "指定大图纹理编号（-1：不指定）"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateTexture",
+          "name": "updateTexture",
+          "signature": "updateTexture(tex: Texture2D, scale?: number, largeTextureIndex?: number, url?: string, needRemove?: boolean): number;",
+          "summary": "更新小纹理",
+          "meta": [
+            {
+              "label": "tex",
+              "value": "纹理对象"
+            },
+            {
+              "label": "scale",
+              "value": "放缩系数（0.1~10.0）"
+            },
+            {
+              "label": "largeTextureIndex",
+              "value": "指定大图纹理编号（-1：不指定）"
+            },
+            {
+              "label": "url",
+              "value": "纹理URL"
+            },
+            {
+              "label": "needRemove",
+              "value": "小纹理用完后是否需要删除"
+            },
+            {
+              "label": "返回值",
+              "value": "成功大纹理编号，失败-1"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getTexture",
+          "name": "getTexture",
+          "signature": "getTexture(iu: number | string, largeTextureIndex?: number): TextureOut;",
+          "summary": "获取纹理和UV",
+          "meta": [
+            {
+              "label": "iu",
+              "value": "小纹理id或url"
+            },
+            {
+              "label": "largeTextureIndex",
+              "value": "大纹理编号"
+            },
+            {
+              "label": "返回值",
+              "value": "纹理对象"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getTextureByRef",
+          "name": "getTextureByRef",
+          "signature": "getTextureByRef(tex: Texture2D, largeTextureIndex?: number): TextureOut;",
+          "summary": "获取纹理和UV",
+          "meta": [
+            {
+              "label": "tex",
+              "value": "纹理对象"
+            },
+            {
+              "label": "largeTextureIndex",
+              "value": "大纹理编号"
+            },
+            {
+              "label": "返回值",
+              "value": "纹理对象"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getLargeTex",
+          "name": "getLargeTex",
+          "signature": "getLargeTex(largeTextureIndex: number): LargeTex;",
+          "summary": "根据大图纹理序号获取大纹理",
+          "meta": [
+            {
+              "label": "largeTextureIndex",
+              "value": "大纹理编号"
+            },
+            {
+              "label": "返回值",
+              "value": "大纹理或null"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeTexture",
+          "name": "removeTexture",
+          "signature": "removeTexture(iu: number | string, largeTextureIndex?: number): void;",
+          "summary": "删除小纹理",
+          "meta": [
+            {
+              "label": "iu",
+              "value": "小纹理id或url"
+            },
+            {
+              "label": "largeTextureIndex",
+              "value": "大纹理编号(-1: 不指定)"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-clear",
+          "name": "clear",
+          "signature": "clear(): void;",
+          "summary": "清空，重用对象",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(keepRes?: boolean): void;",
+          "summary": "销毁对象，清理内存",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-removeAllTextures",
+          "name": "removeAllTextures",
+          "signature": "removeAllTextures(): void;",
+          "summary": "清除所有纹理",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-createLargeTex",
+          "name": "createLargeTex",
+          "signature": "createLargeTex(largeTextureIndex: number, sRGB?: boolean, gammaCorrection?: number): void;",
+          "summary": "创建大纹理",
+          "meta": [
+            {
+              "label": "largeTextureIndex",
+              "value": "大纹理编号"
+            },
+            {
+              "label": "sRGB",
+              "value": "大图是否sRGB格式"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-calcTexSize",
+          "name": "calcTexSize",
+          "signature": "static calcTexSize(tw: number, th: number, scale: number, tsm: number, exs: number): number[];",
+          "summary": "计算纹理分块尺寸",
+          "meta": [
+            {
+              "label": "tw",
+              "value": "纹理宽度"
+            },
+            {
+              "label": "th",
+              "value": "纹理高度"
+            },
+            {
+              "label": "scale",
+              "value": "放缩系数"
+            },
+            {
+              "label": "tsm",
+              "value": "最小尺寸"
+            },
+            {
+              "label": "exs",
+              "value": "边缘扩展"
+            },
+            {
+              "label": "返回值",
+              "value": "[宽，高，水平块数，垂直块数]"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "",
+    "letter": "L",
+    "keywords": "EXTEND_SIZE TEX_SIZE_MIN TEX_SIZE_MAX mipMap texWrap texMode texAnisoLevel texFormat backColor LARGE_TEX_W LARGE_TEX_H LARGE_TEX_N delay totalCapacity usedCapacity sRGB gammaCorrection checkDup autoExtend immediately largeTexs destroyed gpuMemory id name updateHook constructor onUpdate adjustLtn calculateGpuMemory getLoadUsageRate fillWithColor calcFitTexSize areTextureMerged areAllTexturesIncluded hasEnoughSpace findAvailableLargeTextureCode addTexturesToLargeTexture addTexture addPlaceholder updateTexture getTexture getTextureByRef getLargeTex removeTexture clear destroy removeAllTextures createLargeTex calcTexSize"
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "slug": "FontClip",
+  "name": "Laya.FontClip",
+  "shortName": "FontClip",
+  "kind": "类",
+  "signature": "class FontClip extends Clip",
+  "signatures": [
+    "class FontClip extends Clip"
+  ],
+  "summary": "字体切片，简化版的位图字体，只需设置一个切片图片和文字内容即可使用，效果同位图字体\n使用方式：设置位图字体皮肤skin，设置皮肤对应的字体内容sheet（如果多行，可以使用空格换行）\n示例：\nfontClip.skin = \"font1.png\";//设置皮肤\nfontClip.sheet = \"abc123 456\";//设置皮肤对应的内容，空格换行。此皮肤为2行5列（显示时skin会被等分为2行5列），第一行对应的文字为\"abc123\"，第二行为\"456\"\nfontClip.value = \"a1326\";//显示\"a1326\"文字",
+  "summary-en": "Font clipping for simplified bitmap fonts, which can be used by setting a slice image and text content, similar to bitmap fonts.\nUsage: Set the skin for the bitmap font and the corresponding font content sheet (if multiple lines are needed, use spaces for line breaks).",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Clip",
+      "slug": "Clip"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-index",
+          "name": "get index",
+          "signature": "get index(): number;",
+          "summary": "字体切片索引。",
+          "summary-en": "Font clip index.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-index",
+          "name": "set index",
+          "signature": "set index(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sheet",
+          "name": "get sheet",
+          "signature": "get sheet(): string;",
+          "summary": "字体切片的内容，空格表示换行符。",
+          "summary-en": "The content of the font clip, with spaces representing line breaks.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-sheet",
+          "name": "set sheet",
+          "signature": "set sheet(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-value",
+          "name": "get value",
+          "signature": "get value(): string;",
+          "summary": "字体切片的显示内容。",
+          "summary-en": "Gets the display content of the font clip.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-value",
+          "name": "set value",
+          "signature": "set value(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-direction",
+          "name": "get direction",
+          "signature": "get direction(): string;",
+          "summary": "字体切片字符的布局方向。\n默认值为 \"horizontal\"。\n取值：\n\"horizontal\": 表示水平布局。\n\"vertical\": 表示垂直布局。",
+          "summary-en": "Layout direction of the font clip characters.\nThe default value is \"horizontal\".\nvalues:\n\"horizontal\": Indicates a horizontal layout.\n\"vertical\": Indicates a vertical layout.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-direction",
+          "name": "set direction",
+          "signature": "set direction(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-spaceX",
+          "name": "get spaceX",
+          "signature": "get spaceX(): number;",
+          "summary": "字体切片中字符的X轴方向间隙。",
+          "summary-en": "The X-axis spacing between characters in the font clip.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-spaceX",
+          "name": "set spaceX",
+          "signature": "set spaceX(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-spaceY",
+          "name": "get spaceY",
+          "signature": "get spaceY(): number;",
+          "summary": "字体切片中字符的Y轴方向间隙。",
+          "summary-en": "The Y-axis spacing between characters in the font clip.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-spaceY",
+          "name": "set spaceY",
+          "signature": "set spaceY(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-align",
+          "name": "get align",
+          "signature": "get align(): string;",
+          "summary": "水平对齐方式。",
+          "summary-en": "Horizontal alignment",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-align",
+          "name": "set align",
+          "signature": "set align(v: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(skin?: string, sheet?: string);",
+          "summary": "创建 FontClip 实例。",
+          "summary-en": "Creates an instance of the FontClip.",
+          "meta": [
+            {
+              "label": "skin",
+              "value": "字体切片的皮肤路径。",
+              "value-en": "The skin path for the font clip."
+            },
+            {
+              "label": "sheet",
+              "value": "字体切片的内容字符串，空格代表换行。",
+              "value-en": "The content string for the font clip, with spaces representing line breaks."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(destroyChild?: boolean): void;",
+          "summary": "销毁字体切片实例及其子项（如果指定）。",
+          "summary-en": "Destroys the FontClip instance and optionally its children.",
+          "meta": [
+            {
+              "label": "destroyChild",
+              "value": "是否销毁字体切片的子节点。",
+              "value-en": "Whether to destroy the children of the FontClip."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "字体切片，简化版的位图字体，只需设置一个切片图片和文字内容即可使用，效果同位图字体 使用方式：设置位图字体皮肤skin，设置皮肤对应的字体内容sheet（如果多行，可以使用空格换行） 示例： fontClip.skin = \"font1.png\";//设置皮肤 fontClip.sheet = \"abc123 456\"",
+    "summary-en": "Font clipping for simplified bitmap fonts, which can be used by setting a slice image and text content, similar to bitmap fonts. Usage: Set the skin for the bit",
+    "letter": "F",
+    "keywords": "index sheet value direction spaceX spaceY align constructor destroy"
+  }
+}

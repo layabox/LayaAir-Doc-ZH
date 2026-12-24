@@ -1,0 +1,149 @@
+{
+  "slug": "LayaXDeviceBuffer",
+  "name": "Laya.LayaXDeviceBuffer",
+  "shortName": "LayaXDeviceBuffer",
+  "kind": "类",
+  "signature": "class LayaXDeviceBuffer implements IDeviceBuffer, IGPUBuffer",
+  "signatures": [
+    "class LayaXDeviceBuffer implements IDeviceBuffer, IGPUBuffer"
+  ],
+  "summary": "LayaX 后端 DeviceBuffer (Storage Buffer) 薄包装。\n\n- native 对象由 `conchLayaXDeviceBuffer(rhiUsage, heapType)` 构造，持有 GpuDeviceBufferId (u32)\n- 越界 setData 由 LayaX C API 自动 destroy + recreate 扩容（与 VB/IB 一致）\n- 扩容后已绑定到 ShaderData 的旧 handle 不会自动刷新，调用方需重新 `setDeviceBuffer`",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [
+    {
+      "name": "Laya.IDeviceBuffer",
+      "slug": "IDeviceBuffer"
+    },
+    {
+      "name": "Laya.IGPUBuffer",
+      "slug": "IGPUBuffer"
+    }
+  ],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(usage: EDeviceBufferUsage);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-getNativeBuffer",
+          "name": "getNativeBuffer",
+          "signature": "getNativeBuffer(): any;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setData",
+          "name": "setData",
+          "signature": "setData(buffer: ArrayBuffer, bufferOffset: number, dataStartIndex: number, dataCount: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setDataLength",
+          "name": "setDataLength",
+          "signature": "setDataLength(byteLength: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-copyToBuffer",
+          "name": "copyToBuffer",
+          "signature": "copyToBuffer(buffer: IVertexBuffer | IDeviceBuffer, sourceOffset: number, destOffset: number, byteLength: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-copyToTexture",
+          "name": "copyToTexture",
+          "signature": "copyToTexture(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-readData",
+          "name": "readData",
+          "signature": "readData(dest: ArrayBuffer, destOffset: number, srcOffset: number, byteLength: number): Promise<void>;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-get-destroyed",
+          "name": "get destroyed",
+          "signature": "get destroyed(): boolean;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-size",
+          "name": "get size",
+          "signature": "get size(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-usage",
+          "name": "get usage",
+          "signature": "get usage(): EDeviceBufferUsage;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "LayaX 后端 DeviceBuffer (Storage Buffer) 薄包装。 - native 对象由 `conchLayaXDeviceBuffer(rhiUsage, heapType)` 构造，持有 GpuDeviceBufferId (u32) - 越界 setData 由 LayaX C API 自",
+    "letter": "L",
+    "keywords": "constructor getNativeBuffer setData setDataLength copyToBuffer copyToTexture readData destroy destroyed size usage"
+  }
+}

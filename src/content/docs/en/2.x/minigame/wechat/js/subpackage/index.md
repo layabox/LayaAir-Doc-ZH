@@ -1,0 +1,334 @@
+---
+title: "Weixin Small Game Subcontracting Practice"
+description: "LayaAir 2.x tutorial on Weixin Small Game Subcontracting Practice."
+slug: "minigame/wechat/js/subpackage"
+draft: true
+---
+
+> author: Charley
+
+For some large-scale games, the 4M initial package of Weixin small game is far from enough, because JS alone will exceed 4M, so before the launch of the 2.1 small game base library, it can only continue to hack functions until JS is less than 4M. If a novice doesn't understand why? Let's look at some of the basics first and then at this article. ) Since version 2.1, the basic library of mini-games has supported the expansion of uploaded packages to 8M through subcontracting. How to subcontract?
+
+**This article will not only introduce the way of subcontracting, but also for the common problems encountered in the process of subcontracting, through the example of DEMO, to help developers understand the way of subcontracting small games and matters needing attention.**
+
+
+
+### Do you really need subcontracting?
+
+If you are a developer who is not familiar with subcontracting processes or windows domains, subcontracting will face some problems. In addition, before we plan to subcontract, we must analyze whether our project really needs subcontracting. In fact, for most of the current products, you can go online without subcontracting.
+
+#### 1. Have you used UI loading or splitting mode?
+
+LayaAir engine developers, UI is mostly produced through LayaAirIDE.
+
+In F9 UI mode options, as well as project manager, right-click on each UI page to set default properties when the export type options, you can see the embedded mode, load mode, split mode, three options.
+
+![Figure 1](/zh/2.x/minigame/wechat-ts-subpackage-1-81281778.png) 
+
+
+**The default is embedded mode**In this mode, when exporting UI pages, content such as configuration information is exported to the code file of the project. The JS file is the final release of the game. Thus occupied some valuable small game local package volume. therefore**To reduce the package size of the game, you can change the mode of exporting UI to load mode or separate mode.**Both modes export page configuration information to JSON files, which can be dynamically loaded remotely through the URL without taking up local package space.
+
+>**Tips:**
+>
+> 1. The difference between loading mode and detaching mode is that loading mode is to export all UI pages into a JSON file, and detaching mode is to export each UI page into a separate json.
+>
+> 2. It should be noted that the loading mode and the separating mode can be used only after the code is loaded because the JSON is exported. Embedded mode is not required.
+
+In conclusion, loading mode and separation mode can reduce the size of inclusion JS. If it can be solved in this way, subcontracting may not be necessary. The specific situation depends on the project.
+
+### **2. Delete unnecessary JS code**
+
+In the absence of subcontracting, JS referenced in HTML pages are merged into a JS file (code. js), unless otherwise referenced in the project. Otherwise, other JS that are not in the HTML page can be deleted directly, such as some unused engine libraries js. It can be deleted directly from the project directory so that it will not appear again when it is published.
+
+#### 3. Compression and confusion
+
+By compressing the obfuscated JS code, the package experience is significantly reduced. If the JS does not exceed 4M, you can avoid scoring. Resources and other content can be dynamically loaded using the URL. After the first load, there will be physical caches, not more than 50M of commonly used cached content. Next time you open it, there is no need to load.
+
+
+
+### 2. Learning the Official Subcontracting Documents of Small Games
+
+Before subcontracting in actual combat, the official documents have not been read, we must first look carefully. This is very useful, no matter how much you can understand, first try to understand the main points of the document, in order to better understand subcontracting. The links are as follows. Please read them before proceeding to the next steps.
+
+[https://developers.weixin.qq.com/minigame/dev/tutorial/base/subpackages.html](https://developers.weixin.qq.com/minigame/dev/tutorial/base/subpackages.html)
+
+
+
+### 3. The Official Subcontracting Method of Wechat Games
+
+Although many developers have seen the official subcontracting documents, here's a quick look at the key points.
+
+#### 1. Configure the fields of the subpackage name and path in game.json
+
+
+```json
+
+{
+  ...
+  "subpackages": [
+    {
+      "name": "stage1",
+      "root": "stage1/" // You can specify a directory where all resources under the directory can be packaged as an entry file.js
+    }, {
+      "name": "stage2",
+      "root": "stage2.js" // You can also specify a JS file
+    }
+  ]
+  ...
+}
+```
+
+
+In subpackages, there can be multiple names and roots, each group represents a subpackage, a single subpackage, not more than 4M, the initial package of all games can not exceed 8M.
+
+Let's take a look at the structure and annotations of the subcontracting configuration to get a preliminary understanding. If you still don't understand, you can combine the configuration of the actual combat to understand.
+
+#### 2. Sample Code for Official Packet Loading of Small Game
+
+Game Officials Officially Provided[wx.loadSubpackage()](https://developers.weixin.qq.com/minigame/dev/document/subpackages/wx.loadSubpackage.html)API triggers the download of subpackages. After calling wx. loadSubpackage, it triggers the download and loading of subpackages. After loading is completed, the loading is notified by the success callback of wx. loadSubpackage. The sample code is as follows:
+
+
+```javascript
+
+const loadTask = wx.loadSubpackage({
+  name: 'stage1', // Name can fill in name or root
+  success: function(res) {
+    // Subload successfully through access return
+  },
+  fail: function(res) {
+    // Subloading failed by calling back
+  }
+})
+```
+
+
+When the load is successful, wx. loadSubpackage returns a[LoadSubpackageTask](https://developers.weixin.qq.com/minigame/dev/document/subpackages/LoadSubpackageTask.html), you can get the current download progress through loadsubpackagetask. The sample code is as follows:
+
+
+```javascript
+
+loadTask.onProgressUpdate(res => {
+  console.log('下载进度', res.progress)
+  console.log('已经下载的数据长度', res.totalBytesWritten)
+  console.log('预期需要下载的数据总长度', res.totalBytesExpectedToWrite)
+})
+```
+
+
+This document mainly talks about subcontracting methods and subcontracting problems caused by Windows domain which developers often encounter. The download schedule is easy to understand, and there are no feedback problems from developers, so it is not mentioned in the actual code. If you encounter this problem, it can be raised in the community.
+
+
+
+### IV. Download sample projects
+
+I have prepared two simple sample projects for you. After downloading and decompressing, the defaultDemo directory is the sample project before subcontracting, and the subPackageDemo directory is the sample project after subcontracting. While reading this document, developers can compare the differences between pre-subcontracting and post-subcontracting projects to help understand the subcontracting of small games.
+
+The download address is:[JS_subPackage_Demo.zip](https://www.layaair.com/demo/JS_subPackage_Demo.zip)
+
+
+
+### V. Key Points of Actual Subcontracting
+
+#### 1. Wechat Developer Tools and Publishing Project Notes
+
+The first step in actual subcontracting is to create a small game project in the Wechat Developer Tool. Because once subcontracted, using a small game loading mechanism, the browser will not work, the entire debugging process is completed in the Wechat developer tools. So, download the sample project ready for you, first open the example in the defaultDemo directory, and release a small version of the game. Run the basic debugging process through.
+
+> Tips: It's important to note that the downloaded project, because it has been published, the default record is the published directory, so when publishing, we must change the actual directory cost.
+
+#### 2. Basic Library Version
+
+Be sure to check what version of the debugging base library of the Wechat Developer Tool is, otherwise, following this article, the version that does not support subcontracting will cause debugging problems.
+
+Developer tools use version 1.02.1806120 and above.
+
+Basic libraries use versions 2.1.0 and above.
+
+This document uses 2.2.0. As shown in Figure 1:
+
+![Figure 2](/zh/2.x/minigame/wechat-ts-subpackage-2-e64b272f.png) 
+
+
+(Fig. 2)
+
+#### 3. Relevant operation of subcontract directory
+
+##### Modify game.json
+
+Before subcontracting, we need to plan the subcontracting directory and implement it in game. json.
+
+Here, we simply set up a subpackage directory B. You can first change the game.json in the sample project under defaultDemo to the following code:
+
+
+```json
+
+{
+  "deviceOrientation": "landscape",
+  "showStatusBar": false,
+  "networkTimeout": {
+    "request": 10000,
+    "connectSocket": 10000,
+    "uploadFile": 10000,
+    "downloadFile": 10000
+  },
+  "subpackages": [
+    {
+      "name": "b",
+      "root": "js/b/"
+    }
+  ]
+}
+```
+
+
+After planning and setting up the sub-directory of the game. Let's create subcontracted directories and files.
+
+##### Note root path
+
+JS project`src`When the directory code is published, if`bin/index.html`There are quotations. It will be merged into code. JS together with the engine library. Be not in`bin/index.html`The references are copied directly to the JS directory. therefore`root`Don't miss js. As shown in Figure 3.
+
+![Figure 3](/zh/2.x/minigame/wechat-js-subpackage-3-fdfd510d.png) 
+
+
+(Fig. 3)
+
+##### Don't click on Compilation
+
+JS project does not need to be compiled, just click to release the game. If compiled carelessly. You need to open index. HTML to see if subcontracted JS are referenced. If quoted, be sure to comment it out. As shown in Figure 4.
+
+![Figure 4](/zh/2.x/minigame/wechat-js-subpackage-4-41bf8f97.png) 
+
+
+(Fig. 4)
+
+Because all references in index. HTML are merged into code. js, just subcontracting the code, we don't want to merge into code. js. So check it after you click compile.
+
+##### Create game.js
+
+Although a specific JS file can be specified as the entry in root, considering that there may be multiple JS in the subpackage, the default entry game.js for the directory is used in this document example.
+
+Since the JS project does not need to be compiled, we can create it directly in the small game project directory. In this article`game.js`Be located`src/b`Directory and`b.js`At the same level, as shown in Figure 3 above.
+
+The subpackage JS path is introduced in game.js, as shown below.
+
+
+```javascript
+
+require('b.js');
+```
+
+
+
+
+#### 4. Beginning subcontracting coding
+
+After creating the subpackage directory and subpackage file in the previous step, you can start subpackage coding.
+
+First of all, in principle, since subcontracting is necessary, then**The logical relevance between the main package and the subpackage should be as little as possible.**。
+
+Of course, some developers will inevitably need some related requirements for the calls between the main package and the subpackage. So I'm going to give you a simple example, which is to take a part of the logic originally in a main package and put it in a subpackage.
+
+For example, in the sample project in the defaultDemo directory`showA`Subcontracting`b.js`Li. This code has two strong main package associations. One is responsible for destroying the current page and adding aUI pages to the stage logic shouUI in the main package, and the other is the trigger function showB listening for mouse events in the main package.
+
+The separated B.js code is as follows:
+
+
+```javascript
+
+//Show page A
+function showA()
+{
+   showUI(aUI,UI)
+   
+    //Listen to the button btnA click event, trigger the reprocessing
+    UI.btnA.on(Laya.Event.CLICK, this, showB);
+}
+```
+
+
+After the code is separated, we should not forget to call the subpackage loading and callback notification method provided by the official Weixin game in the main package. In the sample project, we load the subpackage directly in the callback of the atlas loading. Then output after successful loading`success`Log, and processing related game logic. Of course, it can also not be dealt with. This piece belongs to the game logic. It is written in many ways, so it will not go deep. The sample code is as follows:
+
+
+```javascript
+
+//Backup after the Atlas is loaded
+function onLoaded()
+{
+   showUI(aUI);
+   
+   const loadTask = wx.loadSubpackage({
+        name: 'b', // Name can fill in name or root
+        success: function(res) {
+            // Subload successfully through access return
+            console.log("success");
+            //Listen to the button btnA click event, trigger the reprocessing
+             UI.btnA.on(Laya.Event.CLICK, this, showB);
+        },
+        fail: function(res) {
+            // Subloading failed by calling back
+            console.log("fail");
+        }
+    })
+    
+}
+```
+
+
+At this time, according to the official documentation of the game, in theory, the subcontracting process should be over. We can release the game code and see the effect in the Wechat developer tool.
+
+Not surprisingly, there must be an error. We can continue to read the document.
+
+#### 5. Windows Domain
+
+In browsers, the default is in the Windows domain. The game is not, so the call between multiple JS will be a problem, so to solve this problem, when IDE is released, all project JS and engine will be integrated into code. js. Now the subcontracting scheme will face the problem of windows domain. Therefore, there is a need for the main package and the subpackage to call each other, so the function or variable to be called must be put in the window domain first. Then use the keyword "window" in front of it. Let's use the example project to experience the battle.
+
+
+
+First, we see subcontracting.`b.js`The main package showUI, aUI, UI, showB are used. So in our main package, we have to put them in the Windows domain first, as shown below. In the specific practice, developers can compare the two sample projects before and after subcontracting.
+
+
+```javascript
+
+//Put what needs to be subcontracted into the window domain
+window.showB = showB;
+window.showUI = showUI;
+window.aUI = aUI;
+window.UI = UI;
+```
+
+
+Because functions in subcontracting are also used in the main package, so is subcontracting. Firstly, the method used in subcontracting is added to the window domain. Then use those in the main package. Also add the window keyword. The modification is shown in the following code:
+
+
+```javascript
+
+// Show page A
+function showA()
+{
+    //The way you put it in window, you take it with a window.
+   window.showUI(window.aUI,window.UI)
+
+
+    //Listen to the button btnA click event, trigger the reprocessing
+    window.UI.btnA.on(Laya.Event.CLICK, this, window.showB);
+}
+
+//The methods to be used in the other bags must be put in the window.
+window.showA = showA;
+```
+
+
+Of course, where showA is used in the main package, windows should also be added. The specific use is probably so simple. Through the understanding of the window domain. The problems encountered in subcontracting can be solved.
+
+### 6. Developer's Practical Suggestions
+
+Developers can subcontract the sample projects I gave them first. If they encounter problems, they can see this document and compare the differences between the two sample projects I gave them. Run through the Wechat game first. After the real understanding of subcontracting, we can subcontract the free practical games. If you encounter a problem, please send it to the community and upload a sample DEMO project in the problem, where @administrator Charley can provide a link.
+
+In the future, if there are new problems faced by developers in subcontracting, I will improve and update this document.
+
+
+
+## This article appreciates
+
+If you think this article is helpful to you, you are welcome to sweep the code and appreciate the author. Your motivation is our motivation to write more high quality documents.
+
+![wechatPay](/zh/2.x/wechatpay-e161a9be.jpg)

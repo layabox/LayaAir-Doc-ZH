@@ -1,0 +1,177 @@
+{
+  "slug": "ProgressBar",
+  "name": "Laya.ProgressBar",
+  "shortName": "ProgressBar",
+  "kind": "类",
+  "signature": "class ProgressBar extends UIComponent",
+  "signatures": [
+    "class ProgressBar extends UIComponent"
+  ],
+  "summary": "ProgressBar 组件显示内容的加载进度。",
+  "meta": [
+    {
+      "label": "事件 laya.events.Event",
+      "value": "值发生改变后调度。"
+    },
+    {
+      "label": "示例",
+      "value": "import ProgressBar = laya.ui.ProgressBar;\nimport Handler = laya.utils.Handler;\nclass ProgressBar_Example {\n    private progressBar: ProgressBar;\n    public ProgressBar_Example() {\n        Laya.init(640, 800);//设置游戏画布宽高。\n        Laya.stage.bgColor = \"#efefef\";//设置画布的背景颜色。\n        Laya.loader.load([\"resource/ui/progress.png\", \"resource/ui/progress$bar.png\"], Handler.create(this, this.onLoadComplete));//加载资源。\n    }\n    private onLoadComplete(): void {\n        this.progressBar = new ProgressBar(\"resource/ui/progress.png\");//创建一个 ProgressBar 类的实例对象 progressBar 。\n        this.progressBar.x = 100;//设置 progressBar 对象的属性 x 的值，用于控制 progressBar 对象的显示位置。\n        this.progressBar.y = 100;//设置 progressBar 对象的属性 y 的值，用于控制 progressBar 对象的显示位置。\n        this.progressBar.value = 0.3;//设置 progressBar 的进度值。\n        this.progressBar.width = 200;//设置 progressBar 的宽度。\n        this.progressBar.height = 50;//设置 progressBar 的高度。\n        this.progressBar.sizeGrid = \"5,10,5,10\";//设置 progressBar 的网格信息。\n        this.progressBar.changeHandler = new Handler(this, this.onChange);//设置 progressBar 的value值改变时执行的处理器。\n        Laya.stage.addChild(this.progressBar);//将 progressBar 添加到显示列表。\n        Laya.timer.once(3000, this, this.changeValue);//设定 3000ms（毫秒）后，执行函数changeValue。\n    }\n    private changeValue(): void {\n        console.log(\"改变进度条的进度值。\");\n        this.progressBar.value = 0.6;\n    }\n    private onChange(value: number): void {\n        console.log(\"进度发生改变： value=\", value);\n    }\n}"
+    }
+  ],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.UIComponent",
+      "slug": "UIComponent"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-changeHandler",
+          "name": "changeHandler",
+          "signature": "changeHandler: Handler;",
+          "summary": "当 ProgressBar 实例的 value 属性发生变化时的函数处理器。\n\n默认返回参数value 属性（进度值）。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-skin",
+          "name": "get skin",
+          "signature": "get skin(): string;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-skin",
+          "name": "set skin",
+          "signature": "set skin(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-value",
+          "name": "get value",
+          "signature": "get value(): number;",
+          "summary": "当前的进度量。\n\n取值：介于0和1之间。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-value",
+          "name": "set value",
+          "signature": "set value(num: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-bar",
+          "name": "get bar",
+          "signature": "get bar(): Image;",
+          "summary": "获取进度条对象。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-bg",
+          "name": "get bg",
+          "signature": "get bg(): Image;",
+          "summary": "获取背景条对象。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sizeGrid",
+          "name": "get sizeGrid",
+          "signature": "get sizeGrid(): string;",
+          "summary": "当前 ProgressBar 实例的进度条背景位图（ Image 实例）的有效缩放网格数据。\n\n\n数据格式：\"上边距,右边距,下边距,左边距,是否重复填充(值为0：不重复填充，1：重复填充)\"，以逗号分隔。\n<ul><li>例如：\"4,4,4,4,1\"</li></ul>",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-sizeGrid",
+          "name": "set sizeGrid",
+          "signature": "set sizeGrid(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(skin?: string);",
+          "summary": "创建一个新的 ProgressBar 类实例。",
+          "meta": [
+            {
+              "label": "skin",
+              "value": "皮肤地址。"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(destroyChild?: boolean): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_width",
+          "name": "set_width",
+          "signature": "set_width(value: number): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_dataSource",
+          "name": "set_dataSource",
+          "signature": "set_dataSource(value: any): void;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "ProgressBar 组件显示内容的加载进度。",
+    "letter": "P",
+    "keywords": "changeHandler constructor destroy skin value bar bg sizeGrid set_width set_dataSource"
+  }
+}

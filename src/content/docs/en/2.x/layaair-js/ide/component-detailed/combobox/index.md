@@ -1,0 +1,162 @@
+---
+title: "ComboBox Attribute Details"
+description: "LayaAir 2.x tutorial on ComboBox Attribute Details."
+slug: "layaair-js/ide/component-detailed/combobox"
+draft: true
+---
+
+## 1. Creating ComboBox Components through LayaAirIDE
+### 1.1 Create ComboBox
+ComboBox is a drop-down list option box component.
+Click on the ComboBox component in the Resource Panel and drag it into the page editing area to add the ComboBox component to the page.
+ComboBox script for interface reference[ComboBox API](/docs/en/2.x/api/ComboBox.html)。
+
+Examples of image resources for ComboBox components:
+
+
+
+![Photo 0png](/zh/2.x/layaair-ts/ide-component-detailed-combobox-1-24cea618.png)<br/>
+(Fig. 1)
+
+After setting the labels value of ComboBox's attribute to "label 1, label 2", the display effect is as follows:
+Normal:
+
+![Photo 0png](/zh/2.x/layaair-ts/ide-component-detailed-combobox-2-856072cd.png)<br/>
+(Figure 2)
+
+Click to display a list of drop-down options:
+
+![Photo 0png](/zh/2.x/layaair-ts/ide-component-detailed-combobox-3-3a8946cf.png)<br/>
+(Figure 3)
+
+After selecting Item1 in the drop-down option:
+
+![Photo 0png](/zh/2.x/layaair-ts/ide-component-detailed-combobox-4-54fdca50.png)<br/>
+(Figure 4)
+
+
+
+### 1.2 Common attributes of ComboBox components
+
+![Photo 0png](/zh/2.x/layaair-ts/ide-component-detailed-combobox-5-91668255.png)<br/>
+(Fig. 5)
+
+A kind of**attribute**A kind of**Function description**A kind of
+| ---------------------------------------------------------------------------------------------------------------------------------------------------|
+| The labels | drop-down box's label text content collection string, separated by commas. A kind of
+| VisibleNum | The maximum number of rows that can be displayed in the drop-down list. A kind of
+| scroll BarSkin | scroll bar image resource in drop-down list. A kind of
+| Selected Index | represents the index of the currently selected item. A kind of
+| sizeGrid | Effective scaling of grid data (nine-grid data) for image resources in drop-down lists. A kind of
+| Skin | Drop-down list of image resources. A kind of
+
+
+
+ 
+
+
+
+### 1.3 ComboBox Component Dropdown Options Related Properties
+![Photo 0png](/zh/2.x/layaair-ts/ide-component-detailed-combobox-6-03185e7d.png)<br/>
+(Fig. 6)
+
+![Photo 0png](/zh/2.x/layaair-ts/ide-component-detailed-combobox-7-97ff40ed.png)<br/>
+(Figure 7)
+
+A kind of**attribute**A kind of**Function description**A kind of
+| -----------------------------------------------------------------------------------------------------------------------------------------------------|
+| itemColors | Set of label text color values for each state of a drop-down list item. Refer to API for details. A kind of
+| itemSize | The font size of the label text of the drop-down list item. A kind of
+
+
+
+ 
+
+ 
+
+
+
+### 1.4 properties related to combobox component pull-down button
+
+![Photo 0png](/zh/2.x/layaair-ts/ide-component-detailed-combobox-8-26ea409a.png)<br/>
+(Figure 8)
+
+![Photo 0png](/zh/2.x/layaair-ts/ide-component-detailed-combobox-9-076bf7cf.png)<br/>
+(Figure 9)
+
+A kind of**attribute**A kind of**Function description**A kind of
+| -----------------------------------------------------------------------------------------------------------------------------------------------------|
+| The label text of the label Bold | drop-down button is shown in bold. A kind of
+| labelColor | Set of text color values in various states of the drop-down button. Refer to API for details. A kind of
+| LabelFont | Drop-down button text font. A kind of
+| label Padding | Text margin of drop-down button. Refer to API for details.|
+| The text font size of the labelSize | drop-down button. A kind of
+
+
+
+ 
+
+
+
+## 2. Creating ComboBox Components through Code
+
+When we write code, we inevitably control UI through code and create it.`UI_ComboBox`Class that sets ComboBox-related properties through code.
+
+**Run the example effect:**
+
+![1](/zh/2.x/layaair-ts/ide-component-detailed-combobox-1-cf51a710.gif)<br/>
+(Fig. 10)
+
+Other attributes of ComboBox can also be set by code. The following example demonstrates how to create drop-down options in the check box by code and get which option you click on by clicking. Interested readers can set up ComboBox by their own code and create drop-down boxes that meet their needs.
+
+
+```javascript
+
+(function()
+{
+	var Stage    = Laya.Stage;
+	var ComboBox = Laya.ComboBox;
+	var Handler  = Laya.Handler;
+	var WebGL    = Laya.WebGL;
+
+	var skin = "res/ui/combobox.png";
+
+	(function()
+	{
+		// Switch to Canvas automatically when WebGL is not supported
+		Laya.init(800, 600, WebGL);
+
+		Laya.stage.alignV = Stage.ALIGN_MIDDLE;
+		Laya.stage.alignH = Stage.ALIGN_CENTER;
+
+		Laya.stage.scaleMode = Stage.SCALE_SHOWALL;
+		Laya.stage.bgColor = "#232628";
+
+		Laya.loader.load(skin, Handler.create(this, onLoadComplete));
+	})();
+
+	function onLoadComplete()
+	{
+		var cb = createComboBox(skin);
+		cb.autoSize = true;
+		cb.pos((Laya.stage.width - cb.width) / 2, 100);
+		cb.autoSize = false;
+	}
+
+	function createComboBox(skin)
+	{
+		var comboBox = new ComboBox(skin, "item0,item1,item2,item3,item4,item5");
+		comboBox.labelSize = 30;
+		comboBox.itemSize = 25;
+		comboBox.selectHandler = new Handler(this, onSelect, [comboBox]);
+		Laya.stage.addChild(comboBox);
+
+		return comboBox;
+	}
+
+	function onSelect(cb)
+	{
+		console.log("选中了： " + cb.selectedLabel);
+	}
+})();
+```

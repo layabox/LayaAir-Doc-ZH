@@ -1,0 +1,58 @@
+{
+  "slug": "HSlider",
+  "name": "Laya.HSlider",
+  "shortName": "HSlider",
+  "kind": "类",
+  "signature": "class HSlider extends Slider",
+  "signatures": [
+    "class HSlider extends Slider"
+  ],
+  "summary": "使用 HSlider 控件，用户可以通过在滑块轨道的终点之间移动滑块来选择值。\n\n HSlider 控件采用水平方向。滑块轨道从左向右扩展，而标签位于轨道的顶部或底部。",
+  "summary-en": "With HSlider controls, the user selects the value by moving the slider between the end of the slide track.\n\nHSlider controls follow a horizontal direction. The slider track is extended from the left to the right and the label is at the top or bottom of the orbit.",
+  "meta": [
+    {
+      "label": "示例",
+      "value": "import Handler = laya.utils.Handler;\nimport HSlider = laya.ui.HSlider;\nclass HSlider_Example {\n    private hSlider: HSlider;\n    constructor() {\n        Laya.init(640, 800);//设置游戏画布宽高。\n        Laya.stage.bgColor = \"#efefef\";//设置画布的背景颜色。\n        Laya.loader.load([\"resource/ui/hslider.png\", \"resource/ui/hslider$bar.png\"], Handler.create(this, this.onLoadComplete));//加载资源。\n    }\n    private onLoadComplete(): void {\n        this.hSlider = new HSlider();//创建一个 HSlider 类的实例对象 hSlider 。\n        this.hSlider.skin = \"resource/ui/hslider.png\";//设置 hSlider 的皮肤。\n        this.hSlider.min = 0;//设置 hSlider 最低位置值。\n        this.hSlider.max = 10;//设置 hSlider 最高位置值。\n        this.hSlider.value = 2;//设置 hSlider 当前位置值。\n        this.hSlider.tick = 1;//设置 hSlider 刻度值。\n        this.hSlider.x = 100;//设置 hSlider 对象的属性 x 的值，用于控制 hSlider 对象的显示位置。\n        this.hSlider.y = 100;//设置 hSlider 对象的属性 y 的值，用于控制 hSlider 对象的显示位置。\n        this.hSlider.changeHandler = new Handler(this, this.onChange);//设置 hSlider 位置变化处理器。\n        Laya.stage.addChild(this.hSlider);//把 hSlider 添加到显示列表。\n    }\n    private onChange(value: number): void {\n        console.log(\"滑块的位置： value=\" + value);\n    }\n}",
+      "value-en": "import Handler = laya.utils.Handler;\nimport HSlider = laya.ui.HSlider;\nclass HSlider_Example {\n    private hSlider: HSlider;\n    constructor() {\nLaya.init (640,800);// set up a wide canvas.\nLaya.staage. bgColor = \"#efefef\";// set the background color for the canvas.\nLaya.loader.load ([\"resource/ui/hslider.png\", \"resource/ui/hslider$bar.png\"), Handler.create (this, this.onLoadComplete)); //load resources.\n    }\n    private onLoadComplete(): void {\nThis. hSlider = new HSlider(); / Creates a HSlider class example object hSlider.\nThis.hSlider.skin = \"resource/ui/hslider.png\";// set hSlider's skin.\nThis.hSlider.min = 0;// set the HSlider minimum location value.\nThis.hSlider.max = 10;// set the HSlider maximum position value.\nThis.hSlider.value = 2;// Sets the current location value for hSlider.\nThis.hSlider.tick = 1;// Sets the hSlider tic.\nThis.hSlider.x = 100;/ sets the value x of the properties of the hSlider object to control the display position of the hSlider object.\nThis.hSlider.y = 100;/ sets the value of the properties y of the hSlider object to control the display position of the hSlider object.\nThis.hSlider.changeHandler = new Handler (this.onChange);// set hSlider position change processor.\nLaya.staage.adchild (this. hSlider); / Add hSlider to the display list.\n    }\n    private onChange(value: number): void {\nConsole.log(\"Slide position: value=\" + value);\n    }\n}"
+    }
+  ],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.Slider",
+      "slug": "Slider"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(skin?: string);",
+          "summary": "创建一个 HSlider 类实例。",
+          "summary-en": "Creates a HSlider instance.",
+          "meta": [
+            {
+              "label": "skin",
+              "value": "皮肤。",
+              "value-en": "The skin."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "使用 HSlider 控件，用户可以通过在滑块轨道的终点之间移动滑块来选择值。 HSlider 控件采用水平方向。滑块轨道从左向右扩展，而标签位于轨道的顶部或底部。",
+    "summary-en": "With HSlider controls, the user selects the value by moving the slider between the end of the slide track. HSlider controls follow a horizontal direction. The s",
+    "letter": "H",
+    "keywords": "constructor"
+  }
+}

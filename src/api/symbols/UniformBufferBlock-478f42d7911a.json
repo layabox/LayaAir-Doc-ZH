@@ -1,0 +1,122 @@
+{
+  "slug": "UniformBufferBlock",
+  "name": "Laya.UniformBufferBlock",
+  "shortName": "UniformBufferBlock",
+  "kind": "类",
+  "signature": "class UniformBufferBlock extends UniformBufferWriter",
+  "signatures": [
+    "class UniformBufferBlock extends UniformBufferWriter"
+  ],
+  "summary": "Uniform内存块（小内存块）\n既是 cluster 内的记账单元(offset/size/index),也是数据写入器(继承 UniformBufferWriter)。\n后端子类(WebGPUSubUniformBuffer / WebGLSubUniformBuffer)再补 bind / getBindGroupEntry / 视图重建。",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-cluster",
+          "name": "cluster",
+          "signature": "cluster: UniformBufferCluster;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-index",
+          "name": "index",
+          "signature": "index: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-offset",
+          "name": "offset",
+          "signature": "offset: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-size",
+          "name": "size",
+          "signature": "size: number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(cluster: UniformBufferCluster, index: number, size: number, alignedSize: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-markDirty",
+          "name": "markDirty",
+          "signature": "markDirty(): void;",
+          "summary": "标记本块需要上传:置标志 + 登记 cluster 脏位,维持不变量 needUpload === cluster._needUpload[index]。\n绕过 setter 直接写 view 的调用方必须调用本方法。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-updateOver",
+          "name": "updateOver",
+          "signature": "updateOver(): void;",
+          "summary": "上传完成回调，由 Cluster.upload() 调用",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-onRelocated",
+          "name": "onRelocated",
+          "signature": "onRelocated(info?: string): void;",
+          "summary": "池内存扩容/移洞后由 Cluster 调:基类只纠正 offset,后端子类 override 再重建 view",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): boolean;",
+          "summary": "创建者发起释放:只委托 manager.freeBlock,绝不在此清空 cluster(否则 freeBlock 读不到 cluster→块不移除→泄漏)",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Uniform内存块（小内存块） 既是 cluster 内的记账单元(offset/size/index),也是数据写入器(继承 UniformBufferWriter)。 后端子类(WebGPUSubUniformBuffer / WebGLSubUniformBuffer)再补 bind / getBindGrou",
+    "letter": "U",
+    "keywords": "cluster index offset size constructor markDirty updateOver onRelocated destroy"
+  }
+}

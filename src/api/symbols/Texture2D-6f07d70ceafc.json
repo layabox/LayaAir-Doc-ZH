@@ -1,0 +1,355 @@
+{
+  "slug": "Texture2D",
+  "name": "Laya.Texture2D",
+  "shortName": "Texture2D",
+  "kind": "类",
+  "signature": "class Texture2D extends BaseTexture",
+  "signatures": [
+    "class Texture2D extends BaseTexture"
+  ],
+  "summary": "Texture2D 类用于生成2D纹理。",
+  "summary-en": "The Texture2D class is used to generate 2D textures.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.BaseTexture",
+      "slug": "BaseTexture"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-TEXTURE2D",
+          "name": "TEXTURE2D",
+          "signature": "static TEXTURE2D: string;",
+          "summary": "Texture2D 资源的标识符。",
+          "summary-en": "The identifier for Texture2D resources.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-grayTexture",
+          "name": "grayTexture",
+          "signature": "static grayTexture: Texture2D;",
+          "summary": "纯灰色纹理。",
+          "summary-en": "A pure gray texture.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-whiteTexture",
+          "name": "whiteTexture",
+          "signature": "static whiteTexture: Texture2D;",
+          "summary": "纯白色纹理。",
+          "summary-en": "A pure white texture.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-blackTexture",
+          "name": "blackTexture",
+          "signature": "static blackTexture: Texture2D;",
+          "summary": "纯黑色纹理。",
+          "summary-en": "A pure black texture.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-normalTexture",
+          "name": "normalTexture",
+          "signature": "static normalTexture: Texture2D;",
+          "summary": "默认法线纹理。",
+          "summary-en": "The default normal map texture.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-errorTexture",
+          "name": "errorTexture",
+          "signature": "static errorTexture: Texture2D;",
+          "summary": "当纹理加载失败时显示的错误纹理。",
+          "summary-en": "The error texture displayed when a texture fails to load.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-defaultTexture",
+          "name": "get defaultTexture",
+          "signature": "get defaultTexture(): BaseTexture;",
+          "summary": "默认纹理。",
+          "summary-en": "The default texture.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-load",
+          "name": "load",
+          "signature": "static load(url: string, complete: Handler): void;",
+          "summary": "从指定的 URL 加载纹理。",
+          "summary-en": "Loads a texture from the specified URL.",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "请使用Loader.load(url:string, type: ILaya.Loader.TEXTURE2D)"
+            },
+            {
+              "label": "url",
+              "value": "纹理文件的路径。",
+              "value-en": "The path to the texture file."
+            },
+            {
+              "label": "complete",
+              "value": "纹理加载完成后的回调函数。",
+              "value-en": "The callback function to be called after the texture is loaded."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "请使用Loader.load(url:string, type: ILaya.Loader.TEXTURE2D)"
+        },
+        {
+          "id": "m-setImageData",
+          "name": "setImageData",
+          "signature": "setImageData(source: HTMLImageElement | HTMLCanvasElement | ImageBitmap, premultiplyAlpha: boolean, invertY: boolean): void;",
+          "summary": "设置纹理的图像数据。",
+          "summary-en": "Sets the image data for the texture.",
+          "meta": [
+            {
+              "label": "source",
+              "value": "图像源，可以是 `HTMLImageElement`、`HTMLCanvasElement` 或 `ImageBitmap`。",
+              "value-en": "The image source, can be an `HTMLImageElement`, `HTMLCanvasElement`, or `ImageBitmap`."
+            },
+            {
+              "label": "premultiplyAlpha",
+              "value": "是否预乘 alpha。",
+              "value-en": "Whether to premultiply the alpha."
+            },
+            {
+              "label": "invertY",
+              "value": "是否反转图像的 Y 轴。",
+              "value-en": "Whether to invert the Y-axis of the image."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setPixelsData",
+          "name": "setPixelsData",
+          "signature": "setPixelsData(source: ArrayBufferView, premultiplyAlpha: boolean, invertY: boolean): void;",
+          "summary": "设置纹理的像素数据。",
+          "summary-en": "Sets the pixel data for the texture.",
+          "meta": [
+            {
+              "label": "source",
+              "value": "要设置的像素数据。",
+              "value-en": "The pixel data to be set."
+            },
+            {
+              "label": "premultiplyAlpha",
+              "value": "是否预乘 alpha。",
+              "value-en": "Whether to premultiply the alpha."
+            },
+            {
+              "label": "invertY",
+              "value": "是否反转像素数据的 Y 轴。",
+              "value-en": "Whether to invert the Y-axis of the pixel data."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setSubPixelsData",
+          "name": "setSubPixelsData",
+          "signature": "setSubPixelsData(xOffset: number, yOffset: number, width: number, height: number, pixels: ArrayBufferView, mipmapLevel: number, generateMipmap: boolean, premultiplyAlpha: boolean, invertY: boolean): void;",
+          "summary": "设置纹理的子区域像素数据。",
+          "summary-en": "Sets a sub-region of pixel data for the texture.",
+          "meta": [
+            {
+              "label": "xOffset",
+              "value": "子区域的 x 偏移。",
+              "value-en": "The x-offset for the sub-region."
+            },
+            {
+              "label": "yOffset",
+              "value": "子区域的 y 偏移。",
+              "value-en": "The y-offset for the sub-region."
+            },
+            {
+              "label": "width",
+              "value": "子区域的宽度。",
+              "value-en": "The width of the sub-region."
+            },
+            {
+              "label": "height",
+              "value": "子区域的高度。",
+              "value-en": "The height of the sub-region."
+            },
+            {
+              "label": "pixels",
+              "value": "子区域的像素数据。",
+              "value-en": "The pixel data for the sub-region."
+            },
+            {
+              "label": "mipmapLevel",
+              "value": "要更新的mipmap等级，如果mipmap为true。",
+              "value-en": "The mipmap level to update, if mipmap is enabled."
+            },
+            {
+              "label": "generateMipmap",
+              "value": "是否为更新的区域生成mipmap。",
+              "value-en": "Whether to generate mipmaps for the updated region."
+            },
+            {
+              "label": "premultiplyAlpha",
+              "value": "是否预乘子区域的像素数据的 alpha 通道。",
+              "value-en": "Whether to premultiply the alpha channel of the pixel data."
+            },
+            {
+              "label": "invertY",
+              "value": "是否反转子区域的像素数据的 Y 轴。",
+              "value-en": "Whether to invert the Y-axis of the pixel data."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setDDSData",
+          "name": "setDDSData",
+          "signature": "setDDSData(ddsInfo: DDSTextureInfo): void;",
+          "summary": "设置纹理的 DDS 数据。",
+          "summary-en": "Sets the DDS  data for the texture.",
+          "meta": [
+            {
+              "label": "ddsInfo",
+              "value": "DDS 纹理信息，包含要设置的数据。",
+              "value-en": "The DDS texture information containing the data to be set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setKTXData",
+          "name": "setKTXData",
+          "signature": "setKTXData(ktxInfo: KTXTextureInfo): void;",
+          "summary": "设置纹理的 KTX 数据。",
+          "summary-en": "Sets the KTX  data for the texture.",
+          "meta": [
+            {
+              "label": "ktxInfo",
+              "value": "KTX 纹理信息，包含要设置的数据。",
+              "value-en": "The KTX texture information containing the data to be set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-setHDRData",
+          "name": "setHDRData",
+          "signature": "setHDRData(hdrInfo: HDRTextureInfo): void;",
+          "summary": "设置纹理的 HDR 数据。",
+          "summary-en": "Sets the HDR data for the texture.",
+          "meta": [
+            {
+              "label": "hdrInfo",
+              "value": "HDR 纹理信息，包含要设置的数据。",
+              "value-en": "The HDR texture information containing the data to be set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-getPixels",
+          "name": "getPixels",
+          "signature": "getPixels(): Uint8Array;",
+          "summary": "从纹理中检索像素数据。",
+          "summary-en": "Retrieves the pixel data from the texture.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "title": "构造函数",
+      "members": [
+        {
+          "id": "m-constructor",
+          "name": "constructor",
+          "signature": "constructor(width: number, height: number, format: TextureFormat, mipmap: boolean, canRead: boolean, sRGB?: boolean, premultiplyAlpha?: boolean);",
+          "summary": "创建 Texture2D 类的实例。",
+          "summary-en": "Creates an instance of Texture2D.",
+          "meta": [
+            {
+              "label": "width",
+              "value": "纹理的宽度。",
+              "value-en": "The width of the texture."
+            },
+            {
+              "label": "height",
+              "value": "纹理的高度。",
+              "value-en": "The height of the texture."
+            },
+            {
+              "label": "format",
+              "value": "纹理的格式。",
+              "value-en": "The format of the texture."
+            },
+            {
+              "label": "mipmap",
+              "value": "是否为纹理生成mipmap。",
+              "value-en": "Indicates whether to generate mipmaps for the texture."
+            },
+            {
+              "label": "canRead",
+              "value": "纹理数据是否可以读取。",
+              "value-en": "Indicates whether the texture data can be read."
+            },
+            {
+              "label": "sRGB",
+              "value": "纹理是否使用sRGB色彩空间。",
+              "value-en": "Indicates whether the texture uses sRGB color space."
+            },
+            {
+              "label": "premultiplyAlpha",
+              "value": "纹理数据是否预乘alpha通道。",
+              "value-en": "Indicates whether the texture data is premultiplied by the alpha channel."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Texture2D 类用于生成2D纹理。",
+    "summary-en": "The Texture2D class is used to generate 2D textures.",
+    "letter": "T",
+    "keywords": "TEXTURE2D grayTexture whiteTexture blackTexture normalTexture errorTexture load constructor setImageData setPixelsData setSubPixelsData setDDSData setKTXData setHDRData defaultTexture getPixels"
+  }
+}

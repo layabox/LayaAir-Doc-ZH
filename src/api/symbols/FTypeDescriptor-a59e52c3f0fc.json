@@ -1,0 +1,179 @@
+{
+  "slug": "FTypeDescriptor",
+  "name": "Laya.FTypeDescriptor",
+  "shortName": "FTypeDescriptor",
+  "kind": "接口",
+  "signature": "interface FTypeDescriptor",
+  "signatures": [
+    "interface FTypeDescriptor"
+  ],
+  "summary": "",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-caption",
+          "name": "caption",
+          "signature": "caption: string;",
+          "summary": "标题。如果不提供，则使用name。",
+          "summary-en": "Title. If not provided, the name will be used.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-help",
+          "name": "help",
+          "signature": "help: string;",
+          "summary": "帮助文档url地址。",
+          "summary-en": "URL of the help documentation.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-menu",
+          "name": "menu",
+          "signature": "menu: string;",
+          "summary": "添加到组件菜单。",
+          "summary-en": "Add to the component menu.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-icon",
+          "name": "icon",
+          "signature": "icon: string;",
+          "summary": "图标。",
+          "summary-en": "Icon.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-isAsset",
+          "name": "isAsset",
+          "signature": "isAsset: boolean;",
+          "summary": "是否资源类型。",
+          "summary-en": "Whether it's a resource type.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-assetTypeFilter",
+          "name": "assetTypeFilter",
+          "signature": "assetTypeFilter: string;",
+          "summary": "对资源类型的属性适用。多个资源类型用逗号分隔，例如\"Image,Audio\"。\n可用值参考editor/public/IAssetInfo.ts。",
+          "summary-en": "Applicable to properties of resource types. Multiple resource types are separated by commas, e.g., \"Image,Audio\".\nAvailable values can be found in editor/public/IAssetInfo.ts.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-structLike",
+          "name": "structLike",
+          "signature": "structLike: boolean;",
+          "summary": "表示这个类型有类似结构体的行为特性，即总是作为一个整体使用。\n例如，obj对象的某个属性b的值是a1，a1是T类型的实例，且T类型的structLike为true，\n那么当a1的属性改变时，编辑器将同时调用obj.b = a1。\n默认为false。",
+          "summary-en": "Indicates that this type has struct-like behavior, i.e., it's always used as a whole.\nFor example, if the value of property b of object obj is a1, a1 is an instance of type T,\nand T's structLike is true, then when a1's properties change, the editor will also call obj.b = a1.\nDefault is false.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-init",
+          "name": "init",
+          "signature": "init: any;",
+          "summary": "初始值。这个值只在面板中使用，它指从界面上创建对象时赋予属性的初始值。",
+          "summary-en": "Initial value. This value is only used in the panel, it specifies the initial value\ngiven to the property when creating an object from the interface.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-properties",
+          "name": "properties",
+          "signature": "properties: Array<Partial<FPropertyDescriptor>>;",
+          "summary": "属性列表。",
+          "summary-en": "List of properties.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-inspector",
+          "name": "inspector",
+          "signature": "inspector: string;",
+          "summary": "编辑这个类实例的控件。",
+          "summary-en": "Control for editing instances of this class.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-worldType",
+          "name": "worldType",
+          "signature": "worldType: \"2d\" | \"3d\" | null;",
+          "summary": "对Component使用，表示这个组件允许挂载的节点类型。默认null。",
+          "summary-en": "Applicable to Components, indicates the type of node this component can be mounted on. Default is null.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-requireComponents",
+          "name": "requireComponents",
+          "signature": "requireComponents?: Array<string>;",
+          "summary": "对Component适用，当AddComponent时同时添加依赖的Component。",
+          "summary-en": "Applicable to Components, when AddComponent, add dependent Components at the same time.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-requireEngineLibs",
+          "name": "requireEngineLibs",
+          "signature": "requireEngineLibs?: Array<string>;",
+          "summary": "对Node和Component使用，当新建Node或者添加Component时，自动添加依赖的引擎库。例如：[\"laya.physics3D\"]",
+          "summary-en": "When creating a new node or adding a component, the dependent engine library is automatically added for Node and Component. For example: [\"laya. physicals3D\"]",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-inHierarchyMenu",
+          "name": "inHierarchyMenu",
+          "signature": "inHierarchyMenu: boolean;",
+          "summary": "对Component使用，如果为true，并且定义了menu属性，则这个组件还会显示在层级面板的新建对象菜单上。",
+          "summary-en": "Used for Component, if true and menu property is defined, this component will also\nbe displayed in the new object menu of the hierarchy panel.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-options",
+          "name": "options",
+          "signature": "options: Record<string, any>;",
+          "summary": "额外的选项。",
+          "summary-en": "Additional options.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "",
+    "letter": "F",
+    "keywords": "caption help menu icon isAsset assetTypeFilter structLike init properties inspector worldType requireComponents requireEngineLibs inHierarchyMenu options"
+  }
+}

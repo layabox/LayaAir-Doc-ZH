@@ -1,0 +1,319 @@
+{
+  "slug": "BaseRender",
+  "name": "Laya.BaseRender",
+  "shortName": "BaseRender",
+  "kind": "类",
+  "signature": "class BaseRender extends EventDispatcher implements ISingletonElement,IOctreeObject",
+  "signatures": [
+    "class BaseRender extends EventDispatcher implements ISingletonElement,IOctreeObject"
+  ],
+  "summary": "Render 类用于渲染器的父类，抽象类不允许实例。",
+  "summary-en": "The Render class is a parent for a recoder, and the abstract class does not allow an example.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.EventDispatcher",
+      "slug": "EventDispatcher"
+    }
+  ],
+  "implements": [
+    {
+      "name": "Laya.ISingletonElement",
+      "slug": "ISingletonElement"
+    },
+    {
+      "name": "Laya.IOctreeObject",
+      "slug": "IOctreeObject"
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-sortingFudge",
+          "name": "sortingFudge",
+          "signature": "sortingFudge: number;",
+          "summary": "排序矫正值。",
+          "summary-en": "The sorting fudge value.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-id",
+          "name": "get id",
+          "signature": "get id(): number;",
+          "summary": "获取唯一标识ID,通常用于识别。",
+          "summary-en": "Get a unique identifier ID, which is usually used for identification.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-ratioIgnor",
+          "name": "set ratioIgnor",
+          "signature": "set ratioIgnor(value: number);",
+          "summary": "DistanceVolumCull\r\n根据距离和包围盒进行裁剪，越大越容易被裁",
+          "summary-en": "DistanceVolumCull\r\nCrops based on distance and encirclement boxes, and they're easier to cut.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-ratioIgnor",
+          "name": "get ratioIgnor",
+          "signature": "get ratioIgnor(): number;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-lightmapIndex",
+          "name": "get lightmapIndex",
+          "signature": "get lightmapIndex(): number;",
+          "summary": "光照贴图的索引。",
+          "summary-en": "The lightmap index.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-lightmapIndex",
+          "name": "set lightmapIndex",
+          "signature": "set lightmapIndex(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-lightmapScaleOffset",
+          "name": "get lightmapScaleOffset",
+          "signature": "get lightmapScaleOffset(): Vector4;",
+          "summary": "光照贴图的缩放和偏移。",
+          "summary-en": "The lightmap scale and offset.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-lightmapScaleOffset",
+          "name": "set lightmapScaleOffset",
+          "signature": "set lightmapScaleOffset(value: Vector4);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-enable",
+          "name": "get enable",
+          "signature": "get enable(): boolean;",
+          "summary": "是否可用。",
+          "summary-en": "Available.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-enable",
+          "name": "set enable",
+          "signature": "set enable(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-material",
+          "name": "get material",
+          "signature": "get material(): Material;",
+          "summary": "返回第一个实例材质,第一次使用会拷贝实例对象。",
+          "summary-en": "Returns the first example material, first time using a copy of the example object.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-material",
+          "name": "set material",
+          "signature": "set material(value: Material);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-materials",
+          "name": "get materials",
+          "signature": "get materials(): Material[];",
+          "summary": "潜拷贝实例材质列表,第一次使用会拷贝实例对象。",
+          "summary-en": "The list of materials for the potential copy example, first using the object of the copy example.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-materials",
+          "name": "set materials",
+          "signature": "set materials(value: Material[]);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sharedMaterial",
+          "name": "get sharedMaterial",
+          "signature": "get sharedMaterial(): Material;",
+          "summary": "返回第一个材质。",
+          "summary-en": "Returns the first material.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-sharedMaterial",
+          "name": "set sharedMaterial",
+          "signature": "set sharedMaterial(value: Material);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sharedMaterials",
+          "name": "get sharedMaterials",
+          "signature": "get sharedMaterials(): Material[];",
+          "summary": "浅拷贝材质列表。",
+          "summary-en": "A list of light copy material.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-sharedMaterials",
+          "name": "set sharedMaterials",
+          "signature": "set sharedMaterials(value: Material[]);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-bounds",
+          "name": "get bounds",
+          "signature": "get bounds(): Bounds;",
+          "summary": "包围盒,只读,不允许修改其值。",
+          "summary-en": "The bounding box. Read-only, do not modify its value.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-receiveShadow",
+          "name": "set receiveShadow",
+          "signature": "set receiveShadow(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-receiveShadow",
+          "name": "get receiveShadow",
+          "signature": "get receiveShadow(): boolean;",
+          "summary": "是否接收阴影属性",
+          "summary-en": "Accept Shadow Properties",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-castShadow",
+          "name": "get castShadow",
+          "signature": "get castShadow(): boolean;",
+          "summary": "是否产生阴影。",
+          "summary-en": "Whether the object casts shadows.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-castShadow",
+          "name": "set castShadow",
+          "signature": "set castShadow(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-isPartOfStaticBatch",
+          "name": "get isPartOfStaticBatch",
+          "signature": "get isPartOfStaticBatch(): boolean;",
+          "summary": "是否是静态的一部分。",
+          "summary-en": "Is it part of static?",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-isRender",
+          "name": "get isRender",
+          "signature": "get isRender(): boolean;",
+          "summary": "是否被渲染。",
+          "summary-en": "Whether or not it's rendered.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-reflectionMode",
+          "name": "set reflectionMode",
+          "signature": "set reflectionMode(value: ReflectionProbeMode);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-reflectionMode",
+          "name": "get reflectionMode",
+          "signature": "get reflectionMode(): ReflectionProbeMode;",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-markAsUnStatic",
+          "name": "markAsUnStatic",
+          "signature": "markAsUnStatic(): void;",
+          "summary": "标记为非静态,静态合并后可用于取消静态限制。",
+          "summary-en": "Marks are non-static and static merges can be used to remove static restrictions.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "Render 类用于渲染器的父类，抽象类不允许实例。",
+    "summary-en": "The Render class is a parent for a recoder, and the abstract class does not allow an example.",
+    "letter": "B",
+    "keywords": "sortingFudge id ratioIgnor lightmapIndex lightmapScaleOffset enable material materials sharedMaterial sharedMaterials bounds receiveShadow castShadow isPartOfStaticBatch isRender reflectionMode markAsUnStatic"
+  }
+}

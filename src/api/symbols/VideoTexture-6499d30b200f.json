@@ -1,0 +1,450 @@
+{
+  "slug": "VideoTexture",
+  "name": "Laya.VideoTexture",
+  "shortName": "VideoTexture",
+  "kind": "类",
+  "signature": "class VideoTexture extends BaseTexture",
+  "signatures": [
+    "class VideoTexture extends BaseTexture"
+  ],
+  "summary": "视频纹理",
+  "summary-en": "Video texture class, used to create video textures.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.BaseTexture",
+      "slug": "BaseTexture"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-allowBackground",
+          "name": "allowBackground",
+          "signature": "allowBackground: boolean;",
+          "summary": "视频是否允许在后台继续播放。",
+          "summary-en": "Whether to allow the video to continue playing in the background。",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-frameRate",
+          "name": "get frameRate",
+          "signature": "get frameRate(): number;",
+          "summary": "视频纹理更新帧率，表示一秒内的渲染次数。只有useMediaFrameRate为false或者当前平台不支持获取视频自身帧率时才生效。",
+          "summary-en": "The frame rate of the video texture, which indicates the number of renderings in one second. It only takes effect when useMediaFrameRate is false or the current platform does not support obtaining the video frame rate.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-frameRate",
+          "name": "set frameRate",
+          "signature": "set frameRate(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-useMediaFrameRate",
+          "name": "get useMediaFrameRate",
+          "signature": "get useMediaFrameRate(): boolean;",
+          "summary": "是否使用视频自身的帧率来更新纹理，默认true。",
+          "summary-en": "Whether to use the video itself frame rate to update the texture, default is true.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-useMediaFrameRate",
+          "name": "set useMediaFrameRate",
+          "signature": "set useMediaFrameRate(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-frameRender",
+          "name": "get frameRender",
+          "signature": "get frameRender(): boolean;",
+          "summary": "是否内部驱动调用render函数。如果否，则需要用户自行调用render函数。默认true。",
+          "summary-en": "Whether to call the render function internally. If not, the user needs to call the render function manually. Default is true.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-frameRender",
+          "name": "set frameRender",
+          "signature": "set frameRender(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-source",
+          "name": "get source",
+          "signature": "get source(): string;",
+          "summary": "视频的源 URL",
+          "summary-en": "The source URL for the video",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-source",
+          "name": "set source",
+          "signature": "set source(url: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-currentTime",
+          "name": "get currentTime",
+          "signature": "get currentTime(): number;",
+          "summary": "当前播放头位置（以秒为单位）",
+          "summary-en": "The current playback position in seconds",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-currentTime",
+          "name": "set currentTime",
+          "signature": "set currentTime(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-volume",
+          "name": "get volume",
+          "signature": "get volume(): number;",
+          "summary": "当前音量",
+          "summary-en": "The current volume level",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-volume",
+          "name": "set volume",
+          "signature": "set volume(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-muted",
+          "name": "get muted",
+          "signature": "get muted(): boolean;",
+          "summary": "视频的静音状态",
+          "summary-en": "The muted state of the video",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-muted",
+          "name": "set muted",
+          "signature": "set muted(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-readyState",
+          "name": "get readyState",
+          "signature": "get readyState(): number;",
+          "summary": "视频元素的就绪状态：\n- 0 = HAVE_NOTHING - 没有关于音频/视频是否就绪的信息\n- 1 = HAVE_METADATA - 关于音频/视频就绪的元数据\n- 2 = HAVE_CURRENT_DATA - 关于当前播放位置的数据是可用的，但没有足够的数据来播放下一帧/毫秒\n- 3 = HAVE_FUTURE_DATA - 当前及至少下一帧的数据是可用的\n- 4 = HAVE_ENOUGH_DATA - 可用数据足以开始播放",
+          "summary-en": "The readiness state of the video element:\n- 0 = HAVE_NOTHING - No information is available about the audio/video\n- 1 = HAVE_METADATA - Metadata for the audio/video is ready\n- 2 = HAVE_CURRENT_DATA - Data for the current playback position is available, but not enough to play the next frame/millisecond\n- 3 = HAVE_FUTURE_DATA - Data for the current and at least the next frame is available\n- 4 = HAVE_ENOUGH_DATA - Enough data is available to start playing",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-videoWidth",
+          "name": "get videoWidth",
+          "signature": "get videoWidth(): number;",
+          "summary": "视频源宽度。ready 事件触发后可用。",
+          "summary-en": "The width of the video source. Available after the ready event is triggered.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-videoHeight",
+          "name": "get videoHeight",
+          "signature": "get videoHeight(): number;",
+          "summary": "视频源高度。ready 事件触发后可用。",
+          "summary-en": "The height of the video source. Available after the ready event is triggered.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-duration",
+          "name": "get duration",
+          "signature": "get duration(): number;",
+          "summary": "视频长度（秒）。ready 事件触发后可用。",
+          "summary-en": "The duration of the video in seconds. Available after the ready event is triggered.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-ended",
+          "name": "get ended",
+          "signature": "get ended(): boolean;",
+          "summary": "音频/视频的播放是否已结束",
+          "summary-en": "If the playback of the audio/video has ended",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-loop",
+          "name": "get loop",
+          "signature": "get loop(): boolean;",
+          "summary": "音频/视频是否应在结束时重新播放",
+          "summary-en": "Whether the audio/video should loop when it reaches the end",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-loop",
+          "name": "set loop",
+          "signature": "set loop(value: boolean);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-playbackRate",
+          "name": "get playbackRate",
+          "signature": "get playbackRate(): number;",
+          "summary": "音频/视频的当前播放速度。如：\n- 1.0：正常速度\n- 0.5：半速（更慢）\n- 2.0：倍速（更快）\n- -1.0：向后，正常速度\n- -0.5：向后，半速\n注意：只有 Google Chrome 和 Safari 支持 playbackRate 属性。",
+          "summary-en": "The current playback speed of the audio/video. For example:\n- 1.0: Normal speed\n- 0.5: Half speed (slower)\n- 2.0: Double speed (faster)\n- -1.0: Backwards, normal speed\n- -0.5: Backwards, half speed\nNote: Only Google Chrome and Safari support the playbackRate property.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-playbackRate",
+          "name": "set playbackRate",
+          "signature": "set playbackRate(value: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-paused",
+          "name": "get paused",
+          "signature": "get paused(): boolean;",
+          "summary": "视频是否暂停",
+          "summary-en": "If the video is paused",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-currentSrc",
+          "name": "get currentSrc",
+          "signature": "get currentSrc(): string;",
+          "summary": "",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "此接口已标记为弃用。",
+              "value-en": "This API is deprecated."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "此接口已标记为弃用。",
+          "deprecatedReason-en": "This API is deprecated."
+        },
+        {
+          "id": "m-get-updateFrame",
+          "name": "get updateFrame",
+          "signature": "get updateFrame(): number;",
+          "summary": "",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "此接口已标记为弃用。",
+              "value-en": "This API is deprecated."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "此接口已标记为弃用。",
+          "deprecatedReason-en": "This API is deprecated."
+        },
+        {
+          "id": "m-set-updateFrame",
+          "name": "set updateFrame",
+          "signature": "set updateFrame(value: number);",
+          "summary": "",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "此接口已标记为弃用。",
+              "value-en": "This API is deprecated."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "此接口已标记为弃用。",
+          "deprecatedReason-en": "This API is deprecated."
+        },
+        {
+          "id": "m-get-useFrame",
+          "name": "get useFrame",
+          "signature": "get useFrame(): boolean;",
+          "summary": "",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "此接口已标记为弃用。",
+              "value-en": "This API is deprecated."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "此接口已标记为弃用。",
+          "deprecatedReason-en": "This API is deprecated."
+        },
+        {
+          "id": "m-set-useFrame",
+          "name": "set useFrame",
+          "signature": "set useFrame(value: boolean);",
+          "summary": "",
+          "meta": [
+            {
+              "label": "已弃用",
+              "value": "此接口已标记为弃用。",
+              "value-en": "This API is deprecated."
+            }
+          ],
+          "deprecated": true,
+          "deprecatedReason": "此接口已标记为弃用。",
+          "deprecatedReason-en": "This API is deprecated."
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-createInstance",
+          "name": "createInstance",
+          "signature": "static createInstance(): VideoTexture;",
+          "summary": "创建一个视频纹理实例，需要通过这种方式创建视频纹理，不能直接使用new VideoTexture()的方式创建。",
+          "summary-en": "Create a video texture instance. You need to create a video texture in this way. You cannot directly use the new VideoTexture() method to create it.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-canPlayType",
+          "name": "canPlayType",
+          "signature": "canPlayType(type: string): CanPlayTypeResult;",
+          "summary": "检测是否支持播放指定格式视频",
+          "summary-en": "Check if the specified video format is supported for playback",
+          "meta": [
+            {
+              "label": "type",
+              "value": "视频格式类型 \"mp4\",\"ogg\",\"webm\",\"m3u8\"等。",
+              "value-en": "Video format type, such as \"mp4\", \"ogg\", \"webm\", \"m3u8\", etc."
+            },
+            {
+              "label": "返回值",
+              "value": "表示支持的级别。可能的值：\n- \"probably\": 浏览器最可能支持该音频/视频类型\n- \"maybe\": 浏览器也许支持该音频/视频类型\n- \"\": （空字符串）浏览器不支持该音频/视频类型",
+              "value-en": "The level of support. Possible values:\n- \"probably\": The browser most likely supports this audio/video type\n- \"maybe\": The browser might support this audio/video type\n- \"\": (empty string) The browser does not support this audio/video type"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-load",
+          "name": "load",
+          "signature": "load(url: string): void;",
+          "summary": "加载视频纹理。",
+          "summary-en": "Load the video texture.",
+          "meta": [
+            {
+              "label": "url",
+              "value": "视频 URL",
+              "value-en": "Video URL"
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-play",
+          "name": "play",
+          "signature": "play(): void;",
+          "summary": "开始播放视频",
+          "summary-en": "Start playing the video",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-pause",
+          "name": "pause",
+          "signature": "pause(): void;",
+          "summary": "暂停播放视频",
+          "summary-en": "Pause the video playback",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-resume",
+          "name": "resume",
+          "signature": "resume(): void;",
+          "summary": "继续播放视频",
+          "summary-en": "Resume the video playback",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(): void;",
+          "summary": "销毁当前实例并释放资源。",
+          "summary-en": "Destroys the current instance and releases resources.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "视频纹理",
+    "summary-en": "Video texture class, used to create video textures.",
+    "letter": "V",
+    "keywords": "allowBackground createInstance frameRate useMediaFrameRate frameRender source currentTime volume muted readyState videoWidth videoHeight duration ended loop playbackRate paused canPlayType load play pause resume destroy currentSrc updateFrame useFrame"
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "slug": "ProgressBar",
+  "name": "Laya.ProgressBar",
+  "shortName": "ProgressBar",
+  "kind": "类",
+  "signature": "class ProgressBar extends UIComponent",
+  "signatures": [
+    "class ProgressBar extends UIComponent"
+  ],
+  "summary": "`ProgressBar` 组件用于显示内容的加载进度。\nchange事件用于值发生改变后调度。",
+  "summary-en": "The `ProgressBar` component displays the loading progress of content.\nchange event is dispatched when the value changes.",
+  "meta": [],
+  "deprecated": false,
+  "deprecatedReason": "",
+  "extends": [
+    {
+      "name": "Laya.UIComponent",
+      "slug": "UIComponent"
+    }
+  ],
+  "implements": [],
+  "sections": [
+    {
+      "id": "properties",
+      "title": "属性",
+      "members": [
+        {
+          "id": "m-changeHandler",
+          "name": "changeHandler",
+          "signature": "changeHandler: Handler;",
+          "summary": "当 `ProgressBar` 实例的 `value` 属性发生变化时的函数处理器。默认返回参数 `value` 属性（进度值）。",
+          "summary-en": "The handler function that is called when the value of the `ProgressBar` instance's `value` property changes.The progress value. Default to return the `value` property.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-skin",
+          "name": "get skin",
+          "signature": "get skin(): string;",
+          "summary": "进度条的皮肤资源路径。",
+          "summary-en": "The skin of the progress bar.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-skin",
+          "name": "set skin",
+          "signature": "set skin(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-value",
+          "name": "get value",
+          "signature": "get value(): number;",
+          "summary": "当前的进度量，取值范围为 0 到 1 之间。",
+          "summary-en": "The current progress value, range from 0 to 1.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-value",
+          "name": "set value",
+          "signature": "set value(num: number);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-bar",
+          "name": "get bar",
+          "signature": "get bar(): Image;",
+          "summary": "进度条对象。",
+          "summary-en": "The progress bar object.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-bg",
+          "name": "get bg",
+          "signature": "get bg(): Image;",
+          "summary": "进度背景条对象。",
+          "summary-en": "The background bar object.",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-get-sizeGrid",
+          "name": "get sizeGrid",
+          "signature": "get sizeGrid(): string;",
+          "summary": "纹理的九宫格数据。\n九宫格是一种将纹理分成3x3格的方式，使得纹理缩放时保持角和边缘不失真。\n数组包含五个值，分别代表上边距、右边距、下边距、左边距以及是否重复填充（0：不重复填充，1：重复填充）。\n值以逗号分隔。例如：\"6,6,6,6,1\"。",
+          "summary-en": "The size grid of the texture.\nThe size grid is a 3x3 division of the texture, allowing it to be scaled without distorting the corners and edges.\nThe array contains five values representing the top, right, bottom, and left margins, and whether to repeat the fill (0: no repeat, 1: repeat).\nThe values are separated by commas. For example: \"6,6,6,6,1\".",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set-sizeGrid",
+          "name": "set sizeGrid",
+          "signature": "set sizeGrid(value: string);",
+          "summary": "",
+          "meta": [],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "members": [
+        {
+          "id": "m-set_width",
+          "name": "set_width",
+          "signature": "set_width(value: number): void;",
+          "summary": "设置组件的宽度。",
+          "summary-en": "Sets the width of the component.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "要设置的宽度值。",
+              "value-en": "The width value to set."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-set_dataSource",
+          "name": "set_dataSource",
+          "signature": "set_dataSource(value: any): void;",
+          "summary": "设置组件的数据源。",
+          "summary-en": "Sets the data source for the component.",
+          "meta": [
+            {
+              "label": "value",
+              "value": "要设置的数据源。如果是数字或字符串，将被转换为数字并设置为组件的值。",
+              "value-en": "The data source to set. If it's a number or string, it will be converted to a number and set as the component's value."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        },
+        {
+          "id": "m-destroy",
+          "name": "destroy",
+          "signature": "destroy(destroyChild?: boolean): void;",
+          "summary": "销毁组件及其子元素。",
+          "summary-en": "Destroys the component and its child elements.",
+          "meta": [
+            {
+              "label": "destroyChild",
+              "value": "是否销毁子元素。默认为 true。",
+              "value-en": "Whether to destroy child elements. Default is true."
+            }
+          ],
+          "deprecated": false,
+          "deprecatedReason": ""
+        }
+      ]
+    }
+  ],
+  "search": {
+    "summary": "`ProgressBar` 组件用于显示内容的加载进度。 change事件用于值发生改变后调度。",
+    "summary-en": "The `ProgressBar` component displays the loading progress of content. change event is dispatched when the value changes.",
+    "letter": "P",
+    "keywords": "changeHandler skin value bar bg sizeGrid set_width set_dataSource destroy"
+  }
+}
