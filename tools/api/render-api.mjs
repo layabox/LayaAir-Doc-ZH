@@ -556,6 +556,11 @@ function buildCss() {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Keep filtered results hidden even when their layout rules set display. */
+.reference [hidden] {
+  display: none !important;
+}
+
 .reference a {
   color: var(--api-accent);
   text-decoration: none;
@@ -1786,6 +1791,24 @@ ${showDocumentLoading.toString()}
 // 2. Catalog page search & kind filter pills
 // 3. Detail page right-TOC member quick filter
 
+const directoryFilterKey = 'laya-api-directory-filter:' + new URL('.', location.href).pathname;
+const directoryFilterHash = 'api-filter';
+const filterFromLink = new URLSearchParams(location.hash.slice(1)).get(directoryFilterHash);
+let directoryFilterValue = filterFromLink ?? '';
+let carryFilterInLinks = filterFromLink !== null;
+if (!carryFilterInLinks) {
+  try {
+    directoryFilterValue = sessionStorage.getItem(directoryFilterKey) ?? '';
+  } catch {
+    // File previews and browsers without storage can carry the filter in result links.
+    carryFilterInLinks = true;
+  }
+}
+
+function directoryFilterFragment(value) {
+  return value.trim() ? '#' + new URLSearchParams({ [directoryFilterHash]: value }) : '';
+}
+
 function initApiDirectoryRail(signal) {
   const rail = document.querySelector('.api-navigation');
   const nav = rail?.querySelector('nav');
@@ -1796,18 +1819,19 @@ function initApiDirectoryRail(signal) {
   const emptyEl = document.getElementById('api-nav-empty');
   const groups = Array.from(nav.querySelectorAll('.api-nav-group'));
   const narrowMedia = matchMedia('(max-width: 820px)');
+  const isDirectoryPage = ['', 'api', 'index.html'].includes(location.pathname.split('/').pop());
 
   const initialOpen = new Map(groups.map((g) => [g, g.open]));
 
   function revealActiveItem() {
     // The API entry displays a default symbol, but the directory starts at the top.
-    if (['', 'api', 'index.html'].includes(location.pathname.split('/').pop())) return;
+    if (isDirectoryPage) return;
     const active = nav.querySelector('.api-nav-item[aria-current="page"]');
-    if (!rail.open || !active) return;
+    if (!rail.open || !active || active.hidden) return;
     const railRect = rail.getBoundingClientRect();
     const itemRect = active.getBoundingClientRect();
-    if (itemRect.top < railRect.top + 80 || itemRect.bottom > railRect.bottom - 24) {
-      active.scrollIntoView({ block: 'center', behavior: 'instant' });
+    if (itemRect.height && (itemRect.top < railRect.top + 80 || itemRect.bottom > railRect.bottom - 24)) {
+      rail.scrollTop += itemRect.top - railRect.top - (railRect.height - itemRect.height) / 2;
     }
   }
 
@@ -1817,12 +1841,13 @@ function initApiDirectoryRail(signal) {
   }
   adaptDrawer();
   narrowMedia.addEventListener('change', adaptDrawer, { signal });
-  rail.addEventListener('toggle', revealActiveItem);
+  rail.addEventListener('toggle', revealActiveItem, { signal });
 
   function applyRailFilter() {
     if (!filterInput) return;
     const raw = filterInput.value.trim().toLowerCase();
     const terms = raw ? raw.split(/\\s+/) : [];
+    const linkHash = carryFilterInLinks ? directoryFilterFragment(filterInput.value) : '';
 
     let totalVisible = 0;
     for (const grp of groups) {
@@ -1833,6 +1858,8 @@ function initApiDirectoryRail(signal) {
         const key = item.dataset.navSearch || item.textContent.toLowerCase();
         const show = terms.length === 0 || terms.every((t) => key.includes(t));
         item.hidden = !show;
+        const hash = show ? linkHash : '';
+        if (carryFilterInLinks && item.hash !== hash) item.hash = hash;
         if (show) grpVisible++;
       }
       if (terms.length > 0) {
@@ -1854,7 +1881,40 @@ function initApiDirectoryRail(signal) {
   }
 
   if (filterInput) {
-    filterInput.addEventListener('input', applyRailFilter);
+    function updateFilter() {
+      directoryFilterValue = filterInput.value;
+      if (!carryFilterInLinks) {
+        try {
+          if (directoryFilterValue.trim()) sessionStorage.setItem(directoryFilterKey, directoryFilterValue);
+          else sessionStorage.removeItem(directoryFilterKey);
+        } catch {
+          carryFilterInLinks = true;
+        }
+      }
+      if (carryFilterInLinks && location.hash.startsWith('#' + directoryFilterHash + '=')) {
+        const url = new URL(location.href);
+        url.hash = directoryFilterFragment(directoryFilterValue);
+        history.replaceState(history.state, '', url);
+      }
+      applyRailFilter();
+    }
+
+    filterInput.value = directoryFilterValue;
+    if (directoryFilterValue.trim()) applyRailFilter();
+    filterInput.addEventListener('input', () => {
+      const wasFiltering = Boolean(directoryFilterValue.trim());
+      updateFilter();
+      if (wasFiltering && !directoryFilterValue.trim()) revealActiveItem();
+    }, { signal });
+
+    for (const link of document.querySelectorAll('.api-rail-title a, .api-foot a[href="index.html"]')) {
+      link.addEventListener('click', (event) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (filterInput.value && isDirectoryPage) event.preventDefault();
+        filterInput.value = '';
+        updateFilter();
+      }, { signal });
+    }
   }
 
   // Hydrate full category lists on detail pages from shared api-nav.json
@@ -1895,9 +1955,8 @@ function initApiDirectoryRail(signal) {
         nav.dataset.navHydrated = 'true';
         if (filterInput && filterInput.value.trim()) {
           applyRailFilter();
-        } else {
-          revealActiveItem();
         }
+        revealActiveItem();
       })
       .catch(() => {
         // Progressive fallback: active symbol link remains functional.

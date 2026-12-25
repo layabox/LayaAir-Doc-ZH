@@ -15,6 +15,7 @@ export function renderDocumentToolbar({ language, version, mode, alternate, gith
   const api = mode === 'api';
   const catalog = mode === 'videos';
   const current = modePaths[mode];
+  const searchLabel = l('搜索教程/API','Search tutorials/API');
   const option = (value, label, selected) => '<option value="'+escape(value)+'"'+(selected?' selected':'')+'>'+escape(label)+'</option>';
   const active = ' class="is-active" aria-current="page"';
   const tab = (destination, label) => `<a href="${root}${modePaths[destination]}"${mode === destination ? active : ''} data-astro-reload>${label}</a>`;
@@ -29,9 +30,9 @@ export function renderDocumentToolbar({ language, version, mode, alternate, gith
     </div>
     <div class="guide-tools">
       <laya-doc-search data-root="${root}/" data-lang="${language}">
-        <button type="button" class="guide-search-trigger">${searchIcon}<span>${l('搜索教程','Search tutorials')}</span><kbd>/</kbd></button>
+        <button type="button" class="guide-search-trigger" aria-label="${searchLabel}">${searchIcon}<span>${searchLabel}</span><kbd>/</kbd></button>
         <dialog class="guide-search-dialog" aria-label="${l('搜索教程与 API','Search tutorials and API')}">
-          <div class="guide-search-controls"><input autofocus type="search" placeholder="${l('搜索教程、类名或成员名','Search tutorials, classes, or members')}" aria-label="${l('搜索教程','Search tutorials')}"/><button data-close type="button">${l('关闭','Close')}</button></div>
+          <div class="guide-search-controls"><input autofocus type="search" placeholder="${l('搜索教程、类名或成员名','Search tutorials, classes, or members')}" aria-label="${searchLabel}"/><button data-close type="button">${l('关闭','Close')}</button></div>
           <div class="guide-search-results" hidden><p aria-live="polite"></p><div class="guide-result-list"></div><button data-more type="button" hidden>${l('更多结果','More results')}</button></div>
         </dialog>
       </laya-doc-search>
